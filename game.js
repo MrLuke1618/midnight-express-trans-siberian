@@ -98622,17 +98622,6 @@ function condenseChoiceLabel(raw, maxChars = 54) {
   const lastSpace = sliced.lastIndexOf(" ");
   return `${(lastSpace > maxChars * 0.55 ? sliced.slice(0, lastSpace) : sliced).trim()}\u2026`;
 }
-function condenseForSpeech(raw, maxChars = 88) {
-  const clean = raw.replace(/\s+/g, " ").trim();
-  const quoteMatch = clean.match(/["“]([^"”]{10,120})["”]/);
-  const target = quoteMatch ? quoteMatch[1].trim() : clean;
-  if (target.length <= maxChars) return target;
-  const firstSentence = target.match(/[^.!?]+[.!?]+/)?.[0]?.trim();
-  if (firstSentence && firstSentence.length <= maxChars) return firstSentence;
-  const sliced = target.slice(0, maxChars);
-  const lastSpace = sliced.lastIndexOf(" ");
-  return (lastSpace > 30 ? sliced.slice(0, lastSpace) : sliced).trim();
-}
 function scoreVoiceForLocaleAndPersona(v, targetLangCode, targetSpeechLang, persona) {
   const vLang = (v.lang || "").toLowerCase().replace("_", "-");
   const targetPrefix = targetSpeechLang.toLowerCase().split("-")[0];
@@ -99140,7 +99129,7 @@ function App() {
   const activeMidBeat = midSceneQueue[midSceneIndex] ?? null;
   const activeDisplayRaw = activeMidBeat ? lang === "vi" ? activeMidBeat.textVi : activeMidBeat.text : localizedNode.text;
   const condensedNodeText = condenseForDisplay(activeDisplayRaw, 155);
-  const shortVoiceLine = condenseForSpeech(activeDisplayRaw, 88);
+  const shortVoiceLine = condensedNodeText;
   const baseLocSpeaker = localizeSpeaker(currentSpeaker, lang);
   const localizedSpeaker = currentNode.speakerLabelOverride ? {
     ...baseLocSpeaker,
@@ -99446,6 +99435,7 @@ function App() {
           if (!chunk) return;
           try {
             const utterance = new SpeechSynthesisUtterance(chunk.text);
+            window.__meActiveUtt = utterance;
             utterance.lang = activeLangOption.speechLang;
             utterance.pitch = chunk.pitch;
             utterance.rate = chunk.rate;
@@ -103420,16 +103410,22 @@ function App() {
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border relative overflow-hidden",
+                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border flex items-center justify-center text-base font-bold relative overflow-hidden",
                             style: {
                               borderColor: unlocked ? catMeta.borderColor : "#334155",
                               backgroundColor: "#0C121C",
+                              color: THEME.colors.amberGold,
+                              fontFamily: THEME.fonts.display,
                               ...getEndingIconCropStyle(ledgerCarouselEp, end.number),
-                              filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
-                            }
+                              filter: unlocked ? "none" : "grayscale(100%) brightness(0.32)"
+                            },
+                            children: !unlocked && /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-black/80 text-xs font-mono", children: [
+                              "#",
+                              end.number
+                            ] })
                           }
                         ),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-center gap-2.5", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between gap-2", children: [
                           /* @__PURE__ */ jsxs6("div", { children: [
                             /* @__PURE__ */ jsxs6(
                               "h3",
