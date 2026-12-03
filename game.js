@@ -3718,39 +3718,87 @@ var STORY_NODES = {
     bgmTrack: "noir_mystery",
     enemyName: "Four Rival Factions & -45\xB0C Gale",
     enemyNameVi: "B\u1ED1n Phe Ph\xE1i \u0110\u1ED1i \u0110\u1ECBch & B\xE3o Tuy\u1EBFt -45\xB0C",
-    title: "20:00 \u2022 The Twelve-Hour Struggle Begins",
-    titleVi: "20:00 \u2022 Kh\u1EDFi \u0110\u1EA7u Cu\u1ED9c Chi\u1EBFn Sinh T\u1ED3n 12 Gi\u1EDD",
-    text: '20:00. Twelve lethal hours separate Krasnoyarsk from 08:00 dawn at the Lake Baikal Icebreaker Terminal. Colonel Orlov\u2019s Iron Directorate troops, Dr. Morozova\u2019s quarantine ward, and Grigori "The Jackal" Kirov\u2019s syndicate have all boarded. Where do you begin your 12-hour watch?',
-    textVi: "20:00 t\u1ED1i. M\u01B0\u1EDDi hai gi\u1EDD sinh t\u1EED ng\u0103n c\xE1ch Krasnoyarsk v\u1EDBi b\xECnh minh 08:00 t\u1EA1i B\u1EBFn Ph\xE0 Ph\xE1 B\u0103ng H\u1ED3 Baikal. Qu\xE2n T\u1ED5ng C\u1EE5c S\u1EAFt c\u1EE7a \u0110\u1EA1i T\xE1 Orlov, toa qu\xE2n y c\u1EE7a B\xE1c S\u0129 Morozova v\xE0 b\u0103ng \u0110\u01B0\u1EDDng S\u1EAFt \u0110en c\u1EE7a Grigori Kirov \u0111\u1EC1u \u0111\xE3 l\xEAn t\xE0u. B\u1EA1n b\u1EAFt \u0111\u1EA7u ca tr\u1EF1c 12 gi\u1EDD t\u1EEB \u0111\xE2u?",
+    title: "20:00 \u2022 Krasnoyarsk Departure",
+    titleVi: "20:00 \u2022 R\u1EDDi Ga Krasnoyarsk",
+    text: "20:00. Blizzard sirens wail. Armed soldiers, quarantine doctors, and smugglers just boarded your train. Who do you confront first?",
+    textVi: "20:00. C\xF2i b\xE1o b\xE3o tuy\u1EBFt h\xFA vang. L\xEDnh v\u0169 trang, b\xE1c s\u0129 c\xE1ch ly v\xE0 b\u0103ng bu\xF4n l\u1EADu v\u1EEBa l\xEAn t\xE0u. B\u1EA1n ki\u1EC3m tra toa n\xE0o tr\u01B0\u1EDBc?",
     choices: [
       {
         id: "c_2000_command_car",
-        label: "Inspect Colonel Orlov\u2019s Armored Command Car & requisition the Cipher Revolver",
-        labelVi: "Ki\u1EC3m tra Toa Ch\u1EC9 Huy B\u1ECDc Th\xE9p c\u1EE7a \u0110\u1EA1i T\xE1 Orlov & nh\u1EADn S\xFAng L\u1EE5c M\u1EADt M\xE3",
+        label: "Inspect Colonel Orlov\u2019s Armored Car (+Revolver)",
+        labelVi: "Ki\u1EC3m tra Toa Ch\u1EC9 Huy c\u1EE7a Orlov (+S\xFAng L\u1EE5c)",
         nextNodeId: "node_2045_armored_command",
         composureDelta: 10,
         coalDelta: 5,
         grantItem: "revolver",
-        minutesAdvanced: 45
+        minutesAdvanced: 45,
+        midSceneBeats: [
+          {
+            speaker: "conductor",
+            text: "You unlatch the heavy iron door into the blizzard. Brass lanterns sway overhead as booted guards snap to attention.",
+            textVi: "B\u1EA1n m\u1EDF c\xE1nh c\u1EEDa s\u1EAFt n\u1EB7ng n\u1EC1 gi\u1EEFa b\xE3o tuy\u1EBFt. L\xEDnh g\xE1c l\u1EADp t\u1EE9c \u0111\u1EE9ng nghi\xEAm d\u01B0\u1EDBi \xE1nh \u0111\xE8n \u0111\u1ED3ng l\u1EAFc l\u01B0.",
+            sceneBg: "snowbound_whistle_stop_station",
+            fxPulse: "snow"
+          },
+          {
+            speaker: "colonel",
+            text: 'Inside the Armored Car, Orlov slides a heavy Cipher Revolver across the war map. "Lock the corridor behind you."',
+            textVi: 'Trong Toa Ch\u1EC9 Huy, Orlov \u0111\u1EA9y kh\u1EA9u S\xFAng L\u1EE5c M\u1EADt M\xE3 qua b\xE0n b\u1EA3n \u0111\u1ED3. "Kh\xF3a ch\u1EB7t c\u1EEDa h\xE0nh lang l\u1EA1i."',
+            sceneBg: "armored_command_garrison_car",
+            fxPulse: "alarm"
+          }
+        ]
       },
       {
         id: "c_2000_infirmary_car",
-        label: "Visit Dr. Vera Morozova in the Medical Infirmary Car for the Crimson Serum",
-        labelVi: "T\u1EDBi Toa Qu\xE2n Y C\xE1ch Ly g\u1EB7p B\xE1c S\u0129 Vera Morozova nh\u1EADn Huy\u1EBFt Thanh \u0110\u1ECF",
+        label: "Visit Dr. Morozova in Infirmary (+Serum)",
+        labelVi: "G\u1EB7p B\xE1c S\u0129 Morozova \u1EDF Toa Qu\xE2n Y (+Huy\u1EBFt Thanh)",
         nextNodeId: "node_2130_medical_infirmary",
         trustDelta: 15,
         grantItem: "serum",
-        minutesAdvanced: 90
+        minutesAdvanced: 90,
+        midSceneBeats: [
+          {
+            speaker: "conductor",
+            text: "You hurry past frostbitten sleeper cabins. Sharp antiseptic fumes seep from beneath the sealed quarantine curtain.",
+            textVi: "B\u1EA1n b\u01B0\u1EDBc nhanh qua c\xE1c khoang ng\u1EE7 \u0111\xF3ng b\u0103ng. M\xF9i thu\u1ED1c s\xE1t tr\xF9ng n\u1ED3ng n\u1EB7c b\u1ED1c ra sau t\u1EA5m r\xE8m c\xE1ch ly.",
+            sceneBg: "first_class_sleeper_compartment",
+            fxPulse: "calm"
+          },
+          {
+            speaker: "doctor",
+            text: 'Dr. Morozova presses a glowing Crimson Serum vial into your palm. "Hide this before Orlov searches the ward."',
+            textVi: 'B\xE1c S\u0129 Morozova \u0111\u1EB7t \u1ED1ng Huy\u1EBFt Thanh \u0110\u1ECF v\xE0o tay b\u1EA1n. "Gi\u1EA5u k\u1EF9 tr\u01B0\u1EDBc khi qu\xE2n c\u1EE7a Orlov t\u1EDBi l\u1EE5c so\xE1t."',
+            sceneBg: "medical_infirmary_quarantine_car",
+            fxPulse: "calm"
+          }
+        ]
       },
       {
         id: "c_2000_intercept_jackal",
-        label: 'Corner Grigori "The Jackal" Kirov near the baggage siding for the Tunguska Shard',
-        labelVi: 'Ch\u1EB7n \u0111\u1EA7u Grigori "S\xF3i \u0110\xEAm" Kirov \u1EDF toa h\xE0ng \u0111\u1EC3 thu gi\u1EEF M\u1EA3nh Thi\xEAn Th\u1EA1ch',
+        label: "Corner Grigori in Baggage Car (+Shard)",
+        labelVi: "Ch\u1EB7n Grigori \u1EDF Toa H\xE0ng H\xF3a (+M\u1EA3nh Thi\xEAn Th\u1EA1ch)",
         nextNodeId: "node_2215_jackal_parley",
         composureDelta: 5,
         coalDelta: 10,
         grantItem: "shard",
-        minutesAdvanced: 135
+        minutesAdvanced: 135,
+        midSceneBeats: [
+          {
+            speaker: "conductor",
+            text: "Lantern in hand, you slip between frosted cargo crates. A boot scrapes iron near the Tunguska vault.",
+            textVi: "C\u1EA7m \u0111\xE8n b\xE3o tr\xEAn tay, b\u1EA1n len qua c\xE1c th\xF9ng h\xE0ng \u0111\xF3ng b\u0103ng. Ti\u1EBFng gi\xE0y l\u1EA1o x\u1EA1o vang l\xEAn g\u1EA7n k\xE9t s\u1EAFt.",
+            sceneBg: "sealed_baggage_vault_carriage",
+            fxPulse: "fire"
+          },
+          {
+            speaker: "saboteur",
+            text: 'Grigori tosses a humming blue Tunguska Shard onto the crate. "Keep the coal burning, Conductor, and we both live."',
+            textVi: 'Grigori n\xE9m M\u1EA3nh Thi\xEAn Th\u1EA1ch xanh r\u1EF1c l\xEAn th\xF9ng g\u1ED7. "Gi\u1EEF l\xF2 than ch\xE1y, Tr\u01B0\u1EDFng T\xE0u, c\u1EA3 hai s\u1EBD s\u1ED1ng."',
+            sceneBg: "sealed_baggage_vault_carriage",
+            fxPulse: "alarm"
+          }
+        ]
       }
     ]
   },
@@ -105121,6 +105169,8 @@ function App() {
   const [prologuePracticeChoice, setProloguePracticeChoice] = useState7(null);
   const [isStartArchiveOpen, setIsStartArchiveOpen] = useState7(false);
   const [choiceConsequenceBeat, setChoiceConsequenceBeat] = useState7(null);
+  const [midSceneQueue, setMidSceneQueue] = useState7([]);
+  const [midSceneIndex, setMidSceneIndex] = useState7(0);
   const [isLedgerOpen, setIsLedgerOpen] = useState7(false);
   const [ledgerTab, setLedgerTab] = useState7("ep1");
   const [ledgerCarouselEp, setLedgerCarouselEp] = useState7("ep1_trans_siberian");
@@ -105308,8 +105358,10 @@ function App() {
     text: lang === "vi" ? expMeta.textVi : lang === "fr" ? expMeta.textFr : expMeta.text,
     location: lang === "vi" ? expMeta.locationVi : lang === "fr" ? expMeta.locationFr : expMeta.location
   } : baseLocNode;
-  const condensedNodeText = condenseForDisplay(localizedNode.text, 155);
-  const shortVoiceLine = condenseForSpeech(localizedNode.text, 88);
+  const activeMidBeat = midSceneQueue[midSceneIndex] ?? null;
+  const activeDisplayRaw = activeMidBeat ? lang === "vi" ? activeMidBeat.textVi : activeMidBeat.text : localizedNode.text;
+  const condensedNodeText = condenseForDisplay(activeDisplayRaw, 155);
+  const shortVoiceLine = condenseForSpeech(activeDisplayRaw, 88);
   const baseLocSpeaker = localizeSpeaker(currentSpeaker, lang);
   const localizedSpeaker = currentNode.speakerLabelOverride ? {
     ...baseLocSpeaker,
@@ -106291,6 +106343,26 @@ function App() {
       setCurrentNodeId(nextNode.id);
       const locNextNode = localizeNode(nextNode, lang);
       const grantedItemName = choice.grantItem && !satchel.includes(choice.grantItem) ? localizeSatchelItem(SATCHEL_ITEMS[choice.grantItem], lang).name : void 0;
+      const choiceEn = condenseChoiceLabel(choice.label, 48);
+      const choiceVi = condenseChoiceLabel(choice.labelVi, 48);
+      const beats = choice.midSceneBeats && choice.midSceneBeats.length > 0 ? choice.midSceneBeats : [
+        {
+          speaker: currentNode.speaker,
+          text: `You commit: "${choiceEn}". Footsteps echo along the frosted corridor as the train lurches forward.`,
+          textVi: `B\u1EA1n h\xE0nh \u0111\u1ED9ng: "${choiceVi}". Ti\u1EBFng b\u01B0\u1EDBc ch\xE2n vang v\u1ECDng d\u1ECDc h\xE0nh lang ph\u1EE7 tuy\u1EBFt khi \u0111o\xE0n t\xE0u lao \u0111i.`,
+          sceneBg: currentNode.sceneBg,
+          fxPulse: choice.coalDelta && choice.coalDelta > 0 ? "fire" : "snow"
+        },
+        {
+          speaker: nextNode.speaker,
+          text: `Moments later at ${nextNode.location}: tensions flare and every eye turns toward you.`,
+          textVi: `\xCDt ph\xFAt sau t\u1EA1i ${nextNode.locationVi}: b\u1EA7u kh\xF4ng kh\xED c\u0103ng th\u1EB3ng b\xF9ng l\xEAn v\xE0 m\u1ECDi \xE1nh m\u1EAFt \u0111\u1ED5 d\u1ED3n v\u1EC1 ph\xEDa b\u1EA1n.`,
+          sceneBg: nextNode.sceneBg,
+          fxPulse: nextNode.threatLevel === "AMBUSH" || nextNode.threatLevel === "LETHAL" ? "alarm" : "calm"
+        }
+      ];
+      setMidSceneQueue(beats);
+      setMidSceneIndex(0);
       setChoiceConsequenceBeat({
         label: condenseChoiceLabel(localizeChoice(choice, lang, currentNode.id), 46),
         coalDelta: choice.coalDelta ?? 0,
@@ -107744,7 +107816,7 @@ function App() {
                           style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display },
                           children: [
                             "\u21B3 ",
-                            lang === "vi" ? "H\u1EC7 Qu\u1EA3 L\u1EF1a Ch\u1ECDn" : "Consequence"
+                            lang === "vi" ? `Di\u1EC5n Bi\u1EBFn (${midSceneIndex + 1}/${Math.max(1, midSceneQueue.length)})` : `Mid-Scene (${midSceneIndex + 1}/${Math.max(1, midSceneQueue.length)})`
                           ]
                         }
                       ),
@@ -107775,7 +107847,17 @@ function App() {
                         autoFocus: true,
                         onClick: () => {
                           gameAudio.playCrispClick();
-                          setChoiceConsequenceBeat(null);
+                          if (midSceneIndex + 1 < midSceneQueue.length) {
+                            setMidSceneIndex((idx) => idx + 1);
+                            setRevealedChars(0);
+                            setIsTyping(true);
+                          } else {
+                            setMidSceneQueue([]);
+                            setMidSceneIndex(0);
+                            setChoiceConsequenceBeat(null);
+                            setRevealedChars(0);
+                            setIsTyping(true);
+                          }
                         },
                         className: "w-full py-2 px-3 border-2 text-xs sm:text-sm font-black uppercase tracking-wider transition hover:brightness-110 flex items-center justify-center gap-2",
                         style: {
@@ -107784,7 +107866,7 @@ function App() {
                           color: THEME.colors.cobaltBlack,
                           fontFamily: THEME.fonts.display
                         },
-                        children: /* @__PURE__ */ jsx8("span", { children: lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh \u0110\u1ED9ng \u2192" : "Make Next Decision \u2192" })
+                        children: /* @__PURE__ */ jsx8("span", { children: midSceneIndex + 1 < midSceneQueue.length ? lang === "vi" ? "C\u1EA3nh Ti\u1EBFp Theo \u25B8" : "Next Scene Beat \u25B8" : lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh \u0110\u1ED9ng \u2192" : "Make Next Decision \u2192" })
                       }
                     )
                   ] }) : /* @__PURE__ */ jsx8("div", { className: "w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5", children: currentNode.choices.map((choice, index) => {
