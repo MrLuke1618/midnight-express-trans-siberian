@@ -103297,7 +103297,7 @@ function App() {
               zIndex: 1e3,
               onClose: () => setIsLedgerOpen(false),
               closeLabel: ui.close,
-              headerTabs: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1.5 bg-[#0C121C] border border-[#1E293B] rounded p-1", children: [
+              headerTabs: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1.5 bg-[#0C121C] border border-[#B8862D]/60 rounded p-1", children: [
                 /* @__PURE__ */ jsxs6(
                   "button",
                   {
@@ -103306,7 +103306,7 @@ function App() {
                       gameAudio.playCrispClick();
                       setLedgerViewMode("ENDINGS");
                     },
-                    className: `px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${ledgerViewMode === "ENDINGS" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-300 hover:text-white"}`,
+                    className: `px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-colors ${ledgerViewMode === "ENDINGS" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-200 hover:text-white"}`,
                     children: [
                       "\u{1F4D6} ",
                       ui.endingsCountLabel,
@@ -103324,7 +103324,7 @@ function App() {
                       gameAudio.playCrispClick();
                       setLedgerViewMode("ARTIFACTS");
                     },
-                    className: `px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${ledgerViewMode === "ARTIFACTS" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-300 hover:text-white"}`,
+                    className: `px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-colors ${ledgerViewMode === "ARTIFACTS" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-200 hover:text-white"}`,
                     children: [
                       "\u{1F392} ",
                       ui.artifactsCountLabel,
@@ -103333,24 +103333,24 @@ function App() {
                       "/8)"
                     ]
                   }
+                ),
+                /* @__PURE__ */ jsxs6(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      gameAudio.playCrispClick();
+                      setIsLedgerOpen(false);
+                      setIsAchievementsOpen(true);
+                    },
+                    className: "px-3 py-1.5 rounded text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-[#E5A93C] flex items-center gap-1.5 transition-colors",
+                    children: [
+                      /* @__PURE__ */ jsx9(Trophy, { size: 13, className: "text-[#E5A93C]" }),
+                      /* @__PURE__ */ jsx9("span", { children: achUi.medalsBtn })
+                    ]
+                  }
                 )
               ] }),
-              headerRight: /* @__PURE__ */ jsxs6(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => {
-                    gameAudio.playCrispClick();
-                    setIsLedgerOpen(false);
-                    setIsAchievementsOpen(true);
-                  },
-                  className: "min-h-[38px] px-3 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#B8862D]/60 text-xs font-bold uppercase text-[#E5A93C] flex items-center gap-1.5",
-                  children: [
-                    /* @__PURE__ */ jsx9(Trophy, { size: 14 }),
-                    /* @__PURE__ */ jsx9("span", { className: "hidden sm:inline", children: achUi.medalsBtn })
-                  ]
-                }
-              ),
               footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
               footerRight: ledgerViewMode === "ENDINGS" ? /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsxs6(
