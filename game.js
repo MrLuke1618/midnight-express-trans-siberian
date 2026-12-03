@@ -101158,8 +101158,8 @@ function App() {
           gameState.status === "PLAYING" && !isUiHidden && /* @__PURE__ */ jsx9(
             "div",
             {
-              className: "absolute inset-x-0 bottom-0 z-10 pointer-events-auto mt-auto w-full backdrop-blur-md border-t-2 border-[#B8862D]/60 px-3 py-2 sm:px-4 sm:py-2 [@media(max-height:640px)]:!py-1.5 [@media(max-height:640px)]:!px-2.5 shadow-[0_-12px_32px_rgba(0,0,0,0.85)] max-h-[44%] flex flex-col justify-center",
-              style: { backgroundColor: "rgba(11, 16, 27, 0.86)" },
+              className: "absolute inset-x-0 bottom-0 z-10 pointer-events-auto mt-auto w-full backdrop-blur-md border-t-2 border-[#B8862D]/60 px-4 py-2.5 sm:px-6 sm:py-3 [@media(max-height:640px)]:!py-2 [@media(max-height:640px)]:!px-3 shadow-[0_-12px_32px_rgba(0,0,0,0.85)] max-h-[48%] flex flex-col justify-center",
+              style: { backgroundColor: "rgba(11, 16, 27, 0.88)" },
               children: /* @__PURE__ */ jsxs6("div", { className: "w-full max-w-7xl mx-auto flex flex-col md:flex-row items-stretch gap-2.5 md:gap-4 min-h-0", children: [
                 /* @__PURE__ */ jsxs6(
                   "div",
@@ -101210,7 +101210,7 @@ function App() {
                             /* @__PURE__ */ jsx9(
                               "span",
                               {
-                                className: "text-xs sm:text-sm font-black uppercase tracking-wider shrink-0",
+                                className: "text-sm sm:text-base lg:text-[17px] font-black uppercase tracking-wider shrink-0",
                                 style: {
                                   ...HEADER_OUTLINE_STYLE,
                                   color: THEME.colors.amberGold,
@@ -101219,11 +101219,11 @@ function App() {
                                 children: localizedSpeaker.name
                               }
                             ),
-                            /* @__PURE__ */ jsx9("span", { className: "text-[#B8862D]/60 text-xs", style: HEADER_OUTLINE_STYLE, children: "\u2022" }),
+                            /* @__PURE__ */ jsx9("span", { className: "text-[#B8862D]/60 text-sm", style: HEADER_OUTLINE_STYLE, children: "\u2022" }),
                             /* @__PURE__ */ jsx9(
                               "h2",
                               {
-                                className: "text-xs sm:text-sm font-bold uppercase tracking-wider",
+                                className: "text-sm sm:text-base lg:text-[17px] font-bold uppercase tracking-wider",
                                 style: {
                                   ...HEADER_OUTLINE_STYLE,
                                   color: THEME.colors.antiqueIvory,
@@ -101256,7 +101256,7 @@ function App() {
                         /* @__PURE__ */ jsxs6(
                           "p",
                           {
-                            className: "text-sm sm:text-base lg:text-[17px] font-semibold leading-snug",
+                            className: "text-base sm:text-lg lg:text-[19px] font-semibold leading-snug",
                             style: {
                               ...NARRATIVE_OUTLINE_STYLE,
                               color: THEME.colors.antiqueIvory,
@@ -101361,7 +101361,7 @@ function App() {
                       children: /* @__PURE__ */ jsx9("span", { children: midSceneIndex + 1 < midSceneQueue.length ? lang === "vi" ? "C\u1EA3nh Ti\u1EBFp Theo \u25B8" : "Next Scene Beat \u25B8" : lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh \u0110\u1ED9ng \u2192" : "Make Next Decision \u2192" })
                     }
                   )
-                ] }) : /* @__PURE__ */ jsx9("div", { className: `w-full grid gap-1.5 ${currentNode.choices.length === 3 || currentNode.choices.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`, children: currentNode.choices.map((choice, index) => {
+                ] }) : /* @__PURE__ */ jsx9("div", { className: `w-full grid gap-2 ${currentNode.choices.length === 3 || currentNode.choices.length === 1 ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2"}`, children: currentNode.choices.map((choice, index) => {
                   const unlocked = isChoiceUnlocked(choice);
                   const isClueChoice = Boolean(
                     choice.requireItem || choice.requireAllItems || choice.requireMinTrust
@@ -101382,13 +101382,13 @@ function App() {
                         if (unlocked) gameAudio.playHoverMicroTone();
                       },
                       onClick: () => handleSelectChoice(choice),
-                      className: `py-2 px-3 border text-left flex flex-row items-center justify-between gap-2.5 transition-colors duration-150 ${choiceVariantClasses} ${unlocked ? "cursor-pointer active:scale-[0.99]" : "opacity-45 cursor-not-allowed"}`,
+                      className: `py-2.5 px-3.5 border text-left flex flex-row items-center justify-between gap-3 transition-colors duration-150 ${choiceVariantClasses} ${unlocked ? "cursor-pointer active:scale-[0.99]" : "opacity-45 cursor-not-allowed"}`,
                       children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2 min-w-0", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5 min-w-0", children: [
                           /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "shrink-0 w-5 h-5 flex items-center justify-center text-xs font-bold border",
+                              className: "shrink-0 w-7 h-7 flex items-center justify-center text-sm font-black border",
                               style: {
                                 borderColor: isLethalChoice ? "#FCA5A5" : THEME.colors.amberGold,
                                 color: isLethalChoice ? "#FCA5A5" : THEME.colors.amberGold,
@@ -101400,17 +101400,17 @@ function App() {
                           /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "text-xs sm:text-sm font-semibold leading-snug truncate",
+                              className: "text-sm sm:text-base font-bold leading-snug truncate",
                               style: HEADER_OUTLINE_STYLE,
                               children: condenseChoiceLabel(locLabel, 54)
                             }
                           )
                         ] }),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-end gap-1.5 shrink-0", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-end gap-2 shrink-0", children: [
                           choice.grantItem && !satchel.includes(choice.grantItem) && /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "px-1.5 py-0.5 text-[11px] font-bold uppercase border",
+                              className: "px-2 py-0.5 text-xs font-bold uppercase border",
                               style: {
                                 backgroundColor: "rgba(229, 169, 60, 0.22)",
                                 borderColor: THEME.colors.amberGold,
@@ -101422,7 +101422,7 @@ function App() {
                           typeof choice.coalDelta === "number" && choice.coalDelta !== 0 && /* @__PURE__ */ jsxs6(
                             "span",
                             {
-                              className: "text-xs font-bold",
+                              className: "text-xs sm:text-sm font-bold",
                               style: {
                                 color: choice.coalDelta > 0 ? "#86EFAC" : "#FCA5A5"
                               },
@@ -101436,7 +101436,7 @@ function App() {
                           typeof choice.trustDelta === "number" && choice.trustDelta !== 0 && /* @__PURE__ */ jsxs6(
                             "span",
                             {
-                              className: "text-xs font-bold",
+                              className: "text-xs sm:text-sm font-bold",
                               style: {
                                 color: choice.trustDelta > 0 ? "#86EFAC" : "#FCA5A5"
                               },
@@ -101450,7 +101450,7 @@ function App() {
                           typeof choice.composureDelta === "number" && choice.composureDelta !== 0 && /* @__PURE__ */ jsxs6(
                             "span",
                             {
-                              className: "px-1 text-[10px] font-bold",
+                              className: "text-xs sm:text-sm font-bold",
                               style: {
                                 color: choice.composureDelta > 0 ? "#86EFAC" : "#FCA5A5"
                               },
