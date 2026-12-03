@@ -19699,11 +19699,11 @@ var TacticalModalShell = ({
               ] })
             ] }),
             /* @__PURE__ */ jsx3("div", { className: `flex-1 min-h-0 overflow-hidden ${bodyClassName}`, children }),
-            (footerLeft || footerRight) && /* @__PURE__ */ jsxs2("footer", { className: "min-h-14 shrink-0 border-t border-[#B8862D]/40 bg-[#06090F]/90 px-5 py-2 flex items-center justify-between gap-4", children: [
+            (footerLeft || footerRight) && /* @__PURE__ */ jsxs2("footer", { className: "min-h-14 shrink-0 border-t border-[#B8862D]/40 bg-[#06090F]/90 px-5 py-2.5 flex items-center justify-between gap-4", children: [
               /* @__PURE__ */ jsx3(
                 "div",
                 {
-                  className: "min-w-0 flex-1 flex items-center gap-2.5 text-xs text-slate-400 truncate",
+                  className: "min-w-0 flex-1 flex flex-wrap items-center gap-3 text-sm text-slate-300",
                   style: { fontFamily: THEME.fonts.mono },
                   children: footerLeft
                 }
@@ -101873,7 +101873,23 @@ function App() {
                   tab.id
                 );
               }) }),
-              footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                  unlockedEndings.length,
+                  "/560 ",
+                  ui.endingsCountLabel,
+                  " \xB7 ",
+                  lifetimeClues.length,
+                  "/8 ",
+                  ui.artifactsCountLabel,
+                  " \xB7 ",
+                  unlockedAchievements.length + unlockedSagaMedals.length,
+                  "/141 ",
+                  achUi.medalsBtn
+                ] })
+              ] }),
               footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsxs6(
                   "button",
@@ -102224,7 +102240,23 @@ function App() {
                   "/560 Endings"
                 ] })
               ] }),
-              footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                  unlockedEndings.length,
+                  "/560 ",
+                  ui.endingsCountLabel,
+                  " \xB7 ",
+                  lifetimeClues.length,
+                  "/8 ",
+                  ui.artifactsCountLabel,
+                  " \xB7 ",
+                  unlockedAchievements.length + unlockedSagaMedals.length,
+                  "/141 ",
+                  achUi.medalsBtn
+                ] })
+              ] }),
               footerRight: /* @__PURE__ */ jsxs6(
                 "button",
                 {
@@ -102551,7 +102583,23 @@ function App() {
                 all560Endings.length,
                 " ENDINGS HOOKED"
               ] }),
-              footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                  unlockedEndings.length,
+                  "/560 ",
+                  ui.endingsCountLabel,
+                  " \xB7 ",
+                  lifetimeClues.length,
+                  "/8 ",
+                  ui.artifactsCountLabel,
+                  " \xB7 ",
+                  unlockedAchievements.length + unlockedSagaMedals.length,
+                  "/141 ",
+                  achUi.medalsBtn
+                ] })
+              ] }),
               footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsx9(
                   "button",
@@ -103292,7 +103340,6 @@ function App() {
             {
               ariaLabel: ui.ledger,
               title: ui.ledger,
-              subtitle: `${unlockedEndings.length}/560 ${ui.endingsCountLabel} \xB7 ${lifetimeClues.length}/8 ${ui.artifactsCountLabel} \xB7 ${unlockedAchievements.length + unlockedSagaMedals.length}/141 ${achUi.medalsBtn}`,
               icon: /* @__PURE__ */ jsx9(BookOpen, { size: 20 }),
               zIndex: 1e3,
               onClose: () => setIsLedgerOpen(false),
@@ -103351,7 +103398,23 @@ function App() {
                   }
                 )
               ] }),
-              footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                  unlockedEndings.length,
+                  "/560 ",
+                  ui.endingsCountLabel,
+                  " \xB7 ",
+                  lifetimeClues.length,
+                  "/8 ",
+                  ui.artifactsCountLabel,
+                  " \xB7 ",
+                  unlockedAchievements.length + unlockedSagaMedals.length,
+                  "/141 ",
+                  achUi.medalsBtn
+                ] })
+              ] }),
               footerRight: ledgerViewMode === "ENDINGS" ? /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsxs6(
                   "button",
@@ -103638,7 +103701,23 @@ function App() {
               zIndex: 1003,
               onClose: () => setIsAchievementsOpen(false),
               closeLabel: ui.close,
-              footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                  unlockedEndings.length,
+                  "/560 ",
+                  ui.endingsCountLabel,
+                  " \xB7 ",
+                  lifetimeClues.length,
+                  "/8 ",
+                  ui.artifactsCountLabel,
+                  " \xB7 ",
+                  unlockedAchievements.length + unlockedSagaMedals.length,
+                  "/141 ",
+                  achUi.medalsBtn
+                ] })
+              ] }),
               footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsxs6(
                   "button",
