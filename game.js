@@ -103420,22 +103420,16 @@ function App() {
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border flex items-center justify-center text-base font-bold relative overflow-hidden",
+                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border relative overflow-hidden",
                             style: {
                               borderColor: unlocked ? catMeta.borderColor : "#334155",
                               backgroundColor: "#0C121C",
-                              color: THEME.colors.amberGold,
-                              fontFamily: THEME.fonts.display,
                               ...getEndingIconCropStyle(ledgerCarouselEp, end.number),
-                              filter: unlocked ? "none" : "grayscale(100%) brightness(0.32)"
-                            },
-                            children: !unlocked && /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-black/80 text-xs font-mono", children: [
-                              "#",
-                              end.number
-                            ] })
+                              filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
+                            }
                           }
                         ),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between gap-2", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-center gap-2.5", children: [
                           /* @__PURE__ */ jsxs6("div", { children: [
                             /* @__PURE__ */ jsxs6(
                               "h3",
