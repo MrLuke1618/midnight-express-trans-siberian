@@ -100723,20 +100723,20 @@ function App() {
         /* @__PURE__ */ jsxs6(
           "div",
           {
-            className: "w-full h-10 bg-[#0B101B]/95 backdrop-blur-sm border-b border-[#B8862D]/50 z-20 shrink-0 grid grid-cols-12 items-center gap-2 px-3",
+            className: "w-full min-h-[54px] bg-[#0B101B]/95 backdrop-blur-sm border-b border-[#B8862D]/50 z-20 shrink-0 grid grid-cols-12 items-center gap-2.5 px-4 py-1.5",
             style: { fontFamily: THEME.fonts.display },
             children: [
-              /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center gap-2 min-w-0", children: [
-                /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1 text-xs font-bold tracking-wider shrink-0", style: { color: THEME.colors.amberGold }, children: [
+              /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center gap-2.5 min-w-0", children: [
+                /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1.5 text-sm sm:text-base font-bold tracking-wider shrink-0", style: { color: THEME.colors.amberGold }, children: [
                   /* @__PURE__ */ jsx9("span", { children: "\u{1F552}" }),
                   /* @__PURE__ */ jsx9("span", { children: currentNode.clockTime })
                 ] }),
-                /* @__PURE__ */ jsx9("span", { className: "text-[11px] font-bold uppercase tracking-wider shrink-0", style: { color: EPISODES[activeEpisodeId].accentColor }, children: EPISODES[activeEpisodeId].code }),
-                /* @__PURE__ */ jsx9("span", { className: "text-xs font-semibold truncate hidden xl:inline", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.serif }, children: localizedNode.location }),
+                /* @__PURE__ */ jsx9("span", { className: "text-xs sm:text-sm font-bold uppercase tracking-wider shrink-0", style: { color: EPISODES[activeEpisodeId].accentColor }, children: EPISODES[activeEpisodeId].code }),
+                /* @__PURE__ */ jsx9("span", { className: "text-sm sm:text-[15px] font-semibold truncate hidden xl:inline", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.serif }, children: localizedNode.location }),
                 /* @__PURE__ */ jsxs6(
                   "span",
                   {
-                    className: `hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 border text-[10px] font-bold uppercase tracking-wider shrink-0 ${currentNode.threatLevel === "LETHAL" || currentNode.threatLevel === "AMBUSH" ? "animate-pulse" : ""}`,
+                    className: `hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-bold uppercase tracking-wider shrink-0 ${currentNode.threatLevel === "LETHAL" || currentNode.threatLevel === "AMBUSH" ? "animate-pulse" : ""}`,
                     style: {
                       backgroundColor: currentThreatMeta.bgColor,
                       borderColor: currentThreatMeta.borderColor,
@@ -100749,30 +100749,30 @@ function App() {
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center justify-center gap-3 shrink-0", children: [
-                /* @__PURE__ */ jsxs6("div", { className: `flex items-center gap-1 text-xs font-bold ${coal < critThreshold ? "animate-pulse text-red-400" : ""}`, title: `${ui.coal}: ${coal}%`, children: [
+              /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center justify-center gap-3.5 shrink-0", children: [
+                /* @__PURE__ */ jsxs6("div", { className: `flex items-center gap-1.5 text-sm sm:text-[15px] font-bold ${coal < critThreshold ? "animate-pulse text-red-400" : ""}`, title: `${ui.coal}: ${coal}%`, children: [
                   /* @__PURE__ */ jsx9("span", { children: "\u{1F525}" }),
                   /* @__PURE__ */ jsxs6("span", { children: [
                     coal,
                     "%"
                   ] }),
-                  /* @__PURE__ */ jsx9("div", { className: "w-9 h-1.5 bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${coal}%`, backgroundColor: coal < critThreshold ? "#F87171" : THEME.colors.amberGold } }) })
+                  /* @__PURE__ */ jsx9("div", { className: "w-12 sm:w-16 h-2 rounded bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${coal}%`, backgroundColor: coal < critThreshold ? "#F87171" : THEME.colors.amberGold } }) })
                 ] }),
-                /* @__PURE__ */ jsxs6("div", { className: `flex items-center gap-1 text-xs font-bold ${trust < critThreshold ? "animate-pulse text-red-400" : ""}`, title: `${ui.trust}: ${trust}%`, children: [
+                /* @__PURE__ */ jsxs6("div", { className: `flex items-center gap-1.5 text-sm sm:text-[15px] font-bold ${trust < critThreshold ? "animate-pulse text-red-400" : ""}`, title: `${ui.trust}: ${trust}%`, children: [
                   /* @__PURE__ */ jsx9("span", { children: "\u{1F49B}" }),
                   /* @__PURE__ */ jsxs6("span", { children: [
                     trust,
                     "%"
                   ] }),
-                  /* @__PURE__ */ jsx9("div", { className: "w-9 h-1.5 bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${trust}%`, backgroundColor: trust < critThreshold ? "#F87171" : "#38BDF8" } }) })
+                  /* @__PURE__ */ jsx9("div", { className: "w-12 sm:w-16 h-2 rounded bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${trust}%`, backgroundColor: trust < critThreshold ? "#F87171" : "#38BDF8" } }) })
                 ] }),
-                /* @__PURE__ */ jsxs6("div", { className: `flex items-center gap-1 text-xs font-bold ${composure < critThreshold ? "animate-pulse text-red-400" : ""}`, title: `${ui.composure}: ${composure}%`, children: [
+                /* @__PURE__ */ jsxs6("div", { className: `flex items-center gap-1.5 text-sm sm:text-[15px] font-bold ${composure < critThreshold ? "animate-pulse text-red-400" : ""}`, title: `${ui.composure}: ${composure}%`, children: [
                   /* @__PURE__ */ jsx9("span", { children: "\u{1F6E1}\uFE0F" }),
                   /* @__PURE__ */ jsxs6("span", { children: [
                     composure,
                     "%"
                   ] }),
-                  /* @__PURE__ */ jsx9("div", { className: "w-9 h-1.5 bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${composure}%`, backgroundColor: composure < critThreshold ? "#F87171" : "#4ADE80" } }) })
+                  /* @__PURE__ */ jsx9("div", { className: "w-12 sm:w-16 h-2 rounded bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${composure}%`, backgroundColor: composure < critThreshold ? "#F87171" : "#4ADE80" } }) })
                 ] }),
                 /* @__PURE__ */ jsxs6(
                   "button",
@@ -100780,7 +100780,7 @@ function App() {
                     type: "button",
                     onClick: () => openPreviewGallery({ episodeId: activeEpisodeId, category: "ALL" }),
                     title: lang === "vi" ? `V\u1EADt ph\u1EA9m (${satchel.length}/8)` : `Satchel Artifacts (${satchel.length}/8)`,
-                    className: "hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 border border-[#B8862D]/50 bg-[#111827] text-[11px] font-bold text-[#FDE68A] hover:border-[#E5A93C]",
+                    className: "hidden sm:inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded border border-[#B8862D]/60 bg-[#111827] text-xs sm:text-sm font-bold text-[#FDE68A] hover:border-[#E5A93C]",
                     children: [
                       /* @__PURE__ */ jsx9("span", { children: "\u{1F392}" }),
                       /* @__PURE__ */ jsxs6("span", { children: [
@@ -100791,7 +100791,7 @@ function App() {
                   }
                 )
               ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center justify-end gap-1.5 shrink-0", children: [
+              /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center justify-end gap-2 shrink-0", children: [
                 /* @__PURE__ */ jsxs6(
                   "button",
                   {
@@ -100799,7 +100799,7 @@ function App() {
                     disabled: checkpointHistory.length === 0,
                     onClick: rewindToLastCheckpoint,
                     title: ui.rewindCheckpointCta ?? "Instant Rewind (Z)",
-                    className: "h-7 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all disabled:opacity-35 disabled:cursor-not-allowed shrink-0",
+                    className: "min-h-[36px] px-3 rounded border text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:brightness-110 transition-all disabled:opacity-35 disabled:cursor-not-allowed shrink-0",
                     style: {
                       backgroundColor: THEME.colors.cobaltBlack,
                       borderColor: checkpointHistory.length > 0 ? THEME.colors.amberGold : THEME.colors.brassTrim,
@@ -100823,7 +100823,7 @@ function App() {
                       gameAudio.playCrispClick();
                     },
                     title: `${ui.voice}: ${isVoiceEnabled ? ui.onLabel : ui.offLabel} (V)`,
-                    className: "h-7 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all",
+                    className: "min-h-[36px] px-3 rounded border text-xs sm:text-sm font-bold flex items-center gap-1 hover:brightness-110 transition-all",
                     style: {
                       backgroundColor: THEME.colors.cobaltBlack,
                       borderColor: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.brassTrim,
@@ -100837,7 +100837,7 @@ function App() {
                   {
                     type: "button",
                     onClick: () => handleChangeLanguage(lang === "en" ? "vi" : "en"),
-                    className: "h-7 px-2 border text-[11px] font-bold uppercase",
+                    className: "min-h-[36px] px-3 rounded border text-xs sm:text-sm font-bold uppercase",
                     style: { backgroundColor: THEME.colors.cobaltBlack, borderColor: THEME.colors.brassTrim, color: THEME.colors.amberGold },
                     children: lang === "en" ? "EN" : "VI"
                   }
@@ -100851,7 +100851,7 @@ function App() {
                       setIsStartArchiveOpen((prev) => !prev);
                     },
                     "aria-label": "Open Game Menu",
-                    className: "h-7 px-2.5 border text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 hover:brightness-110",
+                    className: "min-h-[36px] px-3.5 rounded border text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 hover:brightness-110",
                     style: {
                       backgroundColor: THEME.colors.cobaltBlack,
                       borderColor: THEME.colors.amberGold,
@@ -101219,12 +101219,12 @@ function App() {
                     ]
                   }
                 ),
-                /* @__PURE__ */ jsx9("div", { className: "w-full md:w-[48%] md:border-l border-[#B8862D]/40 md:pl-3.5 flex items-center", children: choiceConsequenceBeat ? /* @__PURE__ */ jsxs6("div", { className: "w-full rounded-lg border-2 border-[#E5A93C]/70 bg-[#141D32]/95 p-3 flex flex-col gap-2 animate-fadeIn", children: [
-                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-1.5", children: [
+                /* @__PURE__ */ jsx9("div", { className: "w-full md:w-[48%] md:border-l border-[#B8862D]/40 md:pl-3.5 flex items-center", children: choiceConsequenceBeat ? /* @__PURE__ */ jsxs6("div", { className: "w-full rounded-lg border-2 border-[#E5A93C]/75 bg-[#141D32]/95 p-3.5 flex flex-col gap-2.5 animate-fadeIn", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
                     /* @__PURE__ */ jsxs6(
                       "span",
                       {
-                        className: "text-[11px] font-black uppercase tracking-wider",
+                        className: "text-sm sm:text-base font-black uppercase tracking-wider",
                         style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display },
                         children: [
                           "\u21B3 ",
@@ -101232,22 +101232,22 @@ function App() {
                         ]
                       }
                     ),
-                    /* @__PURE__ */ jsx9("span", { className: "text-[11px] font-semibold truncate max-w-[200px]", style: { color: THEME.colors.mutedParchment }, children: choiceConsequenceBeat.label })
+                    /* @__PURE__ */ jsx9("span", { className: "text-xs sm:text-sm font-semibold text-slate-200 truncate", children: choiceConsequenceBeat.label })
                   ] }),
-                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-1.5", children: [
-                    choiceConsequenceBeat.coalDelta !== 0 && /* @__PURE__ */ jsxs6("span", { className: `px-2 py-0.5 rounded text-xs font-bold ${choiceConsequenceBeat.coalDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-2", children: [
+                    choiceConsequenceBeat.coalDelta !== 0 && /* @__PURE__ */ jsxs6("span", { className: `px-3 py-1 rounded text-xs sm:text-sm font-bold ${choiceConsequenceBeat.coalDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
                       "\u{1F525} ",
                       choiceConsequenceBeat.coalDelta > 0 ? `+${choiceConsequenceBeat.coalDelta}` : choiceConsequenceBeat.coalDelta
                     ] }),
-                    choiceConsequenceBeat.trustDelta !== 0 && /* @__PURE__ */ jsxs6("span", { className: `px-2 py-0.5 rounded text-xs font-bold ${choiceConsequenceBeat.trustDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
+                    choiceConsequenceBeat.trustDelta !== 0 && /* @__PURE__ */ jsxs6("span", { className: `px-3 py-1 rounded text-xs sm:text-sm font-bold ${choiceConsequenceBeat.trustDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
                       "\u{1F91D} ",
                       choiceConsequenceBeat.trustDelta > 0 ? `+${choiceConsequenceBeat.trustDelta}` : choiceConsequenceBeat.trustDelta
                     ] }),
-                    choiceConsequenceBeat.composureDelta !== 0 && /* @__PURE__ */ jsxs6("span", { className: `px-2 py-0.5 rounded text-xs font-bold ${choiceConsequenceBeat.composureDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
+                    choiceConsequenceBeat.composureDelta !== 0 && /* @__PURE__ */ jsxs6("span", { className: `px-3 py-1 rounded text-xs sm:text-sm font-bold ${choiceConsequenceBeat.composureDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
                       "\u{1F9E0} ",
                       choiceConsequenceBeat.composureDelta > 0 ? `+${choiceConsequenceBeat.composureDelta}` : choiceConsequenceBeat.composureDelta
                     ] }),
-                    choiceConsequenceBeat.grantedItemName && /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded text-xs font-bold bg-amber-950/90 text-amber-200 border border-amber-400/60", children: [
+                    choiceConsequenceBeat.grantedItemName && /* @__PURE__ */ jsxs6("span", { className: "px-3 py-1 rounded text-xs sm:text-sm font-bold bg-amber-950/90 text-amber-200 border border-amber-400/60", children: [
                       "\u{1F392} +",
                       choiceConsequenceBeat.grantedItemName
                     ] })
@@ -101271,7 +101271,7 @@ function App() {
                           setIsTyping(true);
                         }
                       },
-                      className: "w-full py-2 px-3 border-2 text-xs sm:text-sm font-black uppercase tracking-wider transition hover:brightness-110 flex items-center justify-center gap-2",
+                      className: "w-full min-h-[44px] py-2 px-4 rounded border-2 text-sm sm:text-base font-black uppercase tracking-wider transition hover:brightness-110 flex items-center justify-center gap-2",
                       style: {
                         backgroundColor: THEME.colors.amberGold,
                         borderColor: THEME.colors.antiqueIvory,
