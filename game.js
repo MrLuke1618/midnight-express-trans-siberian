@@ -104001,13 +104001,13 @@ function App() {
                   return /* @__PURE__ */ jsxs6(
                     "div",
                     {
-                      className: "rounded-lg p-4 border bg-[#06090F] flex items-start gap-4 min-h-0 overflow-hidden",
+                      className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex items-stretch gap-4 sm:gap-5 min-h-0 overflow-hidden",
                       style: { borderColor: unlocked ? rarityMeta.borderColor : "#1E293B" },
                       children: [
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-16 h-16 shrink-0 rounded border flex items-center justify-center text-3xl",
+                            className: "w-20 h-20 sm:w-24 sm:h-24 self-center shrink-0 rounded-lg border flex items-center justify-center text-4xl sm:text-5xl",
                             style: {
                               backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
                               borderColor: unlocked ? rarityMeta.borderColor : "#334155",
@@ -104018,43 +104018,43 @@ function App() {
                         ),
                         /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between h-full", children: [
                           /* @__PURE__ */ jsxs6("div", { children: [
-                            /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-2 mb-1.5", children: [
-                              /* @__PURE__ */ jsxs6(
-                                "h3",
-                                {
-                                  className: "text-base font-bold uppercase tracking-wide truncate",
-                                  style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display },
-                                  children: [
-                                    ach.code,
-                                    " \u2022 ",
-                                    locAch.title
-                                  ]
-                                }
-                              ),
-                              /* @__PURE__ */ jsx9(
-                                "span",
-                                {
-                                  className: "text-xs px-2.5 py-0.5 rounded border font-bold shrink-0",
-                                  style: {
-                                    backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
-                                    borderColor: unlocked ? rarityMeta.borderColor : "#334155",
-                                    color: unlocked ? rarityMeta.color : "#94A3B8"
-                                  },
-                                  children: unlocked ? `+${ach.points} \u2022 ${achUi.unlockedBadge}` : `${rarityLabel} \u2022 +${ach.points}`
-                                }
-                              )
-                            ] }),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm text-slate-300 leading-relaxed line-clamp-3", children: locAch.desc })
+                            /* @__PURE__ */ jsxs6(
+                              "h3",
+                              {
+                                className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5",
+                                style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display },
+                                children: [
+                                  ach.code,
+                                  " \u2022 ",
+                                  locAch.title
+                                ]
+                              }
+                            ),
+                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: locAch.desc })
                           ] }),
-                          isHard && /* @__PURE__ */ jsx9("div", { className: "pt-1.5", children: /* @__PURE__ */ jsx9(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [ach.id]: !prev[ach.id] })),
-                              className: "px-2.5 py-1 rounded border border-amber-500/50 bg-[#0C121C] text-xs font-bold uppercase text-amber-300",
-                              children: guideOpen ? "Hide \u25B2" : "\u{1F4A1} Guide \u25BC"
-                            }
-                          ) })
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2", children: [
+                            /* @__PURE__ */ jsx9(
+                              "span",
+                              {
+                                className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold shrink-0",
+                                style: {
+                                  backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
+                                  borderColor: unlocked ? rarityMeta.borderColor : "#334155",
+                                  color: unlocked ? rarityMeta.color : "#CBD5E1"
+                                },
+                                children: unlocked ? `+${ach.points} \u2022 ${achUi.unlockedBadge}` : `${rarityLabel} \u2022 +${ach.points}`
+                              }
+                            ),
+                            isHard && /* @__PURE__ */ jsx9(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [ach.id]: !prev[ach.id] })),
+                                className: "px-3 py-1 rounded border border-amber-500/50 bg-[#0C121C] text-xs font-bold uppercase text-amber-300 shrink-0",
+                                children: guideOpen ? "Hide \u25B2" : "\u{1F4A1} Guide \u25BC"
+                              }
+                            )
+                          ] })
                         ] })
                       ]
                     },
@@ -104068,13 +104068,13 @@ function App() {
                   return /* @__PURE__ */ jsxs6(
                     "div",
                     {
-                      className: "rounded-lg p-4 border bg-[#06090F] flex items-start gap-4 min-h-0 overflow-hidden",
+                      className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex items-stretch gap-4 sm:gap-5 min-h-0 overflow-hidden",
                       style: { borderColor: unlocked ? tierColor : "#1E293B" },
                       children: [
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-16 h-16 shrink-0 rounded border flex items-center justify-center text-3xl bg-[#0C121C]",
+                            className: "w-20 h-20 sm:w-24 sm:h-24 self-center shrink-0 rounded-lg border flex items-center justify-center text-4xl sm:text-5xl bg-[#0C121C]",
                             style: {
                               borderColor: unlocked ? tierColor : "#334155",
                               filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
@@ -104084,29 +104084,29 @@ function App() {
                         ),
                         /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between h-full", children: [
                           /* @__PURE__ */ jsxs6("div", { children: [
-                            /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-2 mb-1.5", children: [
-                              /* @__PURE__ */ jsxs6("h3", { className: "text-base font-bold uppercase tracking-wide truncate", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
-                                m.code,
-                                " \u2022 ",
-                                m.title
-                              ] }),
-                              /* @__PURE__ */ jsxs6("span", { className: "text-xs px-2.5 py-0.5 rounded border font-bold shrink-0", style: { color: tierColor, borderColor: tierColor }, children: [
-                                tierLabel,
-                                " \u2022 +",
-                                m.points
-                              ] })
+                            /* @__PURE__ */ jsxs6("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
+                              m.code,
+                              " \u2022 ",
+                              m.title
                             ] }),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm text-slate-300 leading-relaxed line-clamp-2", children: guideOpen ? m.guide : m.desc })
+                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: guideOpen ? m.guide : m.desc })
                           ] }),
-                          /* @__PURE__ */ jsx9("div", { className: "pt-1.5", children: /* @__PURE__ */ jsx9(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [m.id]: !prev[m.id] })),
-                              className: "px-2.5 py-1 rounded border border-amber-500/50 bg-[#0C121C] text-xs font-bold uppercase text-amber-300",
-                              children: guideOpen ? "Hide Guide \u25B2" : "\u{1F4A1} Unlock Guide \u25BC"
-                            }
-                          ) })
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2", children: [
+                            /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold shrink-0 bg-[#0C121C]", style: { color: tierColor, borderColor: tierColor }, children: [
+                              tierLabel,
+                              " \u2022 +",
+                              m.points
+                            ] }),
+                            /* @__PURE__ */ jsx9(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [m.id]: !prev[m.id] })),
+                                className: "px-3 py-1 rounded border border-amber-500/50 bg-[#0C121C] text-xs font-bold uppercase text-amber-300 shrink-0",
+                                children: guideOpen ? "Hide Guide \u25B2" : "\u{1F4A1} Unlock Guide \u25BC"
+                              }
+                            )
+                          ] })
                         ] })
                       ]
                     },
