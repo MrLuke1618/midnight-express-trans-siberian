@@ -103572,38 +103572,38 @@ function App() {
                   return /* @__PURE__ */ jsxs6(
                     "div",
                     {
-                      className: "rounded-lg p-4 border bg-[#06090F] flex items-center gap-4",
+                      className: "rounded-lg p-5 border bg-[#06090F] flex items-center gap-5",
                       style: { borderColor: found ? THEME.colors.amberGold : "#1E293B" },
                       children: [
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-20 h-20 shrink-0 rounded border",
+                            className: "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 shrink-0 rounded border",
                             style: {
                               borderColor: found ? THEME.colors.amberGold : "#334155",
                               backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
                               backgroundSize: "200% 200%",
                               backgroundPosition: item.quadrant.bgPos,
-                              filter: found ? "none" : "grayscale(100%) brightness(0.35)"
+                              filter: found ? "none" : "grayscale(100%) brightness(0.55)"
                             }
                           }
                         ),
-                        /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1 space-y-1.5", children: [
-                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1 flex flex-col justify-center gap-2.5", children: [
+                          /* @__PURE__ */ jsxs6("div", { children: [
                             /* @__PURE__ */ jsx9(
                               "h3",
                               {
-                                className: "text-base sm:text-lg font-bold truncate",
+                                className: "text-lg sm:text-xl font-bold uppercase tracking-wide truncate mb-1",
                                 style: {
-                                  color: found ? THEME.colors.amberGold : "#E2E8F0",
+                                  color: found ? THEME.colors.amberGold : "#F1F5F9",
                                   fontFamily: THEME.fonts.display
                                 },
                                 children: locItem.shortName
                               }
                             ),
-                            /* @__PURE__ */ jsx9("span", { className: `text-xs px-2.5 py-0.5 rounded border font-bold ${found ? "border-emerald-500/60 bg-emerald-950/60 text-emerald-300" : "border-slate-700 bg-[#0C121C] text-slate-400"}`, children: found ? ui.inSatchel : ui.notFound })
+                            /* @__PURE__ */ jsx9("p", { className: "text-base sm:text-[17px] text-slate-200 leading-relaxed", children: locItem.description })
                           ] }),
-                          /* @__PURE__ */ jsx9("p", { className: "text-sm text-slate-300 leading-relaxed line-clamp-3", children: locItem.description })
+                          /* @__PURE__ */ jsx9("div", { className: "pt-2 border-t border-[#1E293B] flex items-center", children: /* @__PURE__ */ jsx9("span", { className: `text-xs sm:text-sm px-3 py-1 rounded border font-bold uppercase tracking-wider ${found ? "border-emerald-500/60 bg-emerald-950/70 text-emerald-300" : "border-slate-700 bg-[#0C121C] text-slate-300"}`, children: found ? ui.inSatchel : ui.notFound }) })
                         ] })
                       ]
                     },
