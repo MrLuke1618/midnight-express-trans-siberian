@@ -102809,11 +102809,11 @@ function App() {
               children: /* @__PURE__ */ jsxs6("div", { "data-testid": "dev-room-modal", className: "h-full grid grid-cols-1 lg:grid-cols-12 gap-4", children: [
                 /* @__PURE__ */ jsxs6("div", { className: "lg:col-span-5 flex flex-col gap-3 min-h-0", children: [
                   /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#E5A93C]/55 rounded-lg p-3.5 flex flex-col gap-2.5", children: [
-                    /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold uppercase tracking-wider text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "text-xs sm:text-sm font-bold uppercase tracking-wider text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: [
                       "\u{1F3AC} ",
                       lang === "vi" ? "Demo T\u1ED5ng H\u1EE3p C\u1EADp Nh\u1EADt M\u1EDBi" : "Full Updates Demo (1-Click)"
                     ] }),
-                    /* @__PURE__ */ jsx9("p", { className: "text-xs text-slate-300 leading-relaxed", children: lang === "vi" ? "Ch\u1EA1y c\u1EA3nh m\u1EABu: C\u1ED1t truy\u1EC7n ng\u1EAFn + Gi\u1ECDng \u0111\u1ECDc ng\u1EAFn + Di\u1EC5n bi\u1EBFn 2 nh\u1ECBp + Th\u1EBB +Coal/+Artifact." : "Launches concise text, short TTS cue, 2-beat Mid-Scene transitions, and +Coal/+Artifact badges." }),
+                    /* @__PURE__ */ jsx9("p", { className: "text-xs sm:text-sm text-slate-300 leading-relaxed", children: lang === "vi" ? "Ch\u1EA1y c\u1EA3nh m\u1EABu: C\u1ED1t truy\u1EC7n ng\u1EAFn + Gi\u1ECDng \u0111\u1ECDc ng\u1EAFn + Di\u1EC5n bi\u1EBFn 2 nh\u1ECBp + Th\u1EBB +Coal/+Artifact." : "Launches concise text, short TTS cue, 2-beat Mid-Scene transitions, and +Coal/+Artifact badges." }),
                     /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-1 gap-2", children: [
                       /* @__PURE__ */ jsxs6(
                         "button",
@@ -102857,7 +102857,7 @@ function App() {
                             setRevealedChars(0);
                             setIsTyping(true);
                           },
-                          className: "min-h-[42px] px-3 py-2 rounded text-xs font-bold uppercase tracking-wider hover:brightness-110",
+                          className: "min-h-[44px] px-3 py-2 rounded text-xs sm:text-sm font-bold uppercase tracking-wider hover:brightness-110",
                           style: { backgroundColor: THEME.colors.amberGold, color: THEME.colors.cobaltBlack },
                           children: [
                             "\u25B6 ",
@@ -102875,7 +102875,7 @@ function App() {
                             setProloguePracticeChoice(null);
                             setIsPrologueTutorialOpen(true);
                           },
-                          className: "min-h-[40px] px-3 py-2 rounded border border-cyan-500/60 bg-[#0F2438] text-cyan-300 text-xs font-bold uppercase tracking-wider hover:border-cyan-400",
+                          className: "min-h-[42px] px-3 py-2 rounded border border-cyan-500/60 bg-[#0F2438] text-cyan-300 text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-cyan-400",
                           children: [
                             "\u{1F4D6} ",
                             lang === "vi" ? "M\u1EDF H\u01B0\u1EDBng D\u1EABn 4 B\u01B0\u1EDBc" : "Open 4-Step Animated Guide"
@@ -102885,8 +102885,8 @@ function App() {
                     ] })
                   ] }),
                   /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex-1 flex flex-col justify-between gap-2", children: [
-                    /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold uppercase tracking-wider text-slate-400", style: { fontFamily: THEME.fonts.display }, children: "QA & Mechanic Triggers" }),
-                    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-3 gap-2 flex-1 text-xs", children: [
+                    /* @__PURE__ */ jsx9("div", { className: "text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300", style: { fontFamily: THEME.fonts.display }, children: "QA & Mechanic Triggers" }),
+                    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-3 gap-2 flex-1 text-xs sm:text-sm", children: [
                       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
                         setCoal(100);
                         setTrust(100);
@@ -102931,7 +102931,7 @@ function App() {
                 ] }),
                 /* @__PURE__ */ jsxs6("div", { className: "lg:col-span-7 bg-[#06090F] border border-[#1E293B] rounded-lg p-4 flex flex-col gap-3 min-h-0", children: [
                   /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-2.5", children: [
-                    /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-300", style: { fontFamily: THEME.fonts.display }, children: [
+                    /* @__PURE__ */ jsxs6("span", { className: "text-sm sm:text-base font-bold uppercase tracking-wider text-cyan-300", style: { fontFamily: THEME.fonts.display }, children: [
                       "\u{1F3C6} 560 Endings Browser (",
                       filtered560.length,
                       " match)"
@@ -102946,7 +102946,7 @@ function App() {
                             setDevEndingEpFilter(e.target.value);
                             setDevEndingPage(0);
                           },
-                          className: "min-h-[34px] px-2.5 py-1 rounded text-xs border border-[#1E293B] bg-[#0C121C] text-white font-bold",
+                          className: "min-h-[36px] px-3 py-1 rounded text-xs sm:text-sm border border-[#1E293B] bg-[#0C121C] text-white font-bold",
                           children: [
                             /* @__PURE__ */ jsx9("option", { value: "ALL", children: "All 20 EP" }),
                             EPISODE_ORDER.map((epId) => /* @__PURE__ */ jsx9("option", { value: epId, children: EPISODES[epId].code }, epId))
@@ -102962,7 +102962,7 @@ function App() {
                             setDevEndingCatFilter(e.target.value);
                             setDevEndingPage(0);
                           },
-                          className: "min-h-[34px] px-2.5 py-1 rounded text-xs border border-[#1E293B] bg-[#0C121C] text-white font-bold",
+                          className: "min-h-[36px] px-3 py-1 rounded text-xs sm:text-sm border border-[#1E293B] bg-[#0C121C] text-white font-bold",
                           children: [
                             /* @__PURE__ */ jsx9("option", { value: "ALL", children: "All Tiers" }),
                             /* @__PURE__ */ jsx9("option", { value: "DEATH", children: "DEATH" }),
@@ -102974,30 +102974,38 @@ function App() {
                       )
                     ] })
                   ] }),
-                  /* @__PURE__ */ jsx9("div", { className: "flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 grid-rows-3 gap-2.5", children: visible560.map((endItem) => /* @__PURE__ */ jsxs6(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => {
-                        setIsDevRoomOpen(false);
-                        if (endItem.episodeId) setActiveEpisodeId(endItem.episodeId);
-                        triggerEnding(endItem.id, endItem.isVictory ? 90 : 0, endItem.isVictory ? 90 : trust, endItem.isVictory ? 90 : composure, endItem.category === "TRUE" ? [...SATCHEL_ITEM_ORDER] : satchel);
+                  /* @__PURE__ */ jsx9("div", { className: "flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-2 grid-rows-3 gap-3", children: visible560.map((endItem) => {
+                    const catIcon = endItem.category === "DEATH" ? "\u{1F480}" : endItem.category === "BAD" ? "\u26A0\uFE0F" : endItem.category === "GOOD" ? "\u{1F396}\uFE0F" : "\u{1F451}";
+                    const catBoxStyle = endItem.category === "DEATH" ? "border-rose-500/50 bg-[#240B14] text-rose-300" : endItem.category === "BAD" ? "border-orange-500/50 bg-[#24130A] text-orange-300" : endItem.category === "GOOD" ? "border-emerald-500/50 bg-[#0A221A] text-emerald-300" : "border-amber-400/70 bg-[#241B08] text-amber-300";
+                    const catTextColor = endItem.category === "DEATH" ? "text-rose-300" : endItem.category === "BAD" ? "text-orange-300" : endItem.category === "GOOD" ? "text-emerald-300" : "text-[#FDE68A]";
+                    return /* @__PURE__ */ jsxs6(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          setIsDevRoomOpen(false);
+                          if (endItem.episodeId) setActiveEpisodeId(endItem.episodeId);
+                          triggerEnding(endItem.id, endItem.isVictory ? 90 : 0, endItem.isVictory ? 90 : trust, endItem.isVictory ? 90 : composure, endItem.category === "TRUE" ? [...SATCHEL_ITEM_ORDER] : satchel);
+                        },
+                        className: "p-3.5 rounded-lg border border-[#1E293B] bg-[#0C121C] hover:border-cyan-400 text-left flex items-center gap-3.5 transition-colors min-h-0 overflow-hidden",
+                        children: [
+                          /* @__PURE__ */ jsx9("div", { className: `w-14 h-14 sm:w-16 sm:h-16 rounded-lg border flex items-center justify-center text-2xl sm:text-3xl shrink-0 ${catBoxStyle}`, children: catIcon }),
+                          /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 h-full flex flex-col justify-between", children: [
+                            /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
+                              /* @__PURE__ */ jsxs6("span", { className: `text-xs sm:text-sm font-mono font-bold truncate ${catTextColor}`, children: [
+                                EPISODES[endItem.episodeId]?.code ?? "EP. 01",
+                                " \xB7 ",
+                                endItem.category
+                              ] }),
+                              /* @__PURE__ */ jsx9("span", { className: "px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/50 text-xs font-mono font-bold text-cyan-300 shrink-0", children: "\u25B6 Play" })
+                            ] }),
+                            /* @__PURE__ */ jsx9("div", { className: "text-sm sm:text-base font-bold text-white leading-snug line-clamp-2", style: { fontFamily: THEME.fonts.display }, children: endItem.title })
+                          ] })
+                        ]
                       },
-                      className: "p-3 rounded-lg border border-[#1E293B] bg-[#0C121C] hover:border-cyan-400 text-left flex flex-col justify-between gap-1.5 transition-colors",
-                      children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
-                          /* @__PURE__ */ jsxs6("span", { className: "text-xs font-mono font-bold text-[#E5A93C]", children: [
-                            EPISODES[endItem.episodeId]?.code ?? "EP1",
-                            " \xB7 ",
-                            endItem.category
-                          ] }),
-                          /* @__PURE__ */ jsx9("span", { className: "text-xs font-mono font-bold text-cyan-300", children: "\u25B6 Play" })
-                        ] }),
-                        /* @__PURE__ */ jsx9("div", { className: "text-sm font-bold text-white truncate", children: endItem.title })
-                      ]
-                    },
-                    endItem.id
-                  )) })
+                      endItem.id
+                    );
+                  }) })
                 ] })
               ] })
             }
