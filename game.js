@@ -106299,9 +106299,6 @@ function App() {
         grantedItemName,
         sceneLabel: locNextNode.location
       });
-      window.setTimeout(() => {
-        setChoiceConsequenceBeat(null);
-      }, 1600);
       const nextScenes = scenesVisited + 1;
       setScenesVisited(nextScenes);
       const nextLevel = Math.min(
@@ -107738,7 +107735,59 @@ function App() {
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsx8("div", { className: "w-full md:w-[48%] md:border-l border-[#B8862D]/40 md:pl-3.5 flex items-center", children: /* @__PURE__ */ jsx8("div", { className: "w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5", children: currentNode.choices.map((choice, index) => {
+                  /* @__PURE__ */ jsx8("div", { className: "w-full md:w-[48%] md:border-l border-[#B8862D]/40 md:pl-3.5 flex items-center", children: choiceConsequenceBeat ? /* @__PURE__ */ jsxs5("div", { className: "w-full rounded-lg border-2 border-[#E5A93C]/70 bg-[#141D32]/95 p-3 flex flex-col gap-2 animate-fadeIn", children: [
+                    /* @__PURE__ */ jsxs5("div", { className: "flex flex-wrap items-center justify-between gap-1.5", children: [
+                      /* @__PURE__ */ jsxs5(
+                        "span",
+                        {
+                          className: "text-[11px] font-black uppercase tracking-wider",
+                          style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display },
+                          children: [
+                            "\u21B3 ",
+                            lang === "vi" ? "H\u1EC7 Qu\u1EA3 L\u1EF1a Ch\u1ECDn" : "Consequence"
+                          ]
+                        }
+                      ),
+                      /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-semibold truncate max-w-[200px]", style: { color: THEME.colors.mutedParchment }, children: choiceConsequenceBeat.label })
+                    ] }),
+                    /* @__PURE__ */ jsxs5("div", { className: "flex flex-wrap items-center gap-1.5", children: [
+                      choiceConsequenceBeat.coalDelta !== 0 && /* @__PURE__ */ jsxs5("span", { className: `px-2 py-0.5 rounded text-xs font-bold ${choiceConsequenceBeat.coalDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
+                        "\u{1F525} ",
+                        choiceConsequenceBeat.coalDelta > 0 ? `+${choiceConsequenceBeat.coalDelta}` : choiceConsequenceBeat.coalDelta
+                      ] }),
+                      choiceConsequenceBeat.trustDelta !== 0 && /* @__PURE__ */ jsxs5("span", { className: `px-2 py-0.5 rounded text-xs font-bold ${choiceConsequenceBeat.trustDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
+                        "\u{1F91D} ",
+                        choiceConsequenceBeat.trustDelta > 0 ? `+${choiceConsequenceBeat.trustDelta}` : choiceConsequenceBeat.trustDelta
+                      ] }),
+                      choiceConsequenceBeat.composureDelta !== 0 && /* @__PURE__ */ jsxs5("span", { className: `px-2 py-0.5 rounded text-xs font-bold ${choiceConsequenceBeat.composureDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
+                        "\u{1F9E0} ",
+                        choiceConsequenceBeat.composureDelta > 0 ? `+${choiceConsequenceBeat.composureDelta}` : choiceConsequenceBeat.composureDelta
+                      ] }),
+                      choiceConsequenceBeat.grantedItemName && /* @__PURE__ */ jsxs5("span", { className: "px-2 py-0.5 rounded text-xs font-bold bg-amber-950/90 text-amber-200 border border-amber-400/60", children: [
+                        "\u{1F392} +",
+                        choiceConsequenceBeat.grantedItemName
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsx8(
+                      "button",
+                      {
+                        type: "button",
+                        autoFocus: true,
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setChoiceConsequenceBeat(null);
+                        },
+                        className: "w-full py-2 px-3 border-2 text-xs sm:text-sm font-black uppercase tracking-wider transition hover:brightness-110 flex items-center justify-center gap-2",
+                        style: {
+                          backgroundColor: THEME.colors.amberGold,
+                          borderColor: THEME.colors.antiqueIvory,
+                          color: THEME.colors.cobaltBlack,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: /* @__PURE__ */ jsx8("span", { children: lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh \u0110\u1ED9ng \u2192" : "Make Next Decision \u2192" })
+                      }
+                    )
+                  ] }) : /* @__PURE__ */ jsx8("div", { className: "w-full grid grid-cols-1 sm:grid-cols-2 gap-1.5", children: currentNode.choices.map((choice, index) => {
                     const unlocked = isChoiceUnlocked(choice);
                     const isClueChoice = Boolean(
                       choice.requireItem || choice.requireAllItems || choice.requireMinTrust
