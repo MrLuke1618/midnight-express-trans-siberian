@@ -1,6 +1,6 @@
 # PROJECT_MANIFEST — 001: Midnight Express (Trans-Siberian)
 
-**Last Updated:** 2026-11-26  
+**Last Updated:** 2026-12-03  
 **Creator Watermark:** `@2026 Developed by MrLuke1618.`
 
 ## 1. Live Root File Tree & Line Counts
@@ -8,7 +8,7 @@
 | File / Folder | Lines / Files | Responsibility |
 | --- | ---: | --- |
 | `ending_demo.js` | 83,588 lines | Bundled 20-episode VN ending stage, cast, & saga graphs |
-| `game.js` | 112,800 lines | Core game runtime, state machine, & `[P]` `DEV-00` Developer Sandbox |
+| `game.js` | 112,837 lines | Core game runtime, reworked Title/HUD/Modals, & `[P]` `DEV-00` Developer Sandbox |
 | `index.html` | 48 lines | Main game HTML entry |
 | `ending_demo.html` | 39 lines | Ending showcase HTML entry |
 | `manifest.json` | 109 lines | Web/app manifest |
@@ -33,6 +33,7 @@
 - **None open** on Ep. 01–20 character expression sheets (`ep02_ally`..`ep20_enemy` verified on disk: 0 missing).
 
 ## 4. Build History
+- **2026-12-03 (Title Screen, HUD, & Medals/Ledger UI Rework + GitHub Pages):** Replaced cramped multi-button Title Screen language bar and mismatched Right Command Dock buttons with a uniform `h-10`/`h-11`/`h-12` hierarchy; upgraded Gameplay Top HUD buttons (`h-8`), Bottom Choice Dock tabs (`h-7`), and Medals/Ledger modals to high-contrast `#F4EFE6` sans-serif (`12px–14px`) typography and uniform button sizing. Verified via `node --check` and live Chrome inspection (`0` JS errors). Published to GitHub (`MrLuke1618/midnight-express-trans-siberian`) & GitHub Pages.
 - **2026-11-27 (Facing Orientation, 2-Line Balanced Subtitles & Clean Punctuation):** Added per-pose `POSE_FACING_MAP` in `EndingVnStage.tsx` so left-side characters always face right into the center and right-side enemies always face left into the center; updated `buildSubtitleWindows` & `CinemaSubtitleBar` to display full context phrases split into 2 balanced lines with commas and zero `-`/`—`/`–` characters.
 - **2026-11-27 (`[P]` `DEV-00` Developer Sandbox & All-Endings Inspector):** Added `DevSandboxModal` + `[P]` / `[P] DEV-00` trigger in `game.js` showing all **560 endings across Episodes 01–20** in one filterable visual grid (with Ally & Enemy `2×2` expression thumbnails, 1-click `EndingCutsceneModal` preview, `← Prev` / `Next →` / `Return to DEV-00` controls, Episode Warp, God-Mode unlock-all, and VO/SFX audition) with strict `localStorage` save isolation; verified via `node --check` and Playwright headless Chrome (`0` page errors).
 - **2026-11-26 (Halo-Free Inward RGB Edge Extension):** Eliminated the `1–2px` bright grey/white outer halo on `ep16_enemy`, `ep17_ally`, `ep17_enemy`, `ep18_ally`, `ep19_enemy`, `ep20_ally`, and `ep20_enemy` using `1.6px` inward erosion, nearest-interior RGB extension (`distance_transform_edt`), and a `2px` smooth alpha ramp (plus `18px` soft bottom-hem fade on `ep19_enemy`).

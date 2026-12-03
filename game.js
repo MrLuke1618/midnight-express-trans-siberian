@@ -107507,7 +107507,7 @@ function App() {
                   );
                 }) })
               ] }),
-              /* @__PURE__ */ jsxs5("div", { className: "w-full min-h-8 lg:h-8 py-0.5 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-1 sm:gap-1.5 px-2 sm:px-3", children: [
+              /* @__PURE__ */ jsxs5("div", { className: "w-full min-h-10 lg:h-10 py-1 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 px-2 sm:px-3", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                 /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-1.5 min-w-0", children: [
                   /* @__PURE__ */ jsxs5(
                     "button",
@@ -107516,7 +107516,7 @@ function App() {
                       disabled: checkpointHistory.length === 0,
                       onClick: rewindToLastCheckpoint,
                       title: `${ui.rewindCheckpointCta ?? "\u23EA Instant Checkpoint Rewind (Shortcut: Z)"} (${checkpointHistory.length})`,
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all disabled:opacity-35 disabled:cursor-not-allowed shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all disabled:opacity-35 disabled:cursor-not-allowed shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: checkpointHistory.length > 0 ? THEME.colors.amberGold : THEME.colors.brassTrim,
@@ -107537,7 +107537,7 @@ function App() {
                         setIsWorldMapOpen(true);
                       },
                       title: "Global Railway Atlas (20 Real-World Episodes)",
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.brassTrim,
@@ -107560,7 +107560,7 @@ function App() {
                         setIsSagaOpen(true);
                       },
                       title: `Saga Chronicle & Telegraph Weather: ${EPISODES[activeEpisodeId].weatherTag}`,
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.brassTrim,
@@ -107581,7 +107581,7 @@ function App() {
                         setIsRouteMapOpen(true);
                       },
                       title: "Route & Branching Timeline Map",
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.brassTrim,
@@ -107604,7 +107604,7 @@ function App() {
                         targetId: activeEpisodeId === "ep1_trans_siberian" ? `ep1_enc_${currentNode.id}` : `${activeEpisodeId}_enc_${currentNode.id}`
                       }),
                       title: "Preview Cast, Enemies & Encounters Like Images (G)",
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.amberGold,
@@ -107625,7 +107625,7 @@ function App() {
                         setIsWorkshopOpen(true);
                       },
                       title: "Locomotive Workshop & Upgrades",
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.brassTrim,
@@ -107650,7 +107650,7 @@ function App() {
                         setIsLedgerOpen(true);
                       },
                       title: ui.ledger,
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.brassTrim,
@@ -107674,7 +107674,7 @@ function App() {
                         setIsAchievementsOpen(true);
                       },
                       title: achUi.modalTitle,
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all shrink-0",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1.5 hover:brightness-110 transition-all shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.amberGold,
@@ -107706,11 +107706,11 @@ function App() {
                         gameAudio.playCrispClick();
                       },
                       title: `${ui.voice}: ${isVoiceEnabled ? ui.onLabel : ui.offLabel} (V)`,
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1 hover:brightness-110 transition-all",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.brassTrim,
-                        color: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.mutedParchment
+                        color: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.antiqueIvory
                       },
                       children: /* @__PURE__ */ jsx8("span", { children: isVoiceEnabled ? "\u{1F50A}" : "\u{1F507}" })
                     }
@@ -107725,7 +107725,7 @@ function App() {
                         setIsVoiceRulebookOpen(true);
                       },
                       title: `${ui.voiceRules} (R)`,
-                      className: "h-6 px-2 border text-[11px] font-bold flex items-center gap-1 hover:brightness-110 transition-all",
+                      className: "h-8 px-2.5 border text-xs font-bold flex items-center gap-1 hover:brightness-110 transition-all",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.brassTrim,
@@ -107737,21 +107737,21 @@ function App() {
                   /* @__PURE__ */ jsxs5(
                     "div",
                     {
-                      className: "relative h-6 flex items-center border px-1 shrink-0",
+                      className: "relative h-8 flex items-center border px-2 shrink-0",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.amberGold
                       },
                       title: "Select Language (L)",
                       children: [
-                        /* @__PURE__ */ jsx8("span", { className: "text-[11px] mr-0.5 pointer-events-none", children: "\u{1F310}" }),
+                        /* @__PURE__ */ jsx8("span", { className: "text-xs mr-1 pointer-events-none", children: "\u{1F310}" }),
                         /* @__PURE__ */ jsx8(
                           "select",
                           {
                             "aria-label": "Select Language",
                             value: lang,
                             onChange: (e) => handleChangeLanguage(e.target.value),
-                            className: "text-[11px] font-bold uppercase bg-transparent focus:outline-none cursor-pointer w-[68px] truncate",
+                            className: "text-xs font-bold uppercase bg-transparent focus:outline-none cursor-pointer w-[76px] truncate",
                             style: {
                               color: THEME.colors.amberGold,
                               backgroundColor: THEME.colors.cobaltBlack
@@ -107787,7 +107787,7 @@ function App() {
                       },
                       "aria-label": "Open Game Menu",
                       title: ui.menu,
-                      className: "h-6 px-2.5 border text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all hover:brightness-110",
+                      className: "h-8 px-3 border text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1 transition-all hover:brightness-110",
                       style: {
                         backgroundColor: THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.amberGold,
@@ -108011,7 +108011,7 @@ function App() {
               className: "absolute inset-x-0 bottom-0 z-10 pointer-events-auto mt-auto w-full backdrop-blur-md border-t-2 border-[#B8862D]/60 px-3 py-2 sm:px-5 sm:py-2.5 shadow-[0_-12px_32px_rgba(0,0,0,0.85)] max-h-[38%] flex flex-col justify-center",
               style: { backgroundColor: "rgba(11, 16, 27, 0.82)" },
               children: [
-                /* @__PURE__ */ jsxs5("div", { className: "absolute -top-6 right-3 flex items-center gap-1.5", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "absolute -top-7 right-3 flex items-center gap-1.5", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                   /* @__PURE__ */ jsxs5(
                     "button",
                     {
@@ -108022,10 +108022,9 @@ function App() {
                         targetId: activeEpisodeId === "ep1_trans_siberian" ? `ep1_enc_${currentNode.id}` : `${activeEpisodeId}_enc_${currentNode.id}`
                       }),
                       title: "Open Archive Lightbox to Preview Cast, Enemies & Encounters (Shortcut: G)",
-                      className: "px-2.5 py-0.5 bg-[#0B101B]/90 border border-b-0 border-[#B8862D]/60 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 hover:brightness-125 transition-all",
+                      className: "h-7 px-3 bg-[#0B101B]/95 border border-b-0 border-[#B8862D]/80 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:brightness-125 transition-all",
                       style: {
-                        color: THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.display
+                        color: THEME.colors.amberGold
                       },
                       children: [
                         /* @__PURE__ */ jsx8("span", { children: "\u{1F5BC}\uFE0F" }),
@@ -108045,10 +108044,9 @@ function App() {
                         setIsUiHidden(true);
                       },
                       title: "Collapse Story Dock to Admire Full-Screen Artwork (Shortcut: H)",
-                      className: "px-2.5 py-0.5 bg-[#0B101B]/90 border border-b-0 border-[#B8862D]/60 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 hover:brightness-125 transition-all",
+                      className: "h-7 px-3 bg-[#0B101B]/95 border border-b-0 border-[#B8862D]/80 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:brightness-125 transition-all",
                       style: {
-                        color: THEME.colors.mutedParchment,
-                        fontFamily: THEME.fonts.display
+                        color: THEME.colors.antiqueIvory
                       },
                       children: [
                         /* @__PURE__ */ jsx8("span", { children: "\u{1F441}" }),
@@ -108133,8 +108131,8 @@ function App() {
                             isTyping && /* @__PURE__ */ jsx8(
                               "span",
                               {
-                                className: "text-[10px] uppercase tracking-widest shrink-0 opacity-90",
-                                style: { ...HEADER_OUTLINE_STYLE, color: THEME.colors.amberGold },
+                                className: "text-xs font-bold uppercase tracking-wider shrink-0",
+                                style: { color: THEME.colors.amberGold, fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" },
                                 children: isMobile ? ui.tapToReveal : "SKIP \u25B8"
                               }
                             )
@@ -108399,54 +108397,26 @@ function App() {
                     /* @__PURE__ */ jsxs5(
                       "div",
                       {
-                        className: "flex items-center gap-1.5 px-2.5 py-1.5 border-2",
+                        className: "flex items-center gap-2 px-3 h-10 border-2 shrink-0",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
-                          borderColor: THEME.colors.brassTrim
+                          borderColor: THEME.colors.amberGold
                         },
                         children: [
-                          /* @__PURE__ */ jsx8(Globe, { size: 15, style: { color: THEME.colors.amberGold } }),
-                          /* @__PURE__ */ jsx8(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => handleChangeLanguage("en"),
-                              className: "px-2 py-0.5 text-xs font-bold uppercase border",
-                              style: {
-                                backgroundColor: lang === "en" ? THEME.colors.amberGold : THEME.colors.cobaltBlack,
-                                borderColor: THEME.colors.amberGold,
-                                color: lang === "en" ? THEME.colors.cobaltBlack : THEME.colors.amberGold
-                              },
-                              children: "English \u2605"
-                            }
-                          ),
-                          /* @__PURE__ */ jsx8(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => handleChangeLanguage("vi"),
-                              className: "px-2 py-0.5 text-xs font-bold uppercase border",
-                              style: {
-                                backgroundColor: lang === "vi" ? THEME.colors.amberGold : THEME.colors.cobaltBlack,
-                                borderColor: THEME.colors.amberGold,
-                                color: lang === "vi" ? THEME.colors.cobaltBlack : THEME.colors.amberGold
-                              },
-                              children: "Ti\u1EBFng Vi\u1EC7t \u2605"
-                            }
-                          ),
+                          /* @__PURE__ */ jsx8(Globe, { size: 16, style: { color: THEME.colors.amberGold } }),
                           /* @__PURE__ */ jsx8(
                             "select",
                             {
                               "aria-label": "Language Selector",
                               value: lang,
                               onChange: (e) => handleChangeLanguage(e.target.value),
-                              className: "text-xs font-bold px-2 py-0.5 border cursor-pointer",
+                              className: "text-sm font-bold bg-transparent cursor-pointer focus:outline-none pr-1",
                               style: {
-                                backgroundColor: THEME.colors.cobaltBlack,
-                                borderColor: THEME.colors.amberGold,
-                                color: THEME.colors.antiqueIvory
+                                color: THEME.colors.antiqueIvory,
+                                backgroundColor: THEME.colors.walnutMahogany,
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                               },
-                              children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx8("option", { value: l.code, children: l.nativeName }, l.code))
+                              children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx8("option", { value: l.code, style: { backgroundColor: THEME.colors.cobaltBlack, color: THEME.colors.antiqueIvory }, children: l.nativeName }, l.code))
                             }
                           )
                         ]
@@ -108695,190 +108665,83 @@ function App() {
                   /* @__PURE__ */ jsx8(
                     "div",
                     {
-                      className: "hidden [@media(min-height:521px)]:lg:block w-full flex-1 min-h-[135px] border-2 bg-cover bg-center relative overflow-hidden",
+                      className: "hidden [@media(min-height:521px)]:lg:block w-full flex-1 min-h-[220px] border-2 bg-cover bg-center relative overflow-hidden",
                       style: {
                         borderColor: THEME.colors.amberGold,
                         backgroundImage: `url(${activeEpisodeId === "ep1_trans_siberian" ? ASSETS_MANIFEST.steam_locomotive_crossing_snowy : EPISODES[activeEpisodeId].customBgPath})`
                       },
-                      children: /* @__PURE__ */ jsxs5("div", { className: "absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/45 flex flex-col justify-between p-2 sm:p-3.5", children: [
-                        /* @__PURE__ */ jsxs5("div", { className: "flex flex-wrap items-center justify-between gap-1.5", children: [
+                      children: /* @__PURE__ */ jsxs5("div", { className: "absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/45 flex flex-col justify-between p-3.5 sm:p-4", children: [
+                        /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between gap-2", children: [
                           /* @__PURE__ */ jsx8(
                             "span",
                             {
-                              className: "hidden sm:inline text-xs sm:text-sm px-2 sm:px-2.5 py-0.5 border font-bold uppercase tracking-wider",
+                              className: "inline-flex items-center h-9 px-3 border text-xs sm:text-sm font-bold uppercase tracking-wider",
                               style: {
-                                backgroundColor: "rgba(11, 16, 27, 0.9)",
+                                backgroundColor: "rgba(11, 16, 27, 0.92)",
                                 borderColor: THEME.colors.amberGold,
                                 color: THEME.colors.amberGold,
-                                fontFamily: THEME.fonts.display
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                               },
                               children: activeEpisodeId === "ep1_trans_siberian" ? ui.routeBanner : `${EPISODES[activeEpisodeId].code} \xB7 ${EPISODES[activeEpisodeId].region.toUpperCase()}`
                             }
                           ),
-                          /* @__PURE__ */ jsxs5("div", { className: "flex flex-wrap items-center gap-1.5", children: [
-                            /* @__PURE__ */ jsx8(
-                              "button",
-                              {
-                                type: "button",
-                                "data-testid": "start-gallery-preview-btn",
-                                onClick: () => openPreviewGallery({
-                                  episodeId: activeEpisodeId,
-                                  category: "ALL"
-                                }),
-                                title: "Preview Cast of Characters, Enemies & Encounters Like Images (G)",
-                                className: "text-xs sm:text-sm px-2 sm:px-2.5 py-0.5 border font-bold uppercase tracking-wider flex items-center gap-1 hover:brightness-125 transition-all",
-                                style: {
-                                  backgroundColor: THEME.colors.walnutMahogany,
-                                  borderColor: THEME.colors.amberGold,
-                                  color: THEME.colors.antiqueIvory,
-                                  fontFamily: THEME.fonts.mono
-                                },
-                                children: /* @__PURE__ */ jsxs5("span", { children: [
-                                  "\u{1F5BC}\uFE0F ",
-                                  ui.previewCastScenesBtn
-                                ] })
-                              }
-                            ),
-                            /* @__PURE__ */ jsxs5("span", { className: "hidden sm:inline text-xs sm:text-sm px-2 py-0.5 border border-amber-500/60 bg-black/90 text-amber-300 font-bold", children: [
-                              ui.ledger,
-                              ": ",
-                              unlockedEndings.length,
-                              "/560"
-                            ] }),
-                            /* @__PURE__ */ jsxs5("span", { className: "hidden sm:inline text-xs sm:text-sm px-2 py-0.5 border border-amber-500/60 bg-black/90 text-amber-300 font-bold", children: [
-                              achUi.medalsBtn,
-                              ": ",
-                              unlockedAchievements.length,
-                              "/65"
-                            ] })
-                          ] })
+                          /* @__PURE__ */ jsx8(
+                            "button",
+                            {
+                              type: "button",
+                              "data-testid": "start-gallery-preview-btn",
+                              onClick: () => openPreviewGallery({
+                                episodeId: activeEpisodeId,
+                                category: "ALL"
+                              }),
+                              title: "Preview Cast of Characters, Enemies & Encounters (G)",
+                              className: "h-9 px-3.5 border text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-1.5 hover:brightness-125 transition-all",
+                              style: {
+                                backgroundColor: "rgba(28, 20, 18, 0.94)",
+                                borderColor: THEME.colors.amberGold,
+                                color: THEME.colors.antiqueIvory,
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
+                              },
+                              children: /* @__PURE__ */ jsxs5("span", { children: [
+                                "\u{1F5BC}\uFE0F ",
+                                ui.previewCastScenesBtn
+                              ] })
+                            }
+                          )
                         ] }),
-                        /* @__PURE__ */ jsxs5("div", { className: "hidden [@media(min-height:521px)]:sm:block", children: [
-                          /* @__PURE__ */ jsxs5(
+                        /* @__PURE__ */ jsxs5("div", { className: "bg-black/65 border-l-4 border-[#E5A93C] px-3.5 py-2.5", children: [
+                          /* @__PURE__ */ jsx8(
                             "div",
                             {
-                              className: "text-xs sm:text-sm uppercase tracking-wider font-bold mb-1 flex flex-wrap items-center justify-between gap-1.5",
+                              className: "text-xs sm:text-sm uppercase tracking-wider font-bold mb-1",
                               style: {
                                 color: THEME.colors.amberGold,
-                                fontFamily: THEME.fonts.display
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                               },
-                              children: [
-                                /* @__PURE__ */ jsx8("span", { children: ui.endingsCategoriesBanner }),
-                                /* @__PURE__ */ jsxs5("span", { className: "text-xs px-2 py-0.5 border border-amber-400/50 bg-amber-950/70 text-amber-200", children: [
-                                  "\u23EA ",
-                                  ui.rewindBtn ? ui.rewindBtn.replace("\u23EA ", "") : "Instant Rewind"
-                                ] })
-                              ]
+                              children: ui.endingsCategoriesBanner
                             }
                           ),
                           /* @__PURE__ */ jsx8(
                             "p",
                             {
-                              className: "text-xs sm:text-sm md:text-[15px] leading-snug font-medium",
-                              style: { color: THEME.colors.antiqueIvory },
+                              className: "text-sm sm:text-base leading-snug font-medium",
+                              style: {
+                                color: THEME.colors.antiqueIvory,
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
+                              },
                               children: ui.introSummary
                             }
                           )
                         ] })
                       ] })
                     }
-                  ),
-                  /* @__PURE__ */ jsxs5(
-                    "div",
-                    {
-                      "data-testid": "cast-artifact-showcase-strip",
-                      className: "hidden [@media(min-height:521px)]:lg:flex w-full px-3 py-1.5 border flex-col gap-1 shrink-0",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim
-                      },
-                      children: [
-                        /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between text-xs font-bold uppercase tracking-wider", children: [
-                          /* @__PURE__ */ jsxs5(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => openPreviewGallery({
-                                episodeId: activeEpisodeId,
-                                category: "ALL"
-                              }),
-                              className: "underline underline-offset-2 hover:brightness-125 text-left truncate",
-                              style: {
-                                color: THEME.colors.amberGold,
-                                fontFamily: THEME.fonts.display
-                              },
-                              children: [
-                                ui.castAndArtifactsShowcaseLabel ?? "Core Crew & Factions \u2022 8 Satchel Artifacts",
-                                " ",
-                                "(Preview \u{1F5BC}\uFE0F)"
-                              ]
-                            }
-                          ),
-                          /* @__PURE__ */ jsx8("span", { className: "shrink-0", style: { color: THEME.colors.mutedParchment }, children: "20 EP \u2022 301 SCENES" })
-                        ] }),
-                        /* @__PURE__ */ jsxs5("div", { className: "w-full flex items-center justify-between gap-1.5 overflow-hidden", children: [
-                          /* @__PURE__ */ jsx8("div", { className: "flex items-center gap-0.5 sm:gap-1 min-w-0", children: SPEAKER_ORDER.map((spId) => {
-                            const sp = SPEAKERS[spId];
-                            const locSp = localizeSpeaker(sp, lang);
-                            const isEnemyFaction = sp.sheet === "factionPortraits";
-                            return /* @__PURE__ */ jsx8(
-                              "button",
-                              {
-                                type: "button",
-                                onClick: () => openPreviewGallery({
-                                  episodeId: "ep1_trans_siberian",
-                                  category: isEnemyFaction ? "enemy" : "cast",
-                                  targetId: `ep1_char_${spId}`
-                                }),
-                                title: `Preview Portrait: ${locSp.name} \u2014 ${locSp.title}`,
-                                className: "w-6 h-6 xl:w-7 xl:h-7 border shrink-0 transition-transform hover:scale-110 cursor-zoom-in",
-                                style: {
-                                  borderColor: spId === "harbinger" ? "#34D399" : isEnemyFaction ? "#F87171" : "rgba(184, 134, 45, 0.72)",
-                                  ...getPortraitCropStyle(
-                                    ASSETS_MANIFEST[sp.sheet],
-                                    quadrantToCropMode(sp.quadrant.col, sp.quadrant.row)
-                                  )
-                                }
-                              },
-                              spId
-                            );
-                          }) }),
-                          /* @__PURE__ */ jsx8(
-                            "div",
-                            {
-                              className: "h-5 w-[1px] shrink-0",
-                              style: { backgroundColor: "rgba(184, 134, 45, 0.45)" }
-                            }
-                          ),
-                          /* @__PURE__ */ jsx8("div", { className: "flex items-center gap-0.5 sm:gap-1 min-w-0", children: SATCHEL_ITEM_ORDER.map((itemId) => {
-                            const item = SATCHEL_ITEMS[itemId];
-                            const locItem = localizeSatchelItem(item, lang);
-                            const discovered = lifetimeClues.includes(itemId);
-                            return /* @__PURE__ */ jsx8(
-                              "div",
-                              {
-                                title: `${locItem.name}: ${locItem.description}`,
-                                className: "w-5 h-5 xl:w-6 xl:h-6 border shrink-0 transition-transform hover:scale-110",
-                                style: {
-                                  borderColor: discovered ? THEME.colors.amberGold : "rgba(184, 134, 45, 0.55)",
-                                  backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
-                                  backgroundSize: "200% 200%",
-                                  backgroundPosition: item.quadrant.bgPos
-                                }
-                              },
-                              itemId
-                            );
-                          }) })
-                        ] })
-                      ]
-                    }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs5("div", { className: "md:col-span-5 flex flex-col justify-between gap-2 [@media(max-height:520px)]:gap-1 min-h-0", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "md:col-span-5 flex flex-col justify-between gap-2.5 min-h-0", children: [
                   /* @__PURE__ */ jsxs5(
                     "div",
                     {
-                      className: "p-2.5 sm:p-3 [@media(max-height:520px)]:!p-1.5 border flex items-center justify-between gap-2 shrink-0",
+                      className: "p-3 sm:p-3.5 border-2 flex items-center justify-between gap-3 shrink-0",
                       style: {
                         backgroundColor: THEME.colors.walnutMahogany,
                         borderColor: EPISODES[activeEpisodeId].accentColor
@@ -108888,8 +108751,11 @@ function App() {
                           /* @__PURE__ */ jsxs5(
                             "div",
                             {
-                              className: "text-xs font-black uppercase tracking-wider",
-                              style: { color: EPISODES[activeEpisodeId].accentColor },
+                              className: "text-xs sm:text-sm font-bold uppercase tracking-wider",
+                              style: {
+                                color: EPISODES[activeEpisodeId].accentColor,
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
+                              },
                               children: [
                                 EPISODES[activeEpisodeId].code,
                                 " \xB7 ",
@@ -108900,7 +108766,7 @@ function App() {
                           /* @__PURE__ */ jsx8(
                             "div",
                             {
-                              className: "text-sm sm:text-base font-bold truncate",
+                              className: "text-base sm:text-lg font-bold truncate",
                               style: { color: THEME.colors.antiqueIvory },
                               children: lang === "vi" ? EPISODES[activeEpisodeId].titleVi : lang === "fr" ? EPISODES[activeEpisodeId].titleFr : EPISODES[activeEpisodeId].title
                             }
@@ -108914,11 +108780,12 @@ function App() {
                               gameAudio.playCrispClick();
                               setIsWorldMapOpen(true);
                             },
-                            className: "px-3 py-1.5 border text-xs sm:text-sm font-bold uppercase shrink-0 hover:brightness-110",
+                            className: "h-10 px-3.5 border-2 text-xs sm:text-sm font-bold uppercase shrink-0 flex items-center gap-1.5 hover:brightness-110 transition-all",
                             style: {
                               backgroundColor: THEME.colors.cobaltBlack,
                               borderColor: THEME.colors.amberGold,
-                              color: THEME.colors.amberGold
+                              color: THEME.colors.amberGold,
+                              fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                             },
                             children: [
                               "\u{1F30D} ",
@@ -108936,20 +108803,20 @@ function App() {
                       onClick: initGame,
                       autoFocus: true,
                       "data-testid": "start-button",
-                      className: "w-full min-h-[48px] sm:min-h-[54px] px-3 py-2 border-2 font-bold text-sm sm:text-base md:text-lg uppercase tracking-wider transition-all hover:brightness-110 flex items-center justify-center gap-2 shadow-lg shrink-0",
+                      className: "w-full h-12 sm:h-14 px-4 border-2 font-black text-base sm:text-lg uppercase tracking-wider transition-all hover:brightness-110 flex items-center justify-center gap-2.5 shadow-lg shrink-0",
                       style: {
                         backgroundColor: THEME.colors.amberGold,
                         borderColor: THEME.colors.antiqueIvory,
                         color: THEME.colors.cobaltBlack,
-                        fontFamily: THEME.fonts.display
+                        fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                       },
                       children: [
-                        /* @__PURE__ */ jsx8(Play3, { size: 18 }),
+                        /* @__PURE__ */ jsx8(Play3, { size: 20 }),
                         /* @__PURE__ */ jsx8("span", { children: ui.boardTrain })
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxs5("div", { className: "w-full grid grid-cols-2 gap-1.5 shrink-0", children: [
+                  /* @__PURE__ */ jsxs5("div", { className: "w-full grid grid-cols-2 gap-2.5 shrink-0", children: [
                     /* @__PURE__ */ jsxs5(
                       "button",
                       {
@@ -108959,16 +108826,16 @@ function App() {
                           setIsWorkshopOpen(true);
                         },
                         title: "Locomotive Workshop & Upgrades",
-                        className: "min-h-[40px] px-2.5 py-1.5 border-2 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-110",
+                        className: "h-11 px-3 border-2 font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-125 transition-all",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
                           borderColor: THEME.colors.amberGold,
                           color: THEME.colors.amberGold,
-                          fontFamily: THEME.fonts.display
+                          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                         },
                         children: [
                           /* @__PURE__ */ jsx8("span", { children: "\u2699\uFE0F" }),
-                          /* @__PURE__ */ jsxs5("span", { children: [
+                          /* @__PURE__ */ jsxs5("span", { className: "truncate", children: [
                             "WORKSHOP (",
                             equippedUpgrades.length,
                             "/4)"
@@ -108989,76 +108856,19 @@ function App() {
                             episodeId: activeEpisodeId
                           });
                         },
-                        className: "min-h-[40px] px-2.5 py-1.5 border-2 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-110",
+                        className: "h-11 px-3 border-2 font-bold text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-125 transition-all",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
                           borderColor: THEME.colors.amberGold,
                           color: THEME.colors.amberGold,
-                          fontFamily: THEME.fonts.display
+                          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                         },
                         children: [
                           /* @__PURE__ */ jsx8("span", { children: "\u{1F3AC}" }),
-                          /* @__PURE__ */ jsx8("span", { children: "PROLOGUE" })
+                          /* @__PURE__ */ jsx8("span", { className: "truncate", children: "PROLOGUE" })
                         ]
                       }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsxs5(
-                    "div",
-                    {
-                      className: "w-full px-3 py-2 [@media(max-height:520px)]:!px-2 [@media(max-height:520px)]:!py-1 border flex items-center justify-between gap-2 shrink-0",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim
-                      },
-                      children: [
-                        /* @__PURE__ */ jsxs5("div", { className: "min-w-0", children: [
-                          /* @__PURE__ */ jsx8(
-                            "div",
-                            {
-                              className: "text-xs uppercase tracking-widest font-bold",
-                              style: {
-                                color: THEME.colors.amberGold,
-                                fontFamily: THEME.fonts.display
-                              },
-                              children: ui.narratorPersona
-                            }
-                          ),
-                          /* @__PURE__ */ jsx8(
-                            "div",
-                            {
-                              className: "text-sm sm:text-base font-bold truncate",
-                              style: { color: THEME.colors.antiqueIvory },
-                              children: activePersonaInfo.name
-                            }
-                          )
-                        ] }),
-                        /* @__PURE__ */ jsxs5(
-                          "button",
-                          {
-                            type: "button",
-                            onClick: () => {
-                              const next = !isVoiceEnabled;
-                              setIsVoiceEnabled(next);
-                              if (!next) cancelSpeech();
-                              gameAudio.playCrispClick();
-                            },
-                            className: "px-2.5 py-1.5 border text-xs sm:text-sm font-bold uppercase shrink-0 flex items-center gap-1",
-                            style: {
-                              backgroundColor: THEME.colors.cobaltBlack,
-                              borderColor: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.brassTrim,
-                              color: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.mutedParchment
-                            },
-                            children: [
-                              isVoiceEnabled ? /* @__PURE__ */ jsx8(Volume2, { size: 13 }) : /* @__PURE__ */ jsx8(VolumeX, { size: 13 }),
-                              /* @__PURE__ */ jsx8("span", { children: isVoiceEnabled ? ui.onLabel : ui.offLabel })
-                            ]
-                          }
-                        )
-                      ]
-                    }
-                  ),
-                  /* @__PURE__ */ jsxs5("div", { className: "w-full grid grid-cols-2 gap-1.5 [@media(max-height:520px)]:gap-1 shrink-0", children: [
+                    ),
                     /* @__PURE__ */ jsxs5(
                       "button",
                       {
@@ -109068,16 +108878,16 @@ function App() {
                           unlockAchievements(["ach_03_inspect_ledger"]);
                           setIsLedgerOpen(true);
                         },
-                        className: "min-h-[42px] [@media(max-height:520px)]:!min-h-[26px] px-2 py-1.5 [@media(max-height:520px)]:!py-0.5 border text-xs sm:text-sm md:text-base [@media(max-height:520px)]:!text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        className: "h-11 px-3 border-2 text-xs sm:text-sm font-bold uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-125 transition-all",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
                           borderColor: THEME.colors.brassTrim,
-                          color: THEME.colors.amberGold,
-                          fontFamily: THEME.fonts.display
+                          color: THEME.colors.antiqueIvory,
+                          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                         },
                         children: [
-                          /* @__PURE__ */ jsx8(BookOpen, { size: 14 }),
-                          /* @__PURE__ */ jsxs5("span", { children: [
+                          /* @__PURE__ */ jsx8(BookOpen, { size: 15, style: { color: THEME.colors.amberGold } }),
+                          /* @__PURE__ */ jsxs5("span", { className: "truncate", children: [
                             ui.ledger,
                             " (",
                             unlockedEndings.length,
@@ -109094,16 +108904,16 @@ function App() {
                           gameAudio.playCrispClick();
                           setIsAchievementsOpen(true);
                         },
-                        className: "min-h-[42px] [@media(max-height:520px)]:!min-h-[26px] px-2 py-1.5 [@media(max-height:520px)]:!py-0.5 border-2 text-xs sm:text-sm md:text-base [@media(max-height:520px)]:!text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        className: "h-11 px-3 border-2 text-xs sm:text-sm font-bold uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-125 transition-all",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
-                          borderColor: THEME.colors.amberGold,
-                          color: THEME.colors.amberGold,
-                          fontFamily: THEME.fonts.display
+                          borderColor: THEME.colors.brassTrim,
+                          color: THEME.colors.antiqueIvory,
+                          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                         },
                         children: [
-                          /* @__PURE__ */ jsx8(Trophy, { size: 14 }),
-                          /* @__PURE__ */ jsxs5("span", { children: [
+                          /* @__PURE__ */ jsx8(Trophy, { size: 15, style: { color: THEME.colors.amberGold } }),
+                          /* @__PURE__ */ jsxs5("span", { className: "truncate", children: [
                             achUi.medalsBtn,
                             " (",
                             unlockedAchievements.length,
@@ -109121,16 +108931,16 @@ function App() {
                           unlockAchievements(["ach_05_open_rulebook"]);
                           setIsVoiceRulebookOpen(true);
                         },
-                        className: "min-h-[42px] [@media(max-height:520px)]:!min-h-[26px] px-2 py-1.5 [@media(max-height:520px)]:!py-0.5 border text-xs sm:text-sm md:text-base [@media(max-height:520px)]:!text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        className: "h-11 px-3 border-2 text-xs sm:text-sm font-bold uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-125 transition-all",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
                           borderColor: THEME.colors.brassTrim,
                           color: THEME.colors.antiqueIvory,
-                          fontFamily: THEME.fonts.display
+                          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                         },
                         children: [
-                          /* @__PURE__ */ jsx8(Sliders, { size: 14, style: { color: THEME.colors.amberGold } }),
-                          /* @__PURE__ */ jsx8("span", { children: ui.voiceRules })
+                          /* @__PURE__ */ jsx8(Sliders, { size: 15, style: { color: THEME.colors.amberGold } }),
+                          /* @__PURE__ */ jsx8("span", { className: "truncate", children: ui.voiceRules })
                         ]
                       }
                     ),
@@ -109142,20 +108952,79 @@ function App() {
                           gameAudio.playCrispClick();
                           setIsHowToPlayOpen(true);
                         },
-                        className: "min-h-[42px] [@media(max-height:520px)]:!min-h-[26px] px-2 py-1.5 [@media(max-height:520px)]:!py-0.5 border text-xs sm:text-sm md:text-base [@media(max-height:520px)]:!text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        className: "h-11 px-3 border-2 text-xs sm:text-sm font-bold uppercase tracking-wide flex items-center justify-center gap-2 hover:brightness-125 transition-all",
                         style: {
                           backgroundColor: THEME.colors.walnutMahogany,
                           borderColor: THEME.colors.brassTrim,
                           color: THEME.colors.antiqueIvory,
-                          fontFamily: THEME.fonts.display
+                          fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                         },
                         children: [
-                          /* @__PURE__ */ jsx8(HelpCircle, { size: 14 }),
-                          /* @__PURE__ */ jsx8("span", { children: ui.howToPlay })
+                          /* @__PURE__ */ jsx8(HelpCircle, { size: 15, style: { color: THEME.colors.amberGold } }),
+                          /* @__PURE__ */ jsx8("span", { className: "truncate", children: ui.howToPlay })
                         ]
                       }
                     )
-                  ] })
+                  ] }),
+                  /* @__PURE__ */ jsxs5(
+                    "div",
+                    {
+                      className: "w-full px-3.5 py-2.5 border flex items-center justify-between gap-2 shrink-0",
+                      style: {
+                        backgroundColor: THEME.colors.cobaltBlack,
+                        borderColor: "rgba(184, 134, 45, 0.45)"
+                      },
+                      children: [
+                        /* @__PURE__ */ jsxs5("div", { className: "min-w-0", children: [
+                          /* @__PURE__ */ jsx8(
+                            "div",
+                            {
+                              className: "text-xs uppercase tracking-wider font-bold",
+                              style: {
+                                color: THEME.colors.amberGold,
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
+                              },
+                              children: ui.narratorPersona
+                            }
+                          ),
+                          /* @__PURE__ */ jsx8(
+                            "div",
+                            {
+                              className: "text-sm font-semibold truncate",
+                              style: {
+                                color: THEME.colors.antiqueIvory,
+                                fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
+                              },
+                              children: activePersonaInfo.name
+                            }
+                          )
+                        ] }),
+                        /* @__PURE__ */ jsxs5(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              const next = !isVoiceEnabled;
+                              setIsVoiceEnabled(next);
+                              if (!next) cancelSpeech();
+                              gameAudio.playCrispClick();
+                            },
+                            className: "h-9 px-3.5 border text-xs sm:text-sm font-bold uppercase shrink-0 flex items-center gap-1.5 hover:brightness-125 transition-all",
+                            style: {
+                              backgroundColor: THEME.colors.walnutMahogany,
+                              borderColor: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.brassTrim,
+                              color: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.antiqueIvory,
+                              fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
+                            },
+                            children: [
+                              isVoiceEnabled ? /* @__PURE__ */ jsx8(Volume2, { size: 15 }) : /* @__PURE__ */ jsx8(VolumeX, { size: 15 }),
+                              /* @__PURE__ */ jsx8("span", { children: isVoiceEnabled ? ui.onLabel : ui.offLabel })
+                            ]
+                          }
+                        )
+                      ]
+                    }
+                  )
                 ] })
               ] }),
               /* @__PURE__ */ jsxs5(
@@ -110073,7 +109942,7 @@ function App() {
                   itemId
                 );
               }) }),
-              /* @__PURE__ */ jsxs5("div", { className: "w-full flex flex-wrap items-center justify-center gap-2 mb-2 shrink-0", children: [
+              /* @__PURE__ */ jsxs5("div", { className: "w-full flex flex-wrap items-center justify-center gap-2 mb-2.5 shrink-0", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                 /* @__PURE__ */ jsx8("div", { className: "flex flex-wrap items-center justify-center gap-1", children: EPISODE_ORDER.map((epId, idx) => {
                   const active = ledgerCarouselEp === epId;
                   const cleared = completedEpisodes.includes(epId);
@@ -110085,18 +109954,18 @@ function App() {
                         gameAudio.playCrispClick();
                         setLedgerCarouselEp(epId);
                       },
-                      className: "px-1.5 py-0.5 border text-[10px] font-black uppercase",
+                      className: "h-8 min-w-[34px] px-2 border text-xs font-bold uppercase transition-all hover:brightness-115",
                       style: {
                         backgroundColor: active ? THEME.colors.amberGold : cleared ? "#163526" : THEME.colors.cobaltBlack,
                         borderColor: active ? THEME.colors.antiqueIvory : cleared ? "#34D399" : THEME.colors.brassTrim,
-                        color: active ? THEME.colors.cobaltBlack : cleared ? "#34D399" : THEME.colors.mutedParchment
+                        color: active ? THEME.colors.cobaltBlack : cleared ? "#34D399" : THEME.colors.antiqueIvory
                       },
                       children: String(idx + 1).padStart(2, "0")
                     },
                     epId
                   );
                 }) }),
-                /* @__PURE__ */ jsx8("div", { className: "flex gap-1", children: ["ALL", "DEATH", "BAD", "GOOD", "TRUE"].map((cat) => /* @__PURE__ */ jsx8(
+                /* @__PURE__ */ jsx8("div", { className: "flex gap-1.5", children: ["ALL", "DEATH", "BAD", "GOOD", "TRUE"].map((cat) => /* @__PURE__ */ jsx8(
                   "button",
                   {
                     type: "button",
@@ -110104,7 +109973,7 @@ function App() {
                       gameAudio.playCrispClick();
                       setLedgerCategoryFilter(cat);
                     },
-                    className: "px-2 py-0.5 border text-[10px] font-black uppercase",
+                    className: "h-8 px-3 border text-xs font-bold uppercase transition-all hover:brightness-115",
                     style: {
                       backgroundColor: ledgerCategoryFilter === cat ? THEME.colors.amberGold : THEME.colors.walnutMahogany,
                       borderColor: THEME.colors.amberGold,
@@ -110162,7 +110031,7 @@ function App() {
                                 {
                                   className: "text-sm sm:text-base font-bold uppercase tracking-wider",
                                   style: {
-                                    color: unlocked ? THEME.colors.amberGold : THEME.colors.mutedParchment,
+                                    color: unlocked ? THEME.colors.amberGold : THEME.colors.antiqueIvory,
                                     fontFamily: THEME.fonts.display
                                   },
                                   children: [
@@ -110172,7 +110041,7 @@ function App() {
                                   ]
                                 }
                               ),
-                              /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-1 shrink-0", children: [
+                              /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-1.5 shrink-0", children: [
                                 unlocked && /* @__PURE__ */ jsx8(
                                   "button",
                                   {
@@ -110184,12 +110053,12 @@ function App() {
                                         episodeId: ledgerCarouselEp
                                       });
                                     },
-                                    className: "px-2 py-0.5 border text-[11px] font-bold uppercase hover:brightness-125",
+                                    className: "h-7 px-2.5 border text-xs font-bold uppercase hover:brightness-125",
                                     style: {
                                       backgroundColor: THEME.colors.cobaltBlack,
                                       borderColor: THEME.colors.amberGold,
                                       color: THEME.colors.amberGold,
-                                      fontFamily: THEME.fonts.mono
+                                      fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                                     },
                                     children: "\u{1F3AC} Watch"
                                   }
@@ -110197,37 +110066,38 @@ function App() {
                                 /* @__PURE__ */ jsx8(
                                   "span",
                                   {
-                                    className: "text-[11px] sm:text-xs px-2 py-0.5 border font-bold shrink-0",
+                                    className: "text-xs px-2 py-0.5 border font-bold shrink-0",
                                     style: {
                                       backgroundColor: catMeta.bgColor,
                                       borderColor: catMeta.borderColor,
-                                      color: catMeta.color
+                                      color: catMeta.color,
+                                      fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                                     },
                                     children: catLabel
                                   }
                                 )
                               ] })
                             ] }),
-                            /* @__PURE__ */ jsx8("p", { className: "text-xs sm:text-sm md:text-[15px] mt-0.5 opacity-95 leading-snug", children: unlocked ? locEnd.epilogue : locEnd.subtitle })
+                            /* @__PURE__ */ jsx8("p", { className: "text-sm mt-1 leading-snug", style: { color: THEME.colors.antiqueIvory, fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: unlocked ? locEnd.epilogue : locEnd.subtitle })
                           ] })
                         ]
                       },
                       end.id
                     );
                   }) }),
-                  totalPages > 1 && /* @__PURE__ */ jsxs5("div", { className: "w-full flex items-center justify-center gap-2 pt-2 shrink-0", children: [
+                  totalPages > 1 && /* @__PURE__ */ jsxs5("div", { className: "w-full flex items-center justify-center gap-3 pt-2 shrink-0", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                     /* @__PURE__ */ jsx8(
                       "button",
                       {
                         type: "button",
                         onClick: () => setLedgerPage(Math.max(0, safePage - 1)),
                         disabled: safePage === 0,
-                        className: "px-2.5 py-1 border text-xs font-bold uppercase disabled:opacity-40",
-                        style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
+                        className: "h-8 px-3 border text-xs font-bold uppercase disabled:opacity-40 hover:brightness-115",
+                        style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold, backgroundColor: THEME.colors.walnutMahogany },
                         children: "\u25C0 Prev"
                       }
                     ),
-                    /* @__PURE__ */ jsxs5("span", { className: "text-xs font-bold", style: { color: THEME.colors.mutedParchment }, children: [
+                    /* @__PURE__ */ jsxs5("span", { className: "text-xs sm:text-sm font-bold", style: { color: THEME.colors.antiqueIvory }, children: [
                       "Page ",
                       safePage + 1,
                       " / ",
@@ -110239,8 +110109,8 @@ function App() {
                         type: "button",
                         onClick: () => setLedgerPage(Math.min(totalPages - 1, safePage + 1)),
                         disabled: safePage >= totalPages - 1,
-                        className: "px-2.5 py-1 border text-xs font-bold uppercase disabled:opacity-40",
-                        style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
+                        className: "h-8 px-3 border text-xs font-bold uppercase disabled:opacity-40 hover:brightness-115",
+                        style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold, backgroundColor: THEME.colors.walnutMahogany },
                         children: "Next \u25B6"
                       }
                     )
@@ -110280,8 +110150,8 @@ function App() {
                   /* @__PURE__ */ jsxs5(
                     "p",
                     {
-                      className: "text-xs",
-                      style: { color: THEME.colors.mutedParchment },
+                      className: "text-xs sm:text-sm mt-0.5",
+                      style: { color: THEME.colors.antiqueIvory, fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" },
                       children: [
                         EPISODES[medalsCarouselEp].code,
                         " \xB7 ",
@@ -110293,7 +110163,7 @@ function App() {
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-1.5", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-2", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                   /* @__PURE__ */ jsx8(
                     "button",
                     {
@@ -110303,12 +110173,11 @@ function App() {
                         const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
                         setMedalsCarouselEp(EPISODE_ORDER[(idx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length]);
                       },
-                      className: "min-h-[38px] px-2.5 py-1 border text-xs font-black uppercase",
+                      className: "h-9 px-3 border text-xs sm:text-sm font-bold uppercase flex items-center justify-center hover:brightness-115",
                       style: {
                         backgroundColor: THEME.colors.walnutMahogany,
                         borderColor: THEME.colors.amberGold,
-                        color: THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.display
+                        color: THEME.colors.amberGold
                       },
                       children: "\u25C0 PREV"
                     }
@@ -110316,12 +110185,11 @@ function App() {
                   /* @__PURE__ */ jsx8(
                     "span",
                     {
-                      className: "px-2.5 py-1 border text-xs font-black uppercase",
+                      className: "h-9 px-3 border text-xs sm:text-sm font-bold uppercase flex items-center justify-center",
                       style: {
                         backgroundColor: THEME.colors.amberGold,
                         borderColor: THEME.colors.antiqueIvory,
-                        color: THEME.colors.cobaltBlack,
-                        fontFamily: THEME.fonts.display
+                        color: THEME.colors.cobaltBlack
                       },
                       children: EPISODES[medalsCarouselEp].code
                     }
@@ -110335,12 +110203,11 @@ function App() {
                         const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
                         setMedalsCarouselEp(EPISODE_ORDER[(idx + 1) % EPISODE_ORDER.length]);
                       },
-                      className: "min-h-[38px] px-2.5 py-1 border text-xs font-black uppercase",
+                      className: "h-9 px-3 border text-xs sm:text-sm font-bold uppercase flex items-center justify-center hover:brightness-115",
                       style: {
                         backgroundColor: THEME.colors.walnutMahogany,
                         borderColor: THEME.colors.amberGold,
-                        color: THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.display
+                        color: THEME.colors.amberGold
                       },
                       children: "NEXT \u25B6"
                     }
@@ -110354,12 +110221,11 @@ function App() {
                         gameAudio.playCrispClick();
                         setIsAchievementsOpen(false);
                       },
-                      className: "min-w-[48px] min-h-[38px] px-3 py-1 border font-bold text-xs uppercase flex items-center justify-center gap-1 shrink-0",
+                      className: "h-9 px-3 border font-bold text-xs sm:text-sm uppercase flex items-center justify-center gap-1.5 shrink-0 hover:brightness-115",
                       style: {
                         backgroundColor: THEME.colors.walnutMahogany,
                         borderColor: THEME.colors.amberGold,
-                        color: THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.display
+                        color: THEME.colors.amberGold
                       },
                       children: [
                         /* @__PURE__ */ jsx8(X2, { size: 16 }),
@@ -110369,7 +110235,7 @@ function App() {
                   )
                 ] })
               ] }),
-              /* @__PURE__ */ jsx8("div", { className: "w-full flex flex-wrap items-center justify-center gap-1 mb-2 shrink-0", children: EPISODE_ORDER.map((epId, idx) => {
+              /* @__PURE__ */ jsx8("div", { className: "w-full flex flex-wrap items-center justify-center gap-1 mb-2.5 shrink-0", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: EPISODE_ORDER.map((epId, idx) => {
                 const active = medalsCarouselEp === epId;
                 const cleared = completedEpisodes.includes(epId);
                 return /* @__PURE__ */ jsx8(
@@ -110380,11 +110246,11 @@ function App() {
                       gameAudio.playCrispClick();
                       setMedalsCarouselEp(epId);
                     },
-                    className: "px-1.5 py-0.5 border text-[10px] font-black uppercase",
+                    className: "h-8 min-w-[34px] px-2 border text-xs font-bold uppercase transition-all hover:brightness-115",
                     style: {
                       backgroundColor: active ? THEME.colors.amberGold : cleared ? "#163526" : THEME.colors.cobaltBlack,
                       borderColor: active ? THEME.colors.antiqueIvory : cleared ? "#34D399" : THEME.colors.brassTrim,
-                      color: active ? THEME.colors.cobaltBlack : cleared ? "#34D399" : THEME.colors.mutedParchment
+                      color: active ? THEME.colors.cobaltBlack : cleared ? "#34D399" : THEME.colors.antiqueIvory
                     },
                     children: String(idx + 1).padStart(2, "0")
                   },
@@ -110397,9 +110263,10 @@ function App() {
                   className: "w-full p-2 border-2 mb-2.5 shrink-0",
                   style: {
                     backgroundColor: THEME.colors.walnutMahogany,
-                    borderColor: THEME.colors.brassTrim
+                    borderColor: THEME.colors.brassTrim,
+                    fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                   },
-                  children: /* @__PURE__ */ jsx8("div", { className: "grid grid-cols-4 gap-1.5", children: [
+                  children: /* @__PURE__ */ jsx8("div", { className: "grid grid-cols-2 sm:grid-cols-4 gap-2", children: [
                     { id: "ALL", label: "ALL TIERS" },
                     { id: "story", label: "\u{1F4D6} STORY" },
                     { id: "easy_medium", label: "\u{1F396}\uFE0F EASY\u2013MED" },
@@ -110412,12 +110279,11 @@ function App() {
                         gameAudio.playCrispClick();
                         setMedalTierFilter(t.id);
                       },
-                      className: "py-1 px-2 border text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all",
+                      className: "h-9 px-3 border-2 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all hover:brightness-115",
                       style: {
                         backgroundColor: medalTierFilter === t.id ? THEME.colors.amberGold : THEME.colors.cobaltBlack,
                         borderColor: THEME.colors.amberGold,
-                        color: medalTierFilter === t.id ? THEME.colors.cobaltBlack : THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.display
+                        color: medalTierFilter === t.id ? THEME.colors.cobaltBlack : THEME.colors.amberGold
                       },
                       children: t.label
                     },
@@ -110470,7 +110336,7 @@ function App() {
                                   "span",
                                   {
                                     className: "text-sm sm:text-base font-bold uppercase tracking-wider",
-                                    style: { color: unlocked ? THEME.colors.amberGold : THEME.colors.mutedParchment, fontFamily: THEME.fonts.display },
+                                    style: { color: unlocked ? THEME.colors.amberGold : THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display },
                                     children: [
                                       ach.code,
                                       " \u2022 ",
@@ -110481,28 +110347,29 @@ function App() {
                                 /* @__PURE__ */ jsx8(
                                   "span",
                                   {
-                                    className: "text-[11px] sm:text-xs px-2 py-0.5 border font-bold shrink-0",
+                                    className: "text-xs px-2 py-0.5 border font-bold shrink-0",
                                     style: {
-                                      backgroundColor: unlocked ? rarityMeta.bgColor : "rgba(11, 16, 27, 0.8)",
-                                      borderColor: unlocked ? rarityMeta.borderColor : "rgba(184, 134, 45, 0.35)",
-                                      color: unlocked ? rarityMeta.color : THEME.colors.mutedParchment
+                                      backgroundColor: unlocked ? rarityMeta.bgColor : "rgba(11, 16, 27, 0.85)",
+                                      borderColor: unlocked ? rarityMeta.borderColor : "rgba(184, 134, 45, 0.45)",
+                                      color: unlocked ? rarityMeta.color : THEME.colors.antiqueIvory,
+                                      fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif"
                                     },
                                     children: unlocked ? `+${ach.points} \u2022 ${achUi.unlockedBadge}` : `${rarityLabel} \u2022 +${ach.points}`
                                   }
                                 )
                               ] }),
-                              /* @__PURE__ */ jsx8("p", { className: "text-xs sm:text-sm md:text-[15px] opacity-95 leading-snug", children: locAch.desc }),
-                              isHard && /* @__PURE__ */ jsxs5("div", { className: "mt-1", children: [
+                              /* @__PURE__ */ jsx8("p", { className: "text-sm leading-snug", style: { color: THEME.colors.antiqueIvory, fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: locAch.desc }),
+                              isHard && /* @__PURE__ */ jsxs5("div", { className: "mt-1.5", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                                 /* @__PURE__ */ jsx8(
                                   "button",
                                   {
                                     type: "button",
                                     onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [ach.id]: !prev[ach.id] })),
-                                    className: "px-1.5 py-0.5 border border-amber-500/60 text-[10px] font-bold uppercase text-amber-300 hover:brightness-125",
+                                    className: "h-7 px-2.5 border border-amber-500/70 text-xs font-bold uppercase text-amber-300 hover:brightness-125",
                                     children: guideOpen ? "Hide \u25B2" : "\u{1F4A1} Guide \u25BC"
                                   }
                                 ),
-                                guideOpen && /* @__PURE__ */ jsx8("p", { className: "mt-1 p-1 bg-black/60 border border-amber-700/40 text-[10px] text-amber-200", children: locAch.desc })
+                                guideOpen && /* @__PURE__ */ jsx8("p", { className: "mt-1.5 p-2 bg-black/75 border border-amber-700/50 text-xs sm:text-sm text-amber-200 leading-snug", children: locAch.desc })
                               ] })
                             ] })
                           ]
@@ -110510,19 +110377,19 @@ function App() {
                         ach.id
                       );
                     }) }),
-                    totalPages > 1 && /* @__PURE__ */ jsxs5("div", { className: "w-full flex items-center justify-center gap-2 pt-2 shrink-0", children: [
+                    totalPages > 1 && /* @__PURE__ */ jsxs5("div", { className: "w-full flex items-center justify-center gap-3 pt-2 shrink-0", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                       /* @__PURE__ */ jsx8(
                         "button",
                         {
                           type: "button",
                           onClick: () => setMedalsPage(Math.max(0, safePage - 1)),
                           disabled: safePage === 0,
-                          className: "px-2.5 py-1 border text-xs font-bold uppercase disabled:opacity-40",
-                          style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
+                          className: "h-8 px-3 border text-xs font-bold uppercase disabled:opacity-40 hover:brightness-115",
+                          style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold, backgroundColor: THEME.colors.walnutMahogany },
                           children: "\u25C0 Prev"
                         }
                       ),
-                      /* @__PURE__ */ jsxs5("span", { className: "text-xs font-bold", style: { color: THEME.colors.mutedParchment }, children: [
+                      /* @__PURE__ */ jsxs5("span", { className: "text-xs sm:text-sm font-bold", style: { color: THEME.colors.antiqueIvory }, children: [
                         "Page ",
                         safePage + 1,
                         " / ",
@@ -110534,8 +110401,8 @@ function App() {
                           type: "button",
                           onClick: () => setMedalsPage(Math.min(totalPages - 1, safePage + 1)),
                           disabled: safePage >= totalPages - 1,
-                          className: "px-2.5 py-1 border text-xs font-bold uppercase disabled:opacity-40",
-                          style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
+                          className: "h-8 px-3 border text-xs font-bold uppercase disabled:opacity-40 hover:brightness-115",
+                          style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold, backgroundColor: THEME.colors.walnutMahogany },
                           children: "Next \u25B6"
                         }
                       )
@@ -110553,7 +110420,7 @@ function App() {
                   return /* @__PURE__ */ jsxs5(
                     "div",
                     {
-                      className: "w-full p-2 border-2 flex items-start gap-2 min-h-0 overflow-hidden",
+                      className: "w-full p-3 sm:p-3.5 border-2 flex items-start gap-3 min-h-0 overflow-hidden",
                       style: {
                         backgroundColor: unlocked ? THEME.colors.walnutMahogany : "rgba(19, 27, 46, 0.72)",
                         borderColor: unlocked ? tierColor : "rgba(184, 134, 45, 0.28)"
@@ -110562,7 +110429,7 @@ function App() {
                         /* @__PURE__ */ jsx8(
                           "div",
                           {
-                            className: "w-10 h-10 shrink-0 border-2 flex items-center justify-center text-xl",
+                            className: "w-12 h-12 sm:w-14 sm:h-14 shrink-0 border-2 flex items-center justify-center text-2xl",
                             style: {
                               backgroundColor: THEME.colors.cobaltBlack,
                               borderColor: unlocked ? tierColor : "rgba(184, 134, 45, 0.35)",
@@ -110572,30 +110439,30 @@ function App() {
                           }
                         ),
                         /* @__PURE__ */ jsxs5("div", { className: "flex-1 min-w-0", children: [
-                          /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between gap-1 mb-0.5", children: [
-                            /* @__PURE__ */ jsxs5("span", { className: "text-xs font-bold uppercase tracking-wider truncate", style: { color: unlocked ? THEME.colors.amberGold : THEME.colors.mutedParchment }, children: [
+                          /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between gap-1.5 mb-1", children: [
+                            /* @__PURE__ */ jsxs5("span", { className: "text-sm sm:text-base font-bold uppercase tracking-wider truncate", style: { color: unlocked ? THEME.colors.amberGold : THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: [
                               m.code,
                               " \u2022 ",
                               m.title
                             ] }),
-                            /* @__PURE__ */ jsxs5("span", { className: "text-[10px] px-1.5 py-0.5 border font-bold shrink-0", style: { color: tierColor, borderColor: tierColor }, children: [
+                            /* @__PURE__ */ jsxs5("span", { className: "text-xs px-2 py-0.5 border font-bold shrink-0", style: { color: tierColor, borderColor: tierColor, fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                               tierLabel,
                               " \u2022 +",
                               m.points
                             ] })
                           ] }),
-                          /* @__PURE__ */ jsx8("p", { className: "text-[11px] opacity-90 leading-snug", children: m.desc }),
-                          /* @__PURE__ */ jsxs5("div", { className: "mt-1", children: [
+                          /* @__PURE__ */ jsx8("p", { className: "text-sm leading-snug", style: { color: THEME.colors.antiqueIvory, fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: m.desc }),
+                          /* @__PURE__ */ jsxs5("div", { className: "mt-1.5", style: { fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }, children: [
                             /* @__PURE__ */ jsx8(
                               "button",
                               {
                                 type: "button",
                                 onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [m.id]: !prev[m.id] })),
-                                className: "px-1.5 py-0.5 border border-amber-500/60 text-[10px] font-bold uppercase text-amber-300 hover:brightness-125",
+                                className: "h-7 px-2.5 border border-amber-500/70 text-xs font-bold uppercase text-amber-300 hover:brightness-125",
                                 children: guideOpen ? "Hide \u25B2" : "\u{1F4A1} Guide \u25BC"
                               }
                             ),
-                            guideOpen && /* @__PURE__ */ jsx8("p", { className: "mt-1 p-1 bg-black/60 border border-amber-700/40 text-[10px] text-amber-200", children: m.guide })
+                            guideOpen && /* @__PURE__ */ jsx8("p", { className: "mt-1.5 p-2 bg-black/75 border border-amber-700/50 text-xs sm:text-sm text-amber-200 leading-snug", children: m.guide })
                           ] })
                         ] })
                       ]
