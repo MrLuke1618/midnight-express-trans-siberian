@@ -98672,13 +98672,25 @@ function scoreVoiceForLocaleAndPersona(v, targetLangCode, targetSpeechLang, pers
 function matchesGenderHint(voiceName, genderHint) {
   const n = voiceName.toLowerCase();
   if (genderHint === "female") {
-    return /female|hoaimy|aria|jenny|sonia|libby|maisie|natasha|samantha|serena|martha|moira|tessa|kate|victoria|susan|linda|catherine|fiona|veena|karen|emma|kyoko|yuna|ting-ting|xiaoxiao|svetlana|paulina|monica|amelie|anna/i.test(
+    return /\bfemale\b|hoaimy|aria|jenny|sonia|libby|maisie|natasha|samantha|serena|martha|moira|tessa|kate|victoria|susan|linda|catherine|fiona|veena|karen|emma|kyoko|yuna|ting-ting|xiaoxiao|svetlana|paulina|monica|amelie|anna|hazel|zira|clara|molly|neerja|ava|michelle|ana|ashley|cora|elizabeth|nancy|sara|julie|hortense|elsa|lucia|sabina|heera/i.test(
       n
     );
   }
-  return /male|namminh|christopher|andrew|brian|guy|eric|ryan|steffan|george|daniel|arthur|oliver|thomas|james|richard|alex|fred|aaron|otoya|yuri|yunxi|dmitry|jorge|thomas|luca/i.test(
+  return /\bmale\b|namminh|christopher|andrew|brian|guy|eric|ryan|steffan|george|daniel|arthur|oliver|thomas|james|richard|alex|fred|aaron|otoya|yuri|yunxi|dmitry|jorge|luca|david|mark|rishi|william|liam|connor|prabhat|davis|tony|jason|brandon|jacob|roger|paul|cosimo|pablo|raul|hemant|ravi/i.test(
     n
   );
+}
+function getAgeVoiceBonus(voiceName, speakerId) {
+  const n = voiceName.toLowerCase();
+  const isOlderOrDeep = speakerId === "watchmaker" || speakerId === "colonel" || speakerId === "conductor" || speakerId === "harbinger";
+  const isYouthful = speakerId === "operator" || speakerId === "aristocrat" || speakerId === "saboteur";
+  if (isOlderOrDeep && /george|arthur|daniel|david|christopher|steffan|paul|dmitry|richard|james|uk english male/i.test(n)) {
+    return 30;
+  }
+  if (isYouthful && /libby|maisie|aria|jenny|natasha|ava|clara|ryan|guy|eric|tony|jason|hoaimy|namminh/i.test(n)) {
+    return 30;
+  }
+  return 0;
 }
 function assignCharacterVoices(availableVoices, langCode, personaId, customVoiceURI) {
   const langOpt = SUPPORTED_LANGUAGES.find((l) => l.code === langCode) ?? SUPPORTED_LANGUAGES[0];
@@ -98725,15 +98737,16 @@ function assignCharacterVoices(availableVoices, langCode, personaId, customVoice
         s += 65 - kwIdx * 4;
       }
       if (matchesGenderHint(lowerName, desiredGender)) {
-        s += 45;
+        s += 500;
       } else if (matchesGenderHint(
         lowerName,
         desiredGender === "male" ? "female" : "male"
       )) {
-        s -= 45;
+        s -= 500;
       }
+      s += getAgeVoiceBonus(lowerName, speakerId);
       if (usedVoiceNames.has(v.name) && candidates.length > 1) {
-        s -= 75;
+        s -= 35;
       }
       if (s > bestScore) {
         bestScore = s;
