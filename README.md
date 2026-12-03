@@ -1,6 +1,9 @@
 # Midnight Express: Trans-Siberian
 
 **Genre:** Branching Survival-Noir Visual Novel & Resource Strategy Adventure  
+**Play on Cloudflare Pages:** https://midnight-express-trans-siberian.pages.dev/  
+**Play on GitHub Pages:** https://mrluke1618.github.io/midnight-express-trans-siberian/  
+**Interactive Portfolio:** https://mrluke1618-portfolio-v2.vercel.app/  
 **Play on Google Playground:** https://playground.google/g/4HZ9ex
 
 ## Elevator Pitch
