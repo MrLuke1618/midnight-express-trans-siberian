@@ -765,13 +765,19 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Compass,
+  Eye,
+  Flame,
   Globe,
   HelpCircle,
+  Heart,
   Image as ImageIcon,
   Maximize2,
   Minimize2,
+  Music,
   Play as Play3,
   RotateCw as RotateCw2,
+  Shield,
   Sliders,
   Sparkles,
   Trophy,
@@ -101990,7 +101996,7 @@ function App() {
             }
           )
         ] }),
-        isStartArchiveOpen && /* @__PURE__ */ jsx9(
+        isStartArchiveOpen && /* @__PURE__ */ jsxs6(
           TacticalModalShell,
           {
             ariaLabel: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
@@ -102029,200 +102035,310 @@ function App() {
                 ]
               }
             ),
-            children: /* @__PURE__ */ jsxs6("div", { className: "h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: [
-              /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 flex flex-col justify-between gap-2.5", children: [
-                /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 border-b border-[#1E293B] pb-2", children: [
-                  /* @__PURE__ */ jsx9("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Th\xF4ng S\u1ED1 Chuy\u1EBFn T\xE0u" : "Express Telemetry" }),
-                  /* @__PURE__ */ jsx9("span", { className: "px-2 py-0.5 rounded bg-[#0C121C] border border-[#1E293B] text-xs font-bold font-mono text-emerald-300", children: EPISODES[activeEpisodeId].code })
-                ] }),
-                /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5", children: [
-                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: [
-                    /* @__PURE__ */ jsx9("div", { className: "text-xs text-slate-400 font-semibold uppercase", children: lang === "vi" ? "Th\u1EDDi Gian" : "Chronometer" }),
-                    /* @__PURE__ */ jsx9("div", { className: "text-base sm:text-lg font-bold text-white mt-0.5 font-mono", children: currentNode.clockTime || "20:00" })
+            children: [
+              /* @__PURE__ */ jsx9("style", { children: `
+            @keyframes meDeckPan {
+              0%, 100% { transform: scale(1.04) translateX(0px); }
+              50% { transform: scale(1.1) translateX(-10px); }
+            }
+            .me-deck-pan { animation: meDeckPan 18s ease-in-out infinite; }
+          ` }),
+              /* @__PURE__ */ jsxs6("div", { className: "h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: [
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#B8862D]/45 rounded-lg p-3.5 flex flex-col justify-between gap-2.5 overflow-hidden", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "relative h-24 sm:h-28 rounded border border-[#1E293B] overflow-hidden shrink-0", children: [
+                    /* @__PURE__ */ jsx9(
+                      "img",
+                      {
+                        src: activeEpisodeId === "ep1_trans_siberian" ? ASSETS_MANIFEST.steam_locomotive_crossing_snowy : EPISODES[activeEpisodeId].customBgPath,
+                        alt: "Active Episode Preview",
+                        className: "w-full h-full object-cover me-deck-pan opacity-80"
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs6("div", { className: "absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent p-3 flex flex-col justify-between", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
+                        /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-[#06090F]/90 border border-[#E5A93C]/70 text-xs font-bold font-mono text-[#E5A93C]", children: [
+                          EPISODES[activeEpisodeId].code,
+                          " \xB7 ",
+                          currentNode.clockTime || "20:00"
+                        ] }),
+                        /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300", children: [
+                          completedEpisodes.length,
+                          "/20 EP"
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsx9("div", { className: "text-sm sm:text-base font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title })
+                    ] })
                   ] }),
-                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: [
-                    /* @__PURE__ */ jsx9("div", { className: "text-xs text-slate-400 font-semibold uppercase", children: lang === "vi" ? "Th\xE0nh T\xEDch" : "Endings / Medals" }),
-                    /* @__PURE__ */ jsxs6("div", { className: "text-base font-bold text-white mt-0.5 font-mono", children: [
-                      unlockedEndings.length,
-                      "/560 \xB7 ",
-                      unlockedAchievements.length,
-                      "/65"
+                  /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-3 gap-2", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-amber-300 mb-1", children: [
+                        /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
+                          /* @__PURE__ */ jsx9(Flame, { size: 12 }),
+                          " ",
+                          ui.coal
+                        ] }),
+                        /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
+                          coal,
+                          "%"
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-amber-400 transition-all", style: { width: `${coal}%` } }) })
+                    ] }),
+                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-emerald-300 mb-1", children: [
+                        /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
+                          /* @__PURE__ */ jsx9(Heart, { size: 12 }),
+                          " ",
+                          ui.trust
+                        ] }),
+                        /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
+                          trust,
+                          "%"
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-emerald-400 transition-all", style: { width: `${trust}%` } }) })
+                    ] }),
+                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-sky-300 mb-1", children: [
+                        /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
+                          /* @__PURE__ */ jsx9(Shield, { size: 12 }),
+                          " ",
+                          ui.composure
+                        ] }),
+                        /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
+                          composure,
+                          "%"
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-sky-400 transition-all", style: { width: `${composure}%` } }) })
                     ] })
                   ] })
                 ] }),
-                /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2.5 grid grid-cols-3 gap-2 text-center", children: [
-                  /* @__PURE__ */ jsxs6("div", { children: [
-                    /* @__PURE__ */ jsxs6("div", { className: "text-xs text-slate-400", children: [
-                      "\u{1F525} ",
-                      ui.coal
-                    ] }),
-                    /* @__PURE__ */ jsxs6("div", { className: "text-sm font-bold text-amber-300 font-mono", children: [
-                      coal,
-                      "%"
-                    ] })
-                  ] }),
-                  /* @__PURE__ */ jsxs6("div", { children: [
-                    /* @__PURE__ */ jsxs6("div", { className: "text-xs text-slate-400", children: [
-                      "\u{1F49B} ",
-                      ui.trust
-                    ] }),
-                    /* @__PURE__ */ jsxs6("div", { className: "text-sm font-bold text-emerald-300 font-mono", children: [
-                      trust,
-                      "%"
-                    ] })
-                  ] }),
-                  /* @__PURE__ */ jsxs6("div", { children: [
-                    /* @__PURE__ */ jsxs6("div", { className: "text-xs text-slate-400", children: [
-                      "\u{1F6E1}\uFE0F ",
-                      ui.composure
-                    ] }),
-                    /* @__PURE__ */ jsxs6("div", { className: "text-sm font-bold text-sky-300 font-mono", children: [
-                      composure,
-                      "%"
-                    ] })
-                  ] })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 flex flex-col justify-between gap-2.5", children: [
-                /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-slate-400 border-b border-[#1E293B] pb-2", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "H\xE0nh Tr\xECnh & Kh\xE1m Ph\xE1" : "Expedition & Navigation" }),
-                /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1", children: [
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsWorldMapOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#B8862D]/50 text-xs sm:text-[13px] font-semibold text-[#E5A93C] text-left transition-colors", children: [
-                    "\u{1F30D} ",
-                    ui.worldMapBtn,
-                    " (20 EP)"
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsWorkshopOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#B8862D]/50 text-xs sm:text-[13px] font-semibold text-[#E5A93C] text-left transition-colors", children: [
-                    "\u2699\uFE0F Workshop (",
-                    equippedUpgrades.length,
-                    "/4)"
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setSagaCarouselEp(activeEpisodeId);
-                    setSagaSceneIdx(0);
-                    setIsSagaOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs sm:text-[13px] font-semibold text-white text-left transition-colors", children: [
-                    "\u{1F4DC} ",
-                    lang === "vi" ? "Bi\xEAn Ni\xEAn S\u1EED" : "Chronicle"
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsRouteMapOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs sm:text-[13px] font-semibold text-white text-left transition-colors", children: [
-                    "\u{1F5FA}\uFE0F ",
-                    lang === "vi" ? "Nh\xE1nh Tuy\u1EBFn" : "Route Map"
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    openPreviewGallery({ episodeId: activeEpisodeId, category: "ALL" });
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs sm:text-[13px] font-semibold text-white text-left transition-colors", children: [
-                    "\u{1F5BC}\uFE0F ",
-                    ui.previewCastScenesBtn
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setPrologueStep(0);
-                    setProloguePracticeChoice(null);
-                    setIsPrologueTutorialOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0A221B] hover:border-emerald-400 border border-emerald-500/50 text-xs sm:text-[13px] font-semibold text-emerald-300 text-left transition-colors", children: [
-                    "\u{1F3AC} ",
-                    lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn \u0110\u1ED9ng" : "Animated Guide"
-                  ] })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 flex flex-col justify-between gap-2.5", children: [
-                /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-slate-400 border-b border-[#1E293B] pb-2", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh & Ng\xF4n Ng\u1EEF (22)" : "Audio, Voice & Language (22)" }),
-                /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5", children: [
-                  /* @__PURE__ */ jsxs6(
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
+                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "H\xE0nh Tr\xECnh & Kh\xE1m Ph\xE1" : "Expedition & Navigation" }),
+                  /* @__PURE__ */ jsx9("div", { className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1", children: [
+                    {
+                      label: `${ui.worldMapBtn}`,
+                      sub: "20 Episodes",
+                      bg: "./assets/images/prologue_card1_goal.png",
+                      icon: /* @__PURE__ */ jsx9(Globe, { size: 15, className: "text-[#E5A93C]" }),
+                      border: "border-[#B8862D]/60 hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsWorldMapOpen(true);
+                      }
+                    },
+                    {
+                      label: `Workshop`,
+                      sub: `${equippedUpgrades.length}/4 Equipped`,
+                      bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
+                      icon: /* @__PURE__ */ jsx9(Sliders, { size: 15, className: "text-[#E5A93C]" }),
+                      border: "border-[#B8862D]/60 hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsWorkshopOpen(true);
+                      }
+                    },
+                    {
+                      label: lang === "vi" ? "Bi\xEAn Ni\xEAn S\u1EED" : "Chronicle",
+                      sub: "Saga Story",
+                      bg: ASSETS_MANIFEST.snowbound_whistle_stop_station,
+                      icon: /* @__PURE__ */ jsx9(BookOpen, { size: 15, className: "text-slate-200" }),
+                      border: "border-[#1E293B] hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setSagaCarouselEp(activeEpisodeId);
+                        setSagaSceneIdx(0);
+                        setIsSagaOpen(true);
+                      }
+                    },
+                    {
+                      label: lang === "vi" ? "Nh\xE1nh Tuy\u1EBFn" : "Route Map",
+                      sub: "Node Graph",
+                      bg: "./assets/images/prologue_card2_lifelines.png",
+                      icon: /* @__PURE__ */ jsx9(Compass, { size: 15, className: "text-sky-300" }),
+                      border: "border-[#1E293B] hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsRouteMapOpen(true);
+                      }
+                    },
+                    {
+                      label: lang === "vi" ? "Xem Tr\u01B0\u1EDBc" : "Cast & Art",
+                      sub: "Gallery",
+                      bg: ASSETS_MANIFEST.portraits,
+                      icon: /* @__PURE__ */ jsx9(Eye, { size: 15, className: "text-amber-300" }),
+                      border: "border-[#1E293B] hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        openPreviewGallery({ episodeId: activeEpisodeId, category: "ALL" });
+                      }
+                    },
+                    {
+                      label: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn" : "4-Step Guide",
+                      sub: "Live Demo",
+                      bg: "./assets/images/prologue_card3_practice.png",
+                      icon: /* @__PURE__ */ jsx9(Sparkles, { size: 15, className: "text-emerald-300" }),
+                      border: "border-emerald-500/50 hover:border-emerald-400",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setPrologueStep(0);
+                        setProloguePracticeChoice(null);
+                        setIsPrologueTutorialOpen(true);
+                      }
+                    }
+                  ].map((card) => /* @__PURE__ */ jsxs6(
                     "button",
                     {
                       type: "button",
                       onClick: () => {
-                        const next = !isVoiceEnabled;
-                        setIsVoiceEnabled(next);
-                        if (!next) cancelSpeech();
                         gameAudio.playCrispClick();
+                        card.onClick();
                       },
-                      className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] font-semibold text-xs sm:text-[13px] text-white flex items-center justify-center gap-2 transition-colors",
+                      className: `group relative rounded overflow-hidden border ${card.border} min-h-[64px] p-2.5 text-left flex flex-col justify-between transition-all`,
                       children: [
-                        isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 15, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 15, className: "text-rose-400" }),
-                        /* @__PURE__ */ jsx9("span", { children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: B\u1EADt" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" })
+                        /* @__PURE__ */ jsx9("img", { src: card.bg, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-110 transition-all duration-500" }),
+                        /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
+                        /* @__PURE__ */ jsx9("div", { className: "relative z-10 flex items-center justify-between", children: card.icon }),
+                        /* @__PURE__ */ jsxs6("div", { className: "relative z-10 mt-1", children: [
+                          /* @__PURE__ */ jsx9("div", { className: "text-xs sm:text-[13px] font-bold text-white leading-tight truncate", children: card.label }),
+                          /* @__PURE__ */ jsx9("div", { className: "text-[11px] text-slate-300 font-mono truncate", children: card.sub })
+                        ] })
                       ]
+                    },
+                    card.label
+                  )) })
+                ] }),
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
+                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh & Ng\xF4n Ng\u1EEF (22)" : "Audio, Voice & Language (22)" }),
+                  /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5 flex-1 items-center", children: [
+                    /* @__PURE__ */ jsxs6(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          const next = !isVoiceEnabled;
+                          setIsVoiceEnabled(next);
+                          if (!next) cancelSpeech();
+                          gameAudio.playCrispClick();
+                        },
+                        className: "h-full min-h-[54px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] font-semibold text-xs sm:text-sm text-white flex items-center justify-between gap-2 transition-colors",
+                        children: [
+                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-2", children: [
+                            isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 16, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 16, className: "text-rose-400" }),
+                            /* @__PURE__ */ jsx9("span", { children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: B\u1EADt" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" })
+                          ] }),
+                          isVoiceEnabled && /* @__PURE__ */ jsx9("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs6(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          setIsMusicMuted((m) => !m);
+                          gameAudio.playCrispClick();
+                        },
+                        className: "h-full min-h-[54px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] font-semibold text-xs sm:text-sm text-white flex items-center justify-between gap-2 transition-colors",
+                        children: [
+                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-2", children: [
+                            isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 16, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Music, { size: 16, className: "text-emerald-400" }),
+                            /* @__PURE__ */ jsx9("span", { children: isMusicMuted ? lang === "vi" ? "Nh\u1EA1c: T\u1EAFt" : "Music: Off" : lang === "vi" ? "Nh\u1EA1c: B\u1EADt" : "Music: On" })
+                          ] }),
+                          !isMusicMuted && /* @__PURE__ */ jsx9("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" })
+                        ]
+                      }
+                    )
+                  ] }),
+                  /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-3 pt-2 border-t border-[#1E293B]", children: [
+                    /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm font-semibold text-slate-300 flex items-center gap-1.5", children: [
+                      /* @__PURE__ */ jsx9(Globe, { size: 15, className: "text-[#E5A93C]" }),
+                      lang === "vi" ? "Ng\xF4n ng\u1EEF:" : "Language:"
+                    ] }),
+                    /* @__PURE__ */ jsx9(
+                      "select",
+                      {
+                        "aria-label": "Language Selector",
+                        value: lang,
+                        onChange: (e) => handleChangeLanguage(e.target.value),
+                        className: "min-h-[40px] flex-1 max-w-[240px] rounded text-xs sm:text-sm font-semibold px-3 py-1.5 border cursor-pointer bg-[#0C121C] border-[#B8862D]/70 text-white",
+                        children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx9("option", { value: l.code, children: l.nativeName }, l.code))
+                      }
+                    )
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
+                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & C\xF4ng C\u1EE5 QA" : "Archives, Records & QA" }),
+                  /* @__PURE__ */ jsx9("div", { className: "grid grid-cols-2 gap-2.5 flex-1", children: [
+                    {
+                      label: ui.ledger,
+                      sub: `${unlockedEndings.length}/560 Endings`,
+                      bg: ASSETS_MANIFEST.items,
+                      icon: /* @__PURE__ */ jsx9(BookOpen, { size: 16, className: "text-[#E5A93C]" }),
+                      border: "border-[#1E293B] hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsLedgerOpen(true);
+                      }
+                    },
+                    {
+                      label: achUi.medalsBtn,
+                      sub: `${unlockedAchievements.length}/65 Medals`,
+                      bg: ASSETS_MANIFEST.factionPortraits,
+                      icon: /* @__PURE__ */ jsx9(Trophy, { size: 16, className: "text-amber-300" }),
+                      border: "border-[#1E293B] hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsAchievementsOpen(true);
+                      }
+                    },
+                    {
+                      label: ui.voiceRules,
+                      sub: "Live TTS Prosody",
+                      bg: ASSETS_MANIFEST.portraits,
+                      icon: /* @__PURE__ */ jsx9(Volume2, { size: 16, className: "text-sky-300" }),
+                      border: "border-[#1E293B] hover:border-[#E5A93C]",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsVoiceRulebookOpen(true);
+                      }
+                    },
+                    {
+                      label: "DEV-00 [P]",
+                      sub: "Live UX & QA Sandbox",
+                      bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
+                      icon: /* @__PURE__ */ jsx9(Sliders, { size: 16, className: "text-cyan-300" }),
+                      border: "border-cyan-500/50 hover:border-cyan-400",
+                      onClick: () => {
+                        setIsStartArchiveOpen(false);
+                        setIsDevRoomOpen(true);
+                      }
                     }
-                  ),
-                  /* @__PURE__ */ jsxs6(
+                  ].map((card) => /* @__PURE__ */ jsxs6(
                     "button",
                     {
                       type: "button",
                       onClick: () => {
-                        setIsMusicMuted((m) => !m);
                         gameAudio.playCrispClick();
+                        card.onClick();
                       },
-                      className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] font-semibold text-xs sm:text-[13px] text-white flex items-center justify-center gap-2 transition-colors",
+                      className: `group relative rounded overflow-hidden border ${card.border} min-h-[64px] p-3 text-left flex flex-col justify-between transition-all`,
                       children: [
-                        isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 15, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Volume2, { size: 15, className: "text-emerald-400" }),
-                        /* @__PURE__ */ jsx9("span", { children: isMusicMuted ? lang === "vi" ? "Nh\u1EA1c: T\u1EAFt" : "Music: Off" : lang === "vi" ? "Nh\u1EA1c: B\u1EADt" : "Music: On" })
+                        /* @__PURE__ */ jsx9("img", { src: card.bg, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-500" }),
+                        /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/80 to-[#06090F]/50" }),
+                        /* @__PURE__ */ jsx9("div", { className: "relative z-10 flex items-center justify-between", children: card.icon }),
+                        /* @__PURE__ */ jsxs6("div", { className: "relative z-10 mt-1", children: [
+                          /* @__PURE__ */ jsx9("div", { className: "text-xs sm:text-sm font-bold text-white leading-tight truncate", children: card.label }),
+                          /* @__PURE__ */ jsx9("div", { className: "text-[11px] text-slate-300 font-mono truncate", children: card.sub })
+                        ] })
                       ]
-                    }
-                  )
-                ] }),
-                /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-3 pt-2 border-t border-[#1E293B]", children: [
-                  /* @__PURE__ */ jsx9("span", { className: "text-xs sm:text-[13px] font-semibold text-slate-300", children: lang === "vi" ? "Ng\xF4n ng\u1EEF:" : "Language:" }),
-                  /* @__PURE__ */ jsx9(
-                    "select",
-                    {
-                      "aria-label": "Language Selector",
-                      value: lang,
-                      onChange: (e) => handleChangeLanguage(e.target.value),
-                      className: "min-h-[40px] flex-1 max-w-[230px] rounded text-xs sm:text-[13px] font-semibold px-3 py-1.5 border cursor-pointer bg-[#0C121C] border-[#B8862D]/70 text-white",
-                      children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx9("option", { value: l.code, children: l.nativeName }, l.code))
-                    }
-                  )
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 flex flex-col justify-between gap-2.5", children: [
-                /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-slate-400 border-b border-[#1E293B] pb-2", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & C\xF4ng C\u1EE5 QA" : "Archives, Records & QA" }),
-                /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5 flex-1", children: [
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsLedgerOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs sm:text-[13px] font-semibold text-white text-left transition-colors", children: [
-                    "\u{1F4D6} ",
-                    ui.ledger,
-                    " (",
-                    unlockedEndings.length,
-                    "/560)"
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsAchievementsOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs sm:text-[13px] font-semibold text-white text-left transition-colors", children: [
-                    "\u{1F3C6} ",
-                    achUi.medalsBtn,
-                    " (",
-                    unlockedAchievements.length,
-                    "/65)"
-                  ] }),
-                  /* @__PURE__ */ jsxs6("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsVoiceRulebookOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs sm:text-[13px] font-semibold text-white text-left transition-colors", children: [
-                    "\u{1F399}\uFE0F ",
-                    ui.voiceRules
-                  ] }),
-                  /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
-                    setIsStartArchiveOpen(false);
-                    setIsDevRoomOpen(true);
-                  }, className: "min-h-[48px] px-3 py-2 rounded bg-[#0C1D2E] hover:border-cyan-400 border border-cyan-500/50 text-xs sm:text-[13px] font-semibold text-cyan-300 text-left transition-colors", children: "\u{1F6E0}\uFE0F DEV-00 Sandbox [P]" })
+                    },
+                    card.label
+                  )) })
                 ] })
               ] })
-            ] })
+            ]
           }
         ),
         isDevRoomOpen && /* @__PURE__ */ jsx9(MenuOverlay, { tone: "neutral", zIndex: 60, children: /* @__PURE__ */ jsxs6(
