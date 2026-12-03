@@ -102056,7 +102056,7 @@ function App() {
               label: ui.worldMapBtn,
               badge: "20 EPISODES",
               desc: lang === "vi" ? "Ch\u1ECDn t\u1EADp v\xE0 theo d\xF5i ti\u1EBFn tr\xECnh h\xE0nh tr\xECnh 20 ch\u1EB7ng to\xE0n c\u1EA7u." : "Select any unlocked Episode across the 20-stop global railway.",
-              bg: "./assets/images/prologue_card1_goal.png",
+              bg: ASSETS_MANIFEST.baikal_icebreaker_ferry_dock,
               icon: /* @__PURE__ */ jsx9(Globe, { size: 18, className: "text-[#E5A93C]" }),
               onClick: () => {
                 setIsStartArchiveOpen(false);
@@ -102067,7 +102067,7 @@ function App() {
               label: "Workshop",
               badge: `${equippedUpgrades.length}/4 EQUIPPED`,
               desc: lang === "vi" ? "Trang b\u1ECB n\xE2ng c\u1EA5p \u0111\u1EA7u m\xE1y \u0111\u1EC3 t\u0103ng s\u1EE9c b\u1EC1n Than, Ni\u1EC1m Tin & B\xECnh T\u0129nh." : "Equip locomotive upgrades to boost Coal, Trust, and Composure.",
-              bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
+              bg: ASSETS_MANIFEST.locomotive_engine_firebox_cab,
               icon: /* @__PURE__ */ jsx9(Sliders, { size: 18, className: "text-[#E5A93C]" }),
               onClick: () => {
                 setIsStartArchiveOpen(false);
@@ -102078,7 +102078,7 @@ function App() {
               label: lang === "vi" ? "Bi\xEAn Ni\xEAn S\u1EED" : "Chronicle",
               badge: "SAGA STORY",
               desc: lang === "vi" ? "Xem t\xF3m t\u1EAFt c\u1ED1t truy\u1EC7n v\xE0 c\xE1c c\u1EA3nh n\u1ED5i b\u1EADt c\u1EE7a t\u1EEBng t\u1EADp." : "Browse the illustrated story chronicle and key moments per Episode.",
-              bg: ASSETS_MANIFEST.snowbound_whistle_stop_station,
+              bg: ASSETS_MANIFEST.first_class_sleeper_compartment,
               icon: /* @__PURE__ */ jsx9(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
               onClick: () => {
                 setIsStartArchiveOpen(false);
@@ -102091,7 +102091,7 @@ function App() {
               label: lang === "vi" ? "Nh\xE1nh Tuy\u1EBFn" : "Route Map",
               badge: "NODE GRAPH",
               desc: lang === "vi" ? "Theo d\xF5i s\u01A1 \u0111\u1ED3 c\xE1c nh\xE1nh l\u1EF1a ch\u1ECDn v\xE0 \u0111i\u1EC3m r\u1EBD sinh t\u1EED." : "Inspect branching decision nodes and critical story bottlenecks.",
-              bg: "./assets/images/prologue_card2_lifelines.png",
+              bg: ASSETS_MANIFEST.tunguska_crater_frozen_trestle,
               icon: /* @__PURE__ */ jsx9(Compass, { size: 18, className: "text-sky-300" }),
               onClick: () => {
                 setIsStartArchiveOpen(false);
@@ -102128,7 +102128,7 @@ function App() {
               label: ui.ledger,
               badge: `${unlockedEndings.length}/560 ENDINGS`,
               desc: lang === "vi" ? "Tra c\u1EE9u 560 k\u1EBFt c\u1EE5c v\xE0 8 b\u1EA3o v\u1EADt thu th\u1EADp xuy\xEAn su\u1ED1t 20 t\u1EADp." : "Inspect all 560 endings and 8 satchel artifacts across 20 Episodes.",
-              bg: ASSETS_MANIFEST.items,
+              bg: ASSETS_MANIFEST.sealed_baggage_vault_carriage,
               icon: /* @__PURE__ */ jsx9(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
               accent: "#E5A93C",
               onClick: () => {
@@ -102140,7 +102140,7 @@ function App() {
               label: achUi.medalsBtn,
               badge: `${unlockedAchievements.length + unlockedSagaMedals.length}/141 MEDALS`,
               desc: lang === "vi" ? "Theo d\xF5i huy ch\u01B0\u01A1ng Story, Easy-Med v\xE0 Hard k\xE8m h\u01B0\u1EDBng d\u1EABn m\u1EDF kh\xF3a." : "Track Story, Easy-Med, and Hard commendations with unlock guides.",
-              bg: ASSETS_MANIFEST.factionPortraits,
+              bg: ASSETS_MANIFEST.armored_command_garrison_car,
               icon: /* @__PURE__ */ jsx9(Trophy, { size: 18, className: "text-amber-300" }),
               accent: "#E5A93C",
               onClick: () => {
@@ -102152,7 +102152,7 @@ function App() {
               label: ui.voiceRules,
               badge: "LIVE TTS \xB7 22 LANGS",
               desc: lang === "vi" ? "T\xF9y ch\u1EC9nh phong c\xE1ch ng\u01B0\u1EDDi d\u1EABn chuy\u1EC7n v\xE0 th\u1EED gi\u1ECDng 8 nh\xE2n v\u1EADt." : "Customize narrator persona, prosody cadence, and audition all 8 voices.",
-              bg: ASSETS_MANIFEST.portraits,
+              bg: ASSETS_MANIFEST.medical_infirmary_quarantine_car,
               icon: /* @__PURE__ */ jsx9(Volume2, { size: 18, className: "text-sky-300" }),
               accent: "#38BDF8",
               onClick: () => {
@@ -102164,7 +102164,7 @@ function App() {
               label: "DEV-00 Sandbox [P]",
               badge: "QA & DEMO",
               desc: lang === "vi" ? "Ch\u1EA1y c\u1EA3nh demo 2 nh\u1ECBp, ch\u1EC9nh ch\u1EC9 s\u1ED1 v\xE0 k\xEDch ho\u1EA1t b\u1EA5t k\u1EF3 k\u1EBFt c\u1EE5c n\xE0o." : "Launch the 2-beat Mid-Scene demo, max stats, or trigger any ending.",
-              bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
+              bg: ASSETS_MANIFEST.rear_observation_deck_blizzard,
               icon: /* @__PURE__ */ jsx9(Sliders, { size: 18, className: "text-cyan-300" }),
               accent: "#22D3EE",
               onClick: () => {
@@ -102389,7 +102389,7 @@ function App() {
                           },
                           className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-3 text-left flex flex-col justify-between transition-all",
                           children: [
-                            /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.snowbound_whistle_stop_station, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 transition-opacity" }),
+                            /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.radio_telegraph_cabin_interior, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" }),
                             /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
                             /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between", children: [
                               isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 18, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 18, className: "text-rose-400" }),
@@ -102412,7 +102412,7 @@ function App() {
                           },
                           className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-3 text-left flex flex-col justify-between transition-all",
                           children: [
-                            /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.locomotive_cab_steam_furnace, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 transition-opacity" }),
+                            /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.trans_siberian_train_dining_car, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" }),
                             /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
                             /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between", children: [
                               isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 18, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Music, { size: 18, className: "text-emerald-400" }),
