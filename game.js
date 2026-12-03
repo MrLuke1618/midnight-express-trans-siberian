@@ -99445,9 +99445,42 @@ function App() {
           }
           const chunk = chunks[index];
           if (!chunk) return;
-          const foundAt = text.indexOf(chunk.text, chunkSearchCursor);
-          const chunkGlobalOffset = foundAt >= 0 ? foundAt : chunkSearchCursor;
-          chunkSearchCursor = chunkGlobalOffset + chunk.text.length;
+          const chunkWords = [];
+          const wordRegex = /\S+/g;
+          let wm;
+          let alignCursor = chunkSearchCursor;
+          while ((wm = wordRegex.exec(chunk.text)) !== null) {
+            const rawWord = wm[0];
+            const cleanWord = rawWord.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+            let foundPos = text.indexOf(rawWord, alignCursor);
+            if (foundPos < 0 && cleanWord) {
+              foundPos = text.toLowerCase().indexOf(cleanWord.toLowerCase(), alignCursor);
+            }
+            if (foundPos >= 0) {
+              let tokStart = foundPos;
+              while (tokStart > 0 && !/\s/.test(text[tokStart - 1])) tokStart--;
+              let tokEnd = foundPos + (cleanWord ? cleanWord.length : rawWord.length);
+              while (tokEnd < text.length && !/\s/.test(text[tokEnd])) tokEnd++;
+              chunkWords.push({
+                start: tokStart,
+                end: tokEnd,
+                chunkStart: wm.index,
+                chunkEnd: wm.index + rawWord.length,
+                len: cleanWord.length || rawWord.length
+              });
+              alignCursor = tokEnd;
+            } else {
+              chunkWords.push({
+                start: alignCursor,
+                end: alignCursor + rawWord.length,
+                chunkStart: wm.index,
+                chunkEnd: wm.index + rawWord.length,
+                len: rawWord.length
+              });
+              alignCursor += rawWord.length + 1;
+            }
+          }
+          chunkSearchCursor = alignCursor;
           try {
             const utterance = new SpeechSynthesisUtterance(chunk.text);
             window.__meActiveUtt = utterance;
@@ -99477,36 +99510,36 @@ function App() {
                 chunk.isDialogue
               );
             }
-            const chunkWords = [];
-            const wordRegex = /\S+/g;
-            let wm;
-            while ((wm = wordRegex.exec(chunk.text)) !== null) {
-              chunkWords.push({
-                start: chunkGlobalOffset + wm.index,
-                end: chunkGlobalOffset + wm.index + wm[0].length
-              });
-            }
             let sawBoundary = false;
-            let fallbackIdx = 0;
-            if (chunkWords.length > 0) {
-              setSpokenWordRange(chunkWords[0]);
-              const msPerWord = Math.max(150, Math.round(280 / Math.max(0.6, chunk.rate || 1)));
-              wordBounceIntervalRef.current = window.setInterval(() => {
-                if (myGen !== speechGenRef.current || sawBoundary) return;
-                fallbackIdx += 1;
-                if (fallbackIdx < chunkWords.length) {
-                  setSpokenWordRange(chunkWords[fallbackIdx]);
-                }
-              }, msPerWord);
-            }
+            const scheduleWeightedWord = (wIdx) => {
+              if (myGen !== speechGenRef.current || sawBoundary || wIdx >= chunkWords.length) return;
+              const w = chunkWords[wIdx];
+              setSpokenWordRange({ start: w.start, end: w.end });
+              if (wIdx + 1 < chunkWords.length) {
+                const ms = Math.max(115, Math.round((65 + w.len * 44) / Math.max(0.6, chunk.rate || 1)));
+                wordBounceIntervalRef.current = window.setTimeout(() => {
+                  scheduleWeightedWord(wIdx + 1);
+                }, ms);
+              }
+            };
+            utterance.onstart = () => {
+              if (myGen !== speechGenRef.current) return;
+              if (chunkWords.length > 0 && !sawBoundary) {
+                scheduleWeightedWord(0);
+              }
+            };
             utterance.onboundary = (ev) => {
               if (myGen !== speechGenRef.current) return;
               if (ev.name && ev.name !== "word") return;
               sawBoundary = true;
-              const globalIdx = chunkGlobalOffset + ev.charIndex;
-              const matched = chunkWords.find((w) => globalIdx >= w.start && globalIdx < w.end) ?? chunkWords.find((w) => w.start >= globalIdx);
+              if (wordBounceIntervalRef.current !== null) {
+                window.clearTimeout(wordBounceIntervalRef.current);
+                wordBounceIntervalRef.current = null;
+              }
+              const ci = ev.charIndex;
+              const matched = chunkWords.find((w) => ci >= w.chunkStart && ci < w.chunkEnd) ?? chunkWords.find((w) => w.chunkStart >= ci);
               if (matched) {
-                setSpokenWordRange(matched);
+                setSpokenWordRange({ start: matched.start, end: matched.end });
               }
             };
             utterance.onend = () => {
