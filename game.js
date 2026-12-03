@@ -105168,6 +105168,7 @@ function App() {
   const [prologueStep, setPrologueStep] = useState7(0);
   const [prologuePracticeChoice, setProloguePracticeChoice] = useState7(null);
   const [isStartArchiveOpen, setIsStartArchiveOpen] = useState7(false);
+  const [isDevRoomOpen, setIsDevRoomOpen] = useState7(false);
   const [choiceConsequenceBeat, setChoiceConsequenceBeat] = useState7(null);
   const [midSceneQueue, setMidSceneQueue] = useState7([]);
   const [midSceneIndex, setMidSceneIndex] = useState7(0);
@@ -106404,6 +106405,21 @@ function App() {
       unlockAchievements
     ]
   );
+  useEffect8(() => {
+    const handleDevKey = (e) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
+      if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setIsDevRoomOpen((prev) => !prev);
+        gameAudio.playCrispClick();
+      } else if (e.key === "Escape" && isDevRoomOpen) {
+        e.preventDefault();
+        setIsDevRoomOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleDevKey);
+    return () => window.removeEventListener("keydown", handleDevKey);
+  }, [isDevRoomOpen]);
   useEffect8(() => {
     if (!isGalleryOpen) return;
     const handleLightboxKey = (e) => {
@@ -108557,7 +108573,11 @@ function App() {
                 }, className: "p-2.5 border text-xs font-bold uppercase", style: { backgroundColor: THEME.colors.walnutMahogany, borderColor: THEME.colors.brassTrim, color: THEME.colors.antiqueIvory }, children: [
                   "\u{1F399}\uFE0F ",
                   ui.voiceRules
-                ] })
+                ] }),
+                /* @__PURE__ */ jsx8("button", { type: "button", onClick: () => {
+                  setIsStartArchiveOpen(false);
+                  setIsDevRoomOpen(true);
+                }, className: "col-span-2 p-2 border text-xs font-bold uppercase", style: { backgroundColor: "#111827", borderColor: "#22D3EE", color: "#22D3EE" }, children: "\u{1F6E0}\uFE0F DEV-00 Sandbox & UX Demo Scene [P]" })
               ] }),
               /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between gap-2 pt-2 border-t border-[#B8862D]/30 text-xs", children: [
                 /* @__PURE__ */ jsx8("span", { style: { color: THEME.colors.mutedParchment }, children: lang === "vi" ? "T\u1EA5t c\u1EA3 22 ng\xF4n ng\u1EEF:" : "All 22 Languages:" }),
@@ -108570,6 +108590,193 @@ function App() {
                     className: "text-xs font-bold px-2.5 py-1 border cursor-pointer",
                     style: { backgroundColor: THEME.colors.cobaltBlack, borderColor: THEME.colors.amberGold, color: THEME.colors.antiqueIvory },
                     children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx8("option", { value: l.code, children: l.nativeName }, l.code))
+                  }
+                )
+              ] })
+            ]
+          }
+        ) }),
+        isDevRoomOpen && /* @__PURE__ */ jsx8(MenuOverlay, { tone: "neutral", zIndex: 60, children: /* @__PURE__ */ jsxs5(
+          "div",
+          {
+            "data-testid": "dev-room-modal",
+            className: "w-[96vw] max-w-2xl border-2 p-4 sm:p-5 shadow-2xl flex flex-col gap-3",
+            style: {
+              backgroundColor: "#070B14",
+              borderColor: "#22D3EE",
+              boxShadow: "0 0 0 2px #0F172A, 0 24px 48px rgba(0,0,0,0.95)"
+            },
+            children: [
+              /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between border-b border-[#1E293B] pb-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-2", children: [
+                  /* @__PURE__ */ jsx8("span", { className: "px-2 py-0.5 text-[11px] font-mono font-black bg-[#0F2438] text-[#22D3EE] border border-[#22D3EE]/60", children: "DEV-00 [P]" }),
+                  /* @__PURE__ */ jsx8("h2", { className: "text-sm sm:text-base font-black uppercase tracking-wider text-white", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Ph\xF2ng Demo & Ki\u1EC3m Th\u1EED C\u1EADp Nh\u1EADt M\u1EDBi" : "UX Updates Demo Scene & QA Sandbox" })
+                ] }),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => setIsDevRoomOpen(false),
+                    className: "px-2.5 py-1 border border-[#1E293B] bg-[#111827] text-xs font-bold text-[#94A3B8] hover:text-white",
+                    children: "\u2715 ESC"
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ jsxs5("div", { className: "p-3 border border-[#E5A93C]/60 bg-[#131B2E] flex flex-col gap-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "text-xs font-black uppercase tracking-wider text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: [
+                  "\u{1F3AC} ",
+                  lang === "vi" ? "Demo T\u1ED5ng H\u1EE3p T\u1EA5t C\u1EA3 C\u1EADp Nh\u1EADt M\u1EDBi" : "Full Updates Demo Scene (1-Click Showcase)"
+                ] }),
+                /* @__PURE__ */ jsx8("p", { className: "text-xs text-[#CBD5E1] leading-snug", children: lang === "vi" ? "Ch\u1EA1y ngay c\u1EA3nh m\u1EABu g\u1ED3m: C\u1ED1t truy\u1EC7n ng\u1EAFn (<=155 k\xFD t\u1EF1) + Gi\u1ECDng \u0111\u1ECDc ng\u1EAFn (<=88 k\xFD t\u1EF1) + Di\u1EC5n bi\u1EBFn 2 nh\u1ECBp kh\xF4ng hi\u1EC7n n\xFAt ch\u1ECDn + Th\u1EBB +Coal/+Artifact + Giao di\u1EC7n 14-inch g\u1ECDn g\xE0ng." : "Launches a live showcase with: concise text (<=155 chars), short voice cue (<=88 chars), 2-beat Mid-Scene transitions (no choice buttons), +Coal/+Artifact badges, and 14-inch responsive dock." }),
+                /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2", children: [
+                  /* @__PURE__ */ jsxs5(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => {
+                        setIsDevRoomOpen(false);
+                        setIsStartArchiveOpen(false);
+                        setIsPrologueTutorialOpen(false);
+                        setActiveEpisodeId("ep1_trans_siberian");
+                        startRun(1, 0);
+                        setCurrentNodeId("node_2045_armored_command");
+                        setCoal((c) => Math.min(100, c + 5));
+                        setComposure((m) => Math.min(100, m + 10));
+                        setSatchel((s) => s.includes("revolver") ? s : [...s, "revolver"]);
+                        setMidSceneQueue([
+                          {
+                            speaker: "conductor",
+                            text: "DEV DEMO (Beat 1/2): Iron hatch unlatches. Blizzard wind roars as guards snap to attention.",
+                            textVi: "DEMO (Nh\u1ECBp 1/2): C\u1EEDa s\u1EAFt m\u1EDF tung. Gi\xF3 b\xE3o tuy\u1EBFt g\xE0o th\xE9t khi l\xEDnh g\xE1c \u0111\u1EE9ng nghi\xEAm.",
+                            sceneBg: "snowbound_whistle_stop_station",
+                            fxPulse: "snow"
+                          },
+                          {
+                            speaker: "colonel",
+                            text: 'DEV DEMO (Beat 2/2): Orlov slides the Cipher Revolver across the map. "Lock the corridor!"',
+                            textVi: 'DEMO (Nh\u1ECBp 2/2): Orlov \u0111\u1EA9y S\xFAng L\u1EE5c M\u1EADt M\xE3 qua b\xE0n. "Kh\xF3a ch\u1EB7t h\xE0nh lang l\u1EA1i!"',
+                            sceneBg: "armored_command_garrison_car",
+                            fxPulse: "alarm"
+                          }
+                        ]);
+                        setMidSceneIndex(0);
+                        setChoiceConsequenceBeat({
+                          label: lang === "vi" ? "Ki\u1EC3m tra Toa Ch\u1EC9 Huy (+S\xFAng L\u1EE5c)" : "Inspect Armored Car (+Revolver)",
+                          coalDelta: 5,
+                          trustDelta: 0,
+                          composureDelta: 10,
+                          grantedItemName: localizeSatchelItem(SATCHEL_ITEMS.revolver, lang).name,
+                          sceneLabel: lang === "vi" ? "Toa Ch\u1EC9 Huy B\u1ECDc Th\xE9p" : "Armored Command Car"
+                        });
+                        setRevealedChars(0);
+                        setIsTyping(true);
+                      },
+                      className: "px-3 py-2 border-2 text-xs font-black uppercase tracking-wider hover:brightness-110",
+                      style: { backgroundColor: THEME.colors.amberGold, borderColor: THEME.colors.antiqueIvory, color: THEME.colors.cobaltBlack },
+                      children: [
+                        "\u25B6 ",
+                        lang === "vi" ? "Ch\u1EA1y C\u1EA3nh Demo 2-Nh\u1ECBp" : "Run 2-Beat Mid-Scene Demo"
+                      ]
+                    }
+                  ),
+                  /* @__PURE__ */ jsxs5(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => {
+                        setIsDevRoomOpen(false);
+                        setPrologueStep(0);
+                        setProloguePracticeChoice(null);
+                        setIsPrologueTutorialOpen(true);
+                      },
+                      className: "px-3 py-2 border-2 border-[#22D3EE] bg-[#0F2438] text-[#22D3EE] text-xs font-black uppercase tracking-wider hover:brightness-110",
+                      children: [
+                        "\u{1F4D6} ",
+                        lang === "vi" ? "Xem Prologue \xD7 Tutorial (3 \u1EA2nh)" : "Open 3-Card Prologue \xD7 Tutorial"
+                      ]
+                    }
+                  )
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs", children: [
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setCoal(100);
+                      setTrust(100);
+                      setComposure(100);
+                      gameAudio.playPowerupChime();
+                    },
+                    className: "p-2 border border-emerald-500/50 bg-[#0A261E] text-emerald-300 font-bold uppercase",
+                    children: "\u26A1 Max Stats (100%)"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setSatchel([...SATCHEL_ITEM_ORDER]);
+                      gameAudio.playPowerupChime();
+                    },
+                    className: "p-2 border border-amber-500/50 bg-[#261B0A] text-amber-300 font-bold uppercase",
+                    children: "\u{1F392} Grant All 8 Artifacts"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      speakText(
+                        lang === "vi" ? "Tr\u01B0\u1EDFng t\xE0u, \xE1p su\u1EA5t l\xF2 h\u01A1i \u0111ang gi\u1EA3m nhanh!" : "Conductor, boiler pressure is dropping fast!",
+                        "conductor",
+                        true,
+                        "dev_test"
+                      );
+                    },
+                    className: "p-2 border border-[#22D3EE]/50 bg-[#0F2438] text-[#22D3EE] font-bold uppercase",
+                    children: "\u{1F50A} Audition Short Voice"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setIsDevRoomOpen(false);
+                      triggerEnding("ending_04", 0, trust, composure, satchel);
+                    },
+                    className: "p-2 border border-rose-500/50 bg-[#2B0F1A] text-rose-300 font-bold uppercase",
+                    children: "\u{1F480} Test Game-Over + Tip"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setIsDevRoomOpen(false);
+                      setActiveEpisodeId("ep2_baikal_crossing");
+                      startRun(1, 0);
+                    },
+                    className: "p-2 border border-[#1E293B] bg-[#111827] text-white font-bold uppercase hover:border-[#22D3EE]",
+                    children: "\u{1F682} Warp to EP 02"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setIsDevRoomOpen(false);
+                      setActiveEpisodeId("ep3_first_class_cipher");
+                      startRun(1, 0);
+                    },
+                    className: "p-2 border border-[#1E293B] bg-[#111827] text-white font-bold uppercase hover:border-[#22D3EE]",
+                    children: "\u{1F682} Warp to EP 03"
                   }
                 )
               ] })
