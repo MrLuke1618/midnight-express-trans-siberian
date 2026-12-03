@@ -109056,7 +109056,7 @@ function App() {
                           children: "[P] DEV-00"
                         }
                       ),
-                      /* @__PURE__ */ jsx8("span", { className: "font-semibold", children: "@2026 Developed by MrLuke1618." })
+                      /* @__PURE__ */ jsx8("span", { className: "font-semibold", children: (new Date().getFullYear() > 2026 ? `@2026 - ${new Date().getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618.") })
                     ] })
                   ]
                 }
