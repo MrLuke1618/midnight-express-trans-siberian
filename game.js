@@ -763,7 +763,6 @@ import { createRoot } from "react-dom/client";
 // Midnight Express project-files/App.tsx
 import {
   BookOpen,
-  ChevronLeft,
   ChevronRight,
   Compass,
   Eye,
@@ -105613,238 +105612,269 @@ function App() {
             ]
           }
         ) }),
-        isGalleryOpen && /* @__PURE__ */ jsx9(MenuOverlay, { tone: "neutral", zIndex: 70, children: /* @__PURE__ */ jsxs6(
-          "div",
+        isGalleryOpen && /* @__PURE__ */ jsx9(
+          TacticalModalShell,
           {
-            "data-testid": "archive-lightbox-modal",
-            className: "w-[98vw] lg:w-[min(96vw,calc(94dvh*16/9))] h-[96dvh] lg:h-auto lg:aspect-video max-h-[96dvh] flex flex-col border-2 p-3 sm:p-4 shadow-2xl overflow-y-auto lg:overflow-hidden [@media(max-height:520px)]:!overflow-y-auto",
-            style: {
-              backgroundColor: THEME.colors.cobaltBlack,
-              borderColor: THEME.colors.amberGold,
-              boxShadow: "0 0 0 3px #1C1412, 0 0 0 5px #B8862D"
-            },
-            children: [
-              /* @__PURE__ */ jsxs6("div", { className: "relative text-center pb-2 mb-2 border-b border-[#B8862D]/40 px-10 shrink-0", children: [
-                /* @__PURE__ */ jsxs6("div", { className: "inline-flex items-center justify-center gap-2", children: [
-                  /* @__PURE__ */ jsx9(ImageIcon, { size: 18, style: { color: THEME.colors.amberGold } }),
+            ariaLabel: "Cast, Enemies & Encounters",
+            title: lang === "vi" ? "Nh\xE2n V\u1EADt, K\u1EBB \u0110\u1ECBch & B\u1ED1i C\u1EA3nh" : "Cast, Enemies & Encounters",
+            subtitle: `${EPISODES[galleryEpisodeId].code} \xB7 ${EPISODES[galleryEpisodeId].title} \xB7 ${galleryEntries.length > 0 ? `${activeGalleryIdx + 1} / ${galleryEntries.length}` : "0 / 0"}`,
+            icon: /* @__PURE__ */ jsx9(ImageIcon, { size: 20 }),
+            zIndex: 70,
+            onClose: () => setIsGalleryOpen(false),
+            closeLabel: "CLOSE",
+            headerTabs: /* @__PURE__ */ jsx9("div", { className: "flex items-center gap-1 bg-[#0C121C] border border-[#1E293B] rounded p-1", children: [
+              { id: "ALL", label: `ALL (${galleryAllEntries.length})` },
+              { id: "cast", label: `CAST (${galleryAllEntries.filter((x) => x.category === "cast").length})` },
+              { id: "enemy", label: `ENEMIES (${galleryAllEntries.filter((x) => x.category === "enemy").length})` },
+              { id: "encounter", label: `SCENES (${galleryAllEntries.filter((x) => x.category === "encounter").length})` }
+            ].map((tab) => {
+              const isActive = galleryCategory === tab.id;
+              return /* @__PURE__ */ jsx9(
+                "button",
+                {
+                  type: "button",
+                  "data-testid": `gallery-tab-${tab.id}`,
+                  onClick: () => {
+                    gameAudio.playCrispClick();
+                    setGalleryCategory(tab.id);
+                    const first = tab.id === "ALL" ? galleryAllEntries[0] : galleryAllEntries.find((x) => x.category === tab.id);
+                    if (first) setGallerySelectedId(first.id);
+                    setGalleryFullSheet(false);
+                  },
+                  className: `px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${isActive ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-300 hover:text-white"}`,
+                  children: tab.label
+                },
+                tab.id
+              );
+            }) }),
+            headerRight: /* @__PURE__ */ jsxs6("div", { className: "hidden sm:flex items-center gap-1.5", children: [
+              /* @__PURE__ */ jsxs6(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => {
+                    gameAudio.playCrispClick();
+                    setGalleryCleanArt((prev) => !prev);
+                  },
+                  className: `min-h-[36px] px-2.5 rounded border text-xs font-bold flex items-center gap-1 transition-colors ${galleryCleanArt ? "bg-[#E5A93C] border-[#E5A93C] text-[#06090F]" : "bg-[#0C121C] border-[#1E293B] text-slate-200 hover:border-[#E5A93C]"}`,
+                  children: [
+                    galleryCleanArt ? /* @__PURE__ */ jsx9(Minimize2, { size: 13 }) : /* @__PURE__ */ jsx9(Maximize2, { size: 13 }),
+                    /* @__PURE__ */ jsx9("span", { children: galleryCleanArt ? "Details" : "Clean Art" })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsxs6(
+                "button",
+                {
+                  type: "button",
+                  "data-testid": "gallery-live-fx-toggle",
+                  "aria-pressed": galleryLiveFx,
+                  disabled: !isGalleryEncounter,
+                  onClick: () => {
+                    if (!isGalleryEncounter) return;
+                    gameAudio.playCrispClick();
+                    setGalleryLiveFx((prev) => !prev);
+                  },
+                  className: `min-h-[36px] px-2.5 rounded border text-xs font-bold flex items-center gap-1 transition-colors disabled:opacity-40 ${isGalleryEncounter && galleryLiveFx ? "bg-[#E5A93C] border-[#E5A93C] text-[#06090F]" : "bg-[#0C121C] border-[#1E293B] text-slate-200"}`,
+                  children: [
+                    /* @__PURE__ */ jsx9(Sparkles, { size: 13 }),
+                    /* @__PURE__ */ jsx9("span", { children: galleryLiveFx ? "FX: ON" : "FX: OFF" })
+                  ]
+                }
+              )
+            ] }),
+            footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+            footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
+              /* @__PURE__ */ jsxs6(
+                "button",
+                {
+                  type: "button",
+                  "data-testid": "gallery-prev-btn",
+                  onClick: () => stepGalleryItem(-1),
+                  disabled: galleryEntries.length <= 1,
+                  className: "min-h-[40px] px-4 py-1.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] disabled:opacity-35",
+                  children: [
+                    "\u25C0 ",
+                    lang === "vi" ? "Tr\u01B0\u1EDBc" : "Prev"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsx9("span", { className: "text-xs sm:text-sm font-bold font-mono text-slate-200 px-2", children: galleryEntries.length > 0 ? `${activeGalleryIdx + 1} / ${galleryEntries.length}` : "0 / 0" }),
+              /* @__PURE__ */ jsxs6(
+                "button",
+                {
+                  type: "button",
+                  "data-testid": "gallery-next-btn",
+                  onClick: () => stepGalleryItem(1),
+                  disabled: galleryEntries.length <= 1,
+                  className: "min-h-[40px] px-4 py-1.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] disabled:opacity-35",
+                  children: [
+                    lang === "vi" ? "Sau" : "Next",
+                    " \u25B6"
+                  ]
+                }
+              )
+            ] }),
+            children: /* @__PURE__ */ jsxs6("div", { "data-testid": "archive-lightbox-modal", className: `h-full grid grid-cols-1 ${galleryCleanArt ? "" : "lg:grid-cols-12"} gap-5 items-stretch`, children: [
+              activeGalleryItem && /* @__PURE__ */ jsxs6(
+                "div",
+                {
+                  className: `${galleryCleanArt ? "col-span-full" : "lg:col-span-6"} relative rounded-lg border bg-[#06090F] overflow-hidden flex items-center justify-center p-4 min-h-[260px]`,
+                  style: { borderColor: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].border },
+                  children: [
+                    /* @__PURE__ */ jsx9(
+                      "div",
+                      {
+                        className: "absolute top-3 left-3 z-20 px-2.5 py-1 rounded border text-xs font-bold uppercase tracking-wider",
+                        style: {
+                          fontFamily: THEME.fonts.mono,
+                          backgroundColor: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].bg,
+                          borderColor: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].border,
+                          color: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].color
+                        },
+                        children: activeGalleryItem.badge
+                      }
+                    ),
+                    activeGalleryItem.cropMode !== "full" && /* @__PURE__ */ jsx9(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setGalleryFullSheet((prev) => !prev);
+                        },
+                        className: "absolute top-3 right-3 z-20 px-2.5 py-1 rounded border border-[#B8862D]/60 bg-[#06090F]/90 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                        children: galleryFullSheet ? "\u{1F50D} Focus Portrait" : "\u229E Full Sheet"
+                      }
+                    ),
+                    activeGalleryItem.cropMode !== "full" && !galleryFullSheet ? /* @__PURE__ */ jsx9(
+                      "div",
+                      {
+                        "data-testid": "gallery-hero-cropped",
+                        "aria-label": activeGalleryItem.title,
+                        className: `h-full max-h-[460px] max-w-full rounded border shadow-2xl ${activeGalleryItem.cropMode === "split-left" || activeGalleryItem.cropMode === "split-right" ? "aspect-[2/3]" : "aspect-square"}`,
+                        style: {
+                          borderColor: "#1E293B",
+                          ...getPortraitCropStyle(
+                            activeGalleryItem.imagePath,
+                            activeGalleryItem.cropMode
+                          )
+                        }
+                      }
+                    ) : /* @__PURE__ */ jsx9("div", { className: "w-full h-full flex items-center justify-center", style: { containerType: "size" }, children: activeGalleryItem.sourceCrop ? /* @__PURE__ */ jsxs6(
+                      "div",
+                      {
+                        className: "relative aspect-video rounded border border-[#B8862D]/70 shadow-2xl overflow-hidden flex items-center justify-center",
+                        style: {
+                          width: "min(100cqw, calc(100cqh * 16 / 9))",
+                          height: "min(100cqh, calc(100cqw * 9 / 16))"
+                        },
+                        children: [
+                          /* @__PURE__ */ jsx9(
+                            "img",
+                            {
+                              "data-testid": "gallery-hero-img",
+                              src: activeGalleryItem.imagePath,
+                              alt: activeGalleryItem.title,
+                              style: getSceneCropImgStyle(activeGalleryItem.sourceCrop),
+                              className: "w-full h-full object-cover select-none"
+                            }
+                          ),
+                          galleryLiveFxOverlay
+                        ]
+                      }
+                    ) : activeGalleryItem.aspectHint === "square" ? /* @__PURE__ */ jsx9(
+                      "img",
+                      {
+                        "data-testid": "gallery-hero-img",
+                        src: activeGalleryItem.imagePath,
+                        alt: activeGalleryItem.title,
+                        className: "aspect-square object-cover rounded border select-none shadow-2xl",
+                        style: {
+                          width: "min(100cqw, 100cqh)",
+                          height: "min(100cqw, 100cqh)",
+                          borderColor: "#1E293B"
+                        }
+                      }
+                    ) : /* @__PURE__ */ jsxs6("div", { className: "relative inline-flex items-center justify-center rounded border border-[#B8862D]/70 shadow-2xl overflow-hidden", children: [
+                      /* @__PURE__ */ jsx9(
+                        "img",
+                        {
+                          "data-testid": "gallery-hero-img",
+                          src: activeGalleryItem.imagePath,
+                          alt: activeGalleryItem.title,
+                          className: "block w-auto h-auto select-none",
+                          style: {
+                            maxWidth: "calc(100cqw - 2px)",
+                            maxHeight: "calc(100cqh - 2px)"
+                          }
+                        }
+                      ),
+                      galleryLiveFxOverlay
+                    ] }) })
+                  ]
+                }
+              ),
+              !galleryCleanArt && activeGalleryItem && /* @__PURE__ */ jsxs6("div", { className: "lg:col-span-6 flex flex-col justify-between gap-3 min-h-0", children: [
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0", children: [
                   /* @__PURE__ */ jsx9(
-                    "h2",
+                    "button",
                     {
-                      className: "text-base sm:text-lg md:text-xl font-black uppercase tracking-wider",
-                      style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display },
-                      children: "\u{1F5BC}\uFE0F Archive Lightbox \u2014 Cast, Enemies & Encounters"
+                      type: "button",
+                      onClick: () => {
+                        const idx = EPISODE_ORDER.indexOf(galleryEpisodeId);
+                        const nextEp = EPISODE_ORDER[(idx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length];
+                        openPreviewGallery({ episodeId: nextEp, category: galleryCategory });
+                      },
+                      className: "min-h-[36px] px-3 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                      children: "\u25C0 EP"
+                    }
+                  ),
+                  /* @__PURE__ */ jsx9(
+                    "select",
+                    {
+                      "aria-label": "Preview Episode",
+                      value: galleryEpisodeId,
+                      onChange: (e) => openPreviewGallery({
+                        episodeId: e.target.value,
+                        category: galleryCategory
+                      }),
+                      className: "min-h-[36px] flex-1 px-3 rounded border border-[#1E293B] bg-[#0C121C] text-xs sm:text-sm font-bold text-white cursor-pointer",
+                      children: EPISODE_ORDER.map((epId) => /* @__PURE__ */ jsxs6("option", { value: epId, style: { backgroundColor: "#06090F" }, children: [
+                        EPISODES[epId].code,
+                        " \xB7 ",
+                        EPISODES[epId].title
+                      ] }, epId))
+                    }
+                  ),
+                  /* @__PURE__ */ jsx9(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => {
+                        const idx = EPISODE_ORDER.indexOf(galleryEpisodeId);
+                        const nextEp = EPISODE_ORDER[(idx + 1) % EPISODE_ORDER.length];
+                        openPreviewGallery({ episodeId: nextEp, category: galleryCategory });
+                      },
+                      className: "min-h-[36px] px-3 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                      children: "EP \u25B6"
                     }
                   )
                 ] }),
-                /* @__PURE__ */ jsx9(
-                  "button",
-                  {
-                    type: "button",
-                    "data-testid": "gallery-close-btn",
-                    onClick: () => {
-                      gameAudio.playCrispClick();
-                      setIsGalleryOpen(false);
-                    },
-                    title: "Close Image Previewer (Esc)",
-                    className: "absolute right-0 top-0 h-7 px-2.5 border text-xs font-bold hover:brightness-125",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.amberGold,
-                      color: THEME.colors.amberGold,
-                      fontFamily: THEME.fonts.mono
-                    },
-                    children: "\u2715"
-                  }
-                )
-              ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "w-full flex flex-wrap items-center justify-center gap-1.5 mb-2 shrink-0", children: [
-                /* @__PURE__ */ jsx9(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      const idx = EPISODE_ORDER.indexOf(galleryEpisodeId);
-                      const nextEp = EPISODE_ORDER[(idx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length];
-                      openPreviewGallery({ episodeId: nextEp, category: galleryCategory });
-                    },
-                    title: "Previous Episode",
-                    className: "h-7 px-2.5 border text-xs font-bold hover:brightness-125",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.brassTrim,
-                      color: THEME.colors.amberGold,
-                      fontFamily: THEME.fonts.mono
-                    },
-                    children: "\u25C0 EP"
-                  }
-                ),
-                /* @__PURE__ */ jsx9(
-                  "select",
-                  {
-                    "aria-label": "Preview Episode",
-                    value: galleryEpisodeId,
-                    onChange: (e) => openPreviewGallery({
-                      episodeId: e.target.value,
-                      category: galleryCategory
-                    }),
-                    className: "h-7 px-2 border text-xs font-bold uppercase focus:outline-none cursor-pointer",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.amberGold,
-                      color: THEME.colors.antiqueIvory,
-                      fontFamily: THEME.fonts.mono
-                    },
-                    children: EPISODE_ORDER.map((epId) => /* @__PURE__ */ jsxs6(
-                      "option",
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 space-y-2.5 flex-1 flex flex-col justify-center", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-baseline justify-between gap-2 border-b border-[#1E293B] pb-2", children: [
+                    /* @__PURE__ */ jsx9(
+                      "h3",
                       {
-                        value: epId,
-                        style: { backgroundColor: THEME.colors.cobaltBlack },
-                        children: [
-                          EPISODES[epId].code,
-                          " \xB7 ",
-                          EPISODES[epId].title
-                        ]
-                      },
-                      epId
-                    ))
-                  }
-                ),
-                /* @__PURE__ */ jsx9(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      const idx = EPISODE_ORDER.indexOf(galleryEpisodeId);
-                      const nextEp = EPISODE_ORDER[(idx + 1) % EPISODE_ORDER.length];
-                      openPreviewGallery({ episodeId: nextEp, category: galleryCategory });
-                    },
-                    title: "Next Episode",
-                    className: "h-7 px-2.5 border text-xs font-bold hover:brightness-125",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.brassTrim,
-                      color: THEME.colors.amberGold,
-                      fontFamily: THEME.fonts.mono
-                    },
-                    children: "EP \u25B6"
-                  }
-                ),
-                /* @__PURE__ */ jsxs6(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      gameAudio.playCrispClick();
-                      setGalleryCleanArt((prev) => !prev);
-                    },
-                    title: "Toggle Clean Pure Image Mode (H / F)",
-                    className: "h-7 px-2.5 border text-xs font-bold flex items-center gap-1 hover:brightness-125",
-                    style: {
-                      backgroundColor: galleryCleanArt ? THEME.colors.amberGold : THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.amberGold,
-                      color: galleryCleanArt ? THEME.colors.cobaltBlack : THEME.colors.antiqueIvory,
-                      fontFamily: THEME.fonts.mono
-                    },
-                    children: [
-                      galleryCleanArt ? /* @__PURE__ */ jsx9(Minimize2, { size: 13 }) : /* @__PURE__ */ jsx9(Maximize2, { size: 13 }),
-                      /* @__PURE__ */ jsx9("span", { className: "hidden sm:inline", children: galleryCleanArt ? "Show Caption" : "Clean Image" })
-                    ]
-                  }
-                ),
-                /* @__PURE__ */ jsxs6(
-                  "button",
-                  {
-                    type: "button",
-                    "data-testid": "gallery-live-fx-toggle",
-                    "aria-pressed": galleryLiveFx,
-                    disabled: !isGalleryEncounter,
-                    onClick: () => {
-                      if (!isGalleryEncounter) return;
-                      gameAudio.playCrispClick();
-                      setGalleryLiveFx((prev) => !prev);
-                    },
-                    title: isGalleryEncounter ? "Toggle 60 FPS Atmospheric Scene FX" : "Encounters only",
-                    className: `h-7 px-2.5 border text-xs font-bold flex items-center gap-1 transition-all ${isGalleryEncounter ? "hover:brightness-125 cursor-pointer" : "opacity-45 cursor-not-allowed"}`,
-                    style: {
-                      backgroundColor: isGalleryEncounter && galleryLiveFx ? THEME.colors.amberGold : THEME.colors.walnutMahogany,
-                      borderColor: isGalleryEncounter ? THEME.colors.amberGold : THEME.colors.brassTrim,
-                      color: isGalleryEncounter && galleryLiveFx ? THEME.colors.cobaltBlack : THEME.colors.antiqueIvory,
-                      fontFamily: THEME.fonts.mono
-                    },
-                    children: [
-                      /* @__PURE__ */ jsx9(Sparkles, { size: 13 }),
-                      /* @__PURE__ */ jsx9("span", { children: galleryLiveFx ? "Live FX: ON" : "Live FX: OFF" })
-                    ]
-                  }
-                )
-              ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0", children: [
-                /* @__PURE__ */ jsx9("div", { className: "flex flex-wrap items-center gap-1.5", children: [
-                  {
-                    id: "ALL",
-                    label: `ALL (${galleryAllEntries.length})`,
-                    activeColor: THEME.colors.amberGold
-                  },
-                  {
-                    id: "cast",
-                    label: `\u{1F9D1}\u200D\u2708\uFE0F CAST (${galleryAllEntries.filter((x) => x.category === "cast").length})`,
-                    activeColor: THEME.colors.amberGold
-                  },
-                  {
-                    id: "enemy",
-                    label: `\u2620\uFE0F ENEMIES (${galleryAllEntries.filter((x) => x.category === "enemy").length})`,
-                    activeColor: "#F87171"
-                  },
-                  {
-                    id: "encounter",
-                    label: `\u{1F682} ENCOUNTERS (${galleryAllEntries.filter((x) => x.category === "encounter").length})`,
-                    activeColor: THEME.colors.antiqueIvory
-                  }
-                ].map((tab) => {
-                  const isActive = galleryCategory === tab.id;
-                  return /* @__PURE__ */ jsx9(
-                    "button",
-                    {
-                      type: "button",
-                      "data-testid": `gallery-tab-${tab.id}`,
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        setGalleryCategory(tab.id);
-                        const first = tab.id === "ALL" ? galleryAllEntries[0] : galleryAllEntries.find((x) => x.category === tab.id);
-                        if (first) setGallerySelectedId(first.id);
-                        setGalleryFullSheet(false);
-                      },
-                      className: "px-2.5 py-1 border text-xs sm:text-sm font-bold uppercase tracking-wider transition-all hover:brightness-110",
-                      style: {
-                        fontFamily: THEME.fonts.mono,
-                        backgroundColor: isActive ? tab.activeColor : THEME.colors.walnutMahogany,
-                        borderColor: isActive ? THEME.colors.antiqueIvory : THEME.colors.brassTrim,
-                        color: isActive ? THEME.colors.cobaltBlack : THEME.colors.mutedParchment
-                      },
-                      children: tab.label
-                    },
-                    tab.id
-                  );
-                }) }),
-                /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2 text-xs sm:text-sm font-bold", style: { fontFamily: THEME.fonts.mono, color: THEME.colors.mutedParchment }, children: [
-                  activeGalleryItem && activeGalleryItem.cropMode !== "full" && /* @__PURE__ */ jsx9(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        setGalleryFullSheet((prev) => !prev);
-                      },
-                      className: "px-2 py-0.5 border hover:brightness-125",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim,
-                        color: THEME.colors.amberGold
-                      },
-                      children: galleryFullSheet ? "\u{1F50D} Focus Portrait" : "\u229E Full Sheet"
-                    }
-                  ),
-                  activeGalleryItem?.speakerId && /* @__PURE__ */ jsx9(
+                        className: "text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#E5A93C]",
+                        style: { fontFamily: THEME.fonts.display },
+                        children: activeGalleryItem.title
+                      }
+                    ),
+                    /* @__PURE__ */ jsx9("span", { className: "text-xs sm:text-sm font-semibold text-slate-300 font-mono", children: activeGalleryItem.subtitle })
+                  ] }),
+                  /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base italic text-slate-100 leading-relaxed", children: activeGalleryItem.loreText }),
+                  activeGalleryItem.speakerId && /* @__PURE__ */ jsx9("div", { className: "pt-1", children: /* @__PURE__ */ jsxs6(
                     "button",
                     {
                       type: "button",
@@ -105852,258 +105882,22 @@ function App() {
                         const sp = SPEAKERS[activeGalleryItem.speakerId];
                         if (sp) speakText(localizeSpeaker(sp, lang).sampleLine, sp.id, true);
                       },
-                      className: "px-2 py-0.5 border hover:brightness-125",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.amberGold,
-                        color: THEME.colors.amberGold
-                      },
-                      children: "\u{1F50A} Voice Quote"
-                    }
-                  ),
-                  /* @__PURE__ */ jsx9("span", { children: galleryEntries.length > 0 ? `${activeGalleryIdx + 1} / ${galleryEntries.length}` : "0 / 0" })
-                ] })
-              ] }),
-              /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-h-0 flex flex-col [@media(max-height:520px)]:flex-row gap-2", children: [
-                activeGalleryItem && /* @__PURE__ */ jsxs6(
-                  "div",
-                  {
-                    className: "relative flex-1 min-h-[190px] sm:min-h-[220px] lg:min-h-0 [@media(max-height:520px)]:!min-h-0 [@media(max-height:520px)]:w-[44%] [@media(max-height:520px)]:flex-none [@media(max-height:520px)]:h-full flex items-center justify-center border-2 bg-[#070B14] overflow-hidden p-2 sm:p-3",
-                    style: { borderColor: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].border },
-                    children: [
-                      galleryEntries.length > 1 && /* @__PURE__ */ jsx9(
-                        "button",
-                        {
-                          type: "button",
-                          "data-testid": "gallery-prev-btn",
-                          onClick: () => stepGalleryItem(-1),
-                          title: "Previous Image (Left Arrow)",
-                          className: "absolute left-2 sm:left-3 z-20 w-9 h-9 rounded-full border-2 flex items-center justify-center bg-[#0B101B]/85 hover:scale-110 transition-transform shadow-xl",
-                          style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
-                          children: /* @__PURE__ */ jsx9(ChevronLeft, { size: 20 })
-                        }
-                      ),
-                      activeGalleryItem.cropMode !== "full" && !galleryFullSheet ? /* @__PURE__ */ jsx9(
-                        "div",
-                        {
-                          "data-testid": "gallery-hero-cropped",
-                          "aria-label": activeGalleryItem.title,
-                          className: `h-full max-h-full max-w-full border shadow-[0_0_28px_rgba(0,0,0,0.9)] ${activeGalleryItem.cropMode === "split-left" || activeGalleryItem.cropMode === "split-right" ? "aspect-[2/3]" : "aspect-square"}`,
-                          style: {
-                            borderColor: "#0B101B",
-                            ...getPortraitCropStyle(
-                              activeGalleryItem.imagePath,
-                              activeGalleryItem.cropMode
-                            )
-                          }
-                        }
-                      ) : /* @__PURE__ */ jsx9(
-                        "div",
-                        {
-                          className: "w-full h-full flex items-center justify-center",
-                          style: { containerType: "size" },
-                          children: activeGalleryItem.sourceCrop ? /* @__PURE__ */ jsxs6(
-                            "div",
-                            {
-                              className: "relative aspect-video border border-[#B8862D]/70 shadow-[0_0_28px_rgba(0,0,0,0.9)] overflow-hidden flex items-center justify-center",
-                              style: {
-                                width: "min(100cqw, calc(100cqh * 16 / 9))",
-                                height: "min(100cqh, calc(100cqw * 9 / 16))"
-                              },
-                              children: [
-                                /* @__PURE__ */ jsx9(
-                                  "img",
-                                  {
-                                    "data-testid": "gallery-hero-img",
-                                    src: activeGalleryItem.imagePath,
-                                    alt: activeGalleryItem.title,
-                                    style: getSceneCropImgStyle(activeGalleryItem.sourceCrop),
-                                    className: "w-full h-full object-cover select-none"
-                                  }
-                                ),
-                                galleryLiveFxOverlay
-                              ]
-                            }
-                          ) : activeGalleryItem.aspectHint === "square" ? /* @__PURE__ */ jsx9(
-                            "img",
-                            {
-                              "data-testid": "gallery-hero-img",
-                              src: activeGalleryItem.imagePath,
-                              alt: activeGalleryItem.title,
-                              className: "aspect-square object-cover border select-none shadow-[0_0_28px_rgba(0,0,0,0.9)]",
-                              style: {
-                                width: "min(100cqw, 100cqh)",
-                                height: "min(100cqw, 100cqh)",
-                                borderColor: "#0B101B"
-                              }
-                            }
-                          ) : /* @__PURE__ */ jsxs6(
-                            "div",
-                            {
-                              className: "relative inline-flex items-center justify-center border shadow-[0_0_28px_rgba(0,0,0,0.9)] overflow-hidden",
-                              style: { borderColor: "rgba(184, 134, 45, 0.7)" },
-                              children: [
-                                /* @__PURE__ */ jsx9(
-                                  "img",
-                                  {
-                                    "data-testid": "gallery-hero-img",
-                                    src: activeGalleryItem.imagePath,
-                                    alt: activeGalleryItem.title,
-                                    className: "block w-auto h-auto select-none",
-                                    style: {
-                                      maxWidth: "calc(100cqw - 2px)",
-                                      maxHeight: "calc(100cqh - 2px)"
-                                    }
-                                  }
-                                ),
-                                galleryLiveFxOverlay
-                              ]
-                            }
-                          )
-                        }
-                      ),
-                      galleryEntries.length > 1 && /* @__PURE__ */ jsx9(
-                        "button",
-                        {
-                          type: "button",
-                          "data-testid": "gallery-next-btn",
-                          onClick: () => stepGalleryItem(1),
-                          title: "Next Image (Right Arrow)",
-                          className: "absolute right-2 sm:right-3 z-20 w-9 h-9 rounded-full border-2 flex items-center justify-center bg-[#0B101B]/85 hover:scale-110 transition-transform shadow-xl",
-                          style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
-                          children: /* @__PURE__ */ jsx9(ChevronRight, { size: 20 })
-                        }
-                      ),
-                      /* @__PURE__ */ jsx9(
-                        "div",
-                        {
-                          className: "absolute top-2 left-2 z-10 px-2 py-0.5 border text-[10px] font-bold uppercase tracking-wider",
-                          style: {
-                            fontFamily: THEME.fonts.mono,
-                            backgroundColor: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].bg,
-                            borderColor: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].border,
-                            color: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].color
-                          },
-                          children: activeGalleryItem.badge
-                        }
-                      )
-                    ]
-                  }
-                ),
-                /* @__PURE__ */ jsxs6("div", { className: "flex flex-col [@media(max-height:520px)]:w-[56%] [@media(max-height:520px)]:h-full [@media(max-height:520px)]:overflow-y-auto [@media(max-height:520px)]:justify-between gap-2 shrink-0", children: [
-                  !galleryCleanArt && activeGalleryItem && /* @__PURE__ */ jsxs6(
-                    "div",
-                    {
-                      className: "p-2.5 sm:p-3 border shrink-0 overflow-hidden",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim
-                      },
+                      className: "min-h-[38px] px-4 py-1.5 rounded border border-[#E5A93C]/70 bg-[#0C121C] hover:bg-[#E5A93C] hover:text-[#06090F] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] inline-flex items-center gap-2 transition-colors",
                       children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-baseline justify-between gap-2", children: [
-                          /* @__PURE__ */ jsx9(
-                            "h3",
-                            {
-                              className: "text-base sm:text-lg md:text-xl font-black uppercase tracking-wide underline decoration-[#B8862D] underline-offset-4",
-                              style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display },
-                              children: activeGalleryItem.title
-                            }
-                          ),
-                          /* @__PURE__ */ jsx9(
-                            "span",
-                            {
-                              className: "text-xs sm:text-sm font-bold",
-                              style: {
-                                color: BADGE_TONE_STYLES[activeGalleryItem.badgeTone].color,
-                                fontFamily: THEME.fonts.mono
-                              },
-                              children: activeGalleryItem.subtitle
-                            }
-                          )
-                        ] }),
-                        /* @__PURE__ */ jsx9(
-                          "p",
-                          {
-                            className: "text-sm sm:text-base md:text-[17px] italic mt-1 leading-snug",
-                            style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.serif },
-                            children: activeGalleryItem.loreText
-                          }
-                        ),
-                        /* @__PURE__ */ jsxs6(
-                          "div",
-                          {
-                            className: "text-xs sm:text-sm md:text-[15px] mt-1 leading-snug",
-                            style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.serif },
-                            children: [
-                              /* @__PURE__ */ jsxs6("strong", { className: "font-bold uppercase text-xs sm:text-sm tracking-wider", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display }, children: [
-                                activeGalleryItem.metaLabel,
-                                ":"
-                              ] }),
-                              " ",
-                              activeGalleryItem.metaValue
-                            ]
-                          }
-                        )
+                        /* @__PURE__ */ jsx9(Volume2, { size: 15 }),
+                        /* @__PURE__ */ jsx9("span", { children: "Voice Quote" })
                       ]
                     }
-                  ),
-                  !galleryCleanArt && /* @__PURE__ */ jsx9("div", { className: "flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-0.5 shrink-0", children: (() => {
-                    const maxVisible = 9;
-                    const idx = Math.max(0, galleryEntries.findIndex((g) => g.id === activeGalleryItem?.id));
-                    const start = Math.max(0, Math.min(galleryEntries.length - maxVisible, idx - Math.floor(maxVisible / 2)));
-                    return galleryEntries.slice(start, start + maxVisible);
-                  })().map((item) => {
-                    const isSel = activeGalleryItem?.id === item.id;
-                    const tone = BADGE_TONE_STYLES[item.badgeTone];
-                    return /* @__PURE__ */ jsxs6(
-                      "button",
-                      {
-                        type: "button",
-                        onClick: () => {
-                          gameAudio.playCrispClick();
-                          setGallerySelectedId(item.id);
-                          setGalleryFullSheet(false);
-                        },
-                        title: `${item.title} \u2014 ${item.subtitle}`,
-                        className: `shrink-0 border-2 overflow-hidden relative transition-all ${item.aspectHint === "landscape" ? "w-32 h-20" : "w-20 h-20 sm:w-24 sm:h-20"} ${isSel ? "scale-105 brightness-110" : "opacity-75 hover:opacity-100"}`,
-                        style: {
-                          borderColor: isSel ? THEME.colors.amberGold : tone.border,
-                          boxShadow: isSel ? "0 0 10px rgba(229, 169, 60, 0.8)" : void 0
-                        },
-                        children: [
-                          item.cropMode === "full" ? /* @__PURE__ */ jsx9(
-                            "img",
-                            {
-                              src: item.imagePath,
-                              alt: item.title,
-                              style: getSceneCropImgStyle(item.sourceCrop),
-                              className: "w-full h-full object-cover"
-                            }
-                          ) : /* @__PURE__ */ jsx9(
-                            "div",
-                            {
-                              className: "w-full h-full",
-                              style: getPortraitCropStyle(item.imagePath, item.cropMode)
-                            }
-                          ),
-                          /* @__PURE__ */ jsx9(
-                            "span",
-                            {
-                              className: "absolute inset-x-0 bottom-0 px-1 py-0.5 bg-black/85 text-[11px] sm:text-xs font-bold truncate text-center",
-                              style: { color: isSel ? THEME.colors.amberGold : THEME.colors.antiqueIvory, fontFamily: THEME.fonts.mono },
-                              children: item.title
-                            }
-                          )
-                        ]
-                      },
-                      item.id
-                    );
-                  }) })
+                  ) })
+                ] }),
+                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 space-y-1.5 shrink-0", children: [
+                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold uppercase tracking-wider text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: activeGalleryItem.metaLabel }),
+                  /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-[15px] text-slate-200 leading-relaxed", children: activeGalleryItem.metaValue })
                 ] })
               ] })
-            ]
+            ] })
           }
-        ) }),
+        ),
         ((gameState.status === "GAME_OVER" || gameState.status === "VICTORY") && activeEnding || activeTheaterEnding) && /* @__PURE__ */ jsx9(
           EndingCutsceneModal,
           {
