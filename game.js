@@ -785,7 +785,7 @@ import {
   VolumeX,
   X as X3
 } from "lucide-react";
-import { useCallback as useCallback3, useEffect as useEffect8, useMemo as useMemo3, useRef as useRef8, useState as useState7 } from "react";
+import React6, { useCallback as useCallback3, useEffect as useEffect8, useMemo as useMemo3, useRef as useRef8, useState as useState7 } from "react";
 
 // Midnight Express project-files/constants.ts
 var THEME = {
@@ -99021,6 +99021,8 @@ function App() {
   const [voiceInflectionScale, setVoiceInflectionScale] = useState7(1.1);
   const [gramophoneBreathEnabled, setGramophoneBreathEnabled] = useState7(true);
   const [activeVoiceChunk, setActiveVoiceChunk] = useState7(null);
+  const [spokenWordRange, setSpokenWordRange] = useState7(null);
+  const wordBounceIntervalRef = useRef8(null);
   const [assignedVoiceNames, setAssignedVoiceNames] = useState7({
     conductor: "The Old Siberian Chronicler",
     aristocrat: "Velvet Contralto",
@@ -99396,8 +99398,13 @@ function App() {
       window.clearTimeout(voiceTimeoutRef.current);
       voiceTimeoutRef.current = null;
     }
+    if (wordBounceIntervalRef.current !== null) {
+      window.clearInterval(wordBounceIntervalRef.current);
+      wordBounceIntervalRef.current = null;
+    }
     studioAudioRef.current.stop();
     setActiveVoiceChunk(null);
+    setSpokenWordRange(null);
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
@@ -99425,14 +99432,23 @@ function App() {
           langCode: lang
         });
         if (chunks.length === 0) return;
+        let chunkSearchCursor = 0;
         const speakNextChunk = (index) => {
           if (myGen !== speechGenRef.current) return;
+          if (wordBounceIntervalRef.current !== null) {
+            window.clearInterval(wordBounceIntervalRef.current);
+            wordBounceIntervalRef.current = null;
+          }
           if (index >= chunks.length) {
             setActiveVoiceChunk(null);
+            setSpokenWordRange(null);
             return;
           }
           const chunk = chunks[index];
           if (!chunk) return;
+          const foundAt = text.indexOf(chunk.text, chunkSearchCursor);
+          const chunkGlobalOffset = foundAt >= 0 ? foundAt : chunkSearchCursor;
+          chunkSearchCursor = chunkGlobalOffset + chunk.text.length;
           try {
             const utterance = new SpeechSynthesisUtterance(chunk.text);
             window.__meActiveUtt = utterance;
@@ -99462,23 +99478,66 @@ function App() {
                 chunk.isDialogue
               );
             }
+            const chunkWords = [];
+            const wordRegex = /\S+/g;
+            let wm;
+            while ((wm = wordRegex.exec(chunk.text)) !== null) {
+              chunkWords.push({
+                start: chunkGlobalOffset + wm.index,
+                end: chunkGlobalOffset + wm.index + wm[0].length
+              });
+            }
+            let sawBoundary = false;
+            let fallbackIdx = 0;
+            if (chunkWords.length > 0) {
+              setSpokenWordRange(chunkWords[0]);
+              const msPerWord = Math.max(150, Math.round(280 / Math.max(0.6, chunk.rate || 1)));
+              wordBounceIntervalRef.current = window.setInterval(() => {
+                if (myGen !== speechGenRef.current || sawBoundary) return;
+                fallbackIdx += 1;
+                if (fallbackIdx < chunkWords.length) {
+                  setSpokenWordRange(chunkWords[fallbackIdx]);
+                }
+              }, msPerWord);
+            }
+            utterance.onboundary = (ev) => {
+              if (myGen !== speechGenRef.current) return;
+              if (ev.name && ev.name !== "word") return;
+              sawBoundary = true;
+              const globalIdx = chunkGlobalOffset + ev.charIndex;
+              const matched = chunkWords.find((w) => globalIdx >= w.start && globalIdx < w.end) ?? chunkWords.find((w) => w.start >= globalIdx);
+              if (matched) {
+                setSpokenWordRange(matched);
+              }
+            };
             utterance.onend = () => {
               if (myGen !== speechGenRef.current) return;
+              if (wordBounceIntervalRef.current !== null) {
+                window.clearInterval(wordBounceIntervalRef.current);
+                wordBounceIntervalRef.current = null;
+              }
               if (index + 1 < chunks.length) {
                 voiceTimeoutRef.current = window.setTimeout(() => {
                   speakNextChunk(index + 1);
                 }, chunk.pauseAfterMs);
               } else {
                 setActiveVoiceChunk(null);
+                setSpokenWordRange(null);
               }
             };
             utterance.onerror = () => {
               if (myGen !== speechGenRef.current) return;
+              if (wordBounceIntervalRef.current !== null) {
+                window.clearInterval(wordBounceIntervalRef.current);
+                wordBounceIntervalRef.current = null;
+              }
               setActiveVoiceChunk(null);
+              setSpokenWordRange(null);
             };
             window.speechSynthesis.speak(utterance);
           } catch {
             setActiveVoiceChunk(null);
+            setSpokenWordRange(null);
           }
         };
         speakNextChunk(0);
@@ -101184,6 +101243,17 @@ function App() {
                             }
                           )
                         ] }),
+                        /* @__PURE__ */ jsx9("style", { children: `
+                      @keyframes meWordBounce {
+                        0% { transform: translateY(0px) scale(1); }
+                        45% { transform: translateY(-4px) scale(1.08); }
+                        100% { transform: translateY(-1px) scale(1.04); }
+                      }
+                      .me-word-bounce {
+                        display: inline-block;
+                        animation: meWordBounce 0.26s ease-out forwards;
+                      }
+                    ` }),
                         /* @__PURE__ */ jsxs6(
                           "p",
                           {
@@ -101194,7 +101264,28 @@ function App() {
                               fontFamily: THEME.fonts.serif
                             },
                             children: [
-                              displayedText,
+                              (() => {
+                                if (!spokenWordRange || !activeVoiceChunk) return displayedText;
+                                const tokens = displayedText.split(/(\s+)/);
+                                let cursor = 0;
+                                return tokens.map((tok, tIdx) => {
+                                  const tokStart = cursor;
+                                  const tokEnd = cursor + tok.length;
+                                  cursor = tokEnd;
+                                  const isWord = tok.trim().length > 0;
+                                  const isActive = isWord && spokenWordRange.start < tokEnd && spokenWordRange.end > tokStart;
+                                  if (!isActive) return /* @__PURE__ */ jsx9(React6.Fragment, { children: tok }, tIdx);
+                                  return /* @__PURE__ */ jsx9(
+                                    "span",
+                                    {
+                                      className: "me-word-bounce font-bold text-[#FDE047]",
+                                      style: { textShadow: "0 0 10px rgba(250, 204, 21, 0.7)" },
+                                      children: tok
+                                    },
+                                    `${tIdx}-${spokenWordRange.start}`
+                                  );
+                                });
+                              })(),
                               isTyping && /* @__PURE__ */ jsx9(
                                 "span",
                                 {
