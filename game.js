@@ -103526,7 +103526,7 @@ function App() {
                                 ]
                               }
                             ),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-[15px] text-slate-200 leading-relaxed line-clamp-3", children: unlocked ? locEnd.epilogue : locEnd.subtitle })
+                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-[15px] text-slate-200 leading-relaxed line-clamp-3", children: unlocked ? locEnd.epilogue : locEnd.subtitle.replace(/^(?:Death|Bad|Good|True)\s+Ending\s*[•·-]\s*/i, "").replace(/^[^•·]+?\s*[•·]\s*/, (m) => m.toLowerCase().includes("ending") || m.toLowerCase().includes("k\u1EBFt c\u1EE5c") || m.toLowerCase().includes("fin") ? "" : m) })
                           ] }),
                           /* @__PURE__ */ jsxs6("div", { className: "pt-2 border-t border-[#1E293B] flex items-center justify-between gap-2", children: [
                             /* @__PURE__ */ jsx9(
