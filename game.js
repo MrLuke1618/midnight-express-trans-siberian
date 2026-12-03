@@ -101107,7 +101107,7 @@ function App() {
                   "div",
                   {
                     onClick: completeTypewriter,
-                    className: "w-full md:w-[52%] flex items-start gap-3 cursor-pointer min-w-0",
+                    className: "w-full md:w-[52%] flex items-center gap-4 cursor-pointer min-w-0",
                     children: [
                       (() => {
                         const portraitMode = currentNode.speakerPortraitMode;
@@ -101292,13 +101292,13 @@ function App() {
                         if (unlocked) gameAudio.playHoverMicroTone();
                       },
                       onClick: () => handleSelectChoice(choice),
-                      className: `py-1.5 px-2.5 border text-left flex flex-col justify-between gap-1 transition-colors duration-150 ${choiceVariantClasses} ${unlocked ? "cursor-pointer active:scale-[0.99]" : "opacity-45 cursor-not-allowed"}`,
+                      className: `py-2 px-3 border text-left flex flex-row items-center justify-between gap-2.5 transition-colors duration-150 ${choiceVariantClasses} ${unlocked ? "cursor-pointer active:scale-[0.99]" : "opacity-45 cursor-not-allowed"}`,
                       children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-start gap-1.5 min-w-0", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2 min-w-0", children: [
                           /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "shrink-0 w-5 h-5 flex items-center justify-center text-xs font-bold border mt-0.5",
+                              className: "shrink-0 w-5 h-5 flex items-center justify-center text-xs font-bold border",
                               style: {
                                 borderColor: isLethalChoice ? "#FCA5A5" : THEME.colors.amberGold,
                                 color: isLethalChoice ? "#FCA5A5" : THEME.colors.amberGold,
@@ -101310,17 +101310,17 @@ function App() {
                           /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "text-xs sm:text-[13px] font-semibold leading-snug",
+                              className: "text-xs sm:text-sm font-semibold leading-snug truncate",
                               style: HEADER_OUTLINE_STYLE,
                               children: condenseChoiceLabel(locLabel, 54)
                             }
                           )
                         ] }),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-end gap-1", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-end gap-1.5 shrink-0", children: [
                           choice.grantItem && !satchel.includes(choice.grantItem) && /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "px-1 py-0.2 text-[10px] font-bold uppercase border",
+                              className: "px-1.5 py-0.5 text-[11px] font-bold uppercase border",
                               style: {
                                 backgroundColor: "rgba(229, 169, 60, 0.22)",
                                 borderColor: THEME.colors.amberGold,
@@ -101332,7 +101332,7 @@ function App() {
                           typeof choice.coalDelta === "number" && choice.coalDelta !== 0 && /* @__PURE__ */ jsxs6(
                             "span",
                             {
-                              className: "px-1 text-[10px] font-bold",
+                              className: "text-xs font-bold",
                               style: {
                                 color: choice.coalDelta > 0 ? "#86EFAC" : "#FCA5A5"
                               },
@@ -101346,7 +101346,7 @@ function App() {
                           typeof choice.trustDelta === "number" && choice.trustDelta !== 0 && /* @__PURE__ */ jsxs6(
                             "span",
                             {
-                              className: "px-1 text-[10px] font-bold",
+                              className: "text-xs font-bold",
                               style: {
                                 color: choice.trustDelta > 0 ? "#86EFAC" : "#FCA5A5"
                               },
@@ -103410,22 +103410,16 @@ function App() {
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border flex items-center justify-center text-base font-bold relative overflow-hidden",
+                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border relative overflow-hidden",
                             style: {
                               borderColor: unlocked ? catMeta.borderColor : "#334155",
                               backgroundColor: "#0C121C",
-                              color: THEME.colors.amberGold,
-                              fontFamily: THEME.fonts.display,
                               ...getEndingIconCropStyle(ledgerCarouselEp, end.number),
-                              filter: unlocked ? "none" : "grayscale(100%) brightness(0.32)"
-                            },
-                            children: !unlocked && /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-black/80 text-xs font-mono", children: [
-                              "#",
-                              end.number
-                            ] })
+                              filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
+                            }
                           }
                         ),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between gap-2", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-center gap-2.5", children: [
                           /* @__PURE__ */ jsxs6("div", { children: [
                             /* @__PURE__ */ jsxs6(
                               "h3",
