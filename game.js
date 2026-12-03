@@ -108272,47 +108272,51 @@ function App() {
                   }
                 )
               ] }),
-              prologueStep === 0 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2.5", children: [
-                /* @__PURE__ */ jsx8("h2", { className: "text-lg sm:text-xl font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "1. Nhi\u1EC7m V\u1EE5: \u0110\u01B0a Con T\xE0u T\u1EDBi B\xECnh Minh" : "1. Your Mission: Reach Dawn Alive" }),
-                /* @__PURE__ */ jsx8("p", { className: "text-xs sm:text-sm leading-relaxed", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "N\u0103m 1924, b\u1EA1n l\xE0 Tr\u01B0\u1EDFng T\xE0u Volkov tr\xEAn chuy\u1EBFn t\xE0u \u0111\xEAm xuy\xEAn Siberia. Nhi\u1EC1u phe ph\xE1i b\xED \u1EA9n v\u1EEBa l\xEAn t\xE0u t\u1EA1i ga Krasnoyarsk." : "November 1924. You are Night Conductor Volkov aboard the Trans-Siberian Express as rival factions board at Krasnoyarsk." }),
-                /* @__PURE__ */ jsxs5("div", { className: "p-2.5 border bg-emerald-950/35 border-emerald-500/50 text-xs sm:text-sm font-semibold text-emerald-200", children: [
-                  "\u{1F3AF} ",
-                  lang === "vi" ? "C\xE1ch qua m\xE0n: S\u1ED1ng s\xF3t \u0111\u1EBFn cu\u1ED1i t\u1EADp v\u1EDBi k\u1EBFt c\u1EE5c GOOD ho\u1EB7c TRUE \u0111\u1EC3 t\u1EF1 \u0111\u1ED9ng m\u1EDF kh\xF3a T\u1EADp ti\u1EBFp theo (EP2 \u2192 EP3 \u2192 ...)." : "How to Clear an Episode: Reach the end with a GOOD or TRUE Ending to unlock the next Episode (EP2 \u2192 EP3 \u2192 ...)."
-                ] })
+              prologueStep === 0 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-40 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card1_goal.png", alt: "Midnight Express Dawn Goal", className: "w-full h-full object-cover" }),
+                  /* @__PURE__ */ jsx8("div", { className: "absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 flex items-end justify-between p-2", children: /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-black uppercase px-2 py-0.5 border border-emerald-400/60 bg-black/80 text-emerald-300", children: "EP 01 \u2713 \u2192 EP 02 \u2605 \u2192 EP 03 \u{1F512} (20 EP)" }) })
+                ] }),
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "1. \u0110\u01B0a T\xE0u T\u1EDBi B\xECnh Minh & M\u1EDF Kh\xF3a T\u1EADp M\u1EDBi" : "1. Reach Dawn to Unlock Episodes" }),
+                /* @__PURE__ */ jsx8("p", { className: "text-xs sm:text-sm leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "\u0110\u1EA1t k\u1EBFt c\u1EE5c GOOD ho\u1EB7c TRUE cu\u1ED1i m\u1ED7i t\u1EADp \u0111\u1EC3 m\u1EDF kh\xF3a t\u1EADp ti\u1EBFp theo tr\xEAn B\u1EA3n \u0110\u1ED3 Th\u1EBF Gi\u1EDBi (20 t\u1EADp)." : "Reach a GOOD or TRUE Ending to clear each Episode and unlock the next stop on the 20-Episode World Map." })
               ] }),
-              prologueStep === 1 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2.5", children: [
-                /* @__PURE__ */ jsx8("h2", { className: "text-lg sm:text-xl font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "2. Ba Ch\u1EC9 S\u1ED1 Sinh T\u1ED3n & V\u1EADt Ph\u1EA9m" : "2. Three Lifelines & Satchel Artifacts" }),
-                /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs", children: [
-                  /* @__PURE__ */ jsxs5("div", { className: "p-2.5 border border-[#B8862D]/50 bg-[#1C1412]", children: [
-                    /* @__PURE__ */ jsxs5("div", { className: "font-bold text-amber-300 mb-0.5", children: [
-                      "\u{1F525} ",
-                      lang === "vi" ? "Than (Coal)" : "Boiler Coal"
-                    ] }),
-                    /* @__PURE__ */ jsx8("div", { style: { color: THEME.colors.mutedParchment }, children: lang === "vi" ? "Gi\u1EEF \u0111\u1EA7u m\xE1y ch\u1EA1y. V\u1EC1 0% = \u0110\xF3ng b\u0103ng." : "Powers the engine. 0% = Freeze." })
-                  ] }),
-                  /* @__PURE__ */ jsxs5("div", { className: "p-2.5 border border-[#B8862D]/50 bg-[#1C1412]", children: [
-                    /* @__PURE__ */ jsxs5("div", { className: "font-bold text-emerald-300 mb-0.5", children: [
-                      "\u{1F91D} ",
-                      lang === "vi" ? "Ni\u1EC1m Tin (Trust)" : "Passenger Trust"
-                    ] }),
-                    /* @__PURE__ */ jsx8("div", { style: { color: THEME.colors.mutedParchment }, children: lang === "vi" ? "Gi\u1EEF tr\u1EADt t\u1EF1 h\xE0nh kh\xE1ch. V\u1EC1 0% = N\u1ED5i lo\u1EA1n." : "Keeps order. 0% = Mutiny." })
-                  ] }),
-                  /* @__PURE__ */ jsxs5("div", { className: "p-2.5 border border-[#B8862D]/50 bg-[#1C1412]", children: [
-                    /* @__PURE__ */ jsxs5("div", { className: "font-bold text-cyan-300 mb-0.5", children: [
-                      "\u{1F9E0} ",
-                      lang === "vi" ? "B\xECnh T\u0129nh" : "Composure"
-                    ] }),
-                    /* @__PURE__ */ jsx8("div", { style: { color: THEME.colors.mutedParchment }, children: lang === "vi" ? "Kh\xE1ng d\u1ECB t\u01B0\u1EE3ng. V\u1EC1 0% = M\u1EA5t tr\xED." : "Resists anomalies. 0% = Madness." })
+              prologueStep === 1 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-40 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card2_lifelines.png", alt: "Lifelines and Satchel Artifacts", className: "w-full h-full object-cover" }),
+                  /* @__PURE__ */ jsxs5("div", { className: "absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25 flex items-end justify-between p-2 gap-1.5", children: [
+                    /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-rose-500/60 bg-black/80 text-rose-300", children: "DEATH / BAD = Rewind" }),
+                    /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-emerald-400/60 bg-black/80 text-emerald-300", children: "GOOD / TRUE = Clear!" })
                   ] })
                 ] }),
-                /* @__PURE__ */ jsxs5("p", { className: "text-xs leading-relaxed", style: { color: THEME.colors.antiqueIvory }, children: [
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "2. Gi\u1EEF 3 Ch\u1EC9 S\u1ED1 > 0% & Thu Th\u1EADp V\u1EADt Ph\u1EA9m" : "2. 3 Lifelines, Artifacts & 4 Endings" }),
+                /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-3 gap-1.5 text-[11px]", children: [
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412] font-bold text-amber-300 text-center", children: [
+                    "\u{1F525} ",
+                    lang === "vi" ? "Than > 0%" : "Coal > 0%"
+                  ] }),
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412] font-bold text-emerald-300 text-center", children: [
+                    "\u{1F91D} ",
+                    lang === "vi" ? "Ni\u1EC1m Tin > 0%" : "Trust > 0%"
+                  ] }),
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412] font-bold text-cyan-300 text-center", children: [
+                    "\u{1F9E0} ",
+                    lang === "vi" ? "B\xECnh T\u0129nh > 0%" : "Composure > 0%"
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsxs5("p", { className: "text-xs leading-snug", style: { color: THEME.colors.antiqueIvory }, children: [
                   "\u{1F392} ",
-                  lang === "vi" ? "M\u1EB9o: L\u1EA5y V\u1EADt Ph\u1EA9m (Artifact) \u1EDF c\xE1c toa \u0111\u1EA7u \u0111\u1EC3 m\u1EDF kh\xF3a l\u1EF1a ch\u1ECDn an to\xE0n khi g\u1EB7p c\u1EA3nh b\xE1o \u0111\u1ECF \u26A0\uFE0F (n\u1EBFu ch\u1ECDn b\u1EEBa \u26A0\uFE0F d\u1EC5 ch\u1EBFt ngay!)." : "Tip: Collect Satchel Artifacts in early cars \u2014 they unlock safe solutions against \u26A0\uFE0F high-risk ambushes!"
+                  lang === "vi" ? "L\u1EA5y V\u1EADt Ph\u1EA9m \u1EDF c\xE1c toa \u0111\u1EA7u \u0111\u1EC3 m\u1EDF l\u1EF1a ch\u1ECDn an to\xE0n khi g\u1EB7p c\u1EA3nh b\xE1o \u0111\u1ECF \u26A0\uFE0F (tr\xE1nh k\u1EBFt c\u1EE5c DEATH / BAD)." : "Grab Satchel Artifacts early to unlock safe choices against \u26A0\uFE0F threats and avoid DEATH / BAD endings."
                 ] })
               ] }),
-              prologueStep === 2 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2.5", children: [
-                /* @__PURE__ */ jsx8("h2", { className: "text-lg sm:text-xl font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "3. Th\u1EED Ch\u1ECDn Ngay Tr\u01B0\u1EDBc Khi L\xEAn T\xE0u" : "3. Practice Your First Decision" }),
-                /* @__PURE__ */ jsx8("p", { className: "text-xs sm:text-sm", style: { color: THEME.colors.mutedParchment }, children: lang === "vi" ? "Ch\u1ECDn m\u1ED9t h\xE0nh \u0111\u1ED9ng b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 xem ph\u1EA3n h\u1ED3i c\u1EA3nh:" : "Pick an opening action below to see how choices shift the scene:" }),
+              prologueStep === 2 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-40 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card3_practice.png", alt: "Choices Shift the Scene", className: "w-full h-full object-cover" }),
+                  prologuePracticeChoice && /* @__PURE__ */ jsxs5("div", { className: "absolute inset-x-2 bottom-2 p-1.5 border border-emerald-400 bg-black/90 text-xs font-bold text-emerald-300 text-center animate-fadeIn", children: [
+                    "\u2713 ",
+                    prologuePracticeChoice
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "3. Th\u1EED Ch\u1ECDn Ngay \u2014 M\u1ECDi L\u1EF1a Ch\u1ECDn \u0110\u1EC1u C\xF3 H\u1EC7 Qu\u1EA3" : "3. Try a Choice \u2014 See the Consequence" }),
                 /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2", children: [
                   /* @__PURE__ */ jsxs5(
                     "button",
@@ -108322,11 +108326,11 @@ function App() {
                         gameAudio.playPowerupChime();
                         setProloguePracticeChoice(lang === "vi" ? "\u{1F525} +10 Than! L\xF2 h\u01A1i b\xF9ng ch\xE1y s\u1EB5n s\xE0ng r\u1EDDi ga." : "\u{1F525} +10 Coal! The firebox roars as steam builds.");
                       },
-                      className: "p-2.5 border-2 text-left text-xs font-bold hover:brightness-110",
+                      className: "p-2 border-2 text-left text-xs font-bold hover:brightness-110",
                       style: { backgroundColor: THEME.colors.walnutMahogany, borderColor: THEME.colors.amberGold, color: THEME.colors.antiqueIvory },
                       children: [
                         "1. \u{1F525} ",
-                        lang === "vi" ? "Ki\u1EC3m tra l\xF2 than \u0111\u1EA7u m\xE1y (+10 Coal)" : "Inspect Engine Firebox (+10 Coal)"
+                        lang === "vi" ? "Ki\u1EC3m tra l\xF2 than (+10 Coal)" : "Stoke Engine Firebox (+10 Coal)"
                       ]
                     }
                   ),
@@ -108336,20 +108340,16 @@ function App() {
                       type: "button",
                       onClick: () => {
                         gameAudio.playPowerupChime();
-                        setProloguePracticeChoice(lang === "vi" ? "\u{1F91D} +10 Ni\u1EC1m Tin! H\xE0nh kh\xE1ch y\xEAn t\xE2m \u1ED5n \u0111\u1ECBnh ch\u1ED7 ng\u1ED3i." : "\u{1F91D} +10 Trust! First-class passengers calm down.");
+                        setProloguePracticeChoice(lang === "vi" ? "\u{1F91D} +10 Ni\u1EC1m Tin! H\xE0nh kh\xE1ch y\xEAn t\xE2m \u1ED5n \u0111\u1ECBnh ch\u1ED7 ng\u1ED3i." : "\u{1F91D} +10 Trust! Sleeper passengers calm down.");
                       },
-                      className: "p-2.5 border-2 text-left text-xs font-bold hover:brightness-110",
+                      className: "p-2 border-2 text-left text-xs font-bold hover:brightness-110",
                       style: { backgroundColor: THEME.colors.walnutMahogany, borderColor: THEME.colors.amberGold, color: THEME.colors.antiqueIvory },
                       children: [
                         "2. \u{1F91D} ",
-                        lang === "vi" ? "Tr\u1EA5n an h\xE0nh kh\xE1ch khoang 1 (+10 Trust)" : "Reassure Sleeper Car (+10 Trust)"
+                        lang === "vi" ? "Tr\u1EA5n an khoang 1 (+10 Trust)" : "Calm Sleeper Car (+10 Trust)"
                       ]
                     }
                   )
-                ] }),
-                prologuePracticeChoice && /* @__PURE__ */ jsxs5("div", { className: "p-2.5 border border-emerald-400/60 bg-emerald-950/40 text-xs font-bold text-emerald-200 animate-fadeIn", children: [
-                  "\u2713 ",
-                  prologuePracticeChoice
                 ] })
               ] }),
               /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between pt-2 border-t border-[#B8862D]/35", children: [
