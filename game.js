@@ -98963,6 +98963,7 @@ function App() {
   const [isVoiceRulebookOpen, setIsVoiceRulebookOpen] = useState7(false);
   const [isRouteMapOpen, setIsRouteMapOpen] = useState7(false);
   const [isWorldMapOpen, setIsWorldMapOpen] = useState7(false);
+  const [worldMapPhase, setWorldMapPhase] = useState7("MAP");
   const [isWorkshopOpen, setIsWorkshopOpen] = useState7(false);
   const [isSagaOpen, setIsSagaOpen] = useState7(false);
   const [sagaCarouselEp, setSagaCarouselEp] = useState7("ep1_trans_siberian");
@@ -104376,56 +104377,151 @@ function App() {
             )
           }
         ),
-        isWorldMapOpen && /* @__PURE__ */ jsx9(MenuOverlay, { tone: "neutral", zIndex: 60, children: /* @__PURE__ */ jsxs6(
-          "div",
-          {
-            className: "w-[98vw] lg:w-[min(96vw,calc(94dvh*16/9))] h-[96dvh] lg:h-auto lg:aspect-video max-h-[96dvh] flex flex-col justify-between overflow-y-auto lg:overflow-hidden [@media(max-height:520px)]:!overflow-y-auto border-2 p-4 sm:p-5 shadow-2xl",
-            style: {
-              aspectRatio: "16 / 9",
-              backgroundColor: THEME.colors.cobaltBlack,
-              borderColor: THEME.colors.amberGold,
-              boxShadow: "0 0 0 3px #1C1412, 0 0 0 5px #B8862D"
-            },
-            children: [
-              /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between pb-2.5 mb-2 border-b border-[#B8862D]/40 shrink-0", children: [
-                /* @__PURE__ */ jsxs6("div", { children: [
-                  /* @__PURE__ */ jsxs6(
-                    "h2",
-                    {
-                      className: "text-lg sm:text-xl font-black uppercase tracking-wider",
-                      style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display },
-                      children: [
-                        "\u{1F30D} ",
-                        ui.worldAtlasTitle
-                      ]
-                    }
-                  ),
-                  /* @__PURE__ */ jsx9("p", { className: "text-xs sm:text-sm", style: { color: THEME.colors.mutedParchment }, children: ui.worldAtlasSubtitle.replace("{cleared}", String(completedEpisodes.length)).replace("{relics}", String(campaignFlags.length)) })
-                ] }),
-                /* @__PURE__ */ jsx9("div", { className: "flex items-center gap-2", children: /* @__PURE__ */ jsx9(
+        isWorldMapOpen && (() => {
+          const curIdx = Math.max(0, EPISODE_ORDER.indexOf(activeEpisodeId));
+          const prevEp = curIdx > 0 ? EPISODES[EPISODE_ORDER[curIdx - 1]] : null;
+          const nextEp = curIdx < EPISODE_ORDER.length - 1 ? EPISODES[EPISODE_ORDER[curIdx + 1]] : null;
+          const sel = EPISODES[activeEpisodeId];
+          const unlocked = curIdx === 0 || completedEpisodes.includes(EPISODE_ORDER[curIdx - 1]);
+          const selTitle = lang === "vi" ? sel.titleVi : lang === "fr" ? sel.titleFr : sel.title;
+          const selDesc = lang === "vi" ? sel.descriptionVi : lang === "fr" ? sel.descriptionFr : sel.description;
+          const epPreviewImg = activeEpisodeId === "ep1_trans_siberian" ? ASSETS_MANIFEST.steam_locomotive_crossing_snowy : sel.customBgPath;
+          const stepEpisode = (targetIdx) => {
+            if (targetIdx < 0 || targetIdx >= EPISODE_ORDER.length) return;
+            gameAudio.playCrispClick();
+            if (curIdx !== targetIdx) {
+              setRouteTravelState({ fromIdx: curIdx, toIdx: targetIdx, key: Date.now() });
+            }
+            setActiveEpisodeId(EPISODE_ORDER[targetIdx]);
+          };
+          return /* @__PURE__ */ jsx9(
+            TacticalModalShell,
+            {
+              ariaLabel: ui.worldAtlasTitle,
+              title: worldMapPhase === "MAP" ? ui.worldAtlasTitle : `${sel.code} \xB7 ${selTitle}`,
+              subtitle: worldMapPhase === "MAP" ? ui.worldAtlasSubtitle.replace("{cleared}", String(completedEpisodes.length)).replace("{relics}", String(campaignFlags.length)) : `${sel.region} \xB7 ${sel.weatherTag} \xB7 ${sel.difficulty}`,
+              icon: /* @__PURE__ */ jsx9(Globe, { size: 20 }),
+              zIndex: 60,
+              onClose: () => {
+                setWorldMapPhase("MAP");
+                setIsWorldMapOpen(false);
+              },
+              closeLabel: ui.close,
+              headerTabs: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1 bg-[#0C121C] border border-[#B8862D]/60 rounded p-1", children: [
+                /* @__PURE__ */ jsxs6(
                   "button",
                   {
                     type: "button",
-                    onClick: () => setIsWorldMapOpen(false),
-                    className: "px-2.5 py-1 border text-xs font-bold",
-                    style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold },
-                    children: "\u2715"
+                    onClick: () => {
+                      gameAudio.playCrispClick();
+                      setWorldMapPhase("MAP");
+                    },
+                    className: `px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${worldMapPhase === "MAP" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-200 hover:text-white"}`,
+                    children: [
+                      "01 ",
+                      lang === "vi" ? "B\u1EA3n \u0110\u1ED3" : "World Map"
+                    ]
                   }
-                ) })
+                ),
+                /* @__PURE__ */ jsxs6(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      gameAudio.playCrispClick();
+                      setWorldMapPhase("BRIEFING");
+                    },
+                    className: `px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${worldMapPhase === "BRIEFING" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-200 hover:text-white"}`,
+                    children: [
+                      "02 ",
+                      lang === "vi" ? "Chi Ti\u1EBFt T\u1EADp" : "Episode Briefing"
+                    ]
+                  }
+                )
               ] }),
-              (() => {
-                const curIdx = Math.max(0, EPISODE_ORDER.indexOf(activeEpisodeId));
-                const prevEp = curIdx > 0 ? EPISODES[EPISODE_ORDER[curIdx - 1]] : null;
-                const nextEp = curIdx < EPISODE_ORDER.length - 1 ? EPISODES[EPISODE_ORDER[curIdx + 1]] : null;
-                const stepEpisode = (targetIdx) => {
-                  if (targetIdx < 0 || targetIdx >= EPISODE_ORDER.length) return;
-                  gameAudio.playCrispClick();
-                  if (curIdx !== targetIdx) {
-                    setRouteTravelState({ fromIdx: curIdx, toIdx: targetIdx, key: Date.now() });
+              footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+                worldMapPhase === "MAP" && /* @__PURE__ */ jsxs6(Fragment2, { children: [
+                  /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                  /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                    sel.code,
+                    " \xB7 ",
+                    selTitle
+                  ] })
+                ] })
+              ] }),
+              footerRight: worldMapPhase === "MAP" ? /* @__PURE__ */ jsx9(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => {
+                    gameAudio.playCrispClick();
+                    setWorldMapPhase("BRIEFING");
+                  },
+                  style: { fontFamily: THEME.fonts.display },
+                  className: "min-h-[42px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] font-bold text-sm tracking-wider uppercase flex items-center gap-2 transition-all",
+                  children: /* @__PURE__ */ jsx9("span", { children: lang === "vi" ? `Xem ${sel.code} \u2192` : `Inspect ${sel.code} \u2192` })
+                }
+              ) : /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
+                /* @__PURE__ */ jsxs6(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      gameAudio.playCrispClick();
+                      setWorldMapPhase("MAP");
+                    },
+                    className: "min-h-[42px] px-4 py-1.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C]",
+                    children: [
+                      "\u2190 ",
+                      lang === "vi" ? "B\u1EA3n \u0110\u1ED3" : "Back to Map"
+                    ]
                   }
-                  setActiveEpisodeId(EPISODE_ORDER[targetIdx]);
-                };
-                return /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-center gap-2 sm:gap-3 flex-1 min-h-0 mb-2", children: [
+                ),
+                /* @__PURE__ */ jsxs6(
+                  "button",
+                  {
+                    type: "button",
+                    "data-testid": "world-map-preview-btn",
+                    onClick: () => openPreviewGallery({
+                      episodeId: activeEpisodeId,
+                      category: "ALL"
+                    }),
+                    className: "min-h-[42px] px-3.5 py-1.5 rounded border border-[#1E293B] bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-slate-200 hidden sm:flex items-center gap-1.5",
+                    children: [
+                      /* @__PURE__ */ jsx9(Eye, { size: 14, className: "text-[#E5A93C]" }),
+                      /* @__PURE__ */ jsx9("span", { children: ui.previewCastScenesBtn })
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ jsx9(
+                  "button",
+                  {
+                    type: "button",
+                    disabled: !unlocked,
+                    onClick: () => {
+                      setWorldMapPhase("MAP");
+                      setIsWorldMapOpen(false);
+                      if (activeEpisodeId === "ep1_trans_siberian") {
+                        startRun(1, 0);
+                      } else {
+                        setActiveStoryCutscene({
+                          kind: "transit",
+                          fromEpisodeId: "ep1_trans_siberian",
+                          episodeId: activeEpisodeId,
+                          onDone: () => startRun(1, 0)
+                        });
+                      }
+                    },
+                    style: { fontFamily: THEME.fonts.display },
+                    className: "min-h-[42px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] font-bold text-sm tracking-wider uppercase disabled:opacity-40 disabled:cursor-not-allowed",
+                    children: unlocked ? ui.boardEpisodeBtn.replace("{code}", sel.code) : ui.clearPrevFirstBtn.replace("{n}", String(curIdx))
+                  }
+                )
+              ] }),
+              children: worldMapPhase === "MAP" ? (
+                /* PHASE 1: INTERACTIVE WORLD MAP ONLY */
+                /* @__PURE__ */ jsxs6("div", { className: "h-full flex items-center justify-center gap-3 sm:gap-4", children: [
                   /* @__PURE__ */ jsxs6(
                     "button",
                     {
@@ -104433,29 +104529,18 @@ function App() {
                       disabled: !prevEp,
                       onClick: () => stepEpisode(curIdx - 1),
                       "aria-label": prevEp ? `Previous: ${prevEp.code}` : "No previous episode",
-                      title: prevEp ? `${prevEp.code}: ${prevEp.title}` : void 0,
-                      className: "shrink-0 flex flex-col items-center justify-center px-2 sm:px-3 py-3 border-2 transition-all disabled:opacity-25 disabled:cursor-not-allowed hover:brightness-125",
-                      style: {
-                        borderColor: prevEp ? THEME.colors.amberGold : "#334155",
-                        backgroundColor: "rgba(11, 16, 27, 0.9)",
-                        color: THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.mono
-                      },
+                      className: "shrink-0 flex flex-col items-center justify-center px-3 py-4 rounded-lg border border-[#B8862D]/60 bg-[#06090F] hover:border-[#E5A93C] text-[#E5A93C] transition-all disabled:opacity-25 disabled:cursor-not-allowed",
                       children: [
-                        /* @__PURE__ */ jsx9("span", { className: "text-lg sm:text-2xl leading-none font-black", children: "\u25C0" }),
-                        /* @__PURE__ */ jsx9("span", { className: "text-[9px] sm:text-[10px] font-bold mt-1 uppercase", children: prevEp ? prevEp.code : "START" })
+                        /* @__PURE__ */ jsx9("span", { className: "text-xl sm:text-2xl leading-none font-black", children: "\u25C0" }),
+                        /* @__PURE__ */ jsx9("span", { className: "text-xs font-bold font-mono mt-1.5 uppercase", children: prevEp ? prevEp.code : "START" })
                       ]
                     }
                   ),
                   /* @__PURE__ */ jsxs6(
                     "div",
                     {
-                      className: "relative w-full max-w-[min(100%,calc(56dvh*1600/820))] max-h-full shrink border-2 overflow-hidden",
-                      style: {
-                        aspectRatio: "1600 / 820",
-                        backgroundColor: "#08101C",
-                        borderColor: THEME.colors.brassTrim
-                      },
+                      className: "relative w-full h-full max-w-[min(100%,calc(66dvh*1600/820))] rounded-lg border border-[#B8862D]/60 overflow-hidden bg-[#08101C]",
+                      style: { aspectRatio: "1600 / 820" },
                       children: [
                         /* @__PURE__ */ jsx9(
                           "img",
@@ -104469,11 +104554,11 @@ function App() {
                         routeTravelState && /* @__PURE__ */ jsxs6(
                           "div",
                           {
-                            className: "absolute top-2 left-2 z-20 px-2.5 py-1 border bg-[#0B101B]/90 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-lg",
+                            className: "absolute top-3 left-3 z-20 px-3 py-1 rounded border bg-[#06090F]/90 text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg",
                             style: { borderColor: THEME.colors.amberGold, color: THEME.colors.amberGold, fontFamily: THEME.fonts.mono },
                             children: [
                               /* @__PURE__ */ jsx9("span", { children: routeTravelState.toIdx >= routeTravelState.fromIdx ? ui.routeAdvanceLabel : ui.routeReturnLabel }),
-                              /* @__PURE__ */ jsxs6("span", { className: "underline underline-offset-2", style: { color: THEME.colors.antiqueIvory }, children: [
+                              /* @__PURE__ */ jsxs6("span", { className: "underline underline-offset-2 text-white", children: [
                                 EPISODES[EPISODE_ORDER[routeTravelState.fromIdx]].code,
                                 " ",
                                 routeTravelState.toIdx >= routeTravelState.fromIdx ? "\u27F6" : "\u27F5",
@@ -104541,7 +104626,7 @@ function App() {
                           const ep = EPISODES[epId];
                           const selected = activeEpisodeId === epId;
                           const cleared = completedEpisodes.includes(epId);
-                          const unlocked = idx === 0 || completedEpisodes.includes(EPISODE_ORDER[idx - 1]);
+                          const isStopUnlocked = idx === 0 || completedEpisodes.includes(EPISODE_ORDER[idx - 1]);
                           return /* @__PURE__ */ jsx9(
                             "button",
                             {
@@ -104554,18 +104639,22 @@ function App() {
                                 }
                                 setActiveEpisodeId(epId);
                               },
+                              onDoubleClick: () => {
+                                setActiveEpisodeId(epId);
+                                setWorldMapPhase("BRIEFING");
+                              },
                               style: {
                                 left: `${ep.mapX}%`,
                                 top: `${ep.mapY}%`,
                                 transform: "translate(-50%, -50%)",
                                 fontFamily: THEME.fonts.mono,
                                 backgroundColor: selected ? THEME.colors.amberGold : cleared ? "#163526" : THEME.colors.cobaltBlack,
-                                borderColor: selected ? THEME.colors.antiqueIvory : cleared ? "#34D399" : unlocked ? THEME.colors.brassTrim : "#334155",
-                                color: selected ? THEME.colors.cobaltBlack : cleared ? "#34D399" : unlocked ? THEME.colors.antiqueIvory : "#64748B",
-                                boxShadow: selected ? "0 0 12px rgba(229, 169, 60, 0.85)" : "0 2px 6px rgba(0,0,0,0.85)"
+                                borderColor: selected ? THEME.colors.antiqueIvory : cleared ? "#34D399" : isStopUnlocked ? THEME.colors.brassTrim : "#334155",
+                                color: selected ? THEME.colors.cobaltBlack : cleared ? "#34D399" : isStopUnlocked ? THEME.colors.antiqueIvory : "#64748B",
+                                boxShadow: selected ? "0 0 14px rgba(229, 169, 60, 0.9)" : "0 2px 6px rgba(0,0,0,0.85)"
                               },
                               title: `${ep.code}: ${ep.title} (${ep.region})`,
-                              className: "absolute z-20 w-6 h-6 rounded-full border-2 text-[10px] font-bold flex items-center justify-center transition-transform hover:scale-125",
+                              className: "absolute z-20 w-7 h-7 rounded-full border-2 text-xs font-bold flex items-center justify-center transition-transform hover:scale-125",
                               children: cleared ? "\u2713" : idx + 1
                             },
                             epId
@@ -104581,214 +104670,146 @@ function App() {
                       disabled: !nextEp,
                       onClick: () => stepEpisode(curIdx + 1),
                       "aria-label": nextEp ? `Next: ${nextEp.code}` : "No next episode",
-                      title: nextEp ? `${nextEp.code}: ${nextEp.title}` : void 0,
-                      className: "shrink-0 flex flex-col items-center justify-center px-2 sm:px-3 py-3 border-2 transition-all disabled:opacity-25 disabled:cursor-not-allowed hover:brightness-125",
-                      style: {
-                        borderColor: nextEp ? THEME.colors.amberGold : "#334155",
-                        backgroundColor: "rgba(11, 16, 27, 0.9)",
-                        color: THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.mono
-                      },
+                      className: "shrink-0 flex flex-col items-center justify-center px-3 py-4 rounded-lg border border-[#B8862D]/60 bg-[#06090F] hover:border-[#E5A93C] text-[#E5A93C] transition-all disabled:opacity-25 disabled:cursor-not-allowed",
                       children: [
-                        /* @__PURE__ */ jsx9("span", { className: "text-lg sm:text-2xl leading-none font-black", children: "\u25B6" }),
-                        /* @__PURE__ */ jsx9("span", { className: "text-[9px] sm:text-[10px] font-bold mt-1 uppercase", children: nextEp ? nextEp.code : "FINALE" })
+                        /* @__PURE__ */ jsx9("span", { className: "text-xl sm:text-2xl leading-none font-black", children: "\u25B6" }),
+                        /* @__PURE__ */ jsx9("span", { className: "text-xs font-bold font-mono mt-1.5 uppercase", children: nextEp ? nextEp.code : "FINALE" })
                       ]
                     }
                   )
-                ] });
-              })(),
-              (() => {
-                const sel = EPISODES[activeEpisodeId];
-                const selIdx = EPISODE_ORDER.indexOf(activeEpisodeId);
-                const unlocked = selIdx === 0 || completedEpisodes.includes(EPISODE_ORDER[selIdx - 1]);
-                const selTitle = lang === "vi" ? sel.titleVi : lang === "fr" ? sel.titleFr : sel.title;
-                const selDesc = lang === "vi" ? sel.descriptionVi : lang === "fr" ? sel.descriptionFr : sel.description;
-                return /* @__PURE__ */ jsxs6(
-                  "div",
-                  {
-                    className: "p-3 border-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.amberGold
-                    },
-                    children: [
-                      /* @__PURE__ */ jsxs6("div", { children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold uppercase tracking-wider", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.mono }, children: [
+                ] })
+              ) : (
+                /* PHASE 2: EPISODE PREVIEW IMAGE + DETAILED BRIEFING DOSSIER */
+                /* @__PURE__ */ jsxs6("div", { className: "h-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "lg:col-span-6 relative rounded-lg border border-[#B8862D]/60 overflow-hidden bg-black min-h-[240px]", children: [
+                    /* @__PURE__ */ jsx9(
+                      "img",
+                      {
+                        src: epPreviewImg,
+                        alt: selTitle,
+                        className: "w-full h-full object-cover scale-105"
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs6("div", { className: "absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/35 p-4 flex flex-col justify-between", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [
+                        /* @__PURE__ */ jsxs6("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/90 border border-[#E5A93C]/70 text-xs font-bold font-mono text-[#E5A93C]", children: [
                           sel.code,
                           " \xB7 ",
-                          sel.region,
-                          " \xB7 ",
-                          sel.weatherTag,
-                          " \xB7 ",
-                          sel.difficulty
+                          sel.weatherTag
                         ] }),
-                        EPISODE_BGM_PROFILES[activeEpisodeId] && /* @__PURE__ */ jsxs6("div", { className: "text-[11px] font-semibold mt-0.5", style: { color: "#7DD3FC", fontFamily: THEME.fonts.mono }, children: [
-                          "\u{1F3B5} ",
-                          EPISODE_BGM_PROFILES[activeEpisodeId].genreLabel,
-                          " (",
-                          EPISODE_BGM_PROFILES[activeEpisodeId].instrumentsLabel,
-                          ")"
-                        ] }),
-                        /* @__PURE__ */ jsx9("div", { className: "text-lg font-black uppercase tracking-wide", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: selTitle }),
-                        /* @__PURE__ */ jsx9("p", { className: "text-sm italic mt-0.5 leading-snug", style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.serif }, children: selDesc }),
-                        EPISODE_CAST[activeEpisodeId] && /* @__PURE__ */ jsxs6("div", { className: "mt-2 flex items-center gap-2.5 flex-wrap text-xs", style: { fontFamily: THEME.fonts.serif }, children: [
-                          /* @__PURE__ */ jsx9(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => openPreviewGallery({
-                                episodeId: activeEpisodeId,
-                                category: "cast",
-                                targetId: activeEpisodeId === "ep1_trans_siberian" ? "ep1_char_conductor" : `${activeEpisodeId}_cast_ally`
-                              }),
-                              className: "w-8 h-8 border border-[#0B101B] shrink-0 cursor-zoom-in transition-transform hover:scale-110",
-                              title: `Click to Preview Ally Portrait: ${EPISODE_CAST[activeEpisodeId].allyName}`,
-                              style: {
-                                boxShadow: "0 0 0 1px rgba(184, 134, 45, 0.55)",
-                                ...getPortraitCropStyle(
-                                  EPISODE_CAST[activeEpisodeId].castSheetPath,
-                                  activeEpisodeId === "ep1_trans_siberian" ? "quad-tl" : "full"
-                                )
-                              }
-                            }
-                          ),
-                          /* @__PURE__ */ jsxs6("span", { style: { color: THEME.colors.amberGold }, children: [
-                            /* @__PURE__ */ jsxs6("strong", { className: "font-bold uppercase tracking-wider text-[11px]", style: { fontFamily: THEME.fonts.display }, children: [
-                              EPISODE_CAST[activeEpisodeId].allyIcon,
-                              " ",
-                              ui.allyLabel,
-                              ":"
-                            ] }),
+                        /* @__PURE__ */ jsx9("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/90 border border-[#1E293B] text-xs font-bold font-mono text-slate-200", children: sel.difficulty })
+                      ] }),
+                      EPISODE_BGM_PROFILES[activeEpisodeId] && /* @__PURE__ */ jsxs6("div", { className: "rounded bg-[#06090F]/85 border border-[#1E293B] px-3 py-2 text-xs font-mono text-sky-300", children: [
+                        "\u{1F3B5} ",
+                        EPISODE_BGM_PROFILES[activeEpisodeId].genreLabel,
+                        " \xB7 ",
+                        EPISODE_BGM_PROFILES[activeEpisodeId].instrumentsLabel
+                      ] })
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsxs6("div", { className: "lg:col-span-6 flex flex-col justify-between gap-3 min-h-0", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 space-y-1.5", children: [
+                      /* @__PURE__ */ jsx9("h3", { className: "text-lg sm:text-xl font-bold uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: selTitle }),
+                      /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed", children: selDesc })
+                    ] }),
+                    EPISODE_CAST[activeEpisodeId] && /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 space-y-2.5", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-3", children: [
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => openPreviewGallery({
+                              episodeId: activeEpisodeId,
+                              category: "cast",
+                              targetId: activeEpisodeId === "ep1_trans_siberian" ? "ep1_char_conductor" : `${activeEpisodeId}_cast_ally`
+                            }),
+                            className: "w-11 h-11 rounded border border-[#B8862D] shrink-0 cursor-zoom-in",
+                            style: getPortraitCropStyle(
+                              EPISODE_CAST[activeEpisodeId].castSheetPath,
+                              activeEpisodeId === "ep1_trans_siberian" ? "quad-tl" : "full"
+                            )
+                          }
+                        ),
+                        /* @__PURE__ */ jsxs6("div", { className: "min-w-0", children: [
+                          /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold uppercase text-[#E5A93C]", children: [
+                            EPISODE_CAST[activeEpisodeId].allyIcon,
                             " ",
-                            EPISODE_CAST[activeEpisodeId].allyName
+                            ui.allyLabel
                           ] }),
-                          /* @__PURE__ */ jsx9(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => openPreviewGallery({
-                                episodeId: activeEpisodeId,
-                                category: "enemy",
-                                targetId: activeEpisodeId === "ep1_trans_siberian" ? "ep1_char_harbinger" : `${activeEpisodeId}_enemy_foe`
-                              }),
-                              className: "w-8 h-8 border border-[#0B101B] shrink-0 cursor-zoom-in transition-transform hover:scale-110",
-                              title: `Click to Preview Foe Portrait: ${EPISODE_CAST[activeEpisodeId].enemyName}`,
-                              style: {
-                                boxShadow: activeEpisodeId === "ep1_trans_siberian" || activeEpisodeId === "ep20_svalbard_finale" ? "0 0 0 1px rgba(52, 211, 153, 0.65)" : "0 0 0 1px rgba(248, 113, 113, 0.65)",
-                                ...getPortraitCropStyle(
-                                  EPISODE_CAST[activeEpisodeId].enemyPortraitPath,
-                                  activeEpisodeId === "ep1_trans_siberian" ? "quad-br" : "full"
-                                )
-                              }
-                            }
-                          ),
-                          /* @__PURE__ */ jsxs6("span", { style: { color: activeEpisodeId === "ep1_trans_siberian" || activeEpisodeId === "ep20_svalbard_finale" ? "#6EE7B7" : "#F87171" }, children: [
-                            /* @__PURE__ */ jsxs6("strong", { className: "font-bold uppercase tracking-wider text-[11px]", style: { fontFamily: THEME.fonts.display }, children: [
-                              EPISODE_CAST[activeEpisodeId].enemyIcon,
-                              " ",
-                              ui.foeLabel,
-                              ":"
-                            ] }),
+                          /* @__PURE__ */ jsx9("div", { className: "text-sm font-semibold text-white truncate", children: EPISODE_CAST[activeEpisodeId].allyName })
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-3", children: [
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => openPreviewGallery({
+                              episodeId: activeEpisodeId,
+                              category: "enemy",
+                              targetId: activeEpisodeId === "ep1_trans_siberian" ? "ep1_char_harbinger" : `${activeEpisodeId}_enemy_foe`
+                            }),
+                            className: "w-11 h-11 rounded border border-rose-500/70 shrink-0 cursor-zoom-in",
+                            style: getPortraitCropStyle(
+                              EPISODE_CAST[activeEpisodeId].enemyPortraitPath,
+                              activeEpisodeId === "ep1_trans_siberian" ? "quad-br" : "full"
+                            )
+                          }
+                        ),
+                        /* @__PURE__ */ jsxs6("div", { className: "min-w-0", children: [
+                          /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold uppercase text-rose-300", children: [
+                            EPISODE_CAST[activeEpisodeId].enemyIcon,
                             " ",
+                            ui.foeLabel
+                          ] }),
+                          /* @__PURE__ */ jsxs6("div", { className: "text-sm font-semibold text-white truncate", children: [
                             EPISODE_CAST[activeEpisodeId].enemyName,
                             " (",
                             EPISODE_CAST[activeEpisodeId].factionName,
                             ")"
-                          ] }),
-                          /* @__PURE__ */ jsxs6("span", { style: { color: THEME.colors.antiqueIvory }, children: [
-                            /* @__PURE__ */ jsxs6("strong", { className: "font-bold uppercase tracking-wider text-[11px]", style: { color: THEME.colors.brassTrim, fontFamily: THEME.fonts.display }, children: [
-                              "\u2726 ",
-                              ui.relicLabel,
-                              ":"
-                            ] }),
-                            " ",
-                            /* @__PURE__ */ jsx9("span", { className: "underline decoration-[#B8862D] underline-offset-2", children: EPISODE_CAST[activeEpisodeId].relicName })
-                          ] })
-                        ] }),
-                        EPISODE_CONTINUITY[activeEpisodeId] && /* @__PURE__ */ jsxs6("div", { className: "mt-1.5 pt-1.5 border-t border-[#B8862D]/35 text-xs space-y-0.5", style: { fontFamily: THEME.fonts.serif }, children: [
-                          /* @__PURE__ */ jsxs6("div", { className: "font-bold uppercase tracking-wider text-[11px] underline underline-offset-4 decoration-[#B8862D]/60", style: { color: THEME.colors.brassTrim, fontFamily: THEME.fonts.display }, children: [
-                            "\u{1F578}\uFE0F ",
-                            EPISODE_CONTINUITY[activeEpisodeId].macroAct,
-                            " \xB7 ",
-                            EPISODE_CONTINUITY[activeEpisodeId].archonCell
-                          ] }),
-                          /* @__PURE__ */ jsxs6("div", { style: { color: THEME.colors.mutedParchment }, children: [
-                            /* @__PURE__ */ jsxs6("strong", { className: "font-bold", style: { color: THEME.colors.antiqueIvory }, children: [
-                              ui.threadLabel,
-                              ":"
-                            ] }),
-                            " ",
-                            EPISODE_CONTINUITY[activeEpisodeId].incomingThread
-                          ] }),
-                          /* @__PURE__ */ jsxs6("div", { className: "italic", style: { color: THEME.colors.mutedParchment }, children: [
-                            /* @__PURE__ */ jsxs6("strong", { className: "not-italic font-bold", style: { color: THEME.colors.antiqueIvory }, children: [
-                              ui.castTiesLabel,
-                              ":"
-                            ] }),
-                            " ",
-                            EPISODE_CONTINUITY[activeEpisodeId].characterEntanglement
                           ] })
                         ] })
                       ] }),
-                      /* @__PURE__ */ jsxs6("div", { className: "flex flex-col gap-1.5 shrink-0 self-stretch justify-center", children: [
-                        /* @__PURE__ */ jsx9(
-                          "button",
-                          {
-                            type: "button",
-                            disabled: !unlocked,
-                            onClick: () => {
-                              setIsWorldMapOpen(false);
-                              if (activeEpisodeId === "ep1_trans_siberian") {
-                                startRun(1, 0);
-                              } else {
-                                setActiveStoryCutscene({
-                                  kind: "transit",
-                                  fromEpisodeId: "ep1_trans_siberian",
-                                  episodeId: activeEpisodeId,
-                                  onDone: () => startRun(1, 0)
-                                });
-                              }
-                            },
-                            className: "px-4 py-2 border-2 text-xs sm:text-sm font-black uppercase shrink-0 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed",
-                            style: {
-                              backgroundColor: THEME.colors.amberGold,
-                              borderColor: THEME.colors.antiqueIvory,
-                              color: THEME.colors.cobaltBlack,
-                              fontFamily: THEME.fonts.display
-                            },
-                            children: unlocked ? ui.boardEpisodeBtn.replace("{code}", sel.code) : ui.clearPrevFirstBtn.replace("{n}", String(selIdx))
-                          }
-                        ),
-                        /* @__PURE__ */ jsx9(
-                          "button",
-                          {
-                            type: "button",
-                            "data-testid": "world-map-preview-btn",
-                            onClick: () => openPreviewGallery({
-                              episodeId: activeEpisodeId,
-                              category: "ALL"
-                            }),
-                            className: "px-3 py-1.5 border text-[11px] font-bold uppercase tracking-wider flex items-center justify-center gap-1 hover:brightness-125",
-                            style: {
-                              backgroundColor: THEME.colors.cobaltBlack,
-                              borderColor: THEME.colors.amberGold,
-                              color: THEME.colors.amberGold,
-                              fontFamily: THEME.fonts.mono
-                            },
-                            children: /* @__PURE__ */ jsxs6("span", { children: [
-                              "\u{1F5BC}\uFE0F ",
-                              ui.previewCastScenesBtn
-                            ] })
-                          }
-                        )
+                      /* @__PURE__ */ jsxs6("div", { className: "pt-1.5 border-t border-[#1E293B] text-xs sm:text-sm text-amber-200", children: [
+                        /* @__PURE__ */ jsxs6("strong", { className: "uppercase text-[#E5A93C]", children: [
+                          "\u2726 ",
+                          ui.relicLabel,
+                          ":"
+                        ] }),
+                        " ",
+                        EPISODE_CAST[activeEpisodeId].relicName
                       ] })
-                    ]
-                  }
-                );
-              })()
-            ]
-          }
-        ) }),
+                    ] }),
+                    EPISODE_CONTINUITY[activeEpisodeId] && /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-4 space-y-1.5 flex-1 flex flex-col justify-center", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold uppercase tracking-wider text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: [
+                        "\u{1F578}\uFE0F ",
+                        EPISODE_CONTINUITY[activeEpisodeId].macroAct,
+                        " \xB7 ",
+                        EPISODE_CONTINUITY[activeEpisodeId].archonCell
+                      ] }),
+                      /* @__PURE__ */ jsxs6("p", { className: "text-xs sm:text-sm text-slate-300 leading-relaxed", children: [
+                        /* @__PURE__ */ jsxs6("strong", { className: "text-white", children: [
+                          ui.threadLabel,
+                          ":"
+                        ] }),
+                        " ",
+                        EPISODE_CONTINUITY[activeEpisodeId].incomingThread
+                      ] }),
+                      /* @__PURE__ */ jsxs6("p", { className: "text-xs sm:text-sm italic text-slate-300 leading-relaxed", children: [
+                        /* @__PURE__ */ jsxs6("strong", { className: "not-italic text-white", children: [
+                          ui.castTiesLabel,
+                          ":"
+                        ] }),
+                        " ",
+                        EPISODE_CONTINUITY[activeEpisodeId].characterEntanglement
+                      ] })
+                    ] })
+                  ] })
+                ] })
+              )
+            }
+          );
+        })(),
         isSagaOpen && /* @__PURE__ */ jsxs6(MenuOverlay, { tone: "neutral", zIndex: 60, children: [
           /* @__PURE__ */ jsx9("style", { children: `
             @keyframes meSagaSlideNext {
