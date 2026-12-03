@@ -101135,11 +101135,11 @@ function App() {
             ]
           }
         ),
-        achievementToastQueue.length > 0 && gameState.status === "PLAYING" && /* @__PURE__ */ jsx9(
+        achievementToastQueue.length > 0 && gameState.status !== "START" && /* @__PURE__ */ jsx9(
           "div",
           {
             "data-testid": "achievement-toast-banner",
-            className: "w-full px-3 py-1 bg-[#070B14]/95 border-b border-[#B8862D]/60 z-20 shrink-0 flex justify-center",
+            className: "fixed inset-0 z-50 pointer-events-none flex items-center justify-center p-4",
             children: (() => {
               const activeAchId = achievementToastQueue[0];
               const ach = ACHIEVEMENTS[activeAchId];
@@ -101150,16 +101150,17 @@ function App() {
               return /* @__PURE__ */ jsxs6(
                 "div",
                 {
-                  className: "w-full max-w-5xl flex items-center gap-2.5 px-3 py-1 border shadow-lg",
+                  className: "pointer-events-auto w-full max-w-lg rounded-xl border-2 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-md flex items-center gap-4 animate-in fade-in zoom-in-95 duration-200",
                   style: {
-                    backgroundColor: "rgba(11, 16, 27, 0.94)",
-                    borderColor: rarityMeta.borderColor
+                    backgroundColor: "rgba(8, 12, 22, 0.96)",
+                    borderColor: rarityMeta.borderColor,
+                    boxShadow: `0 0 36px ${rarityMeta.bgColor}, 0 20px 60px rgba(0, 0, 0, 0.85)`
                   },
                   children: [
                     /* @__PURE__ */ jsx9(
                       "div",
                       {
-                        className: "w-8 h-8 shrink-0 border flex items-center justify-center text-lg",
+                        className: "w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg border-2 flex items-center justify-center text-3xl sm:text-4xl",
                         style: {
                           backgroundColor: rarityMeta.bgColor,
                           borderColor: rarityMeta.borderColor
@@ -101167,25 +101168,40 @@ function App() {
                         children: ach.icon
                       }
                     ),
-                    /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col gap-1", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
+                        /* @__PURE__ */ jsxs6(
+                          "span",
+                          {
+                            className: "text-xs sm:text-sm font-black uppercase tracking-[0.14em] inline-flex items-center gap-1.5",
+                            style: {
+                              color: rarityMeta.color,
+                              fontFamily: THEME.fonts.display
+                            },
+                            children: [
+                              /* @__PURE__ */ jsx9(Trophy, { size: 15 }),
+                              /* @__PURE__ */ jsx9("span", { children: achUi.unlockedToast })
+                            ]
+                          }
+                        ),
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              gameAudio.playCrispClick();
+                              setAchievementToastQueue((prev) => prev.slice(1));
+                            },
+                            "aria-label": "Dismiss Achievement",
+                            className: "p-1 rounded border border-slate-700/80 bg-[#0C121C] text-slate-300 hover:text-white hover:border-[#E5A93C] shrink-0",
+                            children: /* @__PURE__ */ jsx9(X3, { size: 15 })
+                          }
+                        )
+                      ] }),
                       /* @__PURE__ */ jsxs6(
-                        "span",
+                        "div",
                         {
-                          className: "text-[10px] font-black uppercase tracking-widest inline-flex items-center gap-1 shrink-0",
-                          style: {
-                            color: rarityMeta.color,
-                            fontFamily: THEME.fonts.display
-                          },
-                          children: [
-                            /* @__PURE__ */ jsx9(Trophy, { size: 11 }),
-                            /* @__PURE__ */ jsx9("span", { children: achUi.unlockedToast })
-                          ]
-                        }
-                      ),
-                      /* @__PURE__ */ jsxs6(
-                        "span",
-                        {
-                          className: "text-xs sm:text-sm font-bold",
+                          className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate",
                           style: {
                             color: THEME.colors.amberGold,
                             fontFamily: THEME.fonts.display
@@ -101197,44 +101213,28 @@ function App() {
                           ]
                         }
                       ),
-                      /* @__PURE__ */ jsxs6("span", { className: "text-xs opacity-90", style: { color: THEME.colors.antiqueIvory }, children: [
-                        "\u2014 ",
-                        locAch.desc
-                      ] })
-                    ] }),
-                    /* @__PURE__ */ jsxs6(
-                      "span",
-                      {
-                        className: "text-[10px] px-1.5 py-0.5 border font-bold shrink-0",
-                        style: {
-                          backgroundColor: rarityMeta.bgColor,
-                          borderColor: rarityMeta.borderColor,
-                          color: rarityMeta.color
-                        },
-                        children: [
-                          "+",
-                          ach.points,
-                          " \u2022 ",
-                          rarityLabel,
-                          " \u2022 ",
-                          unlockedAchievements.length,
-                          "/65"
-                        ]
-                      }
-                    ),
-                    /* @__PURE__ */ jsx9(
-                      "button",
-                      {
-                        type: "button",
-                        onClick: () => {
-                          gameAudio.playCrispClick();
-                          setAchievementToastQueue((prev) => prev.slice(1));
-                        },
-                        "aria-label": "Dismiss Achievement",
-                        className: "p-0.5 opacity-80 hover:opacity-100 shrink-0",
-                        children: /* @__PURE__ */ jsx9(X3, { size: 14 })
-                      }
-                    )
+                      /* @__PURE__ */ jsx9("p", { className: "text-xs sm:text-sm leading-relaxed text-slate-200 line-clamp-2", children: locAch.desc }),
+                      /* @__PURE__ */ jsx9("div", { className: "pt-1 flex items-center gap-2", children: /* @__PURE__ */ jsxs6(
+                        "span",
+                        {
+                          className: "text-xs px-2.5 py-0.5 rounded border font-bold",
+                          style: {
+                            backgroundColor: rarityMeta.bgColor,
+                            borderColor: rarityMeta.borderColor,
+                            color: rarityMeta.color
+                          },
+                          children: [
+                            "+",
+                            ach.points,
+                            " \u2022 ",
+                            rarityLabel,
+                            " \u2022 ",
+                            unlockedAchievements.length,
+                            "/65"
+                          ]
+                        }
+                      ) })
+                    ] })
                   ]
                 }
               );
