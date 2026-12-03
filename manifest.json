@@ -1,0 +1,109 @@
+{
+  "id": "001",
+  "slug": "midnight-express-trans-siberian",
+  "title": "Midnight Express: Trans-Siberian",
+  "genre": "Branching Survival-Noir Visual Novel & Resource Strategy Adventure",
+  "status": "Ready to Record",
+  "backup_status": "Backed Up",
+  "playground_url": "https://playground.google/g/4HZ9ex",
+  "github_url": "",
+  "video_url": "",
+  "created_at": "2026-11-21",
+  "visual_style": "1920s Art Deco Noir & Eurasian Blizzard (#0B101B Midnight Cobalt, #1C1412 Mahogany, #E5A93C Amber-Gold, #B8862D Brass Trim, #8B1E24 Crimson Velvet, #F4EFE6 Antique Ivory)",
+  "aspect_ratio_optimized": "16:9 Widescreen Theater Frame / Responsive",
+  "current_status": "Feature-Complete",
+  "completion_percent": 98,
+  "core_loop": "Guide a snowbound 1920s sleeper train through a 12-hour Siberian crisis (20:00 Krasnoyarsk to 08:00 Lake Baikal) by managing Boiler Coal, Passenger Trust, and Conductor Composure across 12 carriages, collecting 8 Satchel Artifacts to unlock secret faction choices, surviving eldritch and saboteur encounters, rewinding fatal checkpoints, and unlocking 28 categorized endings and 65 tiered achievements.",
+  "implemented_features": [
+    "12-Hour Survival Timeline (20:00 Dusk to 08:00 Dawn) across 30+ branching story nodes",
+    "8 Distinct Characters & Rival Factions dynamically sliced from two 2x2 Art Deco portrait sheets",
+    "8 Collectible Satchel Artifacts dynamically sliced from two 2x2 inventory sheets unlocking secret choices",
+    "12 Illustrated 16:9 Art Deco Scene Backdrops with tailored 60 FPS canvas snow particles, firebox glow, lamp flicker, and carriage sway",
+    "28 Collectible Postcard Endings categorized into 7 Death, 7 Bad, 7 Good, and 7 True Endings",
+    "65 Tiered Achievements (Bronze, Silver, Gold, Platinum) with real-time animated toast notifications and brass fanfare SFX",
+    "Instant Checkpoint Rewind system allowing single-click recovery from Death/Bad endings or mid-run decisions",
+    "22-Language Full Native Localization System (English and Vietnamese featured, plus 20 global languages) with zero English bleed",
+    "8-Rule Voice Acting & Linguistic Grammar Rulebook with 5 selectable Narrator Personas, dialogue-vs-narration voice switching, and flat-voice blacklisting",
+    "6-Track Adaptive Procedural Web Audio Soundtrack Engine (Noir Mystery, Horror Ambush, Survival Chase, Ominous Whispers, Tragic Death, Dawn Triumph) with period railway SFX",
+    "Slim 44px Single-Row 16:9 Architectural Top HUD Ribbon, Bottom Widescreen Split Narrative/Choice Dock, and Hide UI / View Art toggle"
+  ],
+  "controls": {
+    "desktop": [
+      "Mouse Click on Choice Cards (1-4)",
+      "Number Keys 1, 2, 3, 4 for instant choice selection",
+      "Spacebar / Enter / Click Narrative Box to instant-complete typewriter text",
+      "R Key or Top HUD Rewind Button for Instant Checkpoint Rewind",
+      "H Key or Eye Button to toggle Hide UI / View Full Artwork",
+      "M Key to toggle Music & SFX, V Key to toggle Voice Narrator"
+    ],
+    "mobile": [
+      "Touch Tap on Choice Cards and 16:9 Modal Tabs",
+      "Responsive Mobile Quick-Action Bar ([1]-[4] Choice Shortcuts, Skip Text, Ledger, Medals)",
+      "Touch-friendly Language, Audio/Voice Popover, and Instant Checkpoint Rewind buttons"
+    ]
+  },
+  "localization_languages": [
+    "en",
+    "vi",
+    "es",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "zh-CN",
+    "zh-TW",
+    "ru",
+    "pt",
+    "it",
+    "th",
+    "id",
+    "ms",
+    "fil",
+    "hi",
+    "ar",
+    "tr",
+    "pl",
+    "nl",
+    "sv"
+  ],
+  "voice_over_system": "Web Speech API (8-Rule Prosody & Linguistic Grammar Engine with 5 Narrator Personas, Clause Chunking, Dialogue Separation, and Automatic Music Ducking)",
+  "achievements_count": 65,
+  "leaderboard_metric": "Conductor Score (Endings Discovered x 250 + Achievements Unlocked x 100 + Satchel Artifacts x 150 + Final Coal/Trust/Composure Bonus)",
+  "save_system": "localStorage",
+  "external_assets_referenced": [
+    "steam_locomotive_crossing_snowy",
+    "trans_siberian_train_dining_car",
+    "first_class_sleeper_compartment",
+    "radio_telegraph_cabin_interior",
+    "locomotive_engine_firebox_cab",
+    "rear_observation_deck_blizzard",
+    "snowbound_whistle_stop_station",
+    "sealed_baggage_vault_carriage",
+    "medical_infirmary_quarantine_car",
+    "tunguska_crater_frozen_trestle",
+    "armored_command_garrison_car",
+    "baikal_icebreaker_ferry_dock",
+    "art_deco_train_passenger_portraits",
+    "art_deco_faction_enemy_portraits",
+    "game_inventory_icon_set",
+    "art_deco_artifact_icon_set_2"
+  ],
+  "known_bugs_or_limitations": [
+    "Browser Web Speech API voice availability and neural voice quality depend on the user's host OS and browser (Microsoft Edge Natural voices provide optimal results; other browsers fall back to local system voices).",
+    "On ultra-compact mobile landscape screens (<640px width), the 2x2 choice grid inside the bottom widescreen dock can display truncated preview badges if a choice has more than 3 resource modifier tags."
+  ],
+  "challenge_audit": {
+    "listed_public": true,
+    "age_rated": false,
+    "guidelines_ok": true,
+    "scores": {
+      "fun_game_feel": 28,
+      "concept_originality": 24,
+      "tech_stability": 14,
+      "visual_audio_craft": 14,
+      "device_compatibility": 9,
+      "guidelines_readiness": 4
+    },
+    "judge_notes": "93/100 Grand Prize Contender! Expanded with Multi-Episode Campaign (Ep.01 + Ep.02 Baikal Icebreaker + Ep.03 Endless Blizzard), Locomotive Workshop Upgrades, 4 new expansion characters, Route & Branching Timeline Map modal, 32 endings, and ComfyUI Flux Schnell local art pipeline. Only remaining gate: confirm Playground age rating and sync updated code/assets to playground.google."
+  }
+}

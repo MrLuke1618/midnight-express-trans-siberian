@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Midnight Express &mdash; 45-Voice Studio Audition Board</title>
+  <style>
+    :root {
+      --bg: #0c1017;
+      --panel: #151c27;
+      --border: #283548;
+      --text: #e8eef7;
+      --muted: #93a4bd;
+      --accent: #d4a853;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header { max-width: 1200px; margin: 0 auto 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+    h1 { margin: 0 0 0.4rem; color: var(--accent); font-size: 1.75rem; }
+    h2 { margin: 2rem 0 1rem; color: var(--accent); font-size: 1.25rem; border-left: 3px solid var(--accent); padding-left: 0.75rem; }
+    section { max-width: 1200px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .card-head h3 { margin: 0; font-size: 1.05rem; }
+    .meta { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--muted); }
+    .badge {
+      font-size: 0.72rem;
+      background: #1f2a3a;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      color: #c8d6ea;
+      white-space: nowrap;
+    }
+    .line { margin: 0; font-style: italic; color: #f6e7c4; }
+    .brief { margin: 0; font-size: 0.82rem; color: var(--muted); }
+    audio { width: 100%; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Midnight Express &mdash; Studio Cast VO Audition Board (45 Voices)</h1>
+    <p class="meta">OmniVoice CUDA Voice Design &middot; -16 LUFS Normalized &middot; Stage 1 Audition Gate</p>
+  </header>
+
+  <section>
+    <h2>Narrator (1)</h2>
+    <div class="grid">
+      <article class="card" data-voice-id="narrator">
+  <div class="card-head">
+    <div>
+      <h3>The Chronicler</h3>
+      <p class="meta">1920s Noir Chronicler &middot; <code>narrator</code> &middot; seed 1001</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;At minus forty-five degrees, even steel remembers fear, and tonight the Trans-Siberian carries more than ghosts.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Atmospheric, weighted, gravel-warm radio dramatist who measures every mile in frost and blood.<br><strong>Goal:</strong> Frame the fatal stakes of the Trans-Siberian Rift Express before each choice closes like an iron door.</p>
+  <audio controls preload="none" src="samples/narrator.mp3"></audio>
+</article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Episode 01 Core Cast &amp; Foes (8)</h2>
+    <div class="grid">
+      <article class="card" data-voice-id="conductor">
+  <div class="card-head">
+    <div>
+      <h3>Chief Conductor Volkov</h3>
+      <p class="meta">Russian Imperial Rail Veteran &middot; <code>conductor</code> &middot; seed 1002</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Hold your ticket steady, friend; I have buried one brother on these tracks and will not lose you.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Steady, duty-bound authority hiding brother-guilt behind iron-willed rail discipline.<br><strong>Goal:</strong> Keep every passenger alive and the locomotive rolling through the storm without losing his soul.</p>
+  <audio controls preload="none" src="samples/conductor.mp3"></audio>
+</article><article class="card" data-voice-id="aristocrat">
+  <div class="card-head">
+    <div>
+      <h3>Countess Yelena</h3>
+      <p class="meta">Veiled Russian Noble Envoy &middot; <code>aristocrat</code> &middot; seed 2003</p>
+    </div>
+    <span class="badge">female, young adult, moderate pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Do not mistake silk gloves for soft hands; those who betray my carriage rarely survive the thaw.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Velvet contralto, razor-sharp composure, quiet menace masking fierce loyalty to her bloodline.<br><strong>Goal:</strong> Protect the Imperial seal and expose traitors before the border checkpoint.</p>
+  <audio controls preload="none" src="samples/aristocrat.mp3"></audio>
+</article><article class="card" data-voice-id="watchmaker">
+  <div class="card-head">
+    <div>
+      <h3>Herr Lindqvist</h3>
+      <p class="meta">Old-World Master Horologist &middot; <code>watchmaker</code> &middot; seed 1004</p>
+    </div>
+    <span class="badge">male, elderly, very low pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;Every gear remembers the hand that wound it, and this brass pendulum is counting down our final seconds.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Deliberate ticking cadence, weathered regret over his estranged apprentice and stolen chronometer.<br><strong>Goal:</strong> Synchronize the Rift resonators before time fractures across the carriages.</p>
+  <audio controls preload="none" src="samples/watchmaker.mp3"></audio>
+</article><article class="card" data-voice-id="operator">
+  <div class="card-head">
+    <div>
+      <h3>Operator Nadia</h3>
+      <p class="meta">Senior Telegraphist &middot; <code>operator</code> &middot; seed 1005</p>
+    </div>
+    <span class="badge">female, young adult, high pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Wait, listen to the wire! Someone is keying our cipher from inside the sealed baggage car!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Alert, breathless urgency of a cipher clerk catching mid-storm distress calls.<br><strong>Goal:</strong> Decode the ghost frequencies before the Black-Rail signal jams the line.</p>
+  <audio controls preload="none" src="samples/operator.mp3"></audio>
+</article><article class="card" data-voice-id="colonel">
+  <div class="card-head">
+    <div>
+      <h3>Colonel Orlov</h3>
+      <p class="meta">Iron Directorate Commander &middot; <code>colonel</code> &middot; seed 1006</p>
+    </div>
+    <span class="badge">male, middle-aged, very low pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Lower those lanterns and step away from the bulkhead, or my riflemen will paint the snow red.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Harsh martial bark that brooks zero disobedience or hesitation under fire.<br><strong>Goal:</strong> Seize the train&#x27;s relic cargo for the Iron Directorate at any human cost.</p>
+  <audio controls preload="none" src="samples/colonel.mp3"></audio>
+</article><article class="card" data-voice-id="doctor">
+  <div class="card-head">
+    <div>
+      <h3>Dr. Vera Morozova</h3>
+      <p class="meta">Lazarus Bio-Physician &middot; <code>doctor</code> &middot; seed 1007</p>
+    </div>
+    <span class="badge">female, middle-aged, moderate pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Do not breathe the frost near that specimen crate; one spore will freeze your lungs from within.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Clinical, icy precision mixed with desperation over mutating frost-spores.<br><strong>Goal:</strong> Contain the Lazarus contagion before it reaches Moscow&#x27;s central station.</p>
+  <audio controls preload="none" src="samples/doctor.mp3"></audio>
+</article><article class="card" data-voice-id="saboteur">
+  <div class="card-head">
+    <div>
+      <h3>Grigori &quot;The Jackal&quot; Kirov</h3>
+      <p class="meta">Black-Rail Operative &middot; <code>saboteur</code> &middot; seed 1008</p>
+    </div>
+    <span class="badge">male, young adult, low pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;You heroes always talk too much; by the time you blink, this coupling pin will be gone.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Cynical streetwise drawl with a mocking edge and itchy trigger finger.<br><strong>Goal:</strong> Uncouple the dining car and vanish into the blizzard with the ledger.</p>
+  <audio controls preload="none" src="samples/saboteur.mp3"></audio>
+</article><article class="card" data-voice-id="harbinger">
+  <div class="card-head">
+    <div>
+      <h3>The Pale Harbinger</h3>
+      <p class="meta">Rift Architect &middot; <code>harbinger</code> &middot; seed 1009</p>
+    </div>
+    <span class="badge">male, middle-aged, very low pitch, whisper</span>
+  </div>
+  <p class="line">&ldquo;Hear the rails hum beneath the snow; every mile you travel brings you closer to my altar.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Hollow, unblinking prophet cadences, eerily calm even in thunder.<br><strong>Goal:</strong> Awaken the nineteen-relic chord and collapse the boundary between rails and the Rift.</p>
+  <audio controls preload="none" src="samples/harbinger.mp3"></audio>
+</article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Episodes 02&ndash;19 Regional Allies &amp; Enemies (36)</h2>
+    <div class="grid">
+      <article class="card" data-voice-id="ep02_ally">
+  <div class="card-head">
+    <div>
+      <h3>Capt. Artem Volkov</h3>
+      <p class="meta">Baikal Icebreaker Captain &middot; <code>ep02_ally</code> &middot; seed 1010</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Grip the railing, brother! When Baikal ice cracks beneath our hull, only full steam saves us!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Sea-hardened grit matching his brother&#x27;s gruff warmth over roaring Baikal ice.<br><strong>Goal:</strong> Ram the frozen channel open so the Express escapes the cracking lake.</p>
+  <audio controls preload="none" src="samples/ep02_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep02_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Baroness Vera Sokolova</h3>
+      <p class="meta">Armored Sledge Commander &middot; <code>ep02_enemy</code> &middot; seed 1011</p>
+    </div>
+    <span class="badge">female, middle-aged, low pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;How quaint to fight on sinking ice; surrender the vault key and I may spare your crew.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Aristocratic cruelty; cold disdain dripping beneath silk commands.<br><strong>Goal:</strong> Board the icebreaker and claim the Baikal relic for her private syndicate.</p>
+  <audio controls preload="none" src="samples/ep02_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep03_ally">
+  <div class="card-head">
+    <div>
+      <h3>Inspector Ilya Voronin</h3>
+      <p class="meta">Moscow Railway Detective &middot; <code>ep03_ally</code> &middot; seed 1012</p>
+    </div>
+    <span class="badge">male, middle-aged, moderate pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Everyone in Moscow Terminal has an alibi tonight, which tells me the killer works on the payroll.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Dry noir sleuth cadence—skeptical, perceptive, unhurried.<br><strong>Goal:</strong> Uncover the Velvet Cipher mole inside Moscow&#x27;s vaulted terminal.</p>
+  <audio controls preload="none" src="samples/ep03_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep03_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Telegraphist Nadia Krylova</h3>
+      <p class="meta">Velvet Cipher Mole &middot; <code>ep03_enemy</code> &middot; seed 1013</p>
+    </div>
+    <span class="badge">female, young adult, moderate pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;Oh, Inspector, you checked the wrong ledger; my true loyalties were sold three stations back.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Duplicitous velvet whisper—sweet deception hiding cold treason.<br><strong>Goal:</strong> Burn the Moscow signal logs and slip past Voronin&#x27;s dragnet.</p>
+  <audio controls preload="none" src="samples/ep03_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep04_ally">
+  <div class="card-head">
+    <div>
+      <h3>Stationmaster Selim Pasha</h3>
+      <p class="meta">Sirkeci Archivist (Istanbul) &middot; <code>ep04_ally</code> &middot; seed 1014</p>
+    </div>
+    <span class="badge">male, elderly, low pitch</span>
+  </div>
+  <p class="line">&ldquo;Empires rise and fall outside these arches, yet our ancient rail treaty still binds honest men.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Wise, cultured Mediterranean gravitas honoring ancient rail treaties.<br><strong>Goal:</strong> Guard the Bosphorus crossing seal and guide Volkov through Sirkeci&#x27;s secret vaults.</p>
+  <audio controls preload="none" src="samples/ep04_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep04_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Attache Kemal Bey</h3>
+      <p class="meta">Cipher Broker (Istanbul) &middot; <code>ep04_enemy</code> &middot; seed 1015</p>
+    </div>
+    <span class="badge">male, young adult, moderate pitch</span>
+  </div>
+  <p class="line">&ldquo;Every border has a price, Conductor; sign my manifest and your train crosses the Bosphorus untouched.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Slick diplomatic negotiator—charming until cornered.<br><strong>Goal:</strong> Auction the Bosphorus transit codes to the highest bidder before midnight.</p>
+  <audio controls preload="none" src="samples/ep04_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep05_ally">
+  <div class="card-head">
+    <div>
+      <h3>Gondolier Signora Chiara</h3>
+      <p class="meta">Venetian Lagoon Pilot &middot; <code>ep05_ally</code> &middot; seed 1016</p>
+    </div>
+    <span class="badge">female, young adult, high pitch</span>
+  </div>
+  <p class="line">&ldquo;Keep your lantern low and trust my oar; nobody knows these flooded Venetian arches better than me!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Swift, spirited, fiercely protective of Venice&#x27;s hidden flooded tunnels.<br><strong>Goal:</strong> Pilot the rescue skiff through fogbound canals before the tide seals the vault.</p>
+  <audio controls preload="none" src="samples/ep05_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep05_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Il Mascherato</h3>
+      <p class="meta">Masked Tunnel Saboteur &middot; <code>ep05_enemy</code> &middot; seed 1017</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, whisper</span>
+  </div>
+  <p class="line">&ldquo;Behind this porcelain mask, no one hears you scream when the black lagoon swallows your tracks.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Theatrical masked menace echoing across flooded marble arches.<br><strong>Goal:</strong> Detonate the canal sluices and drown the Express&#x27;s Venetian relay.</p>
+  <audio controls preload="none" src="samples/ep05_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep06_ally">
+  <div class="card-head">
+    <div>
+      <h3>Lukas Meyer</h3>
+      <p class="meta">Swiss Cogwheel Engineer &middot; <code>ep06_ally</code> &middot; seed 1018</p>
+    </div>
+    <span class="badge">male, young adult, moderate pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;I stole the master&#x27;s blueprint out of pride, yet I will not let this glacier bury us!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Guilty, brilliant apprentice torn between bitterness and redemption.<br><strong>Goal:</strong> Repair the Jungfrau cogwheel brake and earn back Herr Lindqvist&#x27;s trust.</p>
+  <audio controls preload="none" src="samples/ep06_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep06_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Director Von Steiger</h3>
+      <p class="meta">Jungfrau Glacier Warden &middot; <code>ep06_enemy</code> &middot; seed 1019</p>
+    </div>
+    <span class="badge">male, elderly, low pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;Order requires sacrifice; seal the alpine bulkhead and let the glacier preserve our secret forever.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Rigid alpine technocrat obsessed with locking the mountain vault forever.<br><strong>Goal:</strong> Seal the Jungfrau tunnel and freeze the intruders inside the glacier.</p>
+  <audio controls preload="none" src="samples/ep06_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep07_ally">
+  <div class="card-head">
+    <div>
+      <h3>Evelyn Finch</h3>
+      <p class="meta">St Pancras Signalwoman (London) &middot; <code>ep07_ally</code> &middot; seed 1020</p>
+    </div>
+    <span class="badge">female, young adult, moderate pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;Mind the fog on Platform Nine; I have thrown the main lever and cleared your express route.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Crisp wartime British dispatch clarity; unflappable under London fog.<br><strong>Goal:</strong> Switch the St Pancras points in time to save the Express from a rigged siding.</p>
+  <audio controls preload="none" src="samples/ep07_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep07_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Sir Alistair Vance</h3>
+      <p class="meta">Rogue Rail Baron &middot; <code>ep07_enemy</code> &middot; seed 1021</p>
+    </div>
+    <span class="badge">male, elderly, low pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;I bought half the Crown&#x27;s railways before you were born, so step aside or be crushed!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Pompous aristocratic fury—entitled, menacing, razor-tongued.<br><strong>Goal:</strong> Foreclose the Trans-Siberian charter and seize the London relic by force.</p>
+  <audio controls preload="none" src="samples/ep07_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep08_ally">
+  <div class="card-head">
+    <div>
+      <h3>Dr. Tariq El-Masri</h3>
+      <p class="meta">Aswan Archaeologist &middot; <code>ep08_ally</code> &middot; seed 1022</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch</span>
+  </div>
+  <p class="line">&ldquo;Do not touch the obelisk stone; its harmonics are waking something older than the Nile itself.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Scholarly wonder tinged with urgency over waking ancient tomb-resonance.<br><strong>Goal:</strong> Translate the Aswan obelisk harmonics before the sandstorm raiders breach the dig.</p>
+  <audio controls preload="none" src="samples/ep08_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep08_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Hassan Al-Khoury</h3>
+      <p class="meta">Sandstorm Raider &middot; <code>ep08_enemy</code> &middot; seed 1023</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch</span>
+  </div>
+  <p class="line">&ldquo;The desert swallows the weak; hand over the brass reliquary before the sandstorm buries your train!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Desert warlord intensity; sharp commands over howling sand.<br><strong>Goal:</strong> Plunder the Aswan relic convoy before the storm clears.</p>
+  <audio controls preload="none" src="samples/ep08_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep09_ally">
+  <div class="card-head">
+    <div>
+      <h3>Navigator Amina Ziani</h3>
+      <p class="meta">Atlas Star-Guide &middot; <code>ep09_ally</code> &middot; seed 1024</p>
+    </div>
+    <span class="badge">female, young adult, moderate pitch</span>
+  </div>
+  <p class="line">&ldquo;Follow the northern stars above the cedar ridge; one false turn drops us into the gorge.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Poetic, watchful desert navigator reading star-bearings in the gorge.<br><strong>Goal:</strong> Guide the Express across the High Atlas viaduct under cover of starlight.</p>
+  <audio controls preload="none" src="samples/ep09_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep09_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Kaid Mansour</h3>
+      <p class="meta">Atlas Gorge Marauder &middot; <code>ep09_enemy</code> &middot; seed 1025</p>
+    </div>
+    <span class="badge">male, middle-aged, very low pitch</span>
+  </div>
+  <p class="line">&ldquo;No iron beast crosses my viaduct without paying blood toll; stop the engine or fall!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Ruthless mountain ambush leader blocking the high viaduct.<br><strong>Goal:</strong> Toll every iron carriage or send the locomotive tumbling into the abyss.</p>
+  <audio controls preload="none" src="samples/ep09_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep10_ally">
+  <div class="card-head">
+    <div>
+      <h3>Chief Engineer Jomo Kariuki</h3>
+      <p class="meta">East African Trackmaster &middot; <code>ep10_ally</code> &middot; seed 1026</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;Stoke the firebox harder, lads! This highland steel will hold even if the sky splits open!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Steadfast, resourceful ironmaster yelling over blistering highland boilers.<br><strong>Goal:</strong> Keep the Rift Valley trestle intact while geomagnetic lightning strikes the line.</p>
+  <audio controls preload="none" src="samples/ep10_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep10_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Prophetess Nyota</h3>
+      <p class="meta">Rift Storm Caller &middot; <code>ep10_enemy</code> &middot; seed 1027</p>
+    </div>
+    <span class="badge">female, middle-aged, low pitch</span>
+  </div>
+  <p class="line">&ldquo;The earth remembers its wound; when lightning kisses the rails, your iron serpent will shatter.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Hypnotic, resonant warning voice chanting ahead of geomagnetic lightning.<br><strong>Goal:</strong> Channel the Rift storm to derail the Express at the highland fault.</p>
+  <audio controls preload="none" src="samples/ep10_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep11_ally">
+  <div class="card-head">
+    <div>
+      <h3>Monk-Keeper Tenzin</h3>
+      <p class="meta">Darjeeling Bell-Warden &middot; <code>ep11_ally</code> &middot; seed 1028</p>
+    </div>
+    <span class="badge">male, elderly, low pitch, indian accent</span>
+  </div>
+  <p class="line">&ldquo;Breathe with the mountain rain, traveler; even the fiercest monsoon bows before a steady heart.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Serene, unhurried wisdom contrasting the Himalayan monsoon chaos.<br><strong>Goal:</strong> Ring the bronze resonance bell to calm the Rift tremor beneath Darjeeling.</p>
+  <audio controls preload="none" src="samples/ep11_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep11_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Master Raghav</h3>
+      <p class="meta">Monsoon Assassin &middot; <code>ep11_enemy</code> &middot; seed 1029</p>
+    </div>
+    <span class="badge">male, young adult, moderate pitch, indian accent</span>
+  </div>
+  <p class="line">&ldquo;Your brass bells cannot drown my blade; in this monsoon rain, nobody hears you fall.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Quietly lethal, taunting poise amidst thunderous mountain rain.<br><strong>Goal:</strong> Silence the bell-warden and claim the Himalayan shard before dawn.</p>
+  <audio controls preload="none" src="samples/ep11_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep12_ally">
+  <div class="card-head">
+    <div>
+      <h3>Engineer Sergei Petrov</h3>
+      <p class="meta">Harbin Bridge Master &middot; <code>ep12_ally</code> &middot; seed 1030</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, russian accent</span>
+  </div>
+  <p class="line">&ldquo;I welded every frozen girder on this river bridge, and no warlord&#x27;s cannon will drop it today!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Blunt Siberian ex-sapper bracing frozen steel piers over the Sungari.<br><strong>Goal:</strong> Hold the Harbin bridge span long enough for Volkov&#x27;s train to clear.</p>
+  <audio controls preload="none" src="samples/ep12_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep12_enemy">
+  <div class="card-head">
+    <div>
+      <h3>General Zhang</h3>
+      <p class="meta">Armored Train Warlord &middot; <code>ep12_enemy</code> &middot; seed 1031</p>
+    </div>
+    <span class="badge">male, middle-aged, very low pitch, chinese accent</span>
+  </div>
+  <p class="line">&ldquo;My armored train holds both banks of the river; lower your weapons and surrender the cargo!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Thundering warlord command demanding full surrender at gunpoint.<br><strong>Goal:</strong> Capture the Trans-Siberian Express on the Harbin bridge and confiscate its weapons.</p>
+  <audio controls preload="none" src="samples/ep12_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep13_ally">
+  <div class="card-head">
+    <div>
+      <h3>Haruka Sato</h3>
+      <p class="meta">Taisho Express Warden (Kyoto) &middot; <code>ep13_ally</code> &middot; seed 1032</p>
+    </div>
+    <span class="badge">female, young adult, moderate pitch, japanese accent</span>
+  </div>
+  <p class="line">&ldquo;Welcome aboard the Kyoto express; keep your voice low, for shadows walk above the cedar roof.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Disciplined, gracious stationmistress concealing steely resolve.<br><strong>Goal:</strong> Safeguard the Kyoto cedar shrine car and outwit Kurokage&#x27;s rooftop raid.</p>
+  <audio controls preload="none" src="samples/ep13_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep13_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Kurokage</h3>
+      <p class="meta">Rooftop Master Thief &middot; <code>ep13_enemy</code> &middot; seed 1033</p>
+    </div>
+    <span class="badge">male, young adult, low pitch, japanese accent</span>
+  </div>
+  <p class="line">&ldquo;Lock all the doors you like, Conductor; moonlight and roof-tiles are the only keys I need.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Slippery, amused phantom prowling above moonlit Kyoto eaves.<br><strong>Goal:</strong> Lift the Taisho lacquer relic from the locked sleeper car without leaving a trace.</p>
+  <audio controls preload="none" src="samples/ep13_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep14_ally">
+  <div class="card-head">
+    <div>
+      <h3>Ranger Jack Callahan</h3>
+      <p class="meta">Blue Mountains Switchman &middot; <code>ep14_ally</code> &middot; seed 1034</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, australian accent</span>
+  </div>
+  <p class="line">&ldquo;Hold onto your hat, mate; this cliffside switchback drops a thousand feet if our brakes slip!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Rugged bushman humor and fearless grit on precipice switchbacks.<br><strong>Goal:</strong> Hold the Blue Mountains zig-zag switch against Red Ned&#x27;s canyon ambush.</p>
+  <audio controls preload="none" src="samples/ep14_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep14_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Red Ned Darcy</h3>
+      <p class="meta">Canyon Outlaw &middot; <code>ep14_enemy</code> &middot; seed 2035</p>
+    </div>
+    <span class="badge">male, middle-aged, moderate pitch, australian accent</span>
+  </div>
+  <p class="line">&ldquo;Well now, look what rolled into my canyon! Toss out the silver box before we shoot!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Cocky colonial highwayman swagger demanding gold and silver.<br><strong>Goal:</strong> Rob the Blue Mountains mail car and blow the trestle behind him.</p>
+  <audio controls preload="none" src="samples/ep14_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep15_ally">
+  <div class="card-head">
+    <div>
+      <h3>Prof. Mateo Quispe</h3>
+      <p class="meta">Andean Historian (Lima) &middot; <code>ep15_ally</code> &middot; seed 1036</p>
+    </div>
+    <span class="badge">male, elderly, moderate pitch, portuguese accent</span>
+  </div>
+  <p class="line">&ldquo;Careful with that brass sun-disc; our ancestors forged it to measure storms, not fuel greed.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Reverent, breathless scholar safeguarding Incan solar brasswork in thin mountain air.<br><strong>Goal:</strong> Decode the Andean sun-dial lock before Salazar dynamites the terrace.</p>
+  <audio controls preload="none" src="samples/ep15_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep15_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Commander Salazar</h3>
+      <p class="meta">Mercenary Conquistador &middot; <code>ep15_enemy</code> &middot; seed 1037</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, portuguese accent</span>
+  </div>
+  <p class="line">&ldquo;Ancient stone means nothing to dynamite; step back, professor, or join your relics in the dust.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Arrogant mercenary ruthless enough to dynamite ancient stone terraces.<br><strong>Goal:</strong> Blast open the Andean vault and seize the solar relic for his cartel.</p>
+  <audio controls preload="none" src="samples/ep15_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep16_ally">
+  <div class="card-head">
+    <div>
+      <h3>Capt. Lucia Fernandez</h3>
+      <p class="meta">Ushuaia Ice Pilot &middot; <code>ep16_ally</code> &middot; seed 1038</p>
+    </div>
+    <span class="badge">female, middle-aged, moderate pitch, portuguese accent</span>
+  </div>
+  <p class="line">&ldquo;Keep the bow into the sleet! Cape Horn has tried to sink me twice and failed!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Sea-beaten defiance steering through Cape Horn sleet and drifting bergs.<br><strong>Goal:</strong> Ferry the Express&#x27;s last survivors across the Beagle Channel.</p>
+  <audio controls preload="none" src="samples/ep16_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep16_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Admiral Vane</h3>
+      <p class="meta">Southern Sea Raider &middot; <code>ep16_enemy</code> &middot; seed 1039</p>
+    </div>
+    <span class="badge">male, elderly, very low pitch, british accent</span>
+  </div>
+  <p class="line">&ldquo;No vessel sails past the fifty-fifth parallel without my leave; prepare to meet the abyssal cold.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Salt-scarred naval fanatic haunting the frozen edge of Antarctica.<br><strong>Goal:</strong> Ram the Ushuaia ice-ferry and sink the southern relic beneath the pack ice.</p>
+  <audio controls preload="none" src="samples/ep16_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep17_ally">
+  <div class="card-head">
+    <div>
+      <h3>Diego Morales</h3>
+      <p class="meta">Copper Canyon Engineer &middot; <code>ep17_ally</code> &middot; seed 1040</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch</span>
+  </div>
+  <p class="line">&ldquo;Cut the red fuse first, amigo! If this canyon bridge falls, nobody reaches the northern border.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Warm, courageous bridgewright trusting Volkov with every iron bolt.<br><strong>Goal:</strong> Disarm the canyon trestle charges before El Relampago blows the span.</p>
+  <audio controls preload="none" src="samples/ep17_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep17_enemy">
+  <div class="card-head">
+    <div>
+      <h3>El Relampago</h3>
+      <p class="meta">Canyon Demolisher &middot; <code>ep17_enemy</code> &middot; seed 1041</p>
+    </div>
+    <span class="badge">male, young adult, high pitch</span>
+  </div>
+  <p class="line">&ldquo;One spark on my plunger and this whole canyon lights up like a fiesta! Watch closely!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Volatile, manic adrenaline of a dynamiter eager to blow the trestle.<br><strong>Goal:</strong> Watch the Copper Canyon bridge collapse in a pillar of fire.</p>
+  <audio controls preload="none" src="samples/ep17_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep18_ally">
+  <div class="card-head">
+    <div>
+      <h3>Clara Vance</h3>
+      <p class="meta">Track 42 Controller (NYC) &middot; <code>ep18_ally</code> &middot; seed 1042</p>
+    </div>
+    <span class="badge">female, young adult, moderate pitch, american accent</span>
+  </div>
+  <p class="line">&ldquo;Keep moving, pal; Track Forty-Two is hot, and Sterling&#x27;s goons are sweeping the mezzanine right now!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Fast-talking 1920s Manhattan dispatcher sharp as telegraph brass.<br><strong>Goal:</strong> Reroute the secret Grand Central express past Sterling&#x27;s private guards.</p>
+  <audio controls preload="none" src="samples/ep18_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep18_enemy">
+  <div class="card-head">
+    <div>
+      <h3>Magnate Sterling</h3>
+      <p class="meta">Railroad Oligarch (NYC) &middot; <code>ep18_enemy</code> &middot; seed 1043</p>
+    </div>
+    <span class="badge">male, middle-aged, very low pitch, american accent</span>
+  </div>
+  <p class="line">&ldquo;Every rail line on this planet belongs in my ledger, and your little express is overdue.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Silky Wall Street predator who speaks of continents like poker chips.<br><strong>Goal:</strong> Buy or bury the Trans-Siberian Rift network under Grand Central.</p>
+  <audio controls preload="none" src="samples/ep18_enemy.mp3"></audio>
+</article><article class="card" data-voice-id="ep19_ally">
+  <div class="card-head">
+    <div>
+      <h3>Marshal Sam Thornton</h3>
+      <p class="meta">White Pass Warden (Yukon) &middot; <code>ep19_ally</code> &middot; seed 1044</p>
+    </div>
+    <span class="badge">male, middle-aged, low pitch, canadian accent</span>
+  </div>
+  <p class="line">&ldquo;Keep your lantern hooded on White Pass; at fifty below, frostbite kills faster than lead.&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Steady frontier lawman barking orders across minus-fifty timber trestles.<br><strong>Goal:</strong> Escort the nineteenth relic across White Pass before Kane ambushes the caboose.</p>
+  <audio controls preload="none" src="samples/ep19_ally.mp3"></audio>
+</article><article class="card" data-voice-id="ep19_enemy">
+  <div class="card-head">
+    <div>
+      <h3>&quot;Klondike&quot; Kane</h3>
+      <p class="meta">Gold-Rush Desperado &middot; <code>ep19_enemy</code> &middot; seed 1045</p>
+    </div>
+    <span class="badge">male, elderly, low pitch, american accent</span>
+  </div>
+  <p class="line">&ldquo;Thirty winters in the Yukon taught me patience, boy; now hand over that final relic key!&rdquo;</p>
+  <p class="brief"><strong>Personality:</strong> Gravelly, greedy frontier outlaw starved for the nineteen-relic chord.<br><strong>Goal:</strong> Hijack the Yukon Express and claim the final gold-vault key.</p>
+  <audio controls preload="none" src="samples/ep19_enemy.mp3"></audio>
+</article>
+    </div>
+  </section>
+</body>
+</html>

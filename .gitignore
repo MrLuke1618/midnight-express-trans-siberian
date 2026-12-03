@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp
+promo/
+youtube_publish/
+BUG_RECEIPTS/
+playtest.bat
