@@ -98939,6 +98939,8 @@ function App() {
   const [prologueStep, setPrologueStep] = useState7(0);
   const [prologuePracticeChoice, setProloguePracticeChoice] = useState7(null);
   const [isStartArchiveOpen, setIsStartArchiveOpen] = useState7(false);
+  const [cmdNavIdx, setCmdNavIdx] = useState7(0);
+  const [cmdArchiveIdx, setCmdArchiveIdx] = useState7(0);
   const [isDevRoomOpen, setIsDevRoomOpen] = useState7(false);
   const [devEndingEpFilter, setDevEndingEpFilter] = useState7("ALL");
   const [devEndingCatFilter, setDevEndingCatFilter] = useState7("ALL");
@@ -101996,351 +101998,450 @@ function App() {
             }
           )
         ] }),
-        isStartArchiveOpen && /* @__PURE__ */ jsxs6(
-          TacticalModalShell,
-          {
-            ariaLabel: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
-            title: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
-            subtitle: `${EPISODES[activeEpisodeId].code} \xB7 ${lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title}`,
-            icon: /* @__PURE__ */ jsx9(Sliders, { size: 20 }),
-            zIndex: 55,
-            onClose: () => setIsStartArchiveOpen(false),
-            closeLabel: "CLOSE",
-            headerRight: /* @__PURE__ */ jsxs6("div", { className: "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-[#0C121C] border border-[#1E293B] text-xs font-bold font-mono", children: [
-              /* @__PURE__ */ jsxs6("span", { style: { color: THEME.colors.amberGold }, children: [
-                completedEpisodes.length,
-                "/20 EP"
-              ] }),
-              /* @__PURE__ */ jsx9("span", { className: "text-slate-600", children: "\u2022" }),
-              /* @__PURE__ */ jsxs6("span", { className: "text-emerald-300", children: [
-                unlockedEndings.length,
-                "/560 Endings"
-              ] })
-            ] }),
-            footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
-            footerRight: /* @__PURE__ */ jsxs6(
-              "button",
-              {
-                type: "button",
-                onClick: () => {
-                  gameAudio.playCrispClick();
-                  setIsStartArchiveOpen(false);
-                  if (gameState.status === "START") initGame();
-                },
-                style: { fontFamily: THEME.fonts.display },
-                className: "min-h-[40px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] font-bold text-sm tracking-wider uppercase flex items-center gap-2 transition-all",
-                children: [
-                  /* @__PURE__ */ jsx9(Play3, { size: 15 }),
-                  /* @__PURE__ */ jsx9("span", { children: gameState.status === "START" ? ui.boardTrain : lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh Tr\xECnh" : "Resume Expedition" })
-                ]
+        isStartArchiveOpen && (() => {
+          const navSlides = [
+            {
+              label: ui.worldMapBtn,
+              badge: "20 EPISODES",
+              desc: lang === "vi" ? "Ch\u1ECDn t\u1EADp v\xE0 theo d\xF5i ti\u1EBFn tr\xECnh h\xE0nh tr\xECnh 20 ch\u1EB7ng to\xE0n c\u1EA7u." : "Select any unlocked Episode across the 20-stop global railway.",
+              bg: "./assets/images/prologue_card1_goal.png",
+              icon: /* @__PURE__ */ jsx9(Globe, { size: 18, className: "text-[#E5A93C]" }),
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsWorldMapOpen(true);
               }
-            ),
-            children: [
-              /* @__PURE__ */ jsx9("style", { children: `
-            @keyframes meDeckPan {
-              0%, 100% { transform: scale(1.04) translateX(0px); }
-              50% { transform: scale(1.1) translateX(-10px); }
+            },
+            {
+              label: "Workshop",
+              badge: `${equippedUpgrades.length}/4 EQUIPPED`,
+              desc: lang === "vi" ? "Trang b\u1ECB n\xE2ng c\u1EA5p \u0111\u1EA7u m\xE1y \u0111\u1EC3 t\u0103ng s\u1EE9c b\u1EC1n Than, Ni\u1EC1m Tin & B\xECnh T\u0129nh." : "Equip locomotive upgrades to boost Coal, Trust, and Composure.",
+              bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
+              icon: /* @__PURE__ */ jsx9(Sliders, { size: 18, className: "text-[#E5A93C]" }),
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsWorkshopOpen(true);
+              }
+            },
+            {
+              label: lang === "vi" ? "Bi\xEAn Ni\xEAn S\u1EED" : "Chronicle",
+              badge: "SAGA STORY",
+              desc: lang === "vi" ? "Xem t\xF3m t\u1EAFt c\u1ED1t truy\u1EC7n v\xE0 c\xE1c c\u1EA3nh n\u1ED5i b\u1EADt c\u1EE7a t\u1EEBng t\u1EADp." : "Browse the illustrated story chronicle and key moments per Episode.",
+              bg: ASSETS_MANIFEST.snowbound_whistle_stop_station,
+              icon: /* @__PURE__ */ jsx9(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setSagaCarouselEp(activeEpisodeId);
+                setSagaSceneIdx(0);
+                setIsSagaOpen(true);
+              }
+            },
+            {
+              label: lang === "vi" ? "Nh\xE1nh Tuy\u1EBFn" : "Route Map",
+              badge: "NODE GRAPH",
+              desc: lang === "vi" ? "Theo d\xF5i s\u01A1 \u0111\u1ED3 c\xE1c nh\xE1nh l\u1EF1a ch\u1ECDn v\xE0 \u0111i\u1EC3m r\u1EBD sinh t\u1EED." : "Inspect branching decision nodes and critical story bottlenecks.",
+              bg: "./assets/images/prologue_card2_lifelines.png",
+              icon: /* @__PURE__ */ jsx9(Compass, { size: 18, className: "text-sky-300" }),
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsRouteMapOpen(true);
+              }
+            },
+            {
+              label: lang === "vi" ? "Nh\xE2n V\u1EADt & C\u1EA3nh" : "Cast & Scenes",
+              badge: "GALLERY",
+              desc: lang === "vi" ? "Ph\xF3ng to ch\xE2n dung c\xE1c phe ph\xE1i v\xE0 b\u1ED1i c\u1EA3nh \u0111\u01B0\u1EDDng s\u1EAFt 1924." : "Preview high-res character portraits, enemies, and 1924 backdrops.",
+              bg: ASSETS_MANIFEST.portraits,
+              icon: /* @__PURE__ */ jsx9(Eye, { size: 18, className: "text-amber-300" }),
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                openPreviewGallery({ episodeId: activeEpisodeId, category: "ALL" });
+              }
+            },
+            {
+              label: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn 4 B\u01B0\u1EDBc" : "4-Step Animated Guide",
+              badge: "INTERACTIVE",
+              desc: lang === "vi" ? "Xem l\u1EA1i b\u1ED1i c\u1EA3nh 3 phe, ch\u1EC9 s\u1ED1 sinh t\u1ED3n v\xE0 th\u1EED ch\u1ECDn tr\u1EF1c ti\u1EBFp." : "Replay the 4-step animated tutorial covering lore, meters, and pacing.",
+              bg: "./assets/images/prologue_card3_practice.png",
+              icon: /* @__PURE__ */ jsx9(Sparkles, { size: 18, className: "text-emerald-300" }),
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setPrologueStep(0);
+                setProloguePracticeChoice(null);
+                setIsPrologueTutorialOpen(true);
+              }
             }
-            .me-deck-pan { animation: meDeckPan 18s ease-in-out infinite; }
-          ` }),
-              /* @__PURE__ */ jsxs6("div", { className: "h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: [
-                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#B8862D]/45 rounded-lg p-3.5 flex flex-col justify-between gap-2.5 overflow-hidden", children: [
-                  /* @__PURE__ */ jsxs6("div", { className: "relative h-24 sm:h-28 rounded border border-[#1E293B] overflow-hidden shrink-0", children: [
-                    /* @__PURE__ */ jsx9(
-                      "img",
-                      {
-                        src: activeEpisodeId === "ep1_trans_siberian" ? ASSETS_MANIFEST.steam_locomotive_crossing_snowy : EPISODES[activeEpisodeId].customBgPath,
-                        alt: "Active Episode Preview",
-                        className: "w-full h-full object-cover me-deck-pan opacity-80"
-                      }
-                    ),
-                    /* @__PURE__ */ jsxs6("div", { className: "absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent p-3 flex flex-col justify-between", children: [
-                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
-                        /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-[#06090F]/90 border border-[#E5A93C]/70 text-xs font-bold font-mono text-[#E5A93C]", children: [
-                          EPISODES[activeEpisodeId].code,
-                          " \xB7 ",
-                          currentNode.clockTime || "20:00"
-                        ] }),
-                        /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300", children: [
-                          completedEpisodes.length,
-                          "/20 EP"
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ jsx9("div", { className: "text-sm sm:text-base font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title })
-                    ] })
-                  ] }),
-                  /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-3 gap-2", children: [
-                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2", children: [
-                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-amber-300 mb-1", children: [
-                        /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
-                          /* @__PURE__ */ jsx9(Flame, { size: 12 }),
-                          " ",
-                          ui.coal
-                        ] }),
-                        /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
-                          coal,
-                          "%"
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-amber-400 transition-all", style: { width: `${coal}%` } }) })
-                    ] }),
-                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2", children: [
-                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-emerald-300 mb-1", children: [
-                        /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
-                          /* @__PURE__ */ jsx9(Heart, { size: 12 }),
-                          " ",
-                          ui.trust
-                        ] }),
-                        /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
-                          trust,
-                          "%"
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-emerald-400 transition-all", style: { width: `${trust}%` } }) })
-                    ] }),
-                    /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2", children: [
-                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-sky-300 mb-1", children: [
-                        /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
-                          /* @__PURE__ */ jsx9(Shield, { size: 12 }),
-                          " ",
-                          ui.composure
-                        ] }),
-                        /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
-                          composure,
-                          "%"
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-sky-400 transition-all", style: { width: `${composure}%` } }) })
-                    ] })
-                  ] })
+          ];
+          const archiveSlides = [
+            {
+              label: ui.ledger,
+              badge: `${unlockedEndings.length}/560 ENDINGS`,
+              desc: lang === "vi" ? "Tra c\u1EE9u 560 k\u1EBFt c\u1EE5c v\xE0 8 b\u1EA3o v\u1EADt thu th\u1EADp xuy\xEAn su\u1ED1t 20 t\u1EADp." : "Inspect all 560 endings and 8 satchel artifacts across 20 Episodes.",
+              bg: ASSETS_MANIFEST.items,
+              icon: /* @__PURE__ */ jsx9(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
+              accent: "#E5A93C",
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsLedgerOpen(true);
+              }
+            },
+            {
+              label: achUi.medalsBtn,
+              badge: `${unlockedAchievements.length + unlockedSagaMedals.length}/141 MEDALS`,
+              desc: lang === "vi" ? "Theo d\xF5i huy ch\u01B0\u01A1ng Story, Easy-Med v\xE0 Hard k\xE8m h\u01B0\u1EDBng d\u1EABn m\u1EDF kh\xF3a." : "Track Story, Easy-Med, and Hard commendations with unlock guides.",
+              bg: ASSETS_MANIFEST.factionPortraits,
+              icon: /* @__PURE__ */ jsx9(Trophy, { size: 18, className: "text-amber-300" }),
+              accent: "#E5A93C",
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsAchievementsOpen(true);
+              }
+            },
+            {
+              label: ui.voiceRules,
+              badge: "LIVE TTS \xB7 22 LANGS",
+              desc: lang === "vi" ? "T\xF9y ch\u1EC9nh phong c\xE1ch ng\u01B0\u1EDDi d\u1EABn chuy\u1EC7n v\xE0 th\u1EED gi\u1ECDng 8 nh\xE2n v\u1EADt." : "Customize narrator persona, prosody cadence, and audition all 8 voices.",
+              bg: ASSETS_MANIFEST.portraits,
+              icon: /* @__PURE__ */ jsx9(Volume2, { size: 18, className: "text-sky-300" }),
+              accent: "#38BDF8",
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsVoiceRulebookOpen(true);
+              }
+            },
+            {
+              label: "DEV-00 Sandbox [P]",
+              badge: "QA & DEMO",
+              desc: lang === "vi" ? "Ch\u1EA1y c\u1EA3nh demo 2 nh\u1ECBp, ch\u1EC9nh ch\u1EC9 s\u1ED1 v\xE0 k\xEDch ho\u1EA1t b\u1EA5t k\u1EF3 k\u1EBFt c\u1EE5c n\xE0o." : "Launch the 2-beat Mid-Scene demo, max stats, or trigger any ending.",
+              bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
+              icon: /* @__PURE__ */ jsx9(Sliders, { size: 18, className: "text-cyan-300" }),
+              accent: "#22D3EE",
+              onClick: () => {
+                setIsStartArchiveOpen(false);
+                setIsDevRoomOpen(true);
+              }
+            }
+          ];
+          const activeNav = navSlides[cmdNavIdx % navSlides.length];
+          const activeArchive = archiveSlides[cmdArchiveIdx % archiveSlides.length];
+          return /* @__PURE__ */ jsxs6(
+            TacticalModalShell,
+            {
+              ariaLabel: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
+              title: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
+              subtitle: `${EPISODES[activeEpisodeId].code} \xB7 ${lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title}`,
+              icon: /* @__PURE__ */ jsx9(Sliders, { size: 20 }),
+              zIndex: 55,
+              onClose: () => setIsStartArchiveOpen(false),
+              closeLabel: "CLOSE",
+              headerRight: /* @__PURE__ */ jsxs6("div", { className: "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-[#0C121C] border border-[#1E293B] text-xs font-bold font-mono", children: [
+                /* @__PURE__ */ jsxs6("span", { style: { color: THEME.colors.amberGold }, children: [
+                  completedEpisodes.length,
+                  "/20 EP"
                 ] }),
-                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
-                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "H\xE0nh Tr\xECnh & Kh\xE1m Ph\xE1" : "Expedition & Navigation" }),
-                  /* @__PURE__ */ jsx9("div", { className: "grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1", children: [
-                    {
-                      label: `${ui.worldMapBtn}`,
-                      sub: "20 Episodes",
-                      bg: "./assets/images/prologue_card1_goal.png",
-                      icon: /* @__PURE__ */ jsx9(Globe, { size: 15, className: "text-[#E5A93C]" }),
-                      border: "border-[#B8862D]/60 hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsWorldMapOpen(true);
-                      }
-                    },
-                    {
-                      label: `Workshop`,
-                      sub: `${equippedUpgrades.length}/4 Equipped`,
-                      bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
-                      icon: /* @__PURE__ */ jsx9(Sliders, { size: 15, className: "text-[#E5A93C]" }),
-                      border: "border-[#B8862D]/60 hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsWorkshopOpen(true);
-                      }
-                    },
-                    {
-                      label: lang === "vi" ? "Bi\xEAn Ni\xEAn S\u1EED" : "Chronicle",
-                      sub: "Saga Story",
-                      bg: ASSETS_MANIFEST.snowbound_whistle_stop_station,
-                      icon: /* @__PURE__ */ jsx9(BookOpen, { size: 15, className: "text-slate-200" }),
-                      border: "border-[#1E293B] hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setSagaCarouselEp(activeEpisodeId);
-                        setSagaSceneIdx(0);
-                        setIsSagaOpen(true);
-                      }
-                    },
-                    {
-                      label: lang === "vi" ? "Nh\xE1nh Tuy\u1EBFn" : "Route Map",
-                      sub: "Node Graph",
-                      bg: "./assets/images/prologue_card2_lifelines.png",
-                      icon: /* @__PURE__ */ jsx9(Compass, { size: 15, className: "text-sky-300" }),
-                      border: "border-[#1E293B] hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsRouteMapOpen(true);
-                      }
-                    },
-                    {
-                      label: lang === "vi" ? "Xem Tr\u01B0\u1EDBc" : "Cast & Art",
-                      sub: "Gallery",
-                      bg: ASSETS_MANIFEST.portraits,
-                      icon: /* @__PURE__ */ jsx9(Eye, { size: 15, className: "text-amber-300" }),
-                      border: "border-[#1E293B] hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        openPreviewGallery({ episodeId: activeEpisodeId, category: "ALL" });
-                      }
-                    },
-                    {
-                      label: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn" : "4-Step Guide",
-                      sub: "Live Demo",
-                      bg: "./assets/images/prologue_card3_practice.png",
-                      icon: /* @__PURE__ */ jsx9(Sparkles, { size: 15, className: "text-emerald-300" }),
-                      border: "border-emerald-500/50 hover:border-emerald-400",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setPrologueStep(0);
-                        setProloguePracticeChoice(null);
-                        setIsPrologueTutorialOpen(true);
-                      }
-                    }
-                  ].map((card) => /* @__PURE__ */ jsxs6(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        card.onClick();
-                      },
-                      className: `group relative rounded overflow-hidden border ${card.border} min-h-[64px] p-2.5 text-left flex flex-col justify-between transition-all`,
-                      children: [
-                        /* @__PURE__ */ jsx9("img", { src: card.bg, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-110 transition-all duration-500" }),
-                        /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
-                        /* @__PURE__ */ jsx9("div", { className: "relative z-10 flex items-center justify-between", children: card.icon }),
-                        /* @__PURE__ */ jsxs6("div", { className: "relative z-10 mt-1", children: [
-                          /* @__PURE__ */ jsx9("div", { className: "text-xs sm:text-[13px] font-bold text-white leading-tight truncate", children: card.label }),
-                          /* @__PURE__ */ jsx9("div", { className: "text-[11px] text-slate-300 font-mono truncate", children: card.sub })
-                        ] })
-                      ]
-                    },
-                    card.label
-                  )) })
-                ] }),
-                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
-                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh & Ng\xF4n Ng\u1EEF (22)" : "Audio, Voice & Language (22)" }),
-                  /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5 flex-1 items-center", children: [
-                    /* @__PURE__ */ jsxs6(
-                      "button",
-                      {
-                        type: "button",
-                        onClick: () => {
-                          const next = !isVoiceEnabled;
-                          setIsVoiceEnabled(next);
-                          if (!next) cancelSpeech();
-                          gameAudio.playCrispClick();
-                        },
-                        className: "h-full min-h-[54px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] font-semibold text-xs sm:text-sm text-white flex items-center justify-between gap-2 transition-colors",
-                        children: [
-                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-2", children: [
-                            isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 16, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 16, className: "text-rose-400" }),
-                            /* @__PURE__ */ jsx9("span", { children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: B\u1EADt" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" })
-                          ] }),
-                          isVoiceEnabled && /* @__PURE__ */ jsx9("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" })
-                        ]
-                      }
-                    ),
-                    /* @__PURE__ */ jsxs6(
-                      "button",
-                      {
-                        type: "button",
-                        onClick: () => {
-                          setIsMusicMuted((m) => !m);
-                          gameAudio.playCrispClick();
-                        },
-                        className: "h-full min-h-[54px] px-3 py-2 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] font-semibold text-xs sm:text-sm text-white flex items-center justify-between gap-2 transition-colors",
-                        children: [
-                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-2", children: [
-                            isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 16, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Music, { size: 16, className: "text-emerald-400" }),
-                            /* @__PURE__ */ jsx9("span", { children: isMusicMuted ? lang === "vi" ? "Nh\u1EA1c: T\u1EAFt" : "Music: Off" : lang === "vi" ? "Nh\u1EA1c: B\u1EADt" : "Music: On" })
-                          ] }),
-                          !isMusicMuted && /* @__PURE__ */ jsx9("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" })
-                        ]
-                      }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-3 pt-2 border-t border-[#1E293B]", children: [
-                    /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm font-semibold text-slate-300 flex items-center gap-1.5", children: [
-                      /* @__PURE__ */ jsx9(Globe, { size: 15, className: "text-[#E5A93C]" }),
-                      lang === "vi" ? "Ng\xF4n ng\u1EEF:" : "Language:"
-                    ] }),
-                    /* @__PURE__ */ jsx9(
-                      "select",
-                      {
-                        "aria-label": "Language Selector",
-                        value: lang,
-                        onChange: (e) => handleChangeLanguage(e.target.value),
-                        className: "min-h-[40px] flex-1 max-w-[240px] rounded text-xs sm:text-sm font-semibold px-3 py-1.5 border cursor-pointer bg-[#0C121C] border-[#B8862D]/70 text-white",
-                        children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx9("option", { value: l.code, children: l.nativeName }, l.code))
-                      }
-                    )
-                  ] })
-                ] }),
-                /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
-                  /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & C\xF4ng C\u1EE5 QA" : "Archives, Records & QA" }),
-                  /* @__PURE__ */ jsx9("div", { className: "grid grid-cols-2 gap-2.5 flex-1", children: [
-                    {
-                      label: ui.ledger,
-                      sub: `${unlockedEndings.length}/560 Endings`,
-                      bg: ASSETS_MANIFEST.items,
-                      icon: /* @__PURE__ */ jsx9(BookOpen, { size: 16, className: "text-[#E5A93C]" }),
-                      border: "border-[#1E293B] hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsLedgerOpen(true);
-                      }
-                    },
-                    {
-                      label: achUi.medalsBtn,
-                      sub: `${unlockedAchievements.length}/65 Medals`,
-                      bg: ASSETS_MANIFEST.factionPortraits,
-                      icon: /* @__PURE__ */ jsx9(Trophy, { size: 16, className: "text-amber-300" }),
-                      border: "border-[#1E293B] hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsAchievementsOpen(true);
-                      }
-                    },
-                    {
-                      label: ui.voiceRules,
-                      sub: "Live TTS Prosody",
-                      bg: ASSETS_MANIFEST.portraits,
-                      icon: /* @__PURE__ */ jsx9(Volume2, { size: 16, className: "text-sky-300" }),
-                      border: "border-[#1E293B] hover:border-[#E5A93C]",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsVoiceRulebookOpen(true);
-                      }
-                    },
-                    {
-                      label: "DEV-00 [P]",
-                      sub: "Live UX & QA Sandbox",
-                      bg: ASSETS_MANIFEST.locomotive_cab_steam_furnace,
-                      icon: /* @__PURE__ */ jsx9(Sliders, { size: 16, className: "text-cyan-300" }),
-                      border: "border-cyan-500/50 hover:border-cyan-400",
-                      onClick: () => {
-                        setIsStartArchiveOpen(false);
-                        setIsDevRoomOpen(true);
-                      }
-                    }
-                  ].map((card) => /* @__PURE__ */ jsxs6(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        card.onClick();
-                      },
-                      className: `group relative rounded overflow-hidden border ${card.border} min-h-[64px] p-3 text-left flex flex-col justify-between transition-all`,
-                      children: [
-                        /* @__PURE__ */ jsx9("img", { src: card.bg, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-500" }),
-                        /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/80 to-[#06090F]/50" }),
-                        /* @__PURE__ */ jsx9("div", { className: "relative z-10 flex items-center justify-between", children: card.icon }),
-                        /* @__PURE__ */ jsxs6("div", { className: "relative z-10 mt-1", children: [
-                          /* @__PURE__ */ jsx9("div", { className: "text-xs sm:text-sm font-bold text-white leading-tight truncate", children: card.label }),
-                          /* @__PURE__ */ jsx9("div", { className: "text-[11px] text-slate-300 font-mono truncate", children: card.sub })
-                        ] })
-                      ]
-                    },
-                    card.label
-                  )) })
+                /* @__PURE__ */ jsx9("span", { className: "text-slate-600", children: "\u2022" }),
+                /* @__PURE__ */ jsxs6("span", { className: "text-emerald-300", children: [
+                  unlockedEndings.length,
+                  "/560 Endings"
                 ] })
-              ] })
-            ]
-          }
-        ),
+              ] }),
+              footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              footerRight: /* @__PURE__ */ jsxs6(
+                "button",
+                {
+                  type: "button",
+                  onClick: () => {
+                    gameAudio.playCrispClick();
+                    setIsStartArchiveOpen(false);
+                    if (gameState.status === "START") initGame();
+                  },
+                  style: { fontFamily: THEME.fonts.display },
+                  className: "min-h-[40px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] font-bold text-sm tracking-wider uppercase flex items-center gap-2 transition-all",
+                  children: [
+                    /* @__PURE__ */ jsx9(Play3, { size: 15 }),
+                    /* @__PURE__ */ jsx9("span", { children: gameState.status === "START" ? ui.boardTrain : lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh Tr\xECnh" : "Resume Expedition" })
+                  ]
+                }
+              ),
+              children: [
+                /* @__PURE__ */ jsx9("style", { children: `
+              @keyframes meDeckPan {
+                0%, 100% { transform: scale(1.04) translateX(0px); }
+                50% { transform: scale(1.1) translateX(-10px); }
+              }
+              .me-deck-pan { animation: meDeckPan 18s ease-in-out infinite; }
+            ` }),
+                /* @__PURE__ */ jsxs6("div", { className: "h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#B8862D]/45 rounded-lg p-3.5 flex flex-col gap-3 overflow-hidden", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "relative flex-1 min-h-0 rounded border border-[#1E293B] overflow-hidden", children: [
+                      /* @__PURE__ */ jsx9(
+                        "img",
+                        {
+                          src: activeEpisodeId === "ep1_trans_siberian" ? ASSETS_MANIFEST.steam_locomotive_crossing_snowy : EPISODES[activeEpisodeId].customBgPath,
+                          alt: "Active Episode Preview",
+                          className: "w-full h-full object-cover me-deck-pan opacity-85"
+                        }
+                      ),
+                      /* @__PURE__ */ jsxs6("div", { className: "absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/25 p-3.5 flex flex-col justify-between", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
+                          /* @__PURE__ */ jsxs6("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/90 border border-[#E5A93C]/70 text-xs font-bold font-mono text-[#E5A93C]", children: [
+                            EPISODES[activeEpisodeId].code,
+                            " \xB7 ",
+                            currentNode.clockTime || "20:00"
+                          ] }),
+                          /* @__PURE__ */ jsxs6("span", { className: "px-2.5 py-1 rounded bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300", children: [
+                            completedEpisodes.length,
+                            "/20 EP CLEARED"
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsxs6("div", { children: [
+                          /* @__PURE__ */ jsx9("div", { className: "text-base sm:text-lg font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title }),
+                          /* @__PURE__ */ jsx9("div", { className: "text-xs text-slate-300 truncate", children: EPISODES[activeEpisodeId].region })
+                        ] })
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-3 gap-2 shrink-0", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-amber-300 mb-1", children: [
+                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
+                            /* @__PURE__ */ jsx9(Flame, { size: 13 }),
+                            " ",
+                            ui.coal
+                          ] }),
+                          /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
+                            coal,
+                            "%"
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-amber-400 transition-all", style: { width: `${coal}%` } }) })
+                      ] }),
+                      /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-emerald-300 mb-1", children: [
+                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
+                            /* @__PURE__ */ jsx9(Heart, { size: 13 }),
+                            " ",
+                            ui.trust
+                          ] }),
+                          /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
+                            trust,
+                            "%"
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-emerald-400 transition-all", style: { width: `${trust}%` } }) })
+                      ] }),
+                      /* @__PURE__ */ jsxs6("div", { className: "bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between text-xs font-bold text-sky-300 mb-1", children: [
+                          /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-1", children: [
+                            /* @__PURE__ */ jsx9(Shield, { size: 13 }),
+                            " ",
+                            ui.composure
+                          ] }),
+                          /* @__PURE__ */ jsxs6("span", { className: "font-mono", children: [
+                            composure,
+                            "%"
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsx9("div", { className: "h-1.5 rounded bg-black overflow-hidden", children: /* @__PURE__ */ jsx9("div", { className: "h-full bg-sky-400 transition-all", style: { width: `${composure}%` } }) })
+                      ] })
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col gap-2.5 overflow-hidden", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 border-b border-[#1E293B] pb-2 shrink-0", children: [
+                      /* @__PURE__ */ jsx9("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "H\xE0nh Tr\xECnh & Kh\xE1m Ph\xE1" : "Expedition & Navigation" }),
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1.5", children: [
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              gameAudio.playCrispClick();
+                              setCmdNavIdx((i) => (i - 1 + navSlides.length) % navSlides.length);
+                            },
+                            className: "min-h-[30px] px-2.5 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                            children: "\u25C0"
+                          }
+                        ),
+                        /* @__PURE__ */ jsxs6("span", { className: "text-xs font-mono font-bold text-slate-300 px-1", children: [
+                          cmdNavIdx % navSlides.length + 1,
+                          " / ",
+                          navSlides.length
+                        ] }),
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              gameAudio.playCrispClick();
+                              setCmdNavIdx((i) => (i + 1) % navSlides.length);
+                            },
+                            className: "min-h-[30px] px-2.5 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                            children: "\u25B6"
+                          }
+                        )
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsxs6(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          activeNav.onClick();
+                        },
+                        className: "group relative flex-1 min-h-0 rounded-lg overflow-hidden border border-[#B8862D]/60 hover:border-[#E5A93C] p-4 text-left flex flex-col justify-between transition-all",
+                        children: [
+                          /* @__PURE__ */ jsx9("img", { src: activeNav.bg, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-500" }),
+                          /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/70 to-[#06090F]/35" }),
+                          /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between gap-2", children: [
+                            /* @__PURE__ */ jsx9("span", { className: "p-2 rounded bg-[#06090F]/85 border border-[#B8862D]/50", children: activeNav.icon }),
+                            /* @__PURE__ */ jsx9("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/85 border border-[#B8862D]/50 text-xs font-mono font-bold text-[#E5A93C]", children: activeNav.badge })
+                          ] }),
+                          /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-end justify-between gap-3", children: [
+                            /* @__PURE__ */ jsxs6("div", { className: "min-w-0", children: [
+                              /* @__PURE__ */ jsx9("h3", { className: "text-lg sm:text-xl font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: activeNav.label }),
+                              /* @__PURE__ */ jsx9("p", { className: "text-xs sm:text-sm text-slate-200 line-clamp-2 mt-0.5", children: activeNav.desc })
+                            ] }),
+                            /* @__PURE__ */ jsx9("span", { className: "shrink-0 px-3 py-1.5 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase tracking-wider", children: "OPEN \u2192" })
+                          ] })
+                        ]
+                      }
+                    )
+                  ] }),
+                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
+                    /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh & Ng\xF4n Ng\u1EEF (22)" : "Audio, Voice & Language (22)" }),
+                    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-3 flex-1", children: [
+                      /* @__PURE__ */ jsxs6(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => {
+                            const next = !isVoiceEnabled;
+                            setIsVoiceEnabled(next);
+                            if (!next) cancelSpeech();
+                            gameAudio.playCrispClick();
+                          },
+                          className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-3 text-left flex flex-col justify-between transition-all",
+                          children: [
+                            /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.snowbound_whistle_stop_station, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 transition-opacity" }),
+                            /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
+                            /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between", children: [
+                              isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 18, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 18, className: "text-rose-400" }),
+                              /* @__PURE__ */ jsx9("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${isVoiceEnabled ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: isVoiceEnabled ? "ON" : "OFF" })
+                            ] }),
+                            /* @__PURE__ */ jsxs6("div", { className: "relative z-10", children: [
+                              /* @__PURE__ */ jsx9("div", { className: "text-sm font-bold text-white", children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: B\u1EADt" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" }),
+                              /* @__PURE__ */ jsx9("div", { className: "text-[11px] text-slate-300 font-mono", children: "Live Browser TTS" })
+                            ] })
+                          ]
+                        }
+                      ),
+                      /* @__PURE__ */ jsxs6(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => {
+                            setIsMusicMuted((m) => !m);
+                            gameAudio.playCrispClick();
+                          },
+                          className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-3 text-left flex flex-col justify-between transition-all",
+                          children: [
+                            /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.locomotive_cab_steam_furnace, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 transition-opacity" }),
+                            /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
+                            /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between", children: [
+                              isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 18, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Music, { size: 18, className: "text-emerald-400" }),
+                              /* @__PURE__ */ jsx9("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${!isMusicMuted ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: !isMusicMuted ? "ON" : "OFF" })
+                            ] }),
+                            /* @__PURE__ */ jsxs6("div", { className: "relative z-10", children: [
+                              /* @__PURE__ */ jsx9("div", { className: "text-sm font-bold text-white", children: isMusicMuted ? lang === "vi" ? "Nh\u1EA1c: T\u1EAFt" : "Music: Off" : lang === "vi" ? "Nh\u1EA1c: B\u1EADt" : "Music: On" }),
+                              /* @__PURE__ */ jsx9("div", { className: "text-[11px] text-slate-300 font-mono", children: "Adaptive Score" })
+                            ] })
+                          ]
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-3 pt-2 border-t border-[#1E293B] shrink-0", children: [
+                      /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm font-semibold text-slate-300 flex items-center gap-1.5", children: [
+                        /* @__PURE__ */ jsx9(Globe, { size: 15, className: "text-[#E5A93C]" }),
+                        lang === "vi" ? "Ng\xF4n ng\u1EEF:" : "Language:"
+                      ] }),
+                      /* @__PURE__ */ jsx9(
+                        "select",
+                        {
+                          "aria-label": "Language Selector",
+                          value: lang,
+                          onChange: (e) => handleChangeLanguage(e.target.value),
+                          className: "min-h-[40px] flex-1 max-w-[240px] rounded text-xs sm:text-sm font-semibold px-3 py-1.5 border cursor-pointer bg-[#0C121C] border-[#B8862D]/70 text-white",
+                          children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx9("option", { value: l.code, children: l.nativeName }, l.code))
+                        }
+                      )
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col gap-2.5 overflow-hidden", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 border-b border-[#1E293B] pb-2 shrink-0", children: [
+                      /* @__PURE__ */ jsx9("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & C\xF4ng C\u1EE5 QA" : "Archives, Records & QA" }),
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1.5", children: [
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              gameAudio.playCrispClick();
+                              setCmdArchiveIdx((i) => (i - 1 + archiveSlides.length) % archiveSlides.length);
+                            },
+                            className: "min-h-[30px] px-2.5 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                            children: "\u25C0"
+                          }
+                        ),
+                        /* @__PURE__ */ jsxs6("span", { className: "text-xs font-mono font-bold text-slate-300 px-1", children: [
+                          cmdArchiveIdx % archiveSlides.length + 1,
+                          " / ",
+                          archiveSlides.length
+                        ] }),
+                        /* @__PURE__ */ jsx9(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              gameAudio.playCrispClick();
+                              setCmdArchiveIdx((i) => (i + 1) % archiveSlides.length);
+                            },
+                            className: "min-h-[30px] px-2.5 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
+                            children: "\u25B6"
+                          }
+                        )
+                      ] })
+                    ] }),
+                    /* @__PURE__ */ jsxs6(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          activeArchive.onClick();
+                        },
+                        className: "group relative flex-1 min-h-0 rounded-lg overflow-hidden border border-[#B8862D]/60 hover:border-[#E5A93C] p-4 text-left flex flex-col justify-between transition-all",
+                        children: [
+                          /* @__PURE__ */ jsx9("img", { src: activeArchive.bg, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500" }),
+                          /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/40" }),
+                          /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between gap-2", children: [
+                            /* @__PURE__ */ jsx9("span", { className: "p-2 rounded bg-[#06090F]/85 border border-[#B8862D]/50", children: activeArchive.icon }),
+                            /* @__PURE__ */ jsx9("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/85 border border-[#B8862D]/50 text-xs font-mono font-bold", style: { color: activeArchive.accent }, children: activeArchive.badge })
+                          ] }),
+                          /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-end justify-between gap-3", children: [
+                            /* @__PURE__ */ jsxs6("div", { className: "min-w-0", children: [
+                              /* @__PURE__ */ jsx9("h3", { className: "text-lg sm:text-xl font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: activeArchive.label }),
+                              /* @__PURE__ */ jsx9("p", { className: "text-xs sm:text-sm text-slate-200 line-clamp-2 mt-0.5", children: activeArchive.desc })
+                            ] }),
+                            /* @__PURE__ */ jsx9("span", { className: "shrink-0 px-3 py-1.5 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase tracking-wider", children: "OPEN \u2192" })
+                          ] })
+                        ]
+                      }
+                    )
+                  ] })
+                ] })
+              ]
+            }
+          );
+        })(),
         isDevRoomOpen && (() => {
           const all560Endings = [
             ...ENDING_LIST.map((e) => ({ ...e, episodeId: "ep1_trans_siberian" })),
