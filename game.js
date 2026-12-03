@@ -1919,7 +1919,7 @@ var NARRATOR_PERSONAS = {
 var VOICE_PROSODY_RULEBOOK = {
   title: "1920s Noir Voice & Linguistic Grammar Rulebook (8 Rules)",
   titleVi: "Quy T\u1EAFc Ng\u1EEF Ph\xE1p \u0110a Ng\xF4n Ng\u1EEF & Di\u1EC5n Xu\u1EA5t Gi\u1ECDng K\u1EC3 1920 (8 Quy T\u1EAFc)",
-  subtitle: "Non-Robotic Narrator Personas, Zero Mixed-Language Bleed & Cultural Cadence across 22 Languages",
+  subtitle: "Non-Robotic Narrator Personas, Zero Mixed-Language Bleed & Cultural Cadence across 10 Languages",
   subtitleVi: "H\u1EC7 Th\u1ED1ng Gi\u1ECDng K\u1EC3 Kh\xF4ng M\xE1y M\xF3c, Chu\u1EA9n Ng\u1EEF Ph\xE1p B\u1EA3n X\u1EE9 100% Cho 22 Ng\xF4n Ng\u1EEF",
   rules: [
     {
@@ -1977,7 +1977,7 @@ var VOICE_PROSODY_RULEBOOK = {
       number: "VI",
       title: "Instant Cancellation & Mid-Scene Language Resync",
       titleVi: "Ng\u1EAFt Gi\u1ECDng T\u1EE9c Th\xEC & \u0110\u1ED3ng B\u1ED9 Ng\xF4n Ng\u1EEF Gi\u1EEFa Ph\xE2n C\u1EA3nh",
-      principle: "Zero overlapping voices or runaway timers when skipping text, choosing an action, or switching among all 22 languages.",
+      principle: "Zero overlapping voices or runaway timers when skipping text, choosing an action, or switching among all 10 languages.",
       principleVi: "Kh\xF4ng bao gi\u1EDD ch\u1ED3ng ch\xE9o gi\u1ECDng \u0111\u1ECDc khi b\u1ECF qua ch\u1EEF, ch\u1ECDn h\xE0nh \u0111\u1ED9ng ho\u1EB7c \u0111\u1ED5i qua l\u1EA1i gi\u1EEFa 22 ng\xF4n ng\u1EEF.",
       technicalMechanism: "Pairs a monotonic generation token with clearTimeout() and speechSynthesis.cancel() for instant cutoffs and automatic native locale voice re-binding.",
       technicalMechanismVi: "S\u1EED d\u1EE5ng m\xE3 th\u1EBF h\u1EC7 \u0111\u01A1n \u0111i\u1EC7u k\u1EBFt h\u1EE3p h\u1EE7y b\u1ED9 \u0111\u1EBFm v\xE0 kh\u1EDFi \u0111\u1ED9ng l\u1EA1i ngay gi\u1ECDng \u0111\u1ECDc b\u1EA3n x\u1EE9 khi ng\u01B0\u1EDDi ch\u01A1i \u0111\u1ED5i ng\xF4n ng\u1EEF."
@@ -1989,7 +1989,7 @@ var VOICE_PROSODY_RULEBOOK = {
       titleVi: "To\xE0n V\u1EB9n Ng\u1EEF Ph\xE1p B\u1EA3n X\u1EE9 100% (Kh\xF4ng Pha Tr\u1ED9n Ng\xF4n Ng\u1EEF)",
       principle: "Every language must read and sound like an authentic native 1920s literary work\u2014never broken word-by-word replacements or English fallback tokens.",
       principleVi: "M\u1ECDi ng\xF4n ng\u1EEF \u0111\u1EC1u \u0111\u01B0\u1EE3c bi\xEAn d\u1ECBch tr\u1ECDn v\u1EB9n c\xE2u v\u0103n chu\u1EA9n ng\u1EEF ph\xE1p b\u1EA3n x\u1EE9\u2014tuy\u1EC7t \u0111\u1ED1i kh\xF4ng gh\xE9p t\u1EEB m\xE1y m\xF3c hay s\xF3t ch\u1EEF ti\u1EBFng Anh.",
-      technicalMechanism: 'Enforces 100% idiomatic translations across all 22 languages (full diacritics, CJK punctuation, Cyrillic, Arabic RTL dir="rtl"), binds exact BCP-47 speechLang locales, and strips raw bracket symbols before synthesis.',
+      technicalMechanism: 'Enforces 100% idiomatic translations across all 10 languages (full diacritics, CJK punctuation, Cyrillic, Arabic RTL dir="rtl"), binds exact BCP-47 speechLang locales, and strips raw bracket symbols before synthesis.',
       technicalMechanismVi: "S\u1EED d\u1EE5ng b\u1EA3n d\u1ECBch nguy\xEAn c\xE2u chu\u1EA9n v\u0103n phong cho c\u1EA3 22 ng\xF4n ng\u1EEF (\u0111\u1EA7y \u0111\u1EE7 d\u1EA5u Ti\u1EBFng Vi\u1EC7t, d\u1EA5u c\xE2u CJK, ch\u1EEF Kirin, h\u1ED7 tr\u1EE3 RTL ti\u1EBFng \u1EA2 R\u1EADp) v\xE0 l\u1ECDc s\u1EA1ch k\xFD hi\u1EC7u ngo\u1EB7c vu\xF4ng khi \u0111\u1ECDc."
     },
     {
@@ -8937,7 +8937,7 @@ var WORLD_TRANSLATIONS_GLOBAL2 = {
 var EXTRA_UI_ALL = {
   en: {
     studioVoModeLabel: "Studio Cast VO (.mp3) \u2014 English Only",
-    liveTtsModeLabel: "Edge TTS (All 22 Languages)",
+    liveTtsModeLabel: "Edge TTS (All 10 Languages)",
     voiceStudioSubtitle: "Choose your narrator persona, voice engine, and audition the Midnight Express cast.",
     voiceEngineLabel: "Voice Engine",
     voiceEngineLangNotice: "Studio Cast VO (.mp3) is supported in English mode only. All other language modes use Edge TTS for voice playback.",
@@ -15844,41 +15844,6 @@ var SUPPORTED_LANGUAGES = [
     featured: true
   },
   {
-    code: "es",
-    nativeName: "Espa\xF1ol",
-    englishName: "Spanish",
-    shortBadge: "ES",
-    speechLang: "es-ES"
-  },
-  {
-    code: "fr",
-    nativeName: "Fran\xE7ais",
-    englishName: "French",
-    shortBadge: "FR",
-    speechLang: "fr-FR"
-  },
-  {
-    code: "de",
-    nativeName: "Deutsch",
-    englishName: "German",
-    shortBadge: "DE",
-    speechLang: "de-DE"
-  },
-  {
-    code: "ja",
-    nativeName: "\u65E5\u672C\u8A9E",
-    englishName: "Japanese",
-    shortBadge: "JA",
-    speechLang: "ja-JP"
-  },
-  {
-    code: "ko",
-    nativeName: "\uD55C\uAD6D\uC5B4",
-    englishName: "Korean",
-    shortBadge: "KO",
-    speechLang: "ko-KR"
-  },
-  {
     code: "zh-CN",
     nativeName: "\u4E2D\u6587 (\u7B80\u4F53)",
     englishName: "Simplified Chinese",
@@ -15886,60 +15851,11 @@ var SUPPORTED_LANGUAGES = [
     speechLang: "zh-CN"
   },
   {
-    code: "zh-TW",
-    nativeName: "\u4E2D\u6587 (\u7E41\u9AD4)",
-    englishName: "Traditional Chinese",
-    shortBadge: "ZH-TW",
-    speechLang: "zh-TW"
-  },
-  {
-    code: "ru",
-    nativeName: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
-    englishName: "Russian",
-    shortBadge: "RU",
-    speechLang: "ru-RU"
-  },
-  {
-    code: "pt",
-    nativeName: "Portugu\xEAs",
-    englishName: "Portuguese",
-    shortBadge: "PT",
-    speechLang: "pt-BR"
-  },
-  {
-    code: "it",
-    nativeName: "Italiano",
-    englishName: "Italian",
-    shortBadge: "IT",
-    speechLang: "it-IT"
-  },
-  {
-    code: "th",
-    nativeName: "\u0E20\u0E32\u0E29\u0E32\u0E44\u0E17\u0E22",
-    englishName: "Thai",
-    shortBadge: "TH",
-    speechLang: "th-TH"
-  },
-  {
-    code: "id",
-    nativeName: "Bahasa Indonesia",
-    englishName: "Indonesian",
-    shortBadge: "ID",
-    speechLang: "id-ID"
-  },
-  {
-    code: "ms",
-    nativeName: "Bahasa Melayu",
-    englishName: "Malay",
-    shortBadge: "MS",
-    speechLang: "ms-MY"
-  },
-  {
-    code: "tl",
-    nativeName: "Filipino",
-    englishName: "Filipino / Tagalog",
-    shortBadge: "FIL",
-    speechLang: "fil-PH"
+    code: "es",
+    nativeName: "Espa\xF1ol",
+    englishName: "Spanish",
+    shortBadge: "ES",
+    speechLang: "es-ES"
   },
   {
     code: "hi",
@@ -15956,32 +15872,32 @@ var SUPPORTED_LANGUAGES = [
     speechLang: "ar-SA"
   },
   {
-    code: "tr",
-    nativeName: "T\xFCrk\xE7e",
-    englishName: "Turkish",
-    shortBadge: "TR",
-    speechLang: "tr-TR"
+    code: "pt",
+    nativeName: "Portugu\xEAs",
+    englishName: "Portuguese",
+    shortBadge: "PT",
+    speechLang: "pt-BR"
   },
   {
-    code: "pl",
-    nativeName: "Polski",
-    englishName: "Polish",
-    shortBadge: "PL",
-    speechLang: "pl-PL"
+    code: "fr",
+    nativeName: "Fran\xE7ais",
+    englishName: "French",
+    shortBadge: "FR",
+    speechLang: "fr-FR"
   },
   {
-    code: "nl",
-    nativeName: "Nederlands",
-    englishName: "Dutch",
-    shortBadge: "NL",
-    speechLang: "nl-NL"
+    code: "ja",
+    nativeName: "\u65E5\u672C\u8A9E",
+    englishName: "Japanese",
+    shortBadge: "JA",
+    speechLang: "ja-JP"
   },
   {
-    code: "sv",
-    nativeName: "Svenska",
-    englishName: "Swedish",
-    shortBadge: "SV",
-    speechLang: "sv-SE"
+    code: "ko",
+    nativeName: "\uD55C\uAD6D\uC5B4",
+    englishName: "Korean",
+    shortBadge: "KO",
+    speechLang: "ko-KR"
   }
 ];
 var UI_DICTIONARY = {
@@ -16032,7 +15948,7 @@ var UI_DICTIONARY = {
     autoSelectBestVoice: "Auto-Select Best Characterful Voice",
     multiActorSplit: "Radio-Drama Multi-Actor Split",
     studioVoModeLabel: "Studio Cast VO (.mp3) \u2014 English Only",
-    liveTtsModeLabel: "Edge TTS (All 22 Languages)",
+    liveTtsModeLabel: "Edge TTS (All 10 Languages)",
     voiceStudioSubtitle: "Choose your narrator persona, voice engine, and audition the Midnight Express cast.",
     voiceEngineLangNotice: "Studio Cast VO (.mp3) is supported in English mode only. All other language modes use Edge TTS for voice playback.",
     narratorCharacterDuet: "Narrator + Character Duet",
@@ -98667,11 +98583,9 @@ function scoreVoiceForLocaleAndPersona(v, targetLangCode, targetSpeechLang, pers
   const matchesLangPrefix = vLang.startsWith(targetPrefix);
   let score = 0;
   if (matchesExactLocale) {
-    score += 180;
+    score += 1e3;
   } else if (matchesLangPrefix) {
-    score += 130;
-  } else if (vLang.startsWith("en")) {
-    score += 15;
+    score += 700;
   } else {
     return -2e3;
   }
@@ -99477,6 +99391,16 @@ function App() {
         if (voicesRef.current.length === 0) {
           refreshVoiceCasting();
         }
+        const targetPrefix = activeLangOption.speechLang.toLowerCase().split("-")[0];
+        const currentConductor = castVoicesRef.current.conductor;
+        if (voicesRef.current.length > 0 && (!currentConductor || !(currentConductor.lang || "").toLowerCase().replace("_", "-").startsWith(targetPrefix))) {
+          castVoicesRef.current = assignCharacterVoices(
+            voicesRef.current,
+            lang,
+            narratorPersona,
+            ""
+          );
+        }
         const chunks = buildProsodyPhraseQueue(text, speakerId, {
           multiActorMode: multiActorVoiceMode,
           pauseScale: voicePauseScale,
@@ -99543,11 +99467,14 @@ function App() {
             utterance.rate = chunk.rate;
             utterance.volume = chunk.volume;
             const assignedVoice = castVoicesRef.current[chunk.speakerId];
-            if (assignedVoice) {
+            const assignedLangPrefix = (assignedVoice?.lang || "").toLowerCase().replace("_", "-").split("-")[0];
+            if (assignedVoice && assignedLangPrefix === targetPrefix) {
               utterance.voice = assignedVoice;
               if (assignedVoice.lang) {
                 utterance.lang = assignedVoice.lang;
               }
+            } else {
+              utterance.lang = activeLangOption.speechLang;
             }
             setActiveVoiceChunk({
               speakerId: chunk.speakerId,
@@ -99679,6 +99606,15 @@ function App() {
   const handleChangeLanguage = useCallback3(
     (nextLang) => {
       setLang(nextLang);
+      setCustomVoiceURI("");
+      if (voicesRef.current.length > 0) {
+        castVoicesRef.current = assignCharacterVoices(
+          voicesRef.current,
+          nextLang,
+          narratorPersona,
+          ""
+        );
+      }
       try {
         window.localStorage.setItem(LANG_STORAGE_KEY, nextLang);
       } catch {
@@ -102584,7 +102520,7 @@ function App() {
                     )
                   ] }),
                   /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2", children: [
-                    /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh, Ng\xF4n Ng\u1EEF & L\u01B0u Tr\u1EEF" : "Audio, Language & Save Data" }),
+                    /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh, Ng\xF4n Ng\u1EEF (10) & L\u01B0u Tr\u1EEF" : "Audio, Language (10) & Save Data" }),
                     /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5 flex-1", children: [
                       /* @__PURE__ */ jsxs6(
                         "button",
@@ -103341,7 +103277,7 @@ function App() {
             zIndex: 1002,
             onClose: () => setIsVoiceRulebookOpen(false),
             closeLabel: ui.close,
-            headerRight: /* @__PURE__ */ jsx9("span", { className: "hidden sm:inline-flex px-3 py-1 rounded bg-[#0C121C] border border-emerald-500/50 text-xs font-mono font-bold text-emerald-300", children: "LIVE TTS \xB7 22 LANGUAGES" }),
+            headerRight: /* @__PURE__ */ jsx9("span", { className: "hidden sm:inline-flex px-3 py-1 rounded bg-[#0C121C] border border-emerald-500/50 text-xs font-mono font-bold text-emerald-300", children: "LIVE TTS \xB7 10 LANGUAGES" }),
             footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
             footerRight: /* @__PURE__ */ jsx9(
               "button",
@@ -103408,7 +103344,7 @@ function App() {
                 ] }),
                 /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex-1 flex flex-col justify-between gap-2.5", children: [
                   /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold uppercase tracking-wider text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: ui.voiceEngineLabel }),
-                  /* @__PURE__ */ jsx9("p", { className: "text-xs text-slate-300 leading-relaxed bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: lang === "vi" ? "\u0110ang d\xF9ng gi\u1ECDng \u0111\u1ECDc TTS tr\u1EF1c ti\u1EBFp theo \u0111\xFAng l\u1EDDi tho\u1EA1i hi\u1EC3n th\u1ECB tr\xEAn c\u1EA3 22 ng\xF4n ng\u1EEF." : "Live Browser TTS is active across all 22 languages, synced directly to the displayed dialogue." }),
+                  /* @__PURE__ */ jsx9("p", { className: "text-xs text-slate-300 leading-relaxed bg-[#0C121C] border border-[#1E293B] rounded p-2.5", children: lang === "vi" ? "\u0110ang d\xF9ng gi\u1ECDng \u0111\u1ECDc TTS tr\u1EF1c ti\u1EBFp theo \u0111\xFAng l\u1EDDi tho\u1EA1i hi\u1EC3n th\u1ECB tr\xEAn c\u1EA3 22 ng\xF4n ng\u1EEF." : "Live Browser TTS is active across all 10 languages, synced directly to the displayed dialogue." }),
                   /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2", children: [
                     /* @__PURE__ */ jsx9("span", { className: "text-xs font-bold uppercase text-slate-300", children: ui.multiActorSplit }),
                     /* @__PURE__ */ jsx9(
