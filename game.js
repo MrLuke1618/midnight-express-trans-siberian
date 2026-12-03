@@ -98532,6 +98532,7 @@ var CLUES_STORAGE_KEY = "midnight_express_clues_v1";
 var LANG_STORAGE_KEY = "midnight_express_lang_v1";
 var PERSONA_STORAGE_KEY = "midnight_express_persona_v1";
 var ACHIEVEMENTS_STORAGE_KEY = "midnight_express_achievements_v1";
+var ACTIVE_RUN_STORAGE_KEY = "midnight_express_active_run_v1";
 var ASSETS_MANIFEST = {
   steam_locomotive_crossing_snowy: "assets/images/scenes/steam_locomotive_crossing_snowy.png",
   trans_siberian_train_dining_car: "assets/images/scenes/trans_siberian_train_dining_car.png",
@@ -98573,6 +98574,43 @@ function loadSavedList(key) {
 function saveList(key, list) {
   try {
     window.localStorage.setItem(key, JSON.stringify(list));
+  } catch {
+  }
+}
+function loadSavedActiveRun() {
+  try {
+    const raw = window.localStorage.getItem(ACTIVE_RUN_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.currentNodeId !== "string" || typeof parsed.activeEpisodeId !== "string") {
+      return null;
+    }
+    return {
+      activeEpisodeId: parsed.activeEpisodeId,
+      currentNodeId: parsed.currentNodeId,
+      coal: typeof parsed.coal === "number" ? parsed.coal : 75,
+      trust: typeof parsed.trust === "number" ? parsed.trust : 70,
+      composure: typeof parsed.composure === "number" ? parsed.composure : 80,
+      satchel: Array.isArray(parsed.satchel) ? parsed.satchel : [],
+      checkpointHistory: Array.isArray(parsed.checkpointHistory) ? parsed.checkpointHistory : [],
+      scenesVisited: typeof parsed.scenesVisited === "number" ? parsed.scenesVisited : 1,
+      level: typeof parsed.level === "number" ? parsed.level : 1,
+      score: typeof parsed.score === "number" ? parsed.score : 0,
+      updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : Date.now()
+    };
+  } catch {
+    return null;
+  }
+}
+function saveActiveRun(run) {
+  try {
+    window.localStorage.setItem(ACTIVE_RUN_STORAGE_KEY, JSON.stringify(run));
+  } catch {
+  }
+}
+function clearSavedActiveRun() {
+  try {
+    window.localStorage.removeItem(ACTIVE_RUN_STORAGE_KEY);
   } catch {
   }
 }
@@ -98940,6 +98978,8 @@ function App() {
   const [prologueStep, setPrologueStep] = useState7(0);
   const [prologuePracticeChoice, setProloguePracticeChoice] = useState7(null);
   const [isStartArchiveOpen, setIsStartArchiveOpen] = useState7(false);
+  const [resetConfirmPending, setResetConfirmPending] = useState7(false);
+  const [savedActiveRun, setSavedActiveRun] = useState7(() => loadSavedActiveRun());
   const [cmdNavIdx, setCmdNavIdx] = useState7(0);
   const [cmdArchiveIdx, setCmdArchiveIdx] = useState7(0);
   const [isDevRoomOpen, setIsDevRoomOpen] = useState7(false);
@@ -99816,6 +99856,93 @@ function App() {
     },
     [sdk, cancelSpeech, initParticles, unlockAchievements, activeEpisodeId, equippedUpgrades]
   );
+  useEffect8(() => {
+    if (gameState.status !== "PLAYING" || activeEnding) return;
+    const snapshot = {
+      activeEpisodeId,
+      currentNodeId,
+      coal,
+      trust,
+      composure,
+      satchel,
+      checkpointHistory,
+      scenesVisited,
+      level: gameState.level,
+      score: gameState.score,
+      updatedAt: Date.now()
+    };
+    saveActiveRun(snapshot);
+    setSavedActiveRun(snapshot);
+  }, [
+    gameState.status,
+    gameState.level,
+    gameState.score,
+    activeEnding,
+    activeEpisodeId,
+    currentNodeId,
+    coal,
+    trust,
+    composure,
+    satchel,
+    checkpointHistory,
+    scenesVisited
+  ]);
+  const handleResetAllProgress = useCallback3(() => {
+    if (!resetConfirmPending) {
+      gameAudio.playCrispClick();
+      setResetConfirmPending(true);
+      return;
+    }
+    cancelSpeech();
+    const keysToRemove = [
+      LEDGER_STORAGE_KEY,
+      CLUES_STORAGE_KEY,
+      LANG_STORAGE_KEY,
+      PERSONA_STORAGE_KEY,
+      ACHIEVEMENTS_STORAGE_KEY,
+      ACTIVE_RUN_STORAGE_KEY,
+      "midnight_express_saga_medals_v1",
+      "midnight_express_completed_eps_v1",
+      "midnight_express_saga_flags_v1",
+      "midnight_express_equipped_upgrades_v1",
+      "midnight_express_voice_engine_v1",
+      "me_prologue_v2_done"
+    ];
+    for (const k of keysToRemove) {
+      try {
+        window.localStorage.removeItem(k);
+      } catch {
+      }
+    }
+    const ep1 = EPISODES.ep1_trans_siberian;
+    setUnlockedEndings([]);
+    setLifetimeClues([]);
+    setUnlockedAchievements([]);
+    unlockedAchievementsRef.current = [];
+    setUnlockedSagaMedals([]);
+    setCompletedEpisodes([]);
+    setCampaignFlags([]);
+    setEquippedUpgrades(["reinforced_firebox"]);
+    setSavedActiveRun(null);
+    setActiveEpisodeId("ep1_trans_siberian");
+    setCurrentNodeId(ep1.startNodeId);
+    setCoal(ep1.startingCoal);
+    setTrust(ep1.startingTrust);
+    setComposure(ep1.startingComposure);
+    setSatchel([]);
+    setCheckpointHistory([]);
+    setScenesVisited(1);
+    setActiveEnding(null);
+    setSelectedSatchelInspect(null);
+    setRecentItemToast(null);
+    setChoiceConsequenceBeat(null);
+    setMidSceneQueue([]);
+    setMidSceneIndex(0);
+    setGameState({ status: "START", score: 0, level: 1 });
+    setResetConfirmPending(false);
+    setIsStartArchiveOpen(false);
+    gameAudio.playCrispClick();
+  }, [resetConfirmPending, cancelSpeech]);
   const rewindToLastCheckpoint = useCallback3(() => {
     setCheckpointHistory((prev) => {
       if (prev.length === 0) return prev;
@@ -99859,6 +99986,50 @@ function App() {
       startRun(1, 0);
     }
   }, [startRun, persistenceEnabled]);
+  const resumeSavedRun = useCallback3(() => {
+    const run = loadSavedActiveRun();
+    if (!run) {
+      initGame();
+      return;
+    }
+    cancelSpeech();
+    setActiveEpisodeId(run.activeEpisodeId);
+    setCurrentNodeId(run.currentNodeId);
+    setCoal(run.coal);
+    setTrust(run.trust);
+    setComposure(run.composure);
+    setSatchel(run.satchel);
+    setCheckpointHistory(run.checkpointHistory);
+    setScenesVisited(run.scenesVisited || 1);
+    setActiveEnding(null);
+    setSelectedSatchelInspect(null);
+    setRecentItemToast(null);
+    setChoiceConsequenceBeat(null);
+    setMidSceneQueue([]);
+    setMidSceneIndex(0);
+    setIsGameMenuOpen(false);
+    setIsHowToPlayOpen(false);
+    setIsStartArchiveOpen(false);
+    setIsWorldMapOpen(false);
+    setIsLedgerOpen(false);
+    setIsAchievementsOpen(false);
+    setIsVoiceRulebookOpen(false);
+    setIsSagaOpen(false);
+    setIsGalleryOpen(false);
+    setIsUiHidden(false);
+    setActiveHudDropdown(null);
+    initParticles();
+    simRef.current.trauma = 0.15;
+    setGameState({
+      status: "PLAYING",
+      level: run.level || 1,
+      score: run.score || 0
+    });
+    gameAudio.playSteamWhistle();
+    if (sdk) {
+      sdk.startGame();
+    }
+  }, [cancelSpeech, initGame, initParticles, sdk]);
   const resetGame = useCallback3(() => {
     startRun(1, 0);
   }, [startRun]);
@@ -99946,6 +100117,8 @@ function App() {
         }
       }
       setActiveEnding(ending);
+      clearSavedActiveRun();
+      setSavedActiveRun(null);
       const updatedEndings = unlockedEndings.includes(ending.id) ? unlockedEndings : [...unlockedEndings, ending.id];
       if (updatedEndings.length !== unlockedEndings.length) {
         setUnlockedEndings(updatedEndings);
@@ -101697,7 +101870,40 @@ function App() {
                     "aria-label": "Primary Title Navigation",
                     className: "mt-5 sm:mt-6 [@media(max-height:520px)]:mt-3 flex flex-col gap-2.5 [@media(max-height:520px)]:gap-2",
                     children: [
-                      /* @__PURE__ */ jsxs6(
+                      savedActiveRun ? /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-1 sm:grid-cols-[1.35fr_1fr] gap-2", children: [
+                        /* @__PURE__ */ jsxs6(
+                          "button",
+                          {
+                            type: "button",
+                            autoFocus: true,
+                            "data-testid": "resume-saved-button",
+                            onClick: resumeSavedRun,
+                            className: "w-full min-h-[52px] [@media(max-height:520px)]:min-h-[42px] rounded border-l-4 border border-emerald-400/75 backdrop-blur-md bg-[#0C1D18]/85 hover:bg-[#122B23]/95 hover:border-emerald-300 hover:shadow-[0_0_24px_rgba(52,211,153,0.22)] px-4 py-2 text-white text-[14px] sm:text-[15px] font-bold tracking-[0.08em] uppercase flex items-center justify-between gap-2 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-400",
+                            style: { borderLeftColor: "#34D399" },
+                            children: [
+                              /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-2.5 min-w-0", children: [
+                                /* @__PURE__ */ jsx9(Play3, { size: 17, className: "text-emerald-400 shrink-0" }),
+                                /* @__PURE__ */ jsx9("span", { className: "truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? `Ti\u1EBFp T\u1EE5c (T\u1EADp ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")})` : `Continue (EP. ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")})` })
+                              ] }),
+                              /* @__PURE__ */ jsx9(ChevronRight, { size: 18, className: "text-emerald-400 shrink-0" })
+                            ]
+                          }
+                        ),
+                        /* @__PURE__ */ jsxs6(
+                          "button",
+                          {
+                            type: "button",
+                            "data-testid": "start-button",
+                            onClick: initGame,
+                            className: "w-full min-h-[52px] [@media(max-height:520px)]:min-h-[42px] rounded border-l-4 border border-[#E5A93C]/75 backdrop-blur-md bg-[#18120A]/75 hover:bg-[#271C0E]/90 hover:border-[#E5A93C] px-3.5 py-2 text-white text-[13px] sm:text-[14px] font-bold tracking-[0.08em] uppercase flex items-center justify-between gap-2 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
+                            style: { borderLeftColor: THEME.colors.amberGold },
+                            children: [
+                              /* @__PURE__ */ jsx9("span", { className: "truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Chuy\u1EBFn M\u1EDBi" : "New Run" }),
+                              /* @__PURE__ */ jsx9(ChevronRight, { size: 17, style: { color: THEME.colors.amberGold }, className: "shrink-0" })
+                            ]
+                          }
+                        )
+                      ] }) : /* @__PURE__ */ jsxs6(
                         "button",
                         {
                           type: "button",
@@ -102183,7 +102389,10 @@ function App() {
               title: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
               icon: /* @__PURE__ */ jsx9(Sliders, { size: 20 }),
               zIndex: 55,
-              onClose: () => setIsStartArchiveOpen(false),
+              onClose: () => {
+                setResetConfirmPending(false);
+                setIsStartArchiveOpen(false);
+              },
               closeLabel: "CLOSE",
               headerRight: /* @__PURE__ */ jsxs6("div", { className: "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-[#0C121C] border border-[#1E293B] text-xs font-bold font-mono", children: [
                 /* @__PURE__ */ jsxs6("span", { style: { color: THEME.colors.amberGold }, children: [
@@ -102374,9 +102583,9 @@ function App() {
                       }
                     )
                   ] }),
-                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2.5", children: [
-                    /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh & Ng\xF4n Ng\u1EEF (22)" : "Audio, Voice & Language (22)" }),
-                    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-3 flex-1", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2", children: [
+                    /* @__PURE__ */ jsx9("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh, Ng\xF4n Ng\u1EEF & L\u01B0u Tr\u1EEF" : "Audio, Language & Save Data" }),
+                    /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5 flex-1", children: [
                       /* @__PURE__ */ jsxs6(
                         "button",
                         {
@@ -102387,12 +102596,12 @@ function App() {
                             if (!next) cancelSpeech();
                             gameAudio.playCrispClick();
                           },
-                          className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-3 text-left flex flex-col justify-between transition-all",
+                          className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-2.5 text-left flex flex-col justify-between transition-all",
                           children: [
                             /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.radio_telegraph_cabin_interior, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" }),
                             /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
                             /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between", children: [
-                              isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 18, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 18, className: "text-rose-400" }),
+                              isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 17, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx9(VolumeX, { size: 17, className: "text-rose-400" }),
                               /* @__PURE__ */ jsx9("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${isVoiceEnabled ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: isVoiceEnabled ? "ON" : "OFF" })
                             ] }),
                             /* @__PURE__ */ jsxs6("div", { className: "relative z-10", children: [
@@ -102410,12 +102619,12 @@ function App() {
                             setIsMusicMuted((m) => !m);
                             gameAudio.playCrispClick();
                           },
-                          className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-3 text-left flex flex-col justify-between transition-all",
+                          className: "group relative rounded-lg overflow-hidden border border-[#1E293B] hover:border-[#E5A93C] p-2.5 text-left flex flex-col justify-between transition-all",
                           children: [
                             /* @__PURE__ */ jsx9("img", { src: ASSETS_MANIFEST.trans_siberian_train_dining_car, alt: "", "aria-hidden": "true", className: "absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" }),
                             /* @__PURE__ */ jsx9("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
                             /* @__PURE__ */ jsxs6("div", { className: "relative z-10 flex items-center justify-between", children: [
-                              isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 18, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Music, { size: 18, className: "text-emerald-400" }),
+                              isMusicMuted ? /* @__PURE__ */ jsx9(VolumeX, { size: 17, className: "text-rose-400" }) : /* @__PURE__ */ jsx9(Music, { size: 17, className: "text-emerald-400" }),
                               /* @__PURE__ */ jsx9("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${!isMusicMuted ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: !isMusicMuted ? "ON" : "OFF" })
                             ] }),
                             /* @__PURE__ */ jsxs6("div", { className: "relative z-10", children: [
@@ -102426,9 +102635,9 @@ function App() {
                         }
                       )
                     ] }),
-                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-3 pt-2 border-t border-[#1E293B] shrink-0", children: [
-                      /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm font-semibold text-slate-300 flex items-center gap-1.5", children: [
-                        /* @__PURE__ */ jsx9(Globe, { size: 15, className: "text-[#E5A93C]" }),
+                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-1.5 border-t border-[#1E293B] shrink-0", children: [
+                      /* @__PURE__ */ jsxs6("span", { className: "text-xs font-semibold text-slate-300 flex items-center gap-1.5", children: [
+                        /* @__PURE__ */ jsx9(Globe, { size: 14, className: "text-[#E5A93C]" }),
                         lang === "vi" ? "Ng\xF4n ng\u1EEF:" : "Language:"
                       ] }),
                       /* @__PURE__ */ jsx9(
@@ -102437,8 +102646,25 @@ function App() {
                           "aria-label": "Language Selector",
                           value: lang,
                           onChange: (e) => handleChangeLanguage(e.target.value),
-                          className: "min-h-[40px] flex-1 max-w-[240px] rounded text-xs sm:text-sm font-semibold px-3 py-1.5 border cursor-pointer bg-[#0C121C] border-[#B8862D]/70 text-white",
+                          className: "min-h-[34px] flex-1 max-w-[230px] rounded text-xs font-semibold px-2.5 py-1 border cursor-pointer bg-[#0C121C] border-[#B8862D]/70 text-white",
                           children: SUPPORTED_LANGUAGES.map((l) => /* @__PURE__ */ jsx9("option", { value: l.code, children: l.nativeName }, l.code))
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-1.5 border-t border-[#1E293B] shrink-0", children: [
+                      /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1.5 min-w-0", children: [
+                        /* @__PURE__ */ jsx9("span", { className: `w-2 h-2 rounded-full shrink-0 ${savedActiveRun ? "bg-emerald-400" : "bg-[#E5A93C]"}` }),
+                        /* @__PURE__ */ jsx9("span", { className: "text-[11px] font-mono text-slate-300 truncate", children: savedActiveRun ? lang === "vi" ? `\u0110\xE3 L\u01B0u: T\u1EADp ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")}` : `Local Save: EP.${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")} Active` : lang === "vi" ? "L\u01B0u T\u1EF1 \u0110\u1ED9ng: S\u1EB5n S\xE0ng" : "Local Save: Auto-Synced" })
+                      ] }),
+                      /* @__PURE__ */ jsx9(
+                        "button",
+                        {
+                          type: "button",
+                          "data-testid": "reset-progress-btn",
+                          onClick: handleResetAllProgress,
+                          onBlur: () => setResetConfirmPending(false),
+                          className: `min-h-[32px] px-3 rounded text-xs font-bold uppercase tracking-wider border transition-all shrink-0 ${resetConfirmPending ? "bg-rose-600 hover:bg-rose-500 border-rose-300 text-white shadow-[0_0_12px_rgba(244,63,94,0.4)]" : "bg-[#190B10] hover:bg-[#2A1019] border-rose-500/50 text-rose-300"}`,
+                          children: resetConfirmPending ? lang === "vi" ? "X\xE1c Nh\u1EADn X\xF3a?" : "Confirm Reset?" : lang === "vi" ? "\u0110\u1EB7t L\u1EA1i Ti\u1EBFn \u0110\u1ED9" : "Reset Progress"
                         }
                       )
                     ] })
