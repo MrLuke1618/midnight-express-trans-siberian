@@ -105169,6 +105169,9 @@ function App() {
   const [prologuePracticeChoice, setProloguePracticeChoice] = useState7(null);
   const [isStartArchiveOpen, setIsStartArchiveOpen] = useState7(false);
   const [isDevRoomOpen, setIsDevRoomOpen] = useState7(false);
+  const [devEndingEpFilter, setDevEndingEpFilter] = useState7("ALL");
+  const [devEndingCatFilter, setDevEndingCatFilter] = useState7("ALL");
+  const [devEndingPage, setDevEndingPage] = useState7(0);
   const [choiceConsequenceBeat, setChoiceConsequenceBeat] = useState7(null);
   const [midSceneQueue, setMidSceneQueue] = useState7([]);
   const [midSceneIndex, setMidSceneIndex] = useState7(0);
@@ -105782,13 +105785,17 @@ function App() {
       setRevealedChars(0);
       setIsTyping(true);
     }
-    speakText(shortVoiceLine, currentNode.speaker, false, currentNodeId);
+    const activeBeatSpeaker = activeMidBeat ? activeMidBeat.speaker : currentNode.speaker;
+    const useStudioMp3Id = !activeMidBeat && condensedNodeText === localizedNode.text ? currentNodeId : void 0;
+    speakText(shortVoiceLine, activeBeatSpeaker, false, useStudioMp3Id);
   }, [
     currentNodeId,
     lang,
     gameState.status,
     condensedNodeText,
     shortVoiceLine,
+    activeMidBeat,
+    localizedNode.text,
     currentNode.speaker,
     speakText,
     cancelSpeech
@@ -106056,11 +106063,12 @@ function App() {
       setChoiceConsequenceBeat(null);
       setIsPrologueTutorialOpen(false);
       setIsStartArchiveOpen(false);
-      const ending = ENDINGS[endingId] ?? EP2_ENDINGS[endingId] ?? ENDINGS["ending_01"];
+      const ending = ENDINGS[endingId] ?? EP2_ENDINGS[endingId] ?? EXPANSION_ENDING_LIST.find((e) => e.id === endingId) ?? ENDINGS["ending_01"];
+      const targetEpId = ending.episodeId && EPISODES[ending.episodeId] ? ending.episodeId : activeEpisodeId;
       expansionAudio.setMuted(isMusicMuted);
       expansionAudio.playEndingSfx(ending.category);
-      if (activeEpisodeId !== "ep1_trans_siberian") {
-        const epNum = EPISODES[activeEpisodeId]?.order ?? 2;
+      if (targetEpId !== "ep1_trans_siberian") {
+        const epNum = EPISODES[targetEpId]?.order ?? 2;
         const newSagaMedals = [];
         if (ending.isVictory) {
           newSagaMedals.push(`ep${epNum}_medal_story`, `ep${epNum}_medal_good`, `ep${epNum}_medal_ally`);
@@ -106080,10 +106088,10 @@ function App() {
         }
       }
       if (ending.isVictory) {
-        const epDef = EPISODES[activeEpisodeId];
+        const epDef = EPISODES[targetEpId];
         if (epDef) {
           setCompletedEpisodes((prev) => {
-            const next = prev.includes(activeEpisodeId) ? prev : [...prev, activeEpisodeId];
+            const next = prev.includes(targetEpId) ? prev : [...prev, targetEpId];
             try {
               window.localStorage.setItem("midnight_express_completed_eps_v1", JSON.stringify(next));
             } catch {
@@ -108356,7 +108364,7 @@ function App() {
             },
             children: [
               /* @__PURE__ */ jsxs5("div", { className: "flex items-center justify-between border-b border-[#B8862D]/40 pb-2", children: [
-                /* @__PURE__ */ jsx8("span", { className: "text-xs font-black uppercase tracking-widest", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display }, children: lang === "vi" ? `C\u1ED1t Truy\u1EC7n & H\u01B0\u1EDBng D\u1EABn (${prologueStep + 1}/3)` : `Prologue & Survival Guide (${prologueStep + 1}/3)` }),
+                /* @__PURE__ */ jsx8("span", { className: "text-xs font-black uppercase tracking-widest", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display }, children: lang === "vi" ? `C\u1ED1t Truy\u1EC7n, Th\u1EBF Gi\u1EDBi & C\u01A1 Ch\u1EBF (${prologueStep + 1}/4)` : `Prologue, Lore & Mechanics (${prologueStep + 1}/4)` }),
                 /* @__PURE__ */ jsx8(
                   "button",
                   {
@@ -108376,50 +108384,78 @@ function App() {
                 )
               ] }),
               prologueStep === 0 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
-                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-40 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
-                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card1_goal.png", alt: "Midnight Express Dawn Goal", className: "w-full h-full object-cover" }),
-                  /* @__PURE__ */ jsx8("div", { className: "absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 flex items-end justify-between p-2", children: /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-black uppercase px-2 py-0.5 border border-emerald-400/60 bg-black/80 text-emerald-300", children: "EP 01 \u2713 \u2192 EP 02 \u2605 \u2192 EP 03 \u{1F512} (20 EP)" }) })
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-36 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card1_goal.png", alt: "1924 Trans-Siberian Lore", className: "w-full h-full object-cover" }),
+                  /* @__PURE__ */ jsx8("div", { className: "absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end justify-between p-2", children: /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-black uppercase px-2 py-0.5 border border-amber-400/60 bg-black/80 text-amber-300", children: "1924 \u2022 KRASNOYARSK \u2192 LAKE BAIKAL \u2192 20 EPISODES" }) })
                 ] }),
-                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "1. \u0110\u01B0a T\xE0u T\u1EDBi B\xECnh Minh & M\u1EDF Kh\xF3a T\u1EADp M\u1EDBi" : "1. Reach Dawn to Unlock Episodes" }),
-                /* @__PURE__ */ jsx8("p", { className: "text-xs sm:text-sm leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "\u0110\u1EA1t k\u1EBFt c\u1EE5c GOOD ho\u1EB7c TRUE cu\u1ED1i m\u1ED7i t\u1EADp \u0111\u1EC3 m\u1EDF kh\xF3a t\u1EADp ti\u1EBFp theo tr\xEAn B\u1EA3n \u0110\u1ED3 Th\u1EBF Gi\u1EDBi (20 t\u1EADp)." : "Reach a GOOD or TRUE Ending to clear each Episode and unlock the next stop on the 20-Episode World Map." })
-              ] }),
-              prologueStep === 1 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
-                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-40 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
-                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card2_lifelines.png", alt: "Lifelines and Satchel Artifacts", className: "w-full h-full object-cover" }),
-                  /* @__PURE__ */ jsxs5("div", { className: "absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25 flex items-end justify-between p-2 gap-1.5", children: [
-                    /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-rose-500/60 bg-black/80 text-rose-300", children: "DEATH / BAD = Rewind" }),
-                    /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-emerald-400/60 bg-black/80 text-emerald-300", children: "GOOD / TRUE = Clear!" })
-                  ] })
-                ] }),
-                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "2. Gi\u1EEF 3 Ch\u1EC9 S\u1ED1 > 0% & Thu Th\u1EADp V\u1EADt Ph\u1EA9m" : "2. 3 Lifelines, Artifacts & 4 Endings" }),
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "1. B\u1ED1i C\u1EA3nh & 3 Phe Ph\xE1i Tr\xEAn T\xE0u" : "1. The Lore & Rival Factions" }),
+                /* @__PURE__ */ jsx8("p", { className: "text-xs leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "N\u0103m 1924, b\u1EA1n l\xE0 Tr\u01B0\u1EDFng T\xE0u Volkov \u0111i\u1EC1u h\xE0nh chuy\u1EBFn t\xE0u xuy\xEAn Siberia gi\u1EEFa b\xE3o tuy\u1EBFt -45\xB0C v\xE0 th\u1EF1c th\u1EC3 b\xED \u1EA9n Pale Harbinger." : "November 1924. As Chief Conductor Volkov, guide the Midnight Express through a -45\xB0C blizzard while balancing 3 rival factions and the Pale Harbinger anomaly." }),
                 /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-3 gap-1.5 text-[11px]", children: [
-                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412] font-bold text-amber-300 text-center", children: [
-                    "\u{1F525} ",
-                    lang === "vi" ? "Than > 0%" : "Coal > 0%"
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-rose-500/40 bg-[#1C1412]", children: [
+                    /* @__PURE__ */ jsx8("div", { className: "font-bold text-rose-300", children: lang === "vi" ? "\u0110\u1EA1i T\xE1 Orlov" : "Col. Orlov" }),
+                    /* @__PURE__ */ jsx8("div", { className: "text-[#CBD5E1]", children: lang === "vi" ? "T\u1ED5ng C\u1EE5c S\u1EAFt (Qu\xE2n s\u1EF1)" : "Iron Directorate" })
                   ] }),
-                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412] font-bold text-emerald-300 text-center", children: [
-                    "\u{1F91D} ",
-                    lang === "vi" ? "Ni\u1EC1m Tin > 0%" : "Trust > 0%"
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-emerald-500/40 bg-[#1C1412]", children: [
+                    /* @__PURE__ */ jsx8("div", { className: "font-bold text-emerald-300", children: lang === "vi" ? "BS. Morozova" : "Dr. Morozova" }),
+                    /* @__PURE__ */ jsx8("div", { className: "text-[#CBD5E1]", children: lang === "vi" ? "Toa C\xE1ch Ly Y T\u1EBF" : "Lazarus Quarantine" })
                   ] }),
-                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412] font-bold text-cyan-300 text-center", children: [
-                    "\u{1F9E0} ",
-                    lang === "vi" ? "B\xECnh T\u0129nh > 0%" : "Composure > 0%"
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-amber-500/40 bg-[#1C1412]", children: [
+                    /* @__PURE__ */ jsx8("div", { className: "font-bold text-amber-300", children: lang === "vi" ? "Grigori S\xF3i \u0110\xEAm" : "Grigori" }),
+                    /* @__PURE__ */ jsx8("div", { className: "text-[#CBD5E1]", children: lang === "vi" ? "B\u0103ng \u0110\u01B0\u1EDDng S\u1EAFt \u0110en" : "Black-Rail Syndicate" })
                   ] })
-                ] }),
-                /* @__PURE__ */ jsxs5("p", { className: "text-xs leading-snug", style: { color: THEME.colors.antiqueIvory }, children: [
-                  "\u{1F392} ",
-                  lang === "vi" ? "L\u1EA5y V\u1EADt Ph\u1EA9m \u1EDF c\xE1c toa \u0111\u1EA7u \u0111\u1EC3 m\u1EDF l\u1EF1a ch\u1ECDn an to\xE0n khi g\u1EB7p c\u1EA3nh b\xE1o \u0111\u1ECF \u26A0\uFE0F (tr\xE1nh k\u1EBFt c\u1EE5c DEATH / BAD)." : "Grab Satchel Artifacts early to unlock safe choices against \u26A0\uFE0F threats and avoid DEATH / BAD endings."
                 ] })
               ] }),
+              prologueStep === 1 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-36 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                  /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card2_lifelines.png", alt: "Lifelines, Satchel Artifacts & Workshop", className: "w-full h-full object-cover" }),
+                  /* @__PURE__ */ jsx8("div", { className: "absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25 flex items-end justify-between p-2", children: /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-amber-400/60 bg-black/80 text-amber-200", children: "\u{1F392} 8 Satchel Artifacts \xB7 \u2699\uFE0F Workshop \xB7 \u23EA Instant Rewind" }) })
+                ] }),
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "2. C\u01A1 Ch\u1EBF Sinh T\u1ED3n, V\u1EADt Ph\u1EA9m & N\xE2ng C\u1EA5p" : "2. Survival Mechanics & Satchel Artifacts" }),
+                /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-3 gap-1.5 text-[11px]", children: [
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412]", children: [
+                    /* @__PURE__ */ jsxs5("div", { className: "font-bold text-amber-300", children: [
+                      "\u{1F525} ",
+                      lang === "vi" ? "Than > 0%" : "Coal > 0%"
+                    ] }),
+                    /* @__PURE__ */ jsx8("div", { className: "text-[#CBD5E1]", children: lang === "vi" ? "Gi\u1EEF \u0111\u1EA7u m\xE1y ch\u1EA1y" : "Keeps engine running" })
+                  ] }),
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412]", children: [
+                    /* @__PURE__ */ jsxs5("div", { className: "font-bold text-emerald-300", children: [
+                      "\u{1F91D} ",
+                      lang === "vi" ? "Ni\u1EC1m Tin > 0%" : "Trust > 0%"
+                    ] }),
+                    /* @__PURE__ */ jsx8("div", { className: "text-[#CBD5E1]", children: lang === "vi" ? "Tr\xE1nh n\u1ED5i lo\u1EA1n" : "Prevents mutiny" })
+                  ] }),
+                  /* @__PURE__ */ jsxs5("div", { className: "p-1.5 border border-[#B8862D]/50 bg-[#1C1412]", children: [
+                    /* @__PURE__ */ jsxs5("div", { className: "font-bold text-cyan-300", children: [
+                      "\u{1F9E0} ",
+                      lang === "vi" ? "B\xECnh T\u0129nh > 0%" : "Composure > 0%"
+                    ] }),
+                    /* @__PURE__ */ jsx8("div", { className: "text-[#CBD5E1]", children: lang === "vi" ? "Kh\xE1ng d\u1ECB t\u01B0\u1EE3ng" : "Resists anomalies" })
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsx8("p", { className: "text-xs leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "Thu th\u1EADp 8 V\u1EADt Ph\u1EA9m (S\xFAng l\u1EE5c, Huy\u1EBFt thanh, M\u1EA3nh thi\xEAn th\u1EA1ch...) \u1EDF c\xE1c toa \u0111\u1EA7u \u0111\u1EC3 m\u1EDF kh\xF3a l\u1EF1a ch\u1ECDn an to\xE0n khi g\u1EB7p b\u1EABy \u26A0\uFE0F. N\u1EBFu ch\u1EBFt, d\xF9ng \u23EA Rewind \u0111\u1EC3 quay l\u1EA1i ngay tr\u01B0\u1EDBc b\u01B0\u1EDBc ngo\u1EB7t!" : "Collect Satchel Artifacts (Revolver, Crimson Serum, Tunguska Shard) in early cars to unlock safe solutions against \u26A0\uFE0F ambushes. Hit a bad turn? Use \u23EA Instant Rewind to retry!" })
+              ] }),
               prologueStep === 2 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
-                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-40 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-36 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
+                  /* @__PURE__ */ jsx8("img", { src: ASSETS_MANIFEST.steam_locomotive_crossing_snowy, alt: "Mid-Scene Pacing & 560 Endings", className: "w-full h-full object-cover" }),
+                  /* @__PURE__ */ jsxs5("div", { className: "absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex items-end justify-between p-2 gap-1.5", children: [
+                    /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-rose-500/60 bg-black/80 text-rose-300", children: "DEATH / BAD = Rewind" }),
+                    /* @__PURE__ */ jsx8("span", { className: "text-[11px] font-bold px-2 py-0.5 border border-emerald-400/60 bg-black/80 text-emerald-300", children: "GOOD / TRUE = Clear & Unlock Next EP!" })
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "3. Nh\u1ECBp Chuy\u1EC3n C\u1EA3nh, 560 K\u1EBFt C\u1EE5c & B\u1EA3n \u0110\u1ED3 20 T\u1EADp" : "3. Mid-Scene Pacing, 560 Endings & Episode Map" }),
+                /* @__PURE__ */ jsx8("p", { className: "text-xs leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "M\u1ED7i l\u1EF1a ch\u1ECDn s\u1EBD k\xEDch ho\u1EA1t 2 nh\u1ECBp di\u1EC5n bi\u1EBFn ng\u1EAFn \u0111\u1EC3 b\u1EA1n th\u1EA5y r\xF5 h\u1EC7 qu\u1EA3 tr\u01B0\u1EDBc khi quy\u1EBFt \u0111\u1ECBnh ti\u1EBFp. Ho\xE0n th\xE0nh b\u1EA5t k\u1EF3 k\u1EBFt c\u1EE5c GOOD ho\u1EB7c TRUE n\xE0o \u0111\u1EC3 m\u1EDF kh\xF3a t\u1EADp ti\u1EBFp theo tr\xEAn B\u1EA3n \u0110\u1ED3 Th\u1EBF Gi\u1EDBi (20 t\u1EADp \u2022 560 k\u1EBFt c\u1EE5c)." : "Every decision triggers a 2-beat Mid-Scene sequence showing the fallout before your next choice. Reach any GOOD or TRUE Ending to clear the Episode and unlock the next stop across 20 Episodes (560 total endings)." })
+              ] }),
+              prologueStep === 3 && /* @__PURE__ */ jsxs5("div", { className: "space-y-2", children: [
+                /* @__PURE__ */ jsxs5("div", { className: "relative w-full h-32 sm:h-36 border border-[#B8862D]/70 overflow-hidden bg-black", children: [
                   /* @__PURE__ */ jsx8("img", { src: "./assets/images/prologue_card3_practice.png", alt: "Choices Shift the Scene", className: "w-full h-full object-cover" }),
                   prologuePracticeChoice && /* @__PURE__ */ jsxs5("div", { className: "absolute inset-x-2 bottom-2 p-1.5 border border-emerald-400 bg-black/90 text-xs font-bold text-emerald-300 text-center animate-fadeIn", children: [
                     "\u2713 ",
                     prologuePracticeChoice
                   ] })
                 ] }),
-                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "3. Th\u1EED Ch\u1ECDn Ngay \u2014 M\u1ECDi L\u1EF1a Ch\u1ECDn \u0110\u1EC1u C\xF3 H\u1EC7 Qu\u1EA3" : "3. Try a Choice \u2014 See the Consequence" }),
+                /* @__PURE__ */ jsx8("h2", { className: "text-base sm:text-lg font-black uppercase", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.display }, children: lang === "vi" ? "4. Th\u1EED Ch\u1ECDn Ngay Tr\u01B0\u1EDBc Khi L\xEAn T\xE0u" : "4. Practice Choice Before Boarding" }),
                 /* @__PURE__ */ jsxs5("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-2", children: [
                   /* @__PURE__ */ jsxs5(
                     "button",
@@ -108470,7 +108506,7 @@ function App() {
                     ]
                   }
                 ),
-                prologueStep < 2 ? /* @__PURE__ */ jsx8(
+                prologueStep < 3 ? /* @__PURE__ */ jsx8(
                   "button",
                   {
                     type: "button",
@@ -108820,7 +108856,117 @@ function App() {
                     children: "\u{1F682} Warp to EP 03"
                   }
                 )
-              ] })
+              ] }),
+              (() => {
+                const all560Endings = [
+                  ...ENDING_LIST.map((e) => ({ ...e, episodeId: "ep1_trans_siberian" })),
+                  ...EXPANSION_ENDING_LIST
+                ];
+                const filtered560 = all560Endings.filter((e) => {
+                  if (devEndingEpFilter !== "ALL" && e.episodeId !== devEndingEpFilter) return false;
+                  if (devEndingCatFilter !== "ALL" && e.category !== devEndingCatFilter) return false;
+                  return true;
+                });
+                const DEV_PAGE_SIZE = 4;
+                const devTotalPages = Math.max(1, Math.ceil(filtered560.length / DEV_PAGE_SIZE));
+                const safeDevPage = Math.min(devEndingPage, devTotalPages - 1);
+                const visible560 = filtered560.slice(safeDevPage * DEV_PAGE_SIZE, (safeDevPage + 1) * DEV_PAGE_SIZE);
+                return /* @__PURE__ */ jsxs5("div", { className: "p-2.5 border border-[#1E293B] bg-[#0B101B] flex flex-col gap-2", children: [
+                  /* @__PURE__ */ jsxs5("div", { className: "flex flex-wrap items-center justify-between gap-1.5", children: [
+                    /* @__PURE__ */ jsxs5("span", { className: "text-[11px] font-black uppercase tracking-wider text-[#22D3EE]", children: [
+                      "\u{1F3C6} All ",
+                      all560Endings.length,
+                      " Endings Hooked (",
+                      filtered560.length,
+                      " match)"
+                    ] }),
+                    /* @__PURE__ */ jsxs5("div", { className: "flex items-center gap-1.5", children: [
+                      /* @__PURE__ */ jsxs5(
+                        "select",
+                        {
+                          "aria-label": "Filter ending by episode",
+                          value: devEndingEpFilter,
+                          onChange: (e) => {
+                            setDevEndingEpFilter(e.target.value);
+                            setDevEndingPage(0);
+                          },
+                          className: "px-1.5 py-0.5 text-[11px] border border-[#1E293B] bg-[#111827] text-white font-bold",
+                          children: [
+                            /* @__PURE__ */ jsx8("option", { value: "ALL", children: "All 20 EP" }),
+                            EPISODE_ORDER.map((epId) => /* @__PURE__ */ jsx8("option", { value: epId, children: EPISODES[epId].code }, epId))
+                          ]
+                        }
+                      ),
+                      /* @__PURE__ */ jsxs5(
+                        "select",
+                        {
+                          "aria-label": "Filter ending by category",
+                          value: devEndingCatFilter,
+                          onChange: (e) => {
+                            setDevEndingCatFilter(e.target.value);
+                            setDevEndingPage(0);
+                          },
+                          className: "px-1.5 py-0.5 text-[11px] border border-[#1E293B] bg-[#111827] text-white font-bold",
+                          children: [
+                            /* @__PURE__ */ jsx8("option", { value: "ALL", children: "All Tiers" }),
+                            /* @__PURE__ */ jsx8("option", { value: "DEATH", children: "DEATH" }),
+                            /* @__PURE__ */ jsx8("option", { value: "BAD", children: "BAD" }),
+                            /* @__PURE__ */ jsx8("option", { value: "GOOD", children: "GOOD" }),
+                            /* @__PURE__ */ jsx8("option", { value: "TRUE", children: "TRUE" })
+                          ]
+                        }
+                      ),
+                      /* @__PURE__ */ jsx8(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => setDevEndingPage((p) => (p - 1 + devTotalPages) % devTotalPages),
+                          className: "px-2 py-0.5 border border-[#1E293B] bg-[#111827] text-[11px] text-white",
+                          children: "\u25C0"
+                        }
+                      ),
+                      /* @__PURE__ */ jsxs5("span", { className: "text-[11px] font-mono text-[#CBD5E1]", children: [
+                        safeDevPage + 1,
+                        "/",
+                        devTotalPages
+                      ] }),
+                      /* @__PURE__ */ jsx8(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => setDevEndingPage((p) => (p + 1) % devTotalPages),
+                          className: "px-2 py-0.5 border border-[#1E293B] bg-[#111827] text-[11px] text-white",
+                          children: "\u25B6"
+                        }
+                      )
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsx8("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-1.5", children: visible560.map((endItem) => /* @__PURE__ */ jsxs5(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => {
+                        setIsDevRoomOpen(false);
+                        if (endItem.episodeId) setActiveEpisodeId(endItem.episodeId);
+                        triggerEnding(endItem.id, endItem.isVictory ? 90 : 0, endItem.isVictory ? 90 : trust, endItem.isVictory ? 90 : composure, endItem.category === "TRUE" ? [...SATCHEL_ITEM_ORDER] : satchel);
+                      },
+                      className: "px-2 py-1.5 border border-[#1E293B] bg-[#111827] hover:border-[#22D3EE] text-left flex items-center justify-between gap-2",
+                      children: [
+                        /* @__PURE__ */ jsxs5("span", { className: "text-[11px] font-bold text-white truncate", children: [
+                          "[",
+                          EPISODES[endItem.episodeId]?.code ?? "EP1",
+                          " \xB7 ",
+                          endItem.category,
+                          "] ",
+                          endItem.title
+                        ] }),
+                        /* @__PURE__ */ jsx8("span", { className: "shrink-0 text-[10px] font-mono font-bold text-[#22D3EE]", children: "\u25B6 Play" })
+                      ]
+                    },
+                    endItem.id
+                  )) })
+                ] });
+              })()
             ]
           }
         ) }),
