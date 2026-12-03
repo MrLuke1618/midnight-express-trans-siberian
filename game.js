@@ -101798,7 +101798,6 @@ function App() {
             {
               ariaLabel: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn Tr\u1EF1c Quan & C\u1ED1t Truy\u1EC7n" : "Animated Guide: Lore & Mechanics",
               title: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn Tr\u1EF1c Quan" : "Animated Guide",
-              subtitle: lang === "vi" ? `B\u01B0\u1EDBc ${prologueStep + 1} / 4 \u2022 C\u1ED1t Truy\u1EC7n & C\u01A1 Ch\u1EBF` : `Step ${prologueStep + 1} / 4 \u2022 Lore & Mechanics`,
               icon: /* @__PURE__ */ jsx9(HelpCircle, { size: 20 }),
               zIndex: 55,
               onClose: () => {
@@ -101833,19 +101832,7 @@ function App() {
               footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
                 /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
                 /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
-                /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
-                  unlockedEndings.length,
-                  "/560 ",
-                  ui.endingsCountLabel,
-                  " \xB7 ",
-                  lifetimeClues.length,
-                  "/8 ",
-                  ui.artifactsCountLabel,
-                  " \xB7 ",
-                  unlockedAchievements.length + unlockedSagaMedals.length,
-                  "/141 ",
-                  achUi.medalsBtn
-                ] })
+                /* @__PURE__ */ jsx9("span", { className: "font-bold text-[#E5A93C]", children: lang === "vi" ? `B\u01B0\u1EDBc ${prologueStep + 1} / 4 \xB7 C\u1ED1t Truy\u1EC7n & C\u01A1 Ch\u1EBF` : `Step ${prologueStep + 1} / 4 \xB7 Lore & Mechanics` })
               ] }),
               footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsxs6(
@@ -102181,7 +102168,6 @@ function App() {
             {
               ariaLabel: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
               title: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
-              subtitle: `${EPISODES[activeEpisodeId].code} \xB7 ${lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title}`,
               icon: /* @__PURE__ */ jsx9(Sliders, { size: 20 }),
               zIndex: 55,
               onClose: () => setIsStartArchiveOpen(false),
@@ -102530,7 +102516,6 @@ function App() {
             {
               ariaLabel: "UX Updates Demo Scene & QA Sandbox",
               title: lang === "vi" ? "Ph\xF2ng Demo & Ki\u1EC3m Th\u1EED C\u1EADp Nh\u1EADt" : "UX Updates Demo & QA Sandbox",
-              subtitle: "DEV-00 [P] \xB7 Live Mechanic & 560-Ending Triggers",
               icon: /* @__PURE__ */ jsx9(Sliders, { size: 20, className: "text-cyan-400" }),
               accentColor: "#22D3EE",
               zIndex: 60,
@@ -103105,7 +103090,6 @@ function App() {
           {
             ariaLabel: ui.voiceRules,
             title: ui.voiceRules,
-            subtitle: ui.voiceStudioSubtitle ?? "Live Browser TTS Personas, Prosody & Cast Audition",
             icon: /* @__PURE__ */ jsx9(Volume2, { size: 20 }),
             zIndex: 1002,
             onClose: () => setIsVoiceRulebookOpen(false),
@@ -103653,7 +103637,6 @@ function App() {
             {
               ariaLabel: achUi.modalTitle,
               title: achUi.modalTitle,
-              subtitle: `${activeEpMeta.code} \xB7 ${activeEpMeta.region} \xB7 ${unlockedAchievements.length + unlockedSagaMedals.length}/141`,
               icon: /* @__PURE__ */ jsx9(Trophy, { size: 20 }),
               zIndex: 1003,
               onClose: () => setIsAchievementsOpen(false),
@@ -103662,17 +103645,12 @@ function App() {
                 /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
                 /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
                 /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
-                  unlockedEndings.length,
-                  "/560 ",
-                  ui.endingsCountLabel,
+                  activeEpMeta.code,
                   " \xB7 ",
-                  lifetimeClues.length,
-                  "/8 ",
-                  ui.artifactsCountLabel,
+                  activeEpMeta.region,
                   " \xB7 ",
                   unlockedAchievements.length + unlockedSagaMedals.length,
-                  "/141 ",
-                  achUi.medalsBtn
+                  "/141"
                 ] })
               ] }),
               footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
@@ -104399,7 +104377,6 @@ function App() {
             {
               ariaLabel: ui.worldAtlasTitle,
               title: worldMapPhase === "MAP" ? ui.worldAtlasTitle : `${sel.code} \xB7 ${selTitle}`,
-              subtitle: worldMapPhase === "MAP" ? ui.worldAtlasSubtitle.replace("{cleared}", String(completedEpisodes.length)).replace("{relics}", String(campaignFlags.length)) : `${sel.region} \xB7 ${sel.weatherTag} \xB7 ${sel.difficulty}`,
               icon: /* @__PURE__ */ jsx9(Globe, { size: 20 }),
               zIndex: 60,
               onClose: () => {
@@ -104441,12 +104418,22 @@ function App() {
               ] }),
               footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
                 /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
-                worldMapPhase === "MAP" && /* @__PURE__ */ jsxs6(Fragment2, { children: [
+                worldMapPhase === "MAP" ? /* @__PURE__ */ jsxs6(Fragment2, { children: [
                   /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
                   /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
                     sel.code,
                     " \xB7 ",
-                    selTitle
+                    selTitle,
+                    " \xB7 ",
+                    completedEpisodes.length,
+                    "/20 Cleared"
+                  ] })
+                ] }) : /* @__PURE__ */ jsxs6(Fragment2, { children: [
+                  /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+                  /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                    sel.region,
+                    " \xB7 ",
+                    sel.weatherTag
                   ] })
                 ] })
               ] }),
@@ -105673,7 +105660,6 @@ function App() {
           {
             ariaLabel: "Cast, Enemies & Encounters",
             title: lang === "vi" ? "Nh\xE2n V\u1EADt, K\u1EBB \u0110\u1ECBch & B\u1ED1i C\u1EA3nh" : "Cast, Enemies & Encounters",
-            subtitle: `${EPISODES[galleryEpisodeId].code} \xB7 ${EPISODES[galleryEpisodeId].title} \xB7 ${galleryEntries.length > 0 ? `${activeGalleryIdx + 1} / ${galleryEntries.length}` : "0 / 0"}`,
             icon: /* @__PURE__ */ jsx9(ImageIcon, { size: 20 }),
             zIndex: 70,
             onClose: () => setIsGalleryOpen(false),
@@ -105739,7 +105725,17 @@ function App() {
                 }
               )
             ] }),
-            footerLeft: /* @__PURE__ */ jsx9("span", { children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+            footerLeft: /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
+              /* @__PURE__ */ jsx9("span", { className: "text-slate-300", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." }),
+              /* @__PURE__ */ jsx9("span", { className: "text-slate-600 hidden sm:inline", children: "\u2022" }),
+              /* @__PURE__ */ jsxs6("span", { className: "font-bold text-[#E5A93C]", children: [
+                EPISODES[galleryEpisodeId].code,
+                " \xB7 ",
+                EPISODES[galleryEpisodeId].title,
+                " \xB7 ",
+                galleryEntries.length > 0 ? `${activeGalleryIdx + 1} / ${galleryEntries.length}` : "0 / 0"
+              ] })
+            ] }),
             footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
               /* @__PURE__ */ jsxs6(
                 "button",
