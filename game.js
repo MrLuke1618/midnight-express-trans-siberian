@@ -106051,6 +106051,11 @@ function App() {
   const triggerEnding = useCallback3(
     (endingId, finalCoal, finalTrust, finalComposure, finalSatchel) => {
       cancelSpeech();
+      setMidSceneQueue([]);
+      setMidSceneIndex(0);
+      setChoiceConsequenceBeat(null);
+      setIsPrologueTutorialOpen(false);
+      setIsStartArchiveOpen(false);
       const ending = ENDINGS[endingId] ?? EP2_ENDINGS[endingId] ?? ENDINGS["ending_01"];
       expansionAudio.setMuted(isMusicMuted);
       expansionAudio.playEndingSfx(ending.category);
@@ -108747,10 +108752,46 @@ function App() {
                     type: "button",
                     onClick: () => {
                       setIsDevRoomOpen(false);
-                      triggerEnding("ending_04", 0, trust, composure, satchel);
+                      triggerEnding("ending_01", 0, trust, composure, satchel);
                     },
                     className: "p-2 border border-rose-500/50 bg-[#2B0F1A] text-rose-300 font-bold uppercase",
-                    children: "\u{1F480} Test Game-Over + Tip"
+                    children: "\u{1F480} Trigger DEATH Ending"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setIsDevRoomOpen(false);
+                      triggerEnding("ending_04", 0, trust, composure, satchel);
+                    },
+                    className: "p-2 border border-orange-500/50 bg-[#2B160A] text-orange-300 font-bold uppercase",
+                    children: "\u{1F7E0} Trigger BAD Ending"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setIsDevRoomOpen(false);
+                      triggerEnding("ending_07", 85, 85, 85, satchel);
+                    },
+                    className: "p-2 border border-emerald-500/50 bg-[#0A261E] text-emerald-300 font-bold uppercase",
+                    children: "\u{1F7E2} Trigger GOOD Ending"
+                  }
+                ),
+                /* @__PURE__ */ jsx8(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      setIsDevRoomOpen(false);
+                      triggerEnding("ending_10", 95, 95, 95, [...SATCHEL_ITEM_ORDER]);
+                    },
+                    className: "p-2 border border-amber-400/70 bg-[#261B0A] text-[#FDE68A] font-bold uppercase",
+                    children: "\u{1F3C6} Trigger TRUE Ending"
                   }
                 ),
                 /* @__PURE__ */ jsx8(
