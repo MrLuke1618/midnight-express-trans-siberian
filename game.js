@@ -103311,7 +103311,7 @@ function App() {
                   return /* @__PURE__ */ jsxs6(
                     "div",
                     {
-                      className: "rounded-lg p-4 border flex items-start gap-4 min-h-0 overflow-hidden bg-[#06090F]",
+                      className: "rounded-lg p-4 sm:p-5 border flex items-stretch gap-4 min-h-0 overflow-hidden bg-[#06090F]",
                       style: {
                         borderColor: unlocked ? catMeta.borderColor : "#1E293B"
                       },
@@ -103319,7 +103319,7 @@ function App() {
                         /* @__PURE__ */ jsx9(
                           "div",
                           {
-                            className: "w-20 h-20 shrink-0 rounded border flex items-center justify-center text-base font-bold relative overflow-hidden",
+                            className: "w-24 h-24 sm:w-28 sm:h-28 shrink-0 self-center rounded border flex items-center justify-center text-base font-bold relative overflow-hidden",
                             style: {
                               borderColor: unlocked ? catMeta.borderColor : "#334155",
                               backgroundColor: "#0C121C",
@@ -103328,60 +103328,60 @@ function App() {
                               ...getEndingIconCropStyle(ledgerCarouselEp, end.number),
                               filter: unlocked ? "none" : "grayscale(100%) brightness(0.32)"
                             },
-                            children: !unlocked && /* @__PURE__ */ jsxs6("span", { className: "px-1.5 py-0.5 rounded bg-black/80 text-xs font-mono", children: [
+                            children: !unlocked && /* @__PURE__ */ jsxs6("span", { className: "px-2 py-0.5 rounded bg-black/80 text-xs font-mono", children: [
                               "#",
                               end.number
                             ] })
                           }
                         ),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between h-full", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0 flex flex-col justify-between gap-2", children: [
                           /* @__PURE__ */ jsxs6("div", { children: [
-                            /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-2 mb-1.5", children: [
-                              /* @__PURE__ */ jsxs6(
-                                "h3",
-                                {
-                                  className: "text-base font-bold uppercase tracking-wide leading-tight truncate",
-                                  style: {
-                                    color: unlocked ? THEME.colors.amberGold : "#E2E8F0",
-                                    fontFamily: THEME.fonts.display
-                                  },
-                                  children: [
-                                    String(end.number).padStart(2, "0"),
-                                    ". ",
-                                    unlocked ? locEnd.title : "???"
-                                  ]
-                                }
-                              ),
-                              /* @__PURE__ */ jsx9(
-                                "span",
-                                {
-                                  className: "text-xs px-2.5 py-0.5 rounded border font-bold shrink-0",
-                                  style: {
-                                    backgroundColor: catMeta.bgColor,
-                                    borderColor: catMeta.borderColor,
-                                    color: catMeta.color
-                                  },
-                                  children: catLabel
-                                }
-                              )
-                            ] }),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm text-slate-300 leading-relaxed line-clamp-3", children: unlocked ? locEnd.epilogue : locEnd.subtitle })
+                            /* @__PURE__ */ jsxs6(
+                              "h3",
+                              {
+                                className: "text-base sm:text-lg font-bold uppercase tracking-wide leading-snug truncate mb-1",
+                                style: {
+                                  color: unlocked ? THEME.colors.amberGold : "#F1F5F9",
+                                  fontFamily: THEME.fonts.display
+                                },
+                                children: [
+                                  String(end.number).padStart(2, "0"),
+                                  ". ",
+                                  unlocked ? locEnd.title : "???"
+                                ]
+                              }
+                            ),
+                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-[15px] text-slate-200 leading-relaxed line-clamp-3", children: unlocked ? locEnd.epilogue : locEnd.subtitle })
                           ] }),
-                          unlocked && /* @__PURE__ */ jsx9("div", { className: "pt-2 flex justify-end", children: /* @__PURE__ */ jsxs6(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => {
-                                gameAudio.playCrispClick();
-                                setActiveTheaterEnding({ ending: end, episodeId: ledgerCarouselEp });
-                              },
-                              className: "min-h-[34px] px-3 rounded border border-[#E5A93C] bg-[#0C121C] hover:bg-[#E5A93C] hover:text-[#06090F] text-xs font-bold uppercase text-[#E5A93C] transition-colors",
-                              children: [
-                                "\u{1F3AC} ",
-                                lang === "vi" ? "Xem L\u1EA1i" : "Watch Cutscene"
-                              ]
-                            }
-                          ) })
+                          /* @__PURE__ */ jsxs6("div", { className: "pt-2 border-t border-[#1E293B] flex items-center justify-between gap-2", children: [
+                            /* @__PURE__ */ jsx9(
+                              "span",
+                              {
+                                className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold uppercase tracking-wider shrink-0",
+                                style: {
+                                  backgroundColor: catMeta.bgColor,
+                                  borderColor: catMeta.borderColor,
+                                  color: catMeta.color
+                                },
+                                children: catLabel
+                              }
+                            ),
+                            unlocked && /* @__PURE__ */ jsxs6(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => {
+                                  gameAudio.playCrispClick();
+                                  setActiveTheaterEnding({ ending: end, episodeId: ledgerCarouselEp });
+                                },
+                                className: "min-h-[34px] px-3 rounded border border-[#E5A93C] bg-[#0C121C] hover:bg-[#E5A93C] hover:text-[#06090F] text-xs font-bold uppercase text-[#E5A93C] transition-colors",
+                                children: [
+                                  "\u{1F3AC} ",
+                                  lang === "vi" ? "Xem L\u1EA1i" : "Watch Cutscene"
+                                ]
+                              }
+                            )
+                          ] })
                         ] })
                       ]
                     },
