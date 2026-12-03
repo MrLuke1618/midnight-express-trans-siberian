@@ -107896,59 +107896,11 @@ function App() {
                   }
                 }
               ),
-              /* @__PURE__ */ jsxs6("div", { className: "relative z-20 w-full flex items-center justify-end gap-2 px-5 sm:px-8 pt-4 shrink-0", children: [
-                /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1 rounded bg-[#070E17]/75 backdrop-blur-md border border-[#B8862D]/50 px-2 py-1", children: [
-                  /* @__PURE__ */ jsx9(Globe, { size: 14, style: { color: THEME.colors.amberGold } }),
-                  /* @__PURE__ */ jsx9(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => handleChangeLanguage("en"),
-                      className: "px-2 py-0.5 rounded text-xs font-bold uppercase transition-colors",
-                      style: {
-                        backgroundColor: lang === "en" ? THEME.colors.amberGold : "transparent",
-                        color: lang === "en" ? "#06090F" : "#E2E8F0"
-                      },
-                      children: "EN"
-                    }
-                  ),
-                  /* @__PURE__ */ jsx9(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => handleChangeLanguage("vi"),
-                      className: "px-2 py-0.5 rounded text-xs font-bold uppercase transition-colors",
-                      style: {
-                        backgroundColor: lang === "vi" ? THEME.colors.amberGold : "transparent",
-                        color: lang === "vi" ? "#06090F" : "#E2E8F0"
-                      },
-                      children: "VI"
-                    }
-                  )
-                ] }),
-                /* @__PURE__ */ jsxs6(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      const next = !isVoiceEnabled;
-                      setIsVoiceEnabled(next);
-                      if (!next) cancelSpeech();
-                      gameAudio.playCrispClick();
-                    },
-                    className: "rounded bg-[#070E17]/75 backdrop-blur-md border border-[#B8862D]/50 hover:border-[#E5A93C] px-3 py-1.5 text-xs font-bold uppercase flex items-center gap-1.5 text-slate-100 transition-colors",
-                    children: [
-                      isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 14, style: { color: THEME.colors.amberGold } }) : /* @__PURE__ */ jsx9(VolumeX, { size: 14, className: "text-rose-400" }),
-                      /* @__PURE__ */ jsx9("span", { children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: Ng\u1EAFn" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" })
-                    ]
-                  }
-                )
-              ] }),
-              /* @__PURE__ */ jsx9("main", { className: "relative z-10 flex-1 min-h-0 flex items-center px-6 sm:px-12 lg:px-16 [@media(max-height:520px)]:px-6 py-3", children: /* @__PURE__ */ jsxs6("div", { className: "w-full max-w-[400px] sm:max-w-[450px] flex flex-col justify-center", children: [
+              /* @__PURE__ */ jsx9("main", { className: "relative z-10 flex-1 min-h-0 flex items-center px-6 sm:px-12 lg:px-16 [@media(max-height:520px)]:px-6 py-4", children: /* @__PURE__ */ jsxs6("div", { className: "w-full max-w-[440px] sm:max-w-[490px] flex flex-col justify-center", children: [
                 /* @__PURE__ */ jsx9(
                   "div",
                   {
-                    className: "text-xs font-bold tracking-[0.26em] uppercase mb-1.5",
+                    className: "text-sm font-bold tracking-[0.14em] uppercase mb-1.5 truncate",
                     style: {
                       color: THEME.colors.amberGold,
                       fontFamily: THEME.fonts.display
@@ -107963,7 +107915,7 @@ function App() {
                     className: "font-black tracking-[0.04em] text-white leading-[0.94] uppercase",
                     style: {
                       fontFamily: THEME.fonts.display,
-                      fontSize: "clamp(1.85rem, min(4.3vw, 6.2vh), 3.4rem)",
+                      fontSize: "clamp(2rem, min(4.5vw, 6.4vh), 3.6rem)",
                       textShadow: "0 2px 22px rgba(0,0,0,0.85), 0 0 24px rgba(229,169,60,0.22)"
                     },
                     children: "MIDNIGHT EXPRESS"
@@ -107972,7 +107924,7 @@ function App() {
                 /* @__PURE__ */ jsx9(
                   "div",
                   {
-                    className: "text-sm sm:text-base font-bold tracking-[0.38em] uppercase mt-1.5",
+                    className: "text-base sm:text-lg font-bold tracking-[0.34em] uppercase mt-1.5",
                     style: {
                       color: THEME.colors.amberGold,
                       fontFamily: THEME.fonts.display,
@@ -107985,17 +107937,17 @@ function App() {
                   "div",
                   {
                     "aria-hidden": "true",
-                    className: "w-16 h-[2px] mt-3",
+                    className: "w-20 h-[2px] mt-3",
                     style: {
                       background: `linear-gradient(90deg, ${THEME.colors.amberGold}, transparent)`
                     }
                   }
                 ),
-                /* @__PURE__ */ jsxs6("div", { className: "mt-3 flex flex-wrap items-center gap-2 text-xs sm:text-[13px] font-semibold text-slate-200", children: [
+                /* @__PURE__ */ jsxs6("div", { className: "mt-3.5 flex flex-wrap items-center gap-2.5 text-sm sm:text-[15px] font-semibold text-slate-100", children: [
                   /* @__PURE__ */ jsx9(
                     "span",
                     {
-                      className: "px-2 py-0.5 rounded bg-[#070E17]/80 border border-[#B8862D]/60 font-bold",
+                      className: "px-2.5 py-0.5 rounded bg-[#070E17]/85 border border-[#B8862D]/70 font-bold",
                       style: { color: THEME.colors.amberGold },
                       children: EPISODES[activeEpisodeId].code
                     }
@@ -108011,7 +107963,7 @@ function App() {
                   "nav",
                   {
                     "aria-label": "Primary Title Navigation",
-                    className: "mt-6 sm:mt-7 [@media(max-height:520px)]:mt-3.5 flex flex-col gap-3 [@media(max-height:520px)]:gap-2",
+                    className: "mt-5 sm:mt-6 [@media(max-height:520px)]:mt-3 flex flex-col gap-2.5 [@media(max-height:520px)]:gap-2",
                     children: [
                       /* @__PURE__ */ jsxs6(
                         "button",
@@ -108020,14 +107972,14 @@ function App() {
                           autoFocus: true,
                           "data-testid": "start-button",
                           onClick: initGame,
-                          className: "w-full min-h-[50px] [@media(max-height:520px)]:min-h-[42px] rounded border-l-4 border border-[#E5A93C]/75 backdrop-blur-md bg-[#18120A]/75 hover:bg-[#271C0E]/90 hover:border-[#E5A93C] hover:shadow-[0_0_24px_rgba(229,169,60,0.22)] px-4 py-2.5 text-white text-sm sm:text-[15px] font-bold tracking-[0.12em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
+                          className: "w-full min-h-[52px] [@media(max-height:520px)]:min-h-[42px] rounded border-l-4 border border-[#E5A93C]/75 backdrop-blur-md bg-[#18120A]/75 hover:bg-[#271C0E]/90 hover:border-[#E5A93C] hover:shadow-[0_0_24px_rgba(229,169,60,0.22)] px-4 py-2.5 text-white text-[15px] sm:text-base font-bold tracking-[0.1em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
                           style: { borderLeftColor: THEME.colors.amberGold },
                           children: [
                             /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-3 min-w-0", children: [
-                              /* @__PURE__ */ jsx9(Play3, { size: 17, style: { color: THEME.colors.amberGold }, className: "shrink-0" }),
+                              /* @__PURE__ */ jsx9(Play3, { size: 18, style: { color: THEME.colors.amberGold }, className: "shrink-0" }),
                               /* @__PURE__ */ jsx9("span", { style: { fontFamily: THEME.fonts.display }, children: ui.boardTrain })
                             ] }),
-                            /* @__PURE__ */ jsx9(ChevronRight, { size: 18, style: { color: THEME.colors.amberGold }, className: "shrink-0" })
+                            /* @__PURE__ */ jsx9(ChevronRight, { size: 19, style: { color: THEME.colors.amberGold }, className: "shrink-0" })
                           ]
                         }
                       ),
@@ -108042,13 +107994,13 @@ function App() {
                             setProloguePracticeChoice(null);
                             setIsPrologueTutorialOpen(true);
                           },
-                          className: "w-full min-h-[48px] [@media(max-height:520px)]:min-h-[40px] rounded backdrop-blur-md bg-[#070E17]/65 hover:bg-[#0D1825]/85 border border-[#B8862D]/55 hover:border-[#E5A93C] px-4 py-2.5 text-slate-100 text-sm sm:text-[15px] font-bold tracking-[0.12em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
+                          className: "w-full min-h-[48px] [@media(max-height:520px)]:min-h-[40px] rounded backdrop-blur-md bg-[#070E17]/70 hover:bg-[#0D1825]/85 border border-[#B8862D]/55 hover:border-[#E5A93C] px-4 py-2.5 text-slate-100 text-[15px] sm:text-base font-bold tracking-[0.1em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
                           children: [
                             /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-3 min-w-0", children: [
-                              /* @__PURE__ */ jsx9(HelpCircle, { size: 17, style: { color: THEME.colors.amberGold }, className: "shrink-0" }),
+                              /* @__PURE__ */ jsx9(HelpCircle, { size: 18, style: { color: THEME.colors.amberGold }, className: "shrink-0" }),
                               /* @__PURE__ */ jsx9("span", { style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn & C\u1ED1t Truy\u1EC7n" : "Prologue & How to Clear" })
                             ] }),
-                            /* @__PURE__ */ jsx9("span", { className: "text-xs font-mono font-semibold text-[#E5A93C] shrink-0", children: "4 STEPS" })
+                            /* @__PURE__ */ jsx9("span", { className: "text-sm font-mono font-bold text-[#E5A93C] shrink-0", children: "4 STEPS" })
                           ]
                         }
                       ),
@@ -108060,13 +108012,13 @@ function App() {
                             gameAudio.playCrispClick();
                             setIsLedgerOpen(true);
                           },
-                          className: "w-full min-h-[48px] [@media(max-height:520px)]:min-h-[40px] rounded backdrop-blur-md bg-[#070E17]/65 hover:bg-[#0D1825]/85 border border-slate-700/80 hover:border-slate-400 px-4 py-2.5 text-slate-200 text-sm sm:text-[15px] font-bold tracking-[0.12em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
+                          className: "w-full min-h-[48px] [@media(max-height:520px)]:min-h-[40px] rounded backdrop-blur-md bg-[#070E17]/70 hover:bg-[#0D1825]/85 border border-slate-700/80 hover:border-slate-400 px-4 py-2.5 text-slate-100 text-[15px] sm:text-base font-bold tracking-[0.1em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
                           children: [
                             /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-3 min-w-0", children: [
-                              /* @__PURE__ */ jsx9(BookOpen, { size: 17, className: "text-slate-300 shrink-0" }),
+                              /* @__PURE__ */ jsx9(BookOpen, { size: 18, className: "text-slate-300 shrink-0" }),
                               /* @__PURE__ */ jsx9("span", { style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & K\u1EBFt C\u1EE5c" : "Archives & Endings" })
                             ] }),
-                            /* @__PURE__ */ jsxs6("span", { className: "text-xs font-mono font-semibold text-slate-300 shrink-0", children: [
+                            /* @__PURE__ */ jsxs6("span", { className: "text-sm font-mono font-bold text-slate-200 shrink-0", children: [
                               unlockedEndings.length,
                               "/560"
                             ] })
@@ -108081,20 +108033,70 @@ function App() {
                             gameAudio.playCrispClick();
                             setIsStartArchiveOpen(true);
                           },
-                          className: "w-full min-h-[48px] [@media(max-height:520px)]:min-h-[40px] rounded backdrop-blur-md bg-[#070E17]/65 hover:bg-[#0D1825]/85 border border-slate-700/80 hover:border-slate-400 px-4 py-2.5 text-slate-200 text-sm sm:text-[15px] font-bold tracking-[0.12em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
+                          className: "w-full min-h-[48px] [@media(max-height:520px)]:min-h-[40px] rounded backdrop-blur-md bg-[#070E17]/70 hover:bg-[#0D1825]/85 border border-slate-700/80 hover:border-slate-400 px-4 py-2.5 text-slate-100 text-[15px] sm:text-base font-bold tracking-[0.1em] uppercase flex items-center justify-between gap-3 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
                           children: [
                             /* @__PURE__ */ jsxs6("span", { className: "flex items-center gap-3 min-w-0", children: [
-                              /* @__PURE__ */ jsx9(Sliders, { size: 17, className: "text-slate-300 shrink-0" }),
+                              /* @__PURE__ */ jsx9(Sliders, { size: 18, className: "text-slate-300 shrink-0" }),
                               /* @__PURE__ */ jsx9("span", { style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & C\xE0i \u0110\u1EB7t" : "Command Menu & Settings" })
                             ] }),
-                            /* @__PURE__ */ jsx9(ChevronRight, { size: 17, className: "text-slate-400 shrink-0" })
+                            /* @__PURE__ */ jsx9(ChevronRight, { size: 18, className: "text-slate-400 shrink-0" })
                           ]
                         }
-                      )
+                      ),
+                      /* @__PURE__ */ jsxs6("div", { className: "grid grid-cols-2 gap-2.5 pt-1", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "min-h-[44px] rounded bg-[#070E17]/75 backdrop-blur-md border border-[#B8862D]/50 px-3 py-1.5 flex items-center justify-between gap-2", children: [
+                          /* @__PURE__ */ jsx9(Globe, { size: 16, style: { color: THEME.colors.amberGold }, className: "shrink-0" }),
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-1.5", children: [
+                            /* @__PURE__ */ jsx9(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => handleChangeLanguage("en"),
+                                className: "px-2.5 py-1 rounded text-sm font-bold uppercase transition-colors",
+                                style: {
+                                  backgroundColor: lang === "en" ? THEME.colors.amberGold : "transparent",
+                                  color: lang === "en" ? "#06090F" : "#E2E8F0"
+                                },
+                                children: "EN"
+                              }
+                            ),
+                            /* @__PURE__ */ jsx9(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => handleChangeLanguage("vi"),
+                                className: "px-2.5 py-1 rounded text-sm font-bold uppercase transition-colors",
+                                style: {
+                                  backgroundColor: lang === "vi" ? THEME.colors.amberGold : "transparent",
+                                  color: lang === "vi" ? "#06090F" : "#E2E8F0"
+                                },
+                                children: "VI"
+                              }
+                            )
+                          ] })
+                        ] }),
+                        /* @__PURE__ */ jsxs6(
+                          "button",
+                          {
+                            type: "button",
+                            onClick: () => {
+                              const next = !isVoiceEnabled;
+                              setIsVoiceEnabled(next);
+                              if (!next) cancelSpeech();
+                              gameAudio.playCrispClick();
+                            },
+                            className: "min-h-[44px] rounded bg-[#070E17]/75 backdrop-blur-md border border-[#B8862D]/50 hover:border-[#E5A93C] px-3 py-1.5 text-sm font-bold uppercase flex items-center justify-center gap-2 text-slate-100 transition-colors",
+                            children: [
+                              isVoiceEnabled ? /* @__PURE__ */ jsx9(Volume2, { size: 16, style: { color: THEME.colors.amberGold } }) : /* @__PURE__ */ jsx9(VolumeX, { size: 16, className: "text-rose-400" }),
+                              /* @__PURE__ */ jsx9("span", { children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: B\u1EADt" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" })
+                            ]
+                          }
+                        )
+                      ] })
                     ]
                   }
                 ),
-                /* @__PURE__ */ jsx9("div", { className: "mt-5 [@media(max-height:520px)]:mt-3 text-xs font-mono tracking-[0.08em] text-slate-300/90", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." })
+                /* @__PURE__ */ jsx9("div", { className: "mt-4 [@media(max-height:520px)]:mt-2.5 text-sm font-mono tracking-[0.06em] text-slate-300/90", children: (/* @__PURE__ */ new Date()).getFullYear() > 2026 ? `@2026 - ${(/* @__PURE__ */ new Date()).getFullYear()}. Developed by MrLuke1618` : "@2026 Developed by MrLuke1618." })
               ] }) })
             ]
           }
