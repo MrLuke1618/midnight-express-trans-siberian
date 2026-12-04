@@ -99031,7 +99031,7 @@ function App() {
   const [medalsCarouselEp, setMedalsCarouselEp] = useState7("ep1_trans_siberian");
   const [medalTierFilter, setMedalTierFilter] = useState7("ALL");
   const [medalsPage, setMedalsPage] = useState7(0);
-  const [expandedMedalGuides, setExpandedMedalGuides] = useState7({});
+  const [activeMedalGuideModal, setActiveMedalGuideModal] = useState7(null);
   const [unlockedSagaMedals, setUnlockedSagaMedals] = useState7(() => {
     try {
       const raw = window.localStorage.getItem("midnight_express_saga_medals_v1");
@@ -103933,7 +103933,7 @@ function App() {
           const totalItems = isEp1 ? filteredEp1.length : filteredSaga.length;
           const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
           const safePage = Math.min(medalsPage, totalPages - 1);
-          return /* @__PURE__ */ jsx9(
+          return /* @__PURE__ */ jsxs6(
             TacticalModalShell,
             {
               ariaLabel: achUi.modalTitle,
@@ -103993,203 +103993,304 @@ function App() {
                   }
                 )
               ] }),
-              children: /* @__PURE__ */ jsxs6("div", { className: "h-full flex flex-col gap-4", children: [
-                /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#06090F] border border-[#1E293B] rounded-lg px-4 py-2.5", children: [
-                  /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
-                    /* @__PURE__ */ jsx9(
-                      "button",
-                      {
-                        type: "button",
-                        onClick: () => {
-                          gameAudio.playCrispClick();
-                          const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
-                          setMedalsCarouselEp(EPISODE_ORDER[(idx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length]);
-                          setMedalsPage(0);
-                        },
-                        className: "min-h-[38px] px-3 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold uppercase text-[#E5A93C]",
-                        children: "\u25C0"
-                      }
-                    ),
-                    /* @__PURE__ */ jsxs6("div", { className: "min-w-[200px]", children: [
-                      /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold font-mono text-[#E5A93C]", children: [
-                        activeEpMeta.code,
-                        " ",
-                        completedEpisodes.includes(medalsCarouselEp) ? "\u2713" : ""
+              children: [
+                /* @__PURE__ */ jsxs6("div", { className: "h-full flex flex-col gap-4", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#06090F] border border-[#1E293B] rounded-lg px-4 py-2.5", children: [
+                    /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
+                      /* @__PURE__ */ jsx9(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => {
+                            gameAudio.playCrispClick();
+                            const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
+                            setMedalsCarouselEp(EPISODE_ORDER[(idx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length]);
+                            setMedalsPage(0);
+                          },
+                          className: "min-h-[38px] px-3 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold uppercase text-[#E5A93C]",
+                          children: "\u25C0"
+                        }
+                      ),
+                      /* @__PURE__ */ jsxs6("div", { className: "min-w-[200px]", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "text-xs font-bold font-mono text-[#E5A93C]", children: [
+                          activeEpMeta.code,
+                          " ",
+                          completedEpisodes.includes(medalsCarouselEp) ? "\u2713" : ""
+                        ] }),
+                        /* @__PURE__ */ jsx9("div", { className: "text-sm font-bold text-white truncate", children: lang === "vi" ? activeEpMeta.titleVi : activeEpMeta.title })
                       ] }),
-                      /* @__PURE__ */ jsx9("div", { className: "text-sm font-bold text-white truncate", children: lang === "vi" ? activeEpMeta.titleVi : activeEpMeta.title })
+                      /* @__PURE__ */ jsx9(
+                        "button",
+                        {
+                          type: "button",
+                          onClick: () => {
+                            gameAudio.playCrispClick();
+                            const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
+                            setMedalsCarouselEp(EPISODE_ORDER[(idx + 1) % EPISODE_ORDER.length]);
+                            setMedalsPage(0);
+                          },
+                          className: "min-h-[38px] px-3 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold uppercase text-[#E5A93C]",
+                          children: "\u25B6"
+                        }
+                      )
                     ] }),
-                    /* @__PURE__ */ jsx9(
+                    /* @__PURE__ */ jsx9("div", { className: "flex items-center gap-1.5", children: [
+                      { id: "ALL", label: "ALL TIERS" },
+                      { id: "story", label: "\u{1F4D6} STORY" },
+                      { id: "easy_medium", label: "\u{1F396}\uFE0F EASY\u2013MED" },
+                      { id: "hard", label: "\u{1F525} HARD + GUIDE" }
+                    ].map((t) => /* @__PURE__ */ jsx9(
                       "button",
                       {
                         type: "button",
                         onClick: () => {
                           gameAudio.playCrispClick();
-                          const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
-                          setMedalsCarouselEp(EPISODE_ORDER[(idx + 1) % EPISODE_ORDER.length]);
+                          setMedalTierFilter(t.id);
                           setMedalsPage(0);
                         },
-                        className: "min-h-[38px] px-3 rounded bg-[#0C121C] border border-[#B8862D]/60 hover:border-[#E5A93C] text-xs font-bold uppercase text-[#E5A93C]",
-                        children: "\u25B6"
-                      }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsx9("div", { className: "flex items-center gap-1.5", children: [
-                    { id: "ALL", label: "ALL TIERS" },
-                    { id: "story", label: "\u{1F4D6} STORY" },
-                    { id: "easy_medium", label: "\u{1F396}\uFE0F EASY\u2013MED" },
-                    { id: "hard", label: "\u{1F525} HARD + GUIDE" }
-                  ].map((t) => /* @__PURE__ */ jsx9(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        setMedalTierFilter(t.id);
-                        setMedalsPage(0);
+                        className: `min-h-[38px] px-3 rounded border text-xs font-bold uppercase transition-colors ${medalTierFilter === t.id ? "bg-[#E5A93C] border-[#E5A93C] text-[#06090F]" : "bg-[#0C121C] border-[#1E293B] text-slate-300 hover:border-[#E5A93C]"}`,
+                        children: t.label
                       },
-                      className: `min-h-[38px] px-3 rounded border text-xs font-bold uppercase transition-colors ${medalTierFilter === t.id ? "bg-[#E5A93C] border-[#E5A93C] text-[#06090F]" : "bg-[#0C121C] border-[#1E293B] text-slate-300 hover:border-[#E5A93C]"}`,
-                      children: t.label
-                    },
-                    t.id
-                  )) })
-                ] }),
-                /* @__PURE__ */ jsx9("div", { className: "flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: isEp1 ? filteredEp1.slice(safePage * perPage, (safePage + 1) * perPage).map((ach) => {
-                  const unlocked = unlockedAchievements.includes(ach.id);
-                  const locAch = localizeAchievement(ach, lang);
-                  const rarityMeta = ACHIEVEMENT_RARITY_META[ach.rarity];
-                  const rarityLabel = localizeAchievementRarity(ach.rarity, lang);
-                  const isHard = ach.rarity === "GOLD" || ach.rarity === "IMPERIAL";
-                  const guideOpen = !!expandedMedalGuides[ach.id];
-                  return /* @__PURE__ */ jsxs6(
-                    "div",
-                    {
-                      className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex flex-col justify-between min-h-0 overflow-hidden",
-                      style: { borderColor: unlocked ? rarityMeta.borderColor : "#1E293B" },
-                      children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-4 sm:gap-5 flex-1 min-h-0", children: [
-                          /* @__PURE__ */ jsx9(
-                            "div",
-                            {
-                              className: "w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg border flex items-center justify-center text-4xl sm:text-5xl",
-                              style: {
-                                backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
-                                borderColor: unlocked ? rarityMeta.borderColor : "#334155",
-                                filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
-                              },
-                              children: ach.icon
-                            }
-                          ),
-                          /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0", children: [
-                            /* @__PURE__ */ jsxs6(
-                              "h3",
+                      t.id
+                    )) })
+                  ] }),
+                  /* @__PURE__ */ jsx9("div", { className: "flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: isEp1 ? filteredEp1.slice(safePage * perPage, (safePage + 1) * perPage).map((ach) => {
+                    const unlocked = unlockedAchievements.includes(ach.id);
+                    const locAch = localizeAchievement(ach, lang);
+                    const rarityMeta = ACHIEVEMENT_RARITY_META[ach.rarity];
+                    const rarityLabel = localizeAchievementRarity(ach.rarity, lang);
+                    const isHard = ach.rarity === "GOLD" || ach.rarity === "IMPERIAL";
+                    const guideText = EP1_MEDAL_GUIDES[ach.id]?.[lang === "vi" ? "vi" : "en"] ?? (lang === "vi" ? "Ki\u1EC3m tra S\u1ED5 Ghi Ch\xE9p \u0111\u1EC3 theo d\xF5i \u0111i\u1EC1u ki\u1EC7n m\u1EDF kh\xF3a chi ti\u1EBFt." : "Check the Ledger to track this commendation requirement.");
+                    const badgeText = unlocked ? `+${ach.points} \u2022 ${achUi.unlockedBadge}` : `${rarityLabel} \u2022 +${ach.points}`;
+                    return /* @__PURE__ */ jsxs6(
+                      "div",
+                      {
+                        className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex flex-col justify-between min-h-0 overflow-hidden",
+                        style: { borderColor: unlocked ? rarityMeta.borderColor : "#1E293B" },
+                        children: [
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-4 sm:gap-5 flex-1 min-h-0", children: [
+                            /* @__PURE__ */ jsx9(
+                              "div",
                               {
-                                className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1",
-                                style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display },
-                                children: [
-                                  ach.code,
-                                  " \u2022 ",
-                                  locAch.title
-                                ]
+                                className: "w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg border flex items-center justify-center text-4xl sm:text-5xl",
+                                style: {
+                                  backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
+                                  borderColor: unlocked ? rarityMeta.borderColor : "#334155",
+                                  filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
+                                },
+                                children: ach.icon
                               }
                             ),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-2", children: locAch.desc }),
-                            guideOpen && /* @__PURE__ */ jsxs6("div", { className: "mt-2 px-2.5 py-1.5 rounded border border-amber-500/45 bg-[#141008] text-xs sm:text-sm text-amber-200 leading-snug line-clamp-2", children: [
-                              /* @__PURE__ */ jsxs6("span", { className: "font-bold uppercase text-amber-400 mr-1.5", children: [
-                                "\u{1F4A1} ",
-                                lang === "vi" ? "G\u1EE3i \xFD:" : "Guide:"
-                              ] }),
-                              EP1_MEDAL_GUIDES[ach.id]?.[lang === "vi" ? "vi" : "en"] ?? (lang === "vi" ? "Ki\u1EC3m tra S\u1ED5 Ghi Ch\xE9p \u0111\u1EC3 theo d\xF5i \u0111i\u1EC1u ki\u1EC7n m\u1EDF kh\xF3a." : "Check the Ledger to track this commendation requirement.")
+                            /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0", children: [
+                              /* @__PURE__ */ jsxs6(
+                                "h3",
+                                {
+                                  className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5",
+                                  style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display },
+                                  children: [
+                                    ach.code,
+                                    " \u2022 ",
+                                    locAch.title
+                                  ]
+                                }
+                              ),
+                              /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: locAch.desc })
                             ] })
-                          ] })
-                        ] }),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
-                          /* @__PURE__ */ jsx9(
-                            "span",
-                            {
-                              className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold shrink-0",
-                              style: {
-                                backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
-                                borderColor: unlocked ? rarityMeta.borderColor : "#334155",
-                                color: unlocked ? rarityMeta.color : "#CBD5E1"
-                              },
-                              children: unlocked ? `+${ach.points} \u2022 ${achUi.unlockedBadge}` : `${rarityLabel} \u2022 +${ach.points}`
-                            }
-                          ),
-                          isHard && /* @__PURE__ */ jsx9(
-                            "button",
-                            {
-                              type: "button",
-                              onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [ach.id]: !prev[ach.id] })),
-                              className: "px-3 py-1 rounded border border-amber-500/50 bg-[#0C121C] text-xs font-bold uppercase text-amber-300 shrink-0",
-                              children: guideOpen ? "Hide \u25B2" : "\u{1F4A1} Guide \u25BC"
-                            }
-                          )
-                        ] })
-                      ]
-                    },
-                    ach.id
-                  );
-                }) : filteredSaga.slice(safePage * perPage, (safePage + 1) * perPage).map((m) => {
-                  const unlocked = unlockedSagaMedals.includes(m.id);
-                  const guideOpen = !!expandedMedalGuides[m.id];
-                  const tierColor = m.tier === "story" ? THEME.colors.brassTrim : m.tier === "easy_medium" ? THEME.colors.amberGold : "#F87171";
-                  const tierLabel = m.tier === "story" ? "STORY" : m.tier === "easy_medium" ? "EASY\u2013MED" : "HARD";
-                  return /* @__PURE__ */ jsxs6(
-                    "div",
-                    {
-                      className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex flex-col justify-between min-h-0 overflow-hidden",
-                      style: { borderColor: unlocked ? tierColor : "#1E293B" },
-                      children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-4 sm:gap-5 flex-1 min-h-0", children: [
-                          /* @__PURE__ */ jsx9(
-                            "div",
-                            {
-                              className: "w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg border flex items-center justify-center text-4xl sm:text-5xl bg-[#0C121C]",
-                              style: {
-                                borderColor: unlocked ? tierColor : "#334155",
-                                filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
-                              },
-                              children: m.icon
-                            }
-                          ),
-                          /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0", children: [
-                            /* @__PURE__ */ jsxs6("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
-                              m.code,
-                              " \u2022 ",
-                              m.title
-                            ] }),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-2", children: m.desc }),
-                            guideOpen && /* @__PURE__ */ jsxs6("div", { className: "mt-2 px-2.5 py-1.5 rounded border border-amber-500/45 bg-[#141008] text-xs sm:text-sm text-amber-200 leading-snug line-clamp-2", children: [
-                              /* @__PURE__ */ jsxs6("span", { className: "font-bold uppercase text-amber-400 mr-1.5", children: [
-                                "\u{1F4A1} ",
-                                lang === "vi" ? "G\u1EE3i \xFD:" : "Guide:"
-                              ] }),
-                              m.guide
-                            ] })
-                          ] })
-                        ] }),
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
-                          /* @__PURE__ */ jsxs6("span", { className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold shrink-0 bg-[#0C121C]", style: { color: tierColor, borderColor: tierColor }, children: [
-                            tierLabel,
-                            " \u2022 +",
-                            m.points
                           ] }),
-                          /* @__PURE__ */ jsx9(
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
+                            /* @__PURE__ */ jsx9(
+                              "span",
+                              {
+                                className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold shrink-0",
+                                style: {
+                                  backgroundColor: unlocked ? rarityMeta.bgColor : "#0C121C",
+                                  borderColor: unlocked ? rarityMeta.borderColor : "#334155",
+                                  color: unlocked ? rarityMeta.color : "#CBD5E1"
+                                },
+                                children: badgeText
+                              }
+                            ),
+                            isHard && /* @__PURE__ */ jsxs6(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => {
+                                  gameAudio.playCrispClick();
+                                  setActiveMedalGuideModal({
+                                    code: ach.code,
+                                    title: locAch.title,
+                                    icon: ach.icon,
+                                    desc: locAch.desc,
+                                    guide: guideText,
+                                    badgeText,
+                                    borderColor: unlocked ? rarityMeta.borderColor : "#E5A93C",
+                                    textColor: unlocked ? rarityMeta.color : "#FDE68A",
+                                    bgColor: unlocked ? rarityMeta.bgColor : "#141008",
+                                    unlocked
+                                  });
+                                },
+                                className: "px-3 py-1 rounded border border-amber-500/50 bg-[#0C121C] hover:border-[#E5A93C] text-xs font-bold uppercase text-amber-300 shrink-0",
+                                children: [
+                                  "\u{1F4A1} ",
+                                  lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn" : "Guide"
+                                ]
+                              }
+                            )
+                          ] })
+                        ]
+                      },
+                      ach.id
+                    );
+                  }) : filteredSaga.slice(safePage * perPage, (safePage + 1) * perPage).map((m) => {
+                    const unlocked = unlockedSagaMedals.includes(m.id);
+                    const tierColor = m.tier === "story" ? THEME.colors.brassTrim : m.tier === "easy_medium" ? THEME.colors.amberGold : "#F87171";
+                    const tierLabel = m.tier === "story" ? "STORY" : m.tier === "easy_medium" ? "EASY\u2013MED" : "HARD";
+                    const badgeText = `${tierLabel} \u2022 +${m.points}`;
+                    return /* @__PURE__ */ jsxs6(
+                      "div",
+                      {
+                        className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex flex-col justify-between min-h-0 overflow-hidden",
+                        style: { borderColor: unlocked ? tierColor : "#1E293B" },
+                        children: [
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-4 sm:gap-5 flex-1 min-h-0", children: [
+                            /* @__PURE__ */ jsx9(
+                              "div",
+                              {
+                                className: "w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-lg border flex items-center justify-center text-4xl sm:text-5xl bg-[#0C121C]",
+                                style: {
+                                  borderColor: unlocked ? tierColor : "#334155",
+                                  filter: unlocked ? "none" : "grayscale(100%) brightness(0.45)"
+                                },
+                                children: m.icon
+                              }
+                            ),
+                            /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0", children: [
+                              /* @__PURE__ */ jsxs6("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
+                                m.code,
+                                " \u2022 ",
+                                m.title
+                              ] }),
+                              /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: m.desc })
+                            ] })
+                          ] }),
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
+                            /* @__PURE__ */ jsx9("span", { className: "text-xs sm:text-sm px-3 py-1 rounded border font-bold shrink-0 bg-[#0C121C]", style: { color: tierColor, borderColor: tierColor }, children: badgeText }),
+                            /* @__PURE__ */ jsxs6(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => {
+                                  gameAudio.playCrispClick();
+                                  setActiveMedalGuideModal({
+                                    code: m.code,
+                                    title: m.title,
+                                    icon: m.icon,
+                                    desc: m.desc,
+                                    guide: m.guide,
+                                    badgeText,
+                                    borderColor: tierColor,
+                                    textColor: tierColor,
+                                    bgColor: "#141008",
+                                    unlocked
+                                  });
+                                },
+                                className: "px-3 py-1 rounded border border-amber-500/50 bg-[#0C121C] hover:border-[#E5A93C] text-xs font-bold uppercase text-amber-300 shrink-0",
+                                children: [
+                                  "\u{1F4A1} ",
+                                  lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn" : "Unlock Guide"
+                                ]
+                              }
+                            )
+                          ] })
+                        ]
+                      },
+                      m.id
+                    );
+                  }) })
+                ] }),
+                activeMedalGuideModal && /* @__PURE__ */ jsx9(
+                  "div",
+                  {
+                    role: "dialog",
+                    "aria-modal": "true",
+                    "aria-label": `${activeMedalGuideModal.code} Guide`,
+                    onClick: () => setActiveMedalGuideModal(null),
+                    className: "fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4",
+                    children: /* @__PURE__ */ jsxs6(
+                      "div",
+                      {
+                        onClick: (e) => e.stopPropagation(),
+                        className: "w-full max-w-xl rounded-xl border-2 bg-[#070B14] p-5 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.9)] flex flex-col gap-4",
+                        style: { borderColor: activeMedalGuideModal.borderColor },
+                        children: [
+                          /* @__PURE__ */ jsxs6("div", { className: "flex items-start justify-between gap-4 border-b border-[#1E293B] pb-4", children: [
+                            /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-4 min-w-0", children: [
+                              /* @__PURE__ */ jsx9(
+                                "div",
+                                {
+                                  className: "w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg border-2 flex items-center justify-center text-3xl sm:text-4xl",
+                                  style: {
+                                    backgroundColor: activeMedalGuideModal.bgColor,
+                                    borderColor: activeMedalGuideModal.borderColor,
+                                    filter: activeMedalGuideModal.unlocked ? "none" : "grayscale(100%) brightness(0.65)"
+                                  },
+                                  children: activeMedalGuideModal.icon
+                                }
+                              ),
+                              /* @__PURE__ */ jsxs6("div", { className: "min-w-0", children: [
+                                /* @__PURE__ */ jsx9("div", { className: "text-xs font-mono font-bold uppercase tracking-widest mb-1", style: { color: activeMedalGuideModal.textColor }, children: activeMedalGuideModal.badgeText }),
+                                /* @__PURE__ */ jsxs6("h3", { className: "text-lg sm:text-xl font-bold uppercase tracking-wide text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: [
+                                  activeMedalGuideModal.code,
+                                  " \u2022 ",
+                                  activeMedalGuideModal.title
+                                ] })
+                              ] })
+                            ] }),
+                            /* @__PURE__ */ jsx9(
+                              "button",
+                              {
+                                type: "button",
+                                onClick: () => {
+                                  gameAudio.playCrispClick();
+                                  setActiveMedalGuideModal(null);
+                                },
+                                "aria-label": "Close Guide",
+                                className: "p-1.5 rounded border border-[#1E293B] bg-[#0C121C] hover:border-[#E5A93C] text-slate-300 hover:text-white shrink-0",
+                                children: /* @__PURE__ */ jsx9(X3, { size: 18 })
+                              }
+                            )
+                          ] }),
+                          /* @__PURE__ */ jsxs6("div", { className: "space-y-3", children: [
+                            /* @__PURE__ */ jsxs6("div", { className: "rounded-lg border border-[#1E293B] bg-[#06090F] p-3.5", children: [
+                              /* @__PURE__ */ jsx9("div", { className: "text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1", children: lang === "vi" ? "\u0110i\u1EC1u Ki\u1EC7n M\u1EDF Kh\xF3a" : "Commendation Requirement" }),
+                              /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed", children: activeMedalGuideModal.desc })
+                            ] }),
+                            /* @__PURE__ */ jsxs6("div", { className: "rounded-lg border border-amber-500/50 bg-[#141008] p-4", children: [
+                              /* @__PURE__ */ jsxs6("div", { className: "text-xs font-mono font-bold uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5", children: [
+                                /* @__PURE__ */ jsx9("span", { children: "\u{1F4A1}" }),
+                                /* @__PURE__ */ jsx9("span", { children: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn Chi Ti\u1EBFt" : "Unlock Strategy & Guide" })
+                              ] }),
+                              /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-amber-100 leading-relaxed", children: activeMedalGuideModal.guide })
+                            ] })
+                          ] }),
+                          /* @__PURE__ */ jsx9("div", { className: "flex justify-end pt-1", children: /* @__PURE__ */ jsx9(
                             "button",
                             {
                               type: "button",
-                              onClick: () => setExpandedMedalGuides((prev) => ({ ...prev, [m.id]: !prev[m.id] })),
-                              className: "px-3 py-1 rounded border border-amber-500/50 bg-[#0C121C] text-xs font-bold uppercase text-amber-300 shrink-0",
-                              children: guideOpen ? "Hide Guide \u25B2" : "\u{1F4A1} Unlock Guide \u25BC"
+                              onClick: () => {
+                                gameAudio.playCrispClick();
+                                setActiveMedalGuideModal(null);
+                              },
+                              className: "min-h-[38px] px-5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] text-xs font-bold uppercase tracking-wider",
+                              children: lang === "vi" ? "\u0110\xF3ng H\u01B0\u1EDBng D\u1EABn" : "Close Guide"
                             }
-                          )
-                        ] })
-                      ]
-                    },
-                    m.id
-                  );
-                }) })
-              ] })
+                          ) })
+                        ]
+                      }
+                    )
+                  }
+                )
+              ]
             }
           );
         })(),
