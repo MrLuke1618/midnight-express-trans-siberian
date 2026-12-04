@@ -98553,6 +98553,124 @@ function loadSavedPersona() {
   }
   return "chronicler";
 }
+var EP1_MEDAL_GUIDES = {
+  ach_31_first_true_ending: {
+    en: "Collect 3+ Satchel Artifacts (Master Key, Wax Telegram, Pocket Watch, Storm Lantern, Shard, or Astrolabe) and keep Coal, Trust & Composure >= 70% at 06:00\u201308:00.",
+    vi: "Thu th\u1EADp 3+ C\u1ED5 V\u1EADt (Ch\xECa Kh\xF3a, \u0110i\u1EC7n T\xEDn S\xE1p, \u0110\u1ED3ng H\u1ED3, \u0110\xE8n B\xE3o, M\u1EA3nh V\u1EE1, Thi\xEAn V\u0103n B\xE0n) v\xE0 gi\u1EEF Than, Tin C\u1EADy & B\xECnh T\u0129nh >= 70% l\xFAc 06:00\u201308:00."
+  },
+  ach_32_coal_85_win: {
+    en: "Equip Reinforced Firebox (+15 Coal) in Workshop, prioritize Boiler/Coal choices, and avoid spending Coal on risky detours before dawn.",
+    vi: "Trang b\u1ECB L\xF2 \u0110\u1ED1t Gia C\u01B0\u1EDDng (+15 Than) trong X\u01B0\u1EDFng, \u01B0u ti\xEAn c\xE1c l\u1EF1a ch\u1ECDn gi\u1EEF Than v\xE0 tr\xE1nh ti\xEAu hao Than kh\xF4ng c\u1EA7n thi\u1EBFt tr\u01B0\u1EDBc b\xECnh minh."
+  },
+  ach_33_trust_85_win: {
+    en: "Equip Velvet Diplomacy (+10 Trust) in Workshop, side with Conductor Volkov & passengers, and share supplies during the Dining Car & Infirmary scenes.",
+    vi: "Trang b\u1ECB Ngo\u1EA1i Giao Nhung (+10 Tin C\u1EADy), \u1EE7ng h\u1ED9 Tr\u01B0\u1EDFng T\xE0u Volkov & h\xE0nh kh\xE1ch, v\xE0 chia s\u1EBB nhu y\u1EBFu ph\u1EA9m \u1EDF Toa \u0102n & Toa Y T\u1EBF."
+  },
+  ach_34_composure_85_win: {
+    en: "Choose calm, analytical dialogue options during Frost-Wraith & Cult encounters and keep Storm Lantern or Pocket Watch ready.",
+    vi: "Ch\u1ECDn c\xE1c ph\u01B0\u01A1ng \xE1n b\xECnh t\u0129nh, l\xFD tr\xED khi ch\u1EA1m tr\xE1n B\xF3ng Ma B\u0103ng & T\xE0 Gi\xE1o, \u0111\u1ED3ng th\u1EDDi gi\u1EEF \u0110\xE8n B\xE3o ho\u1EB7c \u0110\u1ED3ng H\u1ED3 B\u1ECF T\xFAi."
+  },
+  ach_35_all_meters_75_win: {
+    en: "Equip both Workshop upgrades, balance Coal/Trust/Composure choices evenly, and use Rewind [Z] if any meter dips below 75% before 06:00.",
+    vi: "Trang b\u1ECB n\xE2ng c\u1EA5p X\u01B0\u1EDFng, c\xE2n b\u1EB1ng \u0111\u1EC1u 3 ch\u1EC9 s\u1ED1 v\xE0 d\xF9ng Tua L\u1EA1i [Z] n\u1EBFu b\u1EA5t k\u1EF3 ch\u1EC9 s\u1ED1 n\xE0o xu\u1ED1ng d\u01B0\u1EDBi 75% tr\u01B0\u1EDBc 06:00."
+  },
+  ach_36_roof_walk_duel: {
+    en: "At 03:30\u201304:00, take the exterior carriage roof route and use the Cipher Revolver or Storm Lantern to repel the pursuer.",
+    vi: "V\xE0o 03:30\u201304:00, ch\u1ECDn \u0111i qua n\xF3c toa t\xE0u b\xEAn ngo\xE0i v\xE0 d\xF9ng S\xFAng L\u1EE5c M\u1EADt M\xE3 ho\u1EB7c \u0110\xE8n B\xE3o \u0111\u1EC3 \u0111\u1EA9y l\xF9i k\u1EBB truy \u0111u\u1ED5i."
+  },
+  ach_37_seal_tunguska_vault: {
+    en: "Bring the Brass Master Key and Tunguska Shard to the Rear Armored Vault and choose to lock/contain the monolith.",
+    vi: "Mang Ch\xECa Kh\xF3a Ch\xEDnh B\u1EB1ng \u0110\u1ED3ng v\xE0 M\u1EA3nh Tunguska \u0111\u1EBFn Kho B\u1ECDc Th\xE9p Cu\u1ED1i T\xE0u \u0111\u1EC3 ni\xEAm phong kh\u1ED1i d\u1ECB v\u1EADt."
+  },
+  ach_38_cross_baikal_ice: {
+    en: "Keep Boiler Coal >= 60% and use the Pocket Watch or Astrolabe to time the Lake Baikal ice trestle crossing.",
+    vi: "Gi\u1EEF Than L\xF2 >= 60% v\xE0 d\xF9ng \u0110\u1ED3ng H\u1ED3 B\u1ECF T\xFAi ho\u1EB7c Thi\xEAn V\u0103n B\xE0n \u0111\u1EC3 c\u0103n nh\u1ECBp v\u01B0\u1EE3t c\u1EA7u b\u0103ng H\u1ED3 Baikal."
+  },
+  ach_39_all_5_death_endings: {
+    en: "Let Coal, Trust, or Composure drop to 0% at different hours (Boiler freeze, Mutiny, Frost-Wraith ambush, Roof fall, Derailment). Check Ledger for missing IDs.",
+    vi: "\u0110\u1EC3 Than, Tin C\u1EADy ho\u1EB7c B\xECnh T\u0129nh v\u1EC1 0% \u1EDF c\xE1c m\u1ED1c gi\u1EDD kh\xE1c nhau. Ki\u1EC3m tra S\u1ED5 Ghi Ch\xE9p \u0111\u1EC3 xem c\xE1c k\u1EBFt c\u1EE5c T\u1EED Vong c\xF2n thi\u1EBFu."
+  },
+  ach_40_all_5_bad_endings: {
+    en: "Survive to dawn with low meters (< 45%) or compromise with Colonel Orlov / the Cult without key evidence.",
+    vi: "S\u1ED1ng s\xF3t \u0111\u1EBFn b\xECnh minh v\u1EDBi ch\u1EC9 s\u1ED1 th\u1EA5p (< 45%) ho\u1EB7c th\u1ECFa hi\u1EC7p v\u1EDBi \u0110\u1EA1i T\xE1 Orlov / T\xE0 Gi\xE1o khi thi\u1EBFu b\u1EB1ng ch\u1EE9ng."
+  },
+  ach_41_all_5_good_endings: {
+    en: "Reach 06:00\u201308:00 with >= 60% meters along distinct factions (Crew, Wireless Telegraph, Infirmary, Armored Car, Baikal Dock).",
+    vi: "\u0110\u1EA1t 06:00\u201308:00 v\u1EDBi ch\u1EC9 s\u1ED1 >= 60% theo c\xE1c nh\xE1nh kh\xE1c nhau (T\u1ED5 L\xE1i, \u0110i\u1EC7n B\xE1o, Y T\u1EBF, Toa Ch\u1EC9 Huy, B\u1EBFn Baikal)."
+  },
+  ach_42_ten_endings: {
+    en: "Use Checkpoint Rewind [Z] right before late-night branches (03:00\u201305:30) to explore alternate endings quickly.",
+    vi: "D\xF9ng Tua L\u1EA1i [Z] ngay tr\u01B0\u1EDBc c\xE1c ng\xE3 r\u1EBD \u0111\xEAm mu\u1ED9n (03:00\u201305:30) \u0111\u1EC3 m\u1EDF nhanh nhi\u1EC1u k\u1EBFt c\u1EE5c kh\xE1c nhau."
+  },
+  ach_43_all_5_true_endings: {
+    en: "Gather 4+ Satchel Artifacts in a run and maintain >= 75% across all meters to unlock all 5 secret True Endings.",
+    vi: "Thu th\u1EADp 4+ C\u1ED5 V\u1EADt trong m\u1ED9t l\u01B0\u1EE3t v\xE0 gi\u1EEF >= 75% c\u1EA3 3 ch\u1EC9 s\u1ED1 \u0111\u1EC3 m\u1EDF kh\xF3a to\xE0n b\u1ED9 5 K\u1EBFt C\u1EE5c Ch\xE2n Th\u1EADt."
+  },
+  ach_44_fifteen_endings: {
+    en: "Inspect locked slots in the Ledger (Endings tab) to see which Ending tiers you still need.",
+    vi: "M\u1EDF S\u1ED5 Ghi Ch\xE9p (m\u1EE5c K\u1EBFt C\u1EE5c) \u0111\u1EC3 xem c\xE1c \xF4 c\xF2n kh\xF3a thu\u1ED9c nh\xF3m k\u1EBFt c\u1EE5c n\xE0o."
+  },
+  ach_45_all_twenty_endings: {
+    en: "Complete all 5 Death, 5 Bad, 5 Good, and 5 True endings across EP. 01.",
+    vi: "Ho\xE0n th\xE0nh \u0111\u1EE7 5 T\u1EED Vong, 5 X\u1EA5u, 5 T\u1ED1t v\xE0 5 Ch\xE2n Th\u1EADt c\u1EE7a T\u1EADp 01."
+  },
+  ach_46_true_ending_90_all: {
+    en: "Equip Workshop upgrades, collect 3+ artifacts, and keep Coal, Trust, and Composure all >= 85% when triggering a True Ending.",
+    vi: "Trang b\u1ECB n\xE2ng c\u1EA5p X\u01B0\u1EDFng, thu th\u1EADp 3+ c\u1ED5 v\u1EADt v\xE0 gi\u1EEF c\u1EA3 3 ch\u1EC9 s\u1ED1 >= 85% khi k\xEDch ho\u1EA1t K\u1EBFt C\u1EE5c Ch\xE2n Th\u1EADt."
+  },
+  ach_47_polyglot_3_langs: {
+    en: "Open Command Menu & Settings (or title language toggle) and switch between 3 different languages.",
+    vi: "M\u1EDF B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & C\xE0i \u0110\u1EB7t v\xE0 chuy\u1EC3n \u0111\u1ED5i gi\u1EEFa 3 ng\xF4n ng\u1EEF kh\xE1c nhau."
+  },
+  ach_48_all_4_personas: {
+    en: "Open the Voice Rulebook from Command Menu and audition or select all 4 Narrator Personas.",
+    vi: "M\u1EDF Quy T\u1EAFc Gi\u1ECDng \u0110\u1ECDc t\u1EEB B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n v\xE0 ch\u1ECDn th\u1EED c\u1EA3 4 Nh\xE2n V\u1EADt D\u1EABn Truy\u1EC7n."
+  },
+  ach_49_score_5000: {
+    en: "Each unlocked ending (+150), artifact (+125), and medal (+80\u2013500) adds to your cumulative score\u2014aim for Good/True runs.",
+    vi: "M\u1ED7i k\u1EBFt c\u1EE5c (+150), c\u1ED5 v\u1EADt (+125) v\xE0 huy ch\u01B0\u01A1ng (+80\u2013500) \u0111\u1EC1u c\u1ED9ng d\u1ED3n v\xE0o \u0111i\u1EC3m t\u1ED5ng."
+  },
+  ach_50_supreme_legend: {
+    en: "Clear Story & Easy\u2013Med medals first, then hunt Gold medals using Workshop upgrades and Rewind [Z].",
+    vi: "Ho\xE0n th\xE0nh c\xE1c huy ch\u01B0\u01A1ng C\u1ED1t Truy\u1EC7n & D\u1EC5\u2013Trung B\xECnh tr\u01B0\u1EDBc, sau \u0111\xF3 s\u0103n huy ch\u01B0\u01A1ng V\xE0ng b\u1EB1ng n\xE2ng c\u1EA5p X\u01B0\u1EDFng."
+  },
+  ach_57_item_astrolabe: {
+    en: "Investigate the observatory/navigation compartment or First-Class Sleeper cipher lock between 01:00 and 04:00.",
+    vi: "Ki\u1EC3m tra khoang hoa ti\xEAu ho\u1EB7c kh\xF3a m\u1EADt m\xE3 Toa H\u1EA1ng Nh\u1EA5t trong khung gi\u1EDD 01:00 \u0111\u1EBFn 04:00."
+  },
+  ach_58_checkpoint_rewind: {
+    en: "During gameplay, press [Z] or click the Rewind button in the HUD after making a choice.",
+    vi: "Trong l\xFAc ch\u01A1i, nh\u1EA5n [Z] ho\u1EB7c b\u1EA5m n\xFAt Tua L\u1EA1i tr\xEAn thanh c\xF4ng c\u1EE5 sau khi \u0111\xE3 \u0111\u01B0a ra l\u1EF1a ch\u1ECDn."
+  },
+  ach_59_cross_tunguska_trestle: {
+    en: "Push past 04:30 with sufficient Boiler Coal so the locomotive clears the frozen Tunguska viaduct.",
+    vi: "Gi\u1EEF \u0111\u1EE7 Than L\xF2 v\u01B0\u1EE3t qua m\u1ED1c 04:30 \u0111\u1EC3 \u0111\u1EA7u m\xE1y b\u0103ng qua c\u1EA7u c\u1EA1n Tunguska \u0111\xF3ng b\u0103ng."
+  },
+  ach_60_reach_baikal_dock_0800: {
+    en: "Survive all 12 hours of the extended Krasnoyarsk -> Lake Baikal watch through 08:00 dawn.",
+    vi: "S\u1ED1ng s\xF3t tr\u1ECDn v\u1EB9n 12 gi\u1EDD t\u1EEB Krasnoyarsk \u0111\u1EBFn b\u1EBFn H\u1ED3 Baikal l\xFAc 08:00 s\xE1ng."
+  },
+  ach_61_six_artifacts: {
+    en: "Prioritize investigation & compartment search choices across early, mid, and late-night hours to collect 6 artifacts in one run.",
+    vi: "\u01AFu ti\xEAn c\xE1c l\u1EF1a ch\u1ECDn \u0111i\u1EC1u tra, l\u1EE5c so\xE1t khoang t\xE0u t\u1EEB \u0111\u1EA7u \u0111\u1EBFn cu\u1ED1i \u0111\xEAm \u0111\u1EC3 gom 6 c\u1ED5 v\u1EADt trong m\u1ED9t l\u01B0\u1EE3t."
+  },
+  ach_62_all_eight_artifacts: {
+    en: "Visit Radio Cabin, Sleeper, Dining Car, Command Car, and Infirmary in one run\u2014collect every artifact before 06:00.",
+    vi: "Gh\xE9 \u0111\u1EE7 Toa \u0110i\u1EC7n B\xE1o, Toa Ng\u1EE7, Toa \u0102n, Toa Ch\u1EC9 Huy v\xE0 Toa Y T\u1EBF trong m\u1ED9t l\u01B0\u1EE3t \u0111\u1EC3 thu th\u1EADp \u0111\u1EE7 8 c\u1ED5 v\u1EADt."
+  },
+  ach_63_meet_all_8_characters: {
+    en: "Encounter Volkov, Countess, Lindqvist, Nadia, Orlov, Dr. Sorokina, the Saboteur, and the Harbinger across your runs.",
+    vi: "G\u1EB7p g\u1EE1 \u0111\u1EE7 8 nh\xE2n v\u1EADt: Volkov, N\u1EEF B\xE1 T\u01B0\u1EDBc, Lindqvist, Nadia, Orlov, B\xE1c S\u0129 Sorokina, K\u1EBB Ph\xE1 Ho\u1EA1i v\xE0 S\u1EE9 Gi\u1EA3 B\u0103ng Gi\xE1."
+  },
+  ach_64_all_28_endings: {
+    en: "Unlock all 20 main endings plus all 8 extended dawn/chronicle endings in the Ledger.",
+    vi: "M\u1EDF kh\xF3a to\xE0n b\u1ED9 20 k\u1EBFt c\u1EE5c ch\xEDnh c\xF9ng 8 k\u1EBFt c\u1EE5c m\u1EDF r\u1ED9ng trong S\u1ED5 Ghi Ch\xE9p."
+  },
+  ach_65_grand_65_legend: {
+    en: "Unlock 64 other EP. 01 medals to automatically earn the 65th Grand Imperial Medal.",
+    vi: "M\u1EDF kh\xF3a 64 huy ch\u01B0\u01A1ng c\xF2n l\u1EA1i c\u1EE7a T\u1EADp 01 \u0111\u1EC3 t\u1EF1 \u0111\u1ED9ng nh\u1EADn Huy Ch\u01B0\u01A1ng Ho\xE0ng Gia th\u1EE9 65."
+  }
+};
 function condenseForDisplay(raw, maxChars = 155) {
   const clean = raw.replace(/\s+/g, " ").trim();
   if (clean.length <= maxChars) return clean;
@@ -103965,7 +104083,7 @@ function App() {
                             /* @__PURE__ */ jsxs6(
                               "h3",
                               {
-                                className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5",
+                                className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1",
                                 style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display },
                                 children: [
                                   ach.code,
@@ -103974,7 +104092,14 @@ function App() {
                                 ]
                               }
                             ),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: locAch.desc })
+                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-2", children: locAch.desc }),
+                            guideOpen && /* @__PURE__ */ jsxs6("div", { className: "mt-2 px-2.5 py-1.5 rounded border border-amber-500/45 bg-[#141008] text-xs sm:text-sm text-amber-200 leading-snug line-clamp-2", children: [
+                              /* @__PURE__ */ jsxs6("span", { className: "font-bold uppercase text-amber-400 mr-1.5", children: [
+                                "\u{1F4A1} ",
+                                lang === "vi" ? "G\u1EE3i \xFD:" : "Guide:"
+                              ] }),
+                              EP1_MEDAL_GUIDES[ach.id]?.[lang === "vi" ? "vi" : "en"] ?? (lang === "vi" ? "Ki\u1EC3m tra S\u1ED5 Ghi Ch\xE9p \u0111\u1EC3 theo d\xF5i \u0111i\u1EC1u ki\u1EC7n m\u1EDF kh\xF3a." : "Check the Ledger to track this commendation requirement.")
+                            ] })
                           ] })
                         ] }),
                         /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
@@ -104028,12 +104153,19 @@ function App() {
                             }
                           ),
                           /* @__PURE__ */ jsxs6("div", { className: "flex-1 min-w-0", children: [
-                            /* @__PURE__ */ jsxs6("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
+                            /* @__PURE__ */ jsxs6("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
                               m.code,
                               " \u2022 ",
                               m.title
                             ] }),
-                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: guideOpen ? m.guide : m.desc })
+                            /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-2", children: m.desc }),
+                            guideOpen && /* @__PURE__ */ jsxs6("div", { className: "mt-2 px-2.5 py-1.5 rounded border border-amber-500/45 bg-[#141008] text-xs sm:text-sm text-amber-200 leading-snug line-clamp-2", children: [
+                              /* @__PURE__ */ jsxs6("span", { className: "font-bold uppercase text-amber-400 mr-1.5", children: [
+                                "\u{1F4A1} ",
+                                lang === "vi" ? "G\u1EE3i \xFD:" : "Guide:"
+                              ] }),
+                              m.guide
+                            ] })
                           ] })
                         ] }),
                         /* @__PURE__ */ jsxs6("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
