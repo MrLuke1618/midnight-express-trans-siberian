@@ -787,721 +787,149 @@ import {
 import React6, { useCallback as useCallback3, useEffect as useEffect8, useMemo as useMemo3, useRef as useRef8, useState as useState7 } from "react";
 
 // Midnight Express project-files/artifactsCatalog.ts
-var EXPANSION_ARTIFACTS = {
-  // === EP. 02 — BAIKAL ICEBREAKER FERRY ===
-  ep2_steam_wrench: {
-    id: "ep2_steam_wrench",
-    episodeId: "ep2_baikal_icebreaker",
-    sheet: "ep02Artifacts",
-    isWidescreenSheet: true,
-    name: "Icebreaker Steam Wrench",
-    nameVi: "C\u1EDD L\xEA H\u01A1i N\u01B0\u1EDBc Ph\xE1 B\u0103ng",
-    shortName: "Steam Wrench",
-    shortNameVi: "C\u1EDD L\xEA H\u01A1i N\u01B0\u1EDBc",
-    description: "Heavy brass-and-steel naval boiler wrench forged to unfreeze jammed prow-ram steam manifolds.",
-    descriptionVi: "C\u1EDD l\xEA n\u1ED3i h\u01A1i h\u1EA3i qu\xE2n b\u1EB1ng \u0111\u1ED3ng v\xE0 th\xE9p d\xF9ng \u0111\u1EC3 th\xF4ng van h\u01A1i m\u0169i t\xE0u ph\xE1 b\u0103ng.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
+var QUADS = [
+  { col: 0, row: 0, bgPos: "0% 0%" },
+  { col: 1, row: 0, bgPos: "100% 0%" },
+  { col: 0, row: 1, bgPos: "0% 100%" },
+  { col: 1, row: 1, bgPos: "100% 100%" }
+];
+var SEEDS = [
+  // EP. 02 — BAIKAL ICEBREAKER FERRY
+  ["ep2_steam_wrench", "ep2_baikal_icebreaker", "ep02Art1", 0, "Icebreaker Steam Wrench", "C\u1EDD L\xEA H\u01A1i N\u01B0\u1EDBc Ph\xE1 B\u0103ng", "Steam Wrench", "C\u1EDD L\xEA H\u01A1i N\u01B0\u1EDBc", "Frosted brass naval wrench forged to unfreeze jammed prow-ram steam manifolds.", "C\u1EDD l\xEA h\u1EA3i qu\xE2n b\u1ECDc b\u0103ng d\xF9ng th\xF4ng van h\u01A1i m\u0169i ph\xE0 ph\xE1 b\u0103ng."],
+  ["ep2_hydrophone_tape", "ep2_baikal_icebreaker", "ep02Art1", 1, "Hydrophone Morse Tape", "B\u0103ng \u0110i\u1EC7n B\xE1o Th\u1EE7y \xC2m", "Hydrophone Tape", "B\u0103ng Th\u1EE7y \xC2m", "Perforated telegraph spool recording White Guard sledge patrol frequencies.", "Cu\u1ED9n b\u0103ng \u0111i\u1EC7n b\xE1o ghi t\u1EA7n s\u1ED1 tu\u1EA7n tra c\u1EE7a xe tr\u01B0\u1EE3t b\u0103ng B\u1EA1ch V\u1EC7."],
+  ["ep2_sounding_leadline", "ep2_baikal_icebreaker", "ep02Art1", 2, "Baikal Sounding Leadline", "D\xE2y D\xF2 \u0110\xE1y H\u1ED3 Baikal", "Sounding Leadline", "D\xE2y D\xF2 \u0110\xE1y", "Brass-and-steel depth leadline charting submerged reefs beneath pack ice.", "D\xE2y d\xF2 \u0111\u1ED9 s\xE2u b\u1EB1ng \u0111\u1ED3ng gi\xFAp tr\xE1nh \u0111\xE1 ng\u1EA7m d\u01B0\u1EDBi l\u1EDBp b\u0103ng H\u1ED3 Baikal."],
+  ["ep2_frost_flare_pistol", "ep2_baikal_icebreaker", "ep02Art1", 3, "Frost-Blue Flare Pistol", "S\xFAng Ph\xE1o S\xE1ng B\u0103ng Xanh", "Flare Pistol", "S\xFAng Ph\xE1o S\xE1ng", "Engraved brass signal pistol firing blinding frost-blue flares across the ice.", "S\xFAng t\xEDn hi\u1EC7u \u0111\u1ED3ng b\u1EAFn ph\xE1o s\xE1ng xanh xua tan ph\u1EE5c k\xEDch gi\u1EEFa h\u1ED3 b\u0103ng."],
+  ["ep2_thermal_icepick", "ep2_baikal_icebreaker", "ep02Art2", 0, "Thermal Coil Ice-Pick", "R\xECu Ph\xE1 B\u0103ng Cu\u1ED9n Nhi\u1EC7t", "Thermal Ice-Pick", "R\xECu B\u0103ng Nhi\u1EC7t", "Brass ice-pick wrapped in a glowing heating coil to cleave 3-meter pack ice.", "R\xECu leo n\xFAi g\u1EAFn cu\u1ED9n nhi\u1EC7t r\u1EF1c \u0111\u1ECF ch\xE9m xuy\xEAn l\u1EDBp b\u0103ng d\xE0y ba m\xE9t."],
+  ["ep2_sledge_cipher_case", "ep2_baikal_icebreaker", "ep02Art2", 1, "Sokolova Dispatch Case", "H\u1ED9p M\u1EADt L\u1EC7nh Sokolova", "Cipher Case", "H\u1ED9p M\u1EADt L\u1EC7nh", "Armored-sledge courier case containing Baroness Sokolova\u2019s ice-pirate orders.", "H\u1ED9p t\xE0i li\u1EC7u m\u1EADt c\u1EE7a N\u1EEF Nam T\u01B0\u1EDBc Sokolova ghi k\u1EBF ho\u1EA1ch c\u01B0\u1EDBp ph\xE0."],
+  ["ep2_diving_valve_wheel", "ep2_baikal_icebreaker", "ep02Art2", 2, "Stern Vault Valve Wheel", "Van H\u1EA7m \u0110u\xF4i T\xE0u Ch\xECm", "Vault Valve", "Van H\u1EA7m T\xE0u", "Heavy brass diving-bell wheel unlocking the flooded stern rail chamber.", "B\xE1nh van \u0111\u1ED3ng m\u1EDF kh\xF3a khoang h\u1EA7m ch\xECm d\u01B0\u1EDBi \u0111u\xF4i ph\xE0 Baikal."],
+  ["ep2_baikal_cryo_key", "ep2_baikal_icebreaker", "ep02Art2", 3, "Baikal Cryo-Key", "Ch\xECa Kh\xF3a B\u0103ng Gi\xE1 Baikal", "Baikal Cryo-Key", "Ch\xECa Kh\xF3a Baikal", "Tsar-era crystalline resonance key salvaged from the sunken Baikal rail vault.", "Ch\xECa kh\xF3a tinh th\u1EC3 th\u1EDDi Sa Ho\xE0ng tr\u1EE5c v\u1EDBt t\u1EEB h\u1EA7m t\xE0u ch\xECm H\u1ED3 Baikal."],
+  // EP. 03 — FIRST-CLASS CIPHER
+  ["ep3_berth_passkey", "ep3_first_class_cipher", "ep03Art1", 0, "Conductor's Berth Passkey", "Ch\xECa Khoang H\u1EA1ng Nh\u1EA5t", "Berth Passkey", "Ch\xECa Khoang Nh\u1EA5t", "Silver-and-brass master key opening sealed First-Class sleeper berths.", "Ch\xECa kh\xF3a v\u1EA1n n\u0103ng m\u1EDF to\xE0n b\u1ED9 khoang ng\u1EE7 h\u1EA1ng nh\u1EA5t b\u1ECB kh\xF3a tr\xE1i."],
+  ["ep3_violet_cufflink", "ep3_first_class_cipher", "ep03Art1", 1, "Violet-Stained Cufflink", "Khuy Tay D\xEDnh M\u1EF1c T\xEDm", "Violet Cufflink", "Khuy M\u1EF1c T\xEDm", "Monogrammed Okhrana cufflink smeared with fresh violet ink\u2014proof of the mole.", "Khuy tay b\u1EA1c d\xEDnh m\u1EF1c m\u1EADt m\xE3 t\xEDm t\u01B0\u01A1i\u2014b\u1EB1ng ch\u1EE9ng v\u1EA1ch m\u1EB7t gi\xE1n \u0111i\u1EC7p."],
+  ["ep3_cipher_loupe", "ep3_first_class_cipher", "ep03Art1", 2, "Smolensk Cipher Loupe", "K\xEDnh L\xFAp Gi\u1EA3i M\xE3 Smolensk", "Cipher Loupe", "K\xEDnh Gi\u1EA3i M\xE3", "Multi-lens brass monocle calibrated to read micro-etched Okhrana manifests.", "K\xEDnh l\xFAp \u0111\u1ED3ng \u0111\u1ECDc c\xE1c d\xF2ng m\u1EADt m\xE3 kh\u1EAFc si\xEAu nh\u1ECF tr\xEAn v\u1EADn \u0111\u01A1n."],
+  ["ep3_okhrana_envelope", "ep3_first_class_cipher", "ep03Art1", 3, "Crimson Okhrana Dispatch", "M\u1EADt Th\u01B0 Okhrana Ni\xEAm S\xE1p", "Okhrana Dispatch", "M\u1EADt Th\u01B0 \u0110\u1ECF", "Crimson-wax sealed envelope linking the sleeper mole to Istanbul contacts.", "Phong th\u01B0 \u0111\xF3ng d\u1EA5u s\xE1p \u0111\u1ECF n\u1ED1i \u0111\u01B0\u1EDDng d\xE2y gi\xE1n \u0111i\u1EC7p t\u1EDBi Istanbul."],
+  ["ep3_violet_fountain_pen", "ep3_first_class_cipher", "ep03Art2", 0, "Violet Cipher Pen", "B\xFAt M\xE1y M\u1EF1c M\u1EADt M\xE3 T\xEDm", "Cipher Pen", "B\xFAt M\u1EF1c T\xEDm", "Brass fountain pen dripping rare violet ink matching the corridor stains.", "B\xFAt m\xE1y \u0111\u1ED3ng r\u1EC9 m\u1EF1c t\xEDm tr\xF9ng kh\u1EDBp v\u1EBFt m\u1EF1c tr\xEAn th\u1EA3m toa h\u1EA1ng nh\u1EA5t."],
+  ["ep3_detective_glass", "ep3_first_class_cipher", "ep03Art2", 1, "Voronin's Evidence Glass", "K\xEDnh Hi\u1EC3n Vi Voronin", "Evidence Glass", "K\xEDnh \u0110i\u1EC1u Tra", "Inspector Voronin\u2019s brass magnifying glass revealing forged passenger stamps.", "K\xEDnh l\xFAp c\u1EE7a Thanh Tra Voronin gi\xFAp ph\xE1t hi\u1EC7n d\u1EA5u m\u1ED9c gi\u1EA3 tr\xEAn v\xE9."],
+  ["ep3_acid_keybox_pin", "ep3_first_class_cipher", "ep03Art2", 2, "Keybox Disarming Pin", "Ch\u1ED1t Ph\xE1 B\u1EABy H\u1ED9p Kh\xF3a", "Disarming Pin", "Ch\u1ED1t Ph\xE1 B\u1EABy", "Velvet-cased brass pin disarming the acid-vial trap inside Nadia\u2019s keybox.", "Ch\u1ED1t \u0111\u1ED3ng v\xF4 hi\u1EC7u h\xF3a b\u1EABy b\xECnh axit b\xEAn trong h\u1ED9p kh\xF3a c\u1EE7a Nadia."],
+  ["ep3_global_cipher_ledger", "ep3_first_class_cipher", "ep03Art2", 3, "Global Cipher Ledger", "S\u1ED5 M\u1EADt M\xE3 To\xE0n C\u1EA7u", "Cipher Ledger", "S\u1ED5 M\u1EADt M\xE3", "Crimson leather codebook charting all 20 Eurasian & Trans-Oceanic Nodes.", "Cu\u1ED1n s\u1ED5 b\xECa da \u0111\u1ECF ghi t\u1ECDa \u0111\u1ED9 to\xE0n b\u1ED9 20 Tr\u1EA1m C\u1ED9ng H\u01B0\u1EDFng to\xE0n c\u1EA7u."],
+  // EP. 04 — ORIENT EXPRESS: SIRKECI
+  ["ep4_switch_lever_key", "ep4_paris_istanbul", "ep04Art1", 0, "Sirkeci Switchyard Key", "Ch\xECa B\u1EBB Ghi Sirkeci", "Switchyard Key", "Ch\xECa B\u1EBB Ghi", "Ottoman iron-and-brass switch key preventing derailment at Switch #4.", "Ch\xECa kh\xF3a s\u1EAFt b\u1ECDc \u0111\u1ED3ng kh\xF3a ch\u1EB7t ghi t\xE0u s\u1ED1 4 kh\u1ECFi b\u1ECDn bu\xF4n l\u1EADu."],
+  ["ep4_ferry_pass", "ep4_paris_istanbul", "ep04Art1", 1, "Bosphorus Diplomatic Pass", "Th\xF4ng H\xE0nh Bosphorus", "Diplomatic Pass", "Th\xF4ng H\xE0nh \u0110\u1ECF", "Wax-sealed Ottoman folio granting passage past Kemal Bey\u2019s salon guards.", "H\u1ED3 s\u01A1 th\xF4ng h\xE0nh \u0111\xF3ng d\u1EA5u s\xE1p \u0111\u1ECF v\u01B0\u1EE3t qua l\xEDnh g\xE1c c\u1EE7a Kemal Bey."],
+  ["ep4_prism_decoder", "ep4_paris_istanbul", "ep04Art1", 2, "Stained-Glass Prism", "L\u0103ng K\xEDnh V\xF2m K\xEDnh M\xE0u", "Prism Decoder", "L\u0103ng K\xEDnh", "Optical brass prism aligning Sirkeci\u2019s rose-window beams onto the vault.", "L\u0103ng k\xEDnh \u0111\u1ED3ng h\u1ED9i t\u1EE5 \xE1nh s\xE1ng v\xF2m k\xEDnh m\xE0u m\u1EDF h\u1EA7m b\xED m\u1EADt ga Sirkeci."],
+  ["ep4_crescent_lantern", "ep4_paris_istanbul", "ep04Art1", 3, "Ottoman Crescent Lantern", "\u0110\xE8n L\u1ED3ng Tr\u0103ng Khuy\u1EBFt", "Crescent Lantern", "\u0110\xE8n Tr\u0103ng Khuy\u1EBFt", "Filigreed brass signal lamp piercing thick Bosphorus harbor fog.", "\u0110\xE8n t\xEDn hi\u1EC7u \u0111\u1ED3ng ch\u1EA1m tr\u0103ng khuy\u1EBFt r\u1ECDi xuy\xEAn s\u01B0\u01A1ng m\xF9 eo bi\u1EC3n Bosphorus."],
+  ["ep4_poison_tester_vial", "ep4_paris_istanbul", "ep04Art2", 0, "Silver Reagent Vial", "\u1ED0ng Th\u1EED \u0110\u1ED9c B\u1EA1c Ottoman", "Reagent Vial", "\u1ED0ng Th\u1EED \u0110\u1ED9c", "Antique Turkish brass-and-silver vial detecting laced bunker fumes and tea.", "\u1ED0ng th\u1EED b\u1EA1c ph\xE1t hi\u1EC7n kh\xED \u0111\u1ED9c v\xE0 thu\u1ED1c m\xEA trong khoang ngo\u1EA1i giao."],
+  ["ep4_smuggler_dagger", "ep4_paris_istanbul", "ep04Art2", 1, "Syndicate Pearl Dagger", "Dao G\u0103m Kh\u1EA3m Trai", "Pearl Dagger", "Dao Kh\u1EA3m Trai", "Confiscated Bosphorus Smuggler Syndicate blade with hidden cipher notch.", "Dao g\u0103m c\u1EE7a b\u0103ng bu\xF4n l\u1EADu Bosphorus gi\u1EA5u kh\xEDa m\u1EADt m\xE3 tr\xEAn c\xE1n ng\u1ECDc trai."],
+  ["ep4_clocktower_crank", "ep4_paris_istanbul", "ep04Art2", 2, "Sirkeci Clocktower Crank", "Tay Quay Th\xE1p \u0110\u1ED3ng H\u1ED3", "Clocktower Crank", "Tay Quay Th\xE1p", "Heavy brass winding crank unlocking the Golden Horn underground chamber.", "Tay quay \u0111\u1ED3ng m\u1EDF c\xE1nh c\u1EEDa m\u1EADt th\u1EA5t b\xEAn d\u01B0\u1EDBi th\xE1p \u0111\u1ED3ng h\u1ED3 ga Sirkeci."],
+  ["ep4_ottoman_seal", "ep4_paris_istanbul", "ep04Art2", 3, "Ottoman Resonance Seal", "\u1EA4n C\u1ED9ng H\u01B0\u1EDFng Ottoman", "Ottoman Seal", "\u1EA4n Ottoman", "Imperial gold-and-emerald mechanical seal guarding Node #4 at Sirkeci.", "\u1EA4n c\u01A1 kh\xED v\xE0ng n\u1EA1m ng\u1ECDc l\u1EE5c b\u1EA3o canh gi\u1EEF Tr\u1EA1m C\u1ED9ng H\u01B0\u1EDFng s\u1ED1 4."],
+  // EP. 05 — VENICE-SIMPLON TUNNEL
+  ["ep5_brake_key", "ep5_venice_simplon", "ep05Art1", 0, "Simplon Brake Key", "Ch\xECa Phanh Simplon", "Brake Key", "Ch\xECa Phanh", "Alpine brass emergency brake handle arresting runaway speeds in the bore.", "Tay kh\xF3a phanh \u0111\u1ED3ng chuy\xEAn d\u1EE5ng cho \u0111\u01B0\u1EDDng h\u1EA7m xuy\xEAn n\xFAi Alps d\xE0i 20km."],
+  ["ep5_detonator_pliers", "ep5_venice_simplon", "ep05Art1", 1, "Black-Hand Wire Cutters", "K\xECm C\u1EAFt D\xE2y K\xEDp N\u1ED5", "Wire Cutters", "K\xECm C\u1EAFt D\xE2y", "Insulated copper-wire shears disarming Il Mascherato\u2019s tunnel charges.", "K\xECm c\xE1ch \u0111i\u1EC7n v\xF4 hi\u1EC7u h\xF3a d\xE2y k\xEDp n\u1ED5 s\u1EADp h\u1EA7m c\u1EE7a Il Mascherato."],
+  ["ep5_lagoon_flare", "ep5_venice_simplon", "ep05Art1", 2, "Lagoon Signal Flare", "Ph\xE1o S\xE1ng \u0110\u1EA7m Ph\xE1", "Lagoon Flare", "Ph\xE1o S\xE1ng", "Antique brass flare cartridge illuminating pitch-black tunnel blackouts.", "\u1ED0ng ph\xE1o s\xE1ng h\xE0ng h\u1EA3i soi r\u1ECDi b\xF3ng t\u1ED1i \u0111\u1EB7c qu\xE1nh trong h\u1EA7m Simplon."],
+  ["ep5_murano_compass", "ep5_venice_simplon", "ep05Art1", 3, "Murano Storm Compass", "La B\xE0n K\xEDnh Murano", "Murano Compass", "La B\xE0n Murano", "Signora Chiara\u2019s glass-domed lagoon compass guiding causeway crossings.", "La b\xE0n th\u1EE7y tinh Murano c\u1EE7a Chiara d\u1EABn \u0111\u01B0\u1EDDng qua c\u1EA7u \u0111\u1EA7m ph\xE1 b\xE3o t\u1ED1."],
+  ["ep5_gondola_hook", "ep5_venice_simplon", "ep05Art2", 0, "Gondola Mooring Hook", "M\xF3c Neo Thuy\u1EC1n Gondola", "Mooring Hook", "M\xF3c Gondola", "Brass grapple hook securing drifting rail-cars against lagoon storm surges.", "M\xF3c \u0111\u1ED3ng gi\u1EEF ch\u1EB7t toa t\xE0u tr\u01B0\u1EDBc s\xF3ng b\xE3o tr\xEAn c\u1EA7u c\u1EA1n Venice."],
+  ["ep5_blackhand_stiletto", "ep5_venice_simplon", "ep05Art2", 1, "Il Mascherato Stiletto", "Ki\u1EBFm G\u0103m B\xE0n Tay \u0110en", "Black-Hand Blade", "Ki\u1EBFm G\u0103m \u0110en", "Silver Black-Hand dagger dropped by Il Mascherato in the velvet aisle.", "L\u01B0\u1EE1i g\u0103m b\u1EA1c c\u1EE7a t\u1ED5 ch\u1EE9c B\xE0n Tay \u0110en r\u01A1i l\u1EA1i tr\xEAn l\u1ED1i \u0111i toa ng\u1EE7."],
+  ["ep5_tunnel_spirit_level", "ep5_venice_simplon", "ep05Art2", 2, "Alpine Bore Spirit Level", "Th\u01B0\u1EDBc Th\u0103ng B\u1EB1ng H\u1EA7m \u0110\xE1", "Spirit Level", "Th\u01B0\u1EDBc H\u1EA7m \u0110\xE1", "Surveyor\u2019s brass level locating the hidden Swiss border service adit.", "Th\u01B0\u1EDBc th\u1EE7y ng\xE2n \u0111\u1ED3ng gi\xFAp t\xECm ra c\u1EEDa ng\xE1ch b\xED m\u1EADt \u1EDF bi\xEAn gi\u1EDBi Th\u1EE5y S\u0129."],
+  ["ep5_venetian_mask", "ep5_venice_simplon", "ep05Art2", 3, "Venetian Resonance Mask", "M\u1EB7t N\u1EA1 C\u1ED9ng H\u01B0\u1EDFng Venice", "Venetian Mask", "M\u1EB7t N\u1EA1 Venice", "Silver-and-gold mechanical mask attuning Alpine harmonic frequencies.", "M\u1EB7t n\u1EA1 c\u01A1 kh\xED b\u1EA1c m\u1EA1 v\xE0ng \u0111i\u1EC1u h\xF2a t\u1EA7n s\u1ED1 t\u1EA1i c\u1EEDa h\u1EA7m bi\xEAn gi\u1EDBi Th\u1EE5y S\u0129."],
+  // EP. 06 — ST. MORITZ – JUNGFRAU
+  ["ep6_cogwheel_key", "ep6_stmoritz_jungfrau", "ep06Art1", 0, "Landwasser Cogwheel Key", "Ch\xECa B\xE1nh R\u0103ng Landwasser", "Cogwheel Key", "Ch\xECa B\xE1nh R\u0103ng", "Frost-dusted Swiss rack-railway gear key locking max-torque climbs.", "Ch\xECa kh\xF3a b\xE1nh r\u0103ng \u0111\u01B0\u1EDDng s\u1EAFt Th\u1EE5y S\u0129 gi\u1EEF l\u1EF1c k\xE9o tr\xEAn c\u1EA7u \u0111\xE1 Landwasser."],
+  ["ep6_pendulum_tape", "ep6_stmoritz_jungfrau", "ep06Art1", 1, "Glacier Chronometer Coil", "Cu\u1ED9n \xC1p K\u1EBF S\xF4ng B\u0103ng", "Pendulum Tape", "\xC1p K\u1EBF B\u0103ng", "Observatory coil calibrated by Lukas to counter-resonate avalanche charges.", "Cu\u1ED9n \xE1p k\u1EBF do Lukas hi\u1EC7u ch\u1EC9nh tri\u1EC7t ti\xEAu s\xF3ng n\u1ED5 tuy\u1EBFt l\u1EDF."],
+  ["ep6_avalanche_axe", "ep6_stmoritz_jungfrau", "ep06Art1", 2, "Engadin Avalanche Axe", "R\xECu Tuy\u1EBFt L\u1EDF Engadin", "Avalanche Axe", "R\xECu Engadin", "Brass-and-steel ice axe clearing glacial walls at 3,454 meters.", "R\xECu leo n\xFAi ph\xE1 v\xE1ch b\u0103ng \u1EDF \u0111\u1ED9 cao 3.454m tr\xEAn \u0111\u1EC9nh Jungfrau."],
+  ["ep6_alpine_barometer", "ep6_stmoritz_jungfrau", "ep06Art1", 3, "Swiss Glacier Barometer", "Kh\xED \xC1p K\u1EBF \u0110\u1EC9nh B\u0103ng", "Glacier Barometer", "Kh\xED \xC1p K\u1EBF", "Brass altimeter warning of sudden barometric drops before avalanches.", "\u0110\u1ED3ng h\u1ED3 kh\xED \xE1p \u0111\u1ED3ng c\u1EA3nh b\xE1o tr\u01B0\u1EDBc nh\u1EEFng tr\u1EADn tuy\u1EBFt l\u1EDF b\u1EA5t ng\u1EDD."],
+  ["ep6_avalanche_wire", "ep6_stmoritz_jungfrau", "ep06Art2", 0, "Detonator Wire Spool", "Cu\u1ED9n D\xE2y K\xEDch N\u1ED5 Tuy\u1EBFt", "Wire Spool", "Cu\u1ED9n D\xE2y N\u1ED5", "Directorate blasting wire severed above the Landwasser stone viaduct.", "Cu\u1ED9n d\xE2y k\xEDp n\u1ED5 thu gi\u1EEF t\u1EEB b\u1EABy tuy\u1EBFt l\u1EDF tr\xEAn c\u1EA7u c\u1EA1n Landwasser."],
+  ["ep6_glacier_goggles", "ep6_stmoritz_jungfrau", "ep06Art2", 1, "Engadin Snow Goggles", "K\xEDnh Ch\u1ED1ng L\xF3a Tuy\u1EBFt Tr\u1EAFng", "Snow Goggles", "K\xEDnh Tuy\u1EBFt Tr\u1EAFng", "Brass-rimmed glacial goggles protecting sight in blinding whiteouts.", "K\xEDnh \u0111\u1ED3ng ch\u1ED1ng m\xF9 tuy\u1EBFt gi\xFAp quan s\xE1t t\xEDn hi\u1EC7u trong b\xE3o tr\u1EAFng."],
+  ["ep6_pendulum_weight", "ep6_stmoritz_jungfrau", "ep06Art2", 2, "Chronos Pendulum Weight", "Qu\u1EA3 L\u1EAFc \u0110\u1ED3ng H\u1ED3 Chronos", "Pendulum Weight", "Qu\u1EA3 L\u1EAFc Chronos", "Precision brass weight stabilizing the Jungfraujoch crystal chamber lock.", "Qu\u1EA3 l\u1EAFc \u0111\u1ED3ng chu\u1EA9n x\xE1c c\xE2n b\u1EB1ng kh\xF3a ph\xF2ng b\u0103ng Jungfraujoch."],
+  ["ep6_alpine_tuning_fork", "ep6_stmoritz_jungfrau", "ep06Art2", 3, "Alpine Tuning Fork", "\xC2m Thoa C\u1ED9ng H\u01B0\u1EDFng Alps", "Alpine Tuning Fork", "\xC2m Thoa Alps", "Twin-pronged crystal fork whose harmonic chord stills Jungfrau blizzards.", "\xC2m thoa pha l\xEA b\u1ECDc \u0111\u1ED3ng l\xE0m d\u1ECBu c\u01A1n b\xE3o tuy\u1EBFt tr\xEAn \u0111\u1EC9nh Jungfraujoch."],
+  // EP. 07 — LONDON – EDINBURGH
+  ["ep7_signal_box_key", "ep7_london_edinburgh", "ep07Art1", 0, "St Pancras Signal Key", "Ch\xECa T\xEDn Hi\u1EC7u St Pancras", "Signal-Box Key", "Ch\xECa T\xEDn Hi\u1EC7u", "British brass interlocking key rerouting blackout blocks out of London.", "Ch\xECa kh\xF3a li\xEAn \u0111\u1ED9ng \u0111\u1ED3ng chuy\u1EC3n h\u01B0\u1EDBng t\xEDn hi\u1EC7u r\u1EDDi ga St Pancras."],
+  ["ep7_scotsman_log", "ep7_london_edinburgh", "ep07Art1", 1, "Flying Scotsman Log", "S\u1ED5 \u0110i\u1EC7n B\xE1o Scotsman", "Scotsman Log", "S\u1ED5 Scotsman", "Leather-bound rail folio exposing Sir Alistair Vance\u2019s sabotage schedule.", "H\u1ED3 s\u01A1 \u0111\u01B0\u1EDDng s\u1EAFt Anh ph\u01A1i b\xE0y l\u1ECBch tr\xECnh ph\xE1 ho\u1EA1i c\u1EA7u Forth c\u1EE7a Vance."],
+  ["ep7_rivet_gauge", "ep7_london_edinburgh", "ep07Art1", 2, "Cantilever Rivet Gauge", "Th\u01B0\u1EDBc \u0110o \u0110inh T\xE1n C\u1EA7u", "Rivet Gauge", "Th\u01B0\u1EDBc \u0110inh T\xE1n", "Precision caliper detecting tampered pins on the Firth of Forth span.", "Th\u01B0\u1EDBc k\u1EB9p \u0111\u1ED3ng ph\xE1t hi\u1EC7n ch\u1ED1t c\u1EA7u b\u1ECB th\xE1o l\u1ECFng gi\u1EEFa b\xE3o bi\u1EC3n B\u1EAFc."],
+  ["ep7_blackout_lamp", "ep7_london_edinburgh", "ep07Art1", 3, "Blackout Hooded Lamp", "\u0110\xE8n T\xEDn Hi\u1EC7u Che S\xE1ng", "Blackout Lamp", "\u0110\xE8n Che S\xE1ng", "Evelyn Finch\u2019s hooded brass lamp signaling safely through air-raid sirens.", "\u0110\xE8n t\xEDn hi\u1EC7u ch\u1EE5p che c\u1EE7a Evelyn gi\xFAp li\xEAn l\u1EA1c an to\xE0n trong \u0111\xEAm b\xE1o \u0111\u1ED9ng."],
+  ["ep7_scotsman_whistle", "ep7_london_edinburgh", "ep07Art2", 0, "Scotsman Footplate Whistle", "C\xF2i B\u1EA1c \u0110\u1EA7u M\xE1y Scotsman", "Footplate Whistle", "C\xF2i Scotsman", "Silver locomotive whistle clearing coastal loop switches in North Sea fog.", "C\xF2i t\xE0u b\u1EB1ng b\u1EA1c ph\xE1t hi\u1EC7u l\u1EC7nh v\u01B0\u1EE3t s\u01B0\u01A1ng m\xF9 b\u1EDD bi\u1EC3n Scotland."],
+  ["ep7_stpancras_token", "ep7_london_edinburgh", "ep07Art2", 1, "St Pancras Brass Token", "Th\u1EBB \u0110\u01B0\u1EDDng Ray St Pancras", "Brass Token", "Th\u1EBB \u0110\u01B0\u1EDDng Ray", "Single-line brass staff token authorizing express priority onto the Forth.", "Th\u1EBB \u0111\u1ED3ng c\u1EA5p quy\u1EC1n \u01B0u ti\xEAn \u0111\u1ED9c \u0111\u1EA1o b\u0103ng qua c\u1EA7u th\xE9p Firth of Forth."],
+  ["ep7_baron_signet", "ep7_london_edinburgh", "ep07Art2", 2, "Vance's Iron Signet Ring", "Nh\u1EABn \u1EA4n Th\xE9p Nam T\u01B0\u1EDBc", "Baron Signet", "Nh\u1EABn Nam T\u01B0\u1EDBc", "Steel signet ring unlocking Vance\u2019s armored draisine signal box.", "Nh\u1EABn \u1EA5n th\xE9p m\u1EDF h\u1ED9p \u0111i\u1EC1u khi\u1EC3n xe g\xF2ong b\u1ECDc th\xE9p c\u1EE7a Sir Alistair."],
+  ["ep7_forth_blueprint", "ep7_london_edinburgh", "ep07Art2", 3, "Forth Bridge Blueprint", "B\u1EA3n V\u1EBD C\u1EA7u Forth", "Forth Blueprint", "B\u1EA3n V\u1EBD Forth", "Brass-ringed schematic encoding the harmonic stress points of Forth Bridge.", "B\u1EA3n v\u1EBD xanh ho\xE0ng gia ghi l\u1EA1i c\xE1c \u0111i\u1EC3m c\u1ED9ng h\u01B0\u1EDFng k\u1EBFt c\u1EA5u c\u1EA7u Forth."],
+  // EP. 08 — CAIRO – ASWAN
+  ["ep8_sand_seal_valve", "ep8_cairo_aswan", "ep08Art1", 0, "Nile Boiler Sand-Seal", "Van Ch\u1EAFn C\xE1t S\xF4ng Nile", "Sand-Seal Valve", "Van Ch\u1EAFn C\xE1t", "Brass louver valve sealing cylinders against choking Khamsin sandstorms.", "Van \u0111\u1ED3ng ch\u1EAFn b\u1EE5i c\xE1t b\u1EA3o v\u1EC7 xi-lanh \u0111\u1EA7u m\xE1y kh\u1ECFi b\xE3o c\xE1t Khamsin."],
+  ["ep8_cataract_scroll", "ep8_cairo_aswan", "ep08Art1", 1, "Cataract Survey Scroll", "Cu\u1ED9n Kh\u1EA3o S\xE1t Aswan", "Cataract Scroll", "Cu\u1ED9n Aswan", "Dr. Tariq\u2019s papyrus chart aligning the Aswan granite obelisk shadow line.", "B\u1EA3n \u0111\u1ED3 kh\u1EA3o c\u1ED5 c\u1EE7a Ti\u1EBFn S\u0129 Tariq c\u0103n \u0111\u01B0\u1EDDng b\xF3ng th\xE1p \u0111\xE1 Aswan."],
+  ["ep8_khamsin_goggles", "ep8_cairo_aswan", "ep08Art1", 2, "Khamsin Amber Goggles", "K\xEDnh B\xE3o C\xE1t H\u1ED5 Ph\xE1ch", "Khamsin Goggles", "K\xEDnh H\u1ED5 Ph\xE1ch", "Desert engineer brass goggles filtering blinding sandstorms and solar glare.", "K\xEDnh \u0111\u1ED3ng th\u1EA5u k\xEDnh h\u1ED5 ph\xE1ch nh\xECn r\xF5 t\xEDn hi\u1EC7u gi\u1EEFa b\xE3o c\xE1t sa m\u1EA1c."],
+  ["ep8_nile_sun_compass", "ep8_cairo_aswan", "ep08Art1", 3, "Nile Solar Sundial", "La B\xE0n M\u1EB7t Tr\u1EDDi S\xF4ng Nile", "Sun Compass", "La B\xE0n N\u1EAFng", "Brass solar compass charting desert rail bearings when magnetic needles fail.", "La b\xE0n m\u1EB7t tr\u1EDDi b\u1EB1ng \u0111\u1ED3ng \u0111\u1ECBnh h\u01B0\u1EDBng qua sa m\u1EA1c khi t\u1EEB tr\u01B0\u1EDDng nhi\u1EC5u lo\u1EA1n."],
+  ["ep8_scorpion_antivenom", "ep8_cairo_aswan", "ep08Art2", 0, "Aswan Antivenom Vial", "\u1ED0ng Huy\u1EBFt Thanh Sa M\u1EA1c", "Antivenom Vial", "Huy\u1EBFt Thanh", "Silver-and-amber medical vial treating heatstroke and desert toxin traps.", "\u1ED0ng thu\u1ED1c gi\u1EA3i nhi\u1EC7t v\xE0 n\u1ECDc \u0111\u1ED9c sa m\u1EA1c c\u1EE7a \u0111o\xE0n kh\u1EA3o c\u1ED5 Aswan."],
+  ["ep8_obelisk_plumb", "ep8_cairo_aswan", "ep08Art2", 1, "Khedivate Obelisk Plumb", "D\xE2y D\u1ECDi \u0110\xE1 Hoa C\u01B0\u01A1ng", "Obelisk Plumb", "D\xE2y D\u1ECDi \u0110\xE1", "Bronze surveyor\u2019s plumb-bob locating the buried Aswan solar chamber.", "Qu\u1EA3 d\u1ECDi \u0111\u1ED3ng gi\xFAp x\xE1c \u0111\u1ECBnh ch\xEDnh x\xE1c v\u1ECB tr\xED h\u1EA7m n\u0103ng l\u01B0\u1EE3ng m\u1EB7t tr\u1EDDi."],
+  ["ep8_desert_cipher_key", "ep8_cairo_aswan", "ep08Art2", 2, "Cartel Telegraph Key", "Kh\xF3a \u0110i\u1EC7n B\xE1o Sa M\u1EA1c", "Cartel Key", "Kh\xF3a Sa M\u1EA1c", "Brass telegraph key jamming Hassan Al-Khoury\u2019s desert raider frequencies.", "Kh\xF3a \u0111i\u1EC7n b\xE1o \u0111\u1ED3ng ph\xE1 s\xF3ng li\xEAn l\u1EA1c c\u1EE7a b\u0103ng c\u01B0\u1EDBp sa m\u1EA1c Khamsin."],
+  ["ep8_aswan_solar_prism", "ep8_cairo_aswan", "ep08Art2", 3, "Aswan Solar Prism", "L\u0103ng K\xEDnh M\u1EB7t Tr\u1EDDi Aswan", "Solar Prism", "L\u0103ng K\xEDnh Aswan", "Pyramid-cut golden crystal focusing sunlight to shatter the Cartel jammer.", "L\u0103ng k\xEDnh pha l\xEA v\xE0ng h\u1ED9i t\u1EE5 \xE1nh m\u1EB7t tr\u1EDDi ph\xE1 tan m\xE1y nhi\u1EC5u s\xF3ng."],
+  // EP. 09 — MARRAKECH – HIGH ATLAS
+  ["ep9_viaduct_key", "ep9_marrakech_atlas", "ep09Art1", 0, "Sandstone Gorge Key", "Ch\xECa H\u1EBBm N\xFAi Atlas", "Gorge Key", "Ch\xECa H\u1EBBm N\xFAi", "Moorish bronze key locking narrow sandstone trestle points in the Atlas.", "Ch\xECa kh\xF3a \u0111\u1ED3ng r\xE8n c\u1ED1 \u0111\u1ECBnh \u0111\u01B0\u1EDDng ray qua c\u1EA7u \u0111\xE1 \u0111\u1ECF d\xE3y Atlas."],
+  ["ep9_orion_star_chart", "ep9_marrakech_atlas", "ep09Art1", 1, "Orion Star-Bearing Chart", "B\u1EA3n \u0110\u1ED3 Tinh T\xFA Orion", "Star Chart", "B\u1EA3n \u0110\u1ED3 Sao", "Amina\u2019s celestial chart exposing Kaid Mansour\u2019s false ravine bonfires.", "B\u1EA3n \u0111\u1ED3 sao c\u1EE7a Amina v\u1EA1ch tr\u1EA7n \u0111\u1ED1ng l\u1EEDa b\u1EABy c\u1EE7a b\u1ECDn c\u01B0\u1EDBp h\u1EBBm n\xFAi."],
+  ["ep9_atlas_horn", "ep9_marrakech_atlas", "ep09Art1", 2, "Atlas Brass Signal Horn", "T\xF9 V\xE0 \u0110\u1ED3ng Atlas", "Signal Horn", "T\xF9 V\xE0 \u0110\u1ED3ng", "Engraved horn whose canyon blast scatters ambush horsemen on the span.", "Chi\u1EBFc t\xF9 v\xE0 \u0111\u1ED3ng vang v\u1ECDng kh\u1EAFp h\u1EBBm n\xFAi l\xE0m ho\u1EA3ng lo\u1EA1n k\u1EF5 binh ph\u1EE5c k\xEDch."],
+  ["ep9_marrakech_lantern", "ep9_marrakech_atlas", "ep09Art1", 3, "Marrakech Star Lantern", "\u0110\xE8n L\u1ED3ng \u0110\xEAm Marrakech", "Star Lantern", "\u0110\xE8n Marrakech", "Crimson-tasseled brass lantern signaling safe passage through the pass.", "\u0110\xE8n l\u1ED3ng \u0111\u1ED3ng tua \u0111\u1ECF b\xE1o hi\u1EC7u l\u1ED1i \u0111i an to\xE0n qua \u0111\xE8o High Atlas."],
+  ["ep9_echo_resonator", "ep9_marrakech_atlas", "ep09Art2", 0, "Sandstone Echo Tube", "\u1ED0ng C\u1ED9ng H\u01B0\u1EDFng H\u1EBBm N\xFAi", "Echo Resonator", "\u1ED0ng C\u1ED9ng H\u01B0\u1EDFng", "Carved sandstone resonator triangulating hidden voices in the red gorge.", "\u1ED0ng c\u1ED9ng h\u01B0\u1EDFng \u0111\xE1 \u0111\u1ECF \u0111\u1ECBnh v\u1ECB \xE2m thanh ph\u1EE5c k\xEDch trong h\u1EBBm n\xFAi s\xE2u."],
+  ["ep9_berber_flask", "ep9_marrakech_atlas", "ep09Art2", 1, "Berber Brass Flask", "B\xECnh B\u1ED9t L\u1EEDa Berber", "Berber Flask", "B\xECnh \u0110\u1ED3ng", "Ornate curved flask carrying dry ignition powder for damp mountain flares.", "B\xECnh \u0111\u1ED3ng ch\u1EA1m kh\u1EAFc ch\u1EE9a thu\u1ED1c m\u1ED3i kh\xF4 gi\xFAp \u0111\u1ED1t ph\xE1o hi\u1EC7u gi\u1EEFa s\u01B0\u01A1ng \u0111\xEAm."],
+  ["ep9_canyon_sextant", "ep9_marrakech_atlas", "ep09Art2", 2, "High Atlas Sextant", "K\xEDnh L\u1EE5c Ph\xE2n H\u1EBBm N\xFAi", "Canyon Sextant", "K\xEDnh L\u1EE5c Ph\xE2n", "Silver-inlaid sextant aligning train headlamps with Orion\u2019s belt.", "K\xEDnh l\u1EE5c ph\xE2n kh\u1EA3m b\u1EA1c c\u0103n chu\u1EA9n h\u01B0\u1EDBng \u0111i theo ch\xF2m sao Orion."],
+  ["ep9_atlas_astrolabe", "ep9_marrakech_atlas", "ep09Art2", 3, "Atlas Starlight Astrolabe", "Thi\xEAn V\u0103n B\xE0n Atlas", "Starlight Astrolabe", "Thi\xEAn V\u0103n B\xE0n", "Moroccan brass-and-sapphire astrolabe locking onto Orion over the pass.", "Thi\xEAn v\u0103n b\xE0n \u0111\u1ED3ng n\u1EA1m ng\u1ECDc lam c\u0103n chu\u1EA9n ch\xF2m sao qua \u0111\xE8o Atlas."],
+  // EP. 10 — MOMBASA – NAIROBI
+  ["ep10_grounding_clamp", "ep10_mombasa_nairobi", "ep10Art1", 0, "Copper Grounding Clamp", "K\u1EB9p Ti\u1EBFp \u0110\u1ECBa D\xE2y \u0110\u1ED3ng", "Grounding Clamp", "K\u1EB9p Ti\u1EBFp \u0110\u1ECBa", "Braided copper clamp channeling Rift Valley lightning into the ballast.", "K\u1EB9p \u0111\u1ED3ng b\u1EC7n d\u1EABn lu\u1ED3ng s\xE9t Thung L\u0169ng T\xE1ch Gi\xE3n xu\u1ED1ng n\u1EC1n ray an to\xE0n."],
+  ["ep10_geomagnetic_coil", "ep10_mombasa_nairobi", "ep10Art1", 1, "Rift Induction Coil", "Cu\u1ED9n C\u1EA3m \u1EE8ng \u0110\u1ECBa T\u1EEB", "Induction Coil", "Cu\u1ED9n \u0110\u1ECBa T\u1EEB", "Engineer Jomo\u2019s spool counteracting reversed polarity on Great Rift rails.", "Cu\u1ED9n d\xE2y c\u1EA3m \u1EE9ng c\u1EE7a Jomo \u0111\u1EA3o ng\u01B0\u1EE3c c\u1EF1c t\xEDnh \u0111\u01B0\u1EDDng ray b\u1ECB nhi\u1EC5m t\u1EEB."],
+  ["ep10_rift_steam_gauge", "ep10_mombasa_nairobi", "ep10Art1", 2, "Arc-Charged Steam Gauge", "\xC1p K\u1EBF H\u1ED3 Quang Rift", "Rift Gauge", "\xC1p K\u1EBF Rift", "Dial glowing with violet storm-charge to warn before lightning strikes.", "\u0110\u1ED3ng h\u1ED3 \xE1p su\u1EA5t ph\xE1t s\xE1ng t\xEDm b\xE1o tr\u01B0\u1EDBc tia s\xE9t \u0111\xE1nh v\xE0o \u0111\u1EA7u m\xE1y."],
+  ["ep10_insulated_glove", "ep10_mombasa_nairobi", "ep10Art1", 3, "High-Voltage Throttle Glove", "G\u0103ng Tay C\xE1ch \u0110i\u1EC7n Cao \xC1p", "Throttle Glove", "G\u0103ng C\xE1ch \u0110i\u1EC7n", "Rubber-and-brass gauntlet allowing safe throttle control during surges.", "G\u0103ng tay c\xE1ch \u0111i\u1EC7n cho ph\xE9p \u0111i\u1EC1u khi\u1EC3n c\u1EA7n ga an to\xE0n gi\u1EEFa c\u01A1n b\xE3o t\u1EEB."],
+  ["ep10_telegraph_arrestor", "ep10_mombasa_nairobi", "ep10Art2", 0, "Rift Surge Arrestor", "B\u1ED9 Ch\u1ED1ng S\xE9t \u0110i\u1EC7n B\xE1o", "Surge Arrestor", "B\u1ED9 Ch\u1ED1ng S\xE9t", "Brass lightning arrestor protecting cab instruments on the Rift escarpment.", "Thi\u1EBFt b\u1ECB ch\u1ED1ng s\xE9t \u0111\u1ED3ng b\u1EA3o v\u1EC7 b\u1EA3ng \u0111i\u1EC1u khi\u1EC3n tr\xEAn v\xE1ch n\xFAi Rift."],
+  ["ep10_trackmaster_baton", "ep10_mombasa_nairobi", "ep10Art2", 1, "Jomo's Trackmaster Baton", "G\u1EADy Ch\u1EC9 Huy \u0110\u01B0\u1EDDng Ray", "Trackmaster Baton", "G\u1EADy Trackmaster", "Ebony-and-brass baton coordinating siding switches across the savannah.", "G\u1EADy ch\u1EC9 huy g\u1ED7 mun b\u1ECDc \u0111\u1ED3ng \u0111i\u1EC1u ph\u1ED1i \u0111\u01B0\u1EDDng tr\xE1nh qua th\u1EA3o nguy\xEAn."],
+  ["ep10_fulgurite_shard", "ep10_mombasa_nairobi", "ep10Art2", 2, "Caged Fulgurite Crystal", "Tinh Th\u1EC3 S\xE9t \u0110\xE1nh Fulgurite", "Fulgurite Shard", "Tinh Th\u1EC3 S\xE9t", "Glass lightning-fused crystal stabilizing the bronze lodestone cradle.", "Tinh th\u1EC3 s\xE9t \u0111\xE1nh b\u1ECDc l\u1ED3ng \u0111\u1ED3ng \u1ED5n \u0111\u1ECBnh b\u1EC7 \u0111\u1EE1 nam ch\xE2m thung l\u0169ng."],
+  ["ep10_rift_lodestone", "ep10_mombasa_nairobi", "ep10Art2", 3, "Rift Valley Lodestone", "\u0110\xE1 Nam Ch\xE2m Rift", "Rift Lodestone", "Nam Ch\xE2m Rift", "Levitating geomagnetic crystal orb neutralizing Nyota\u2019s escarpment storm.", "Qu\u1EA3 c\u1EA7u tinh th\u1EC3 t\u1EEB tr\u01B0\u1EDDng d\u1EADp t\u1EAFt c\u01A1n b\xE3o s\xE9t c\u1EE7a Ti\xEAn Tri Nyota."],
+  // EP. 11 — CALCUTTA – DARJEELING
+  ["ep11_brake_pin", "ep11_calcutta_darjeeling", "ep11Art1", 0, "Batasia Brake Pin", "Ch\u1ED1t Phanh Batasia", "Brake Pin", "Ch\u1ED1t Phanh", "Brass narrow-gauge coupling pin holding cars on rain-slicked hairpins.", "Ch\u1ED1t phanh \u0111\u1ED3ng kh\u1ED5 h\u1EB9p gi\u1EEF ch\u1EB7t toa t\xE0u tr\xEAn kh\xFAc cua tr\u01A1n tr\u01B0\u1EE3t."],
+  ["ep11_ghum_prayer_seal", "ep11_calcutta_darjeeling", "ep11Art1", 1, "Ghum Cedar Seal", "\u1EA4n Tu Vi\u1EC7n Ghum", "Monastery Seal", "\u1EA4n Tu Vi\u1EC7n", "Carved cedar scroll from Tenzin unlocking the 2,258m cloudline sanctuary.", "Cu\u1ED9n \u1EA5n g\u1ED7 tuy\u1EBFt t\xF9ng c\u1EE7a Tenzin m\u1EDF c\u1EEDa th\xE1nh \u0111i\u1EC7n tr\xEAn m\xE2y \u1EDF Ghum."],
+  ["ep11_monsoon_flare", "ep11_calcutta_darjeeling", "ep11Art1", 2, "Monsoon Ridge Flare", "Ph\xE1o S\xE1ng M\xF9a M\u01B0a", "Monsoon Flare", "Ph\xE1o M\xF9a M\u01B0a", "Brass mountain flare piercing blinding Himalayan fog across tea terraces.", "\u1ED0ng ph\xE1o s\xE1ng \u0111\u1ED3ng xuy\xEAn m\xE0n s\u01B0\u01A1ng m\xF9 d\xE0y \u0111\u1EB7c tr\xEAn \u0111\u1ED3i ch\xE8 Himalaya."],
+  ["ep11_darjeeling_headlamp", "ep11_calcutta_darjeeling", "ep11Art1", 3, "Darjeeling Oil Headlamp", "\u0110\xE8n Pha D\u1EA7u Darjeeling", "Toy-Train Lamp", "\u0110\xE8n \u0110\u1EA7u M\xE1y", "Oiled brass narrow-gauge lamp cutting through wet Batasia Spiral mist.", "\u0110\xE8n pha d\u1EA7u b\u1EB1ng \u0111\u1ED3ng r\u1ECDi s\xE1ng \u0111\u01B0\u1EDDng ray xo\u1EAFn \u1ED1c gi\u1EEFa c\u01A1n m\u01B0a r\u1EEBng."],
+  ["ep11_herbal_antidote", "ep11_calcutta_darjeeling", "ep11Art2", 0, "Himalayan Herbal Tin", "H\u1ED9p Th\u1EA3o D\u01B0\u1EE3c Ch\u1ED1ng \u0110\u1ED9c", "Herbal Antidote", "H\u1ED9p Th\u1EA3o D\u01B0\u1EE3c", "Silver-rimmed monastery tin neutralizing Shadow Sect blowdart toxins.", "H\u1ED9p thu\u1ED1c th\u1EA3o m\u1ED9c tu vi\u1EC7n h\xF3a gi\u1EA3i \u0111\u1ED9c phi ti\xEAu c\u1EE7a \xC1m \u1EA2nh T\xF4ng."],
+  ["ep11_prayer_wheel", "ep11_calcutta_darjeeling", "ep11Art2", 1, "Copper Prayer Cylinder", "Kinh Lu\xE2n \u0110\u1ED3ng C\u1ED5", "Prayer Wheel", "Kinh Lu\xE2n \u0110\u1ED3ng", "Hand-spun copper prayer wheel concealing the sanctuary chime sequence.", "Kinh lu\xE2n \u0111\u1ED3ng \u1EA9n ch\u1EE9a nh\u1ECBp g\xF5 chu\xF4ng chu\u1EA9n x\xE1c c\u1EE7a tu vi\u1EC7n Ghum."],
+  ["ep11_sandbox_key", "ep11_calcutta_darjeeling", "ep11Art2", 2, "Narrow-Gauge Sand Key", "Ch\xECa H\u1ED9p C\xE1t Ch\u1ED1ng Tr\u01B0\u1EE3t", "Sand-Box Key", "Ch\xECa H\u1ED9p C\xE1t", "Brass valve key releasing dry grit onto wet Batasia Loop rails.", "Ch\xECa kh\xF3a x\u1EA3 c\xE1t kh\xF4 xu\u1ED1ng \u0111\u01B0\u1EDDng ray \u01B0\u1EDBt gi\xFAp t\xE0u b\xE1m d\u1ED1c an to\xE0n."],
+  ["ep11_himalayan_bell", "ep11_calcutta_darjeeling", "ep11Art2", 3, "Himalayan Bronze Bell", "Chu\xF4ng \u0110\u1ED3ng Himalaya", "Bronze Bell", "Chu\xF4ng \u0110\u1ED3ng", "Carved bronze ritual bell whose chime banishes Master Raghav\u2019s Sect.", "Chi\u1EBFc chu\xF4ng \u0111\u1ED3ng ch\u1EA1m kh\u1EAFc vang l\xEAn m\u1ED9t ti\u1EBFng \u0111\u1EA9y l\xF9i \xC1m \u1EA2nh T\xF4ng."],
+  // EP. 12 — BEIJING – HARBIN
+  ["ep12_truss_wrench", "ep12_beijing_harbin", "ep12Art1", 0, "Songhua Truss Wrench", "C\u1EDD L\xEA S\xF4ng T\xF9ng Hoa", "Truss Wrench", "C\u1EDD L\xEA C\u1EA7u", "Frost-rimmed wrench locking ice-load pins on the Songhua River span.", "C\u1EDD l\xEA th\xE9p si\u1EBFt ch\u1EB7t ch\u1ED1t ch\u1ECBu t\u1EA3i b\u0103ng tr\xEAn c\u1EA7u s\u1EAFt s\xF4ng T\xF9ng Hoa."],
+  ["ep12_iceload_tube", "ep12_beijing_harbin", "ep12Art1", 1, "Ice-Load Blueprint Tube", "\u1ED0ng B\u1EA3n V\u1EBD T\u1EA3i B\u0103ng", "Blueprint Tube", "\u1ED0ng B\u1EA3n V\u1EBD", "Petrov\u2019s brass tube mapping weak piers along General Zhang\u2019s crossing.", "\u1ED0ng \u0111\u1ED3ng \u0111\u1EF1ng b\u1EA3n v\u1EBD c\u1EE7a Petrov ch\u1EC9 r\xF5 c\xE1c tr\u1EE5 c\u1EA7u y\u1EBFu tr\u01B0\u1EDBc h\u1ECFa l\u1EF1c."],
+  ["ep12_searchlight_lens", "ep12_beijing_harbin", "ep12Art1", 2, "Armored Searchlight Lens", "Th\u1EA5u K\xEDnh \u0110\xE8n Pha Th\xE9p", "Searchlight Lens", "Th\u1EA5u K\xEDnh Pha", "Faceted brass spotlight lens cutting through sub-zero Manchurian glare.", "Th\u1EA5u k\xEDnh \u0111\xE8n pha \u0111a di\u1EC7n r\u1ECDi xuy\xEAn m\xE0n tuy\u1EBFt tr\u1EAFng v\xF9ng M\xE3n Ch\xE2u."],
+  ["ep12_songhua_pin", "ep12_beijing_harbin", "ep12Art1", 3, "Songhua Bridge Pin", "Ch\u1ED1t N\u1ED1i C\u1EA7u T\xF9ng Hoa", "Bridge Pin", "Ch\u1ED1t C\u1EA7u S\u1EAFt", "Heavy iron coupling pin reinforcing the main span against artillery shock.", "Ch\u1ED1t s\u1EAFt h\u1EA1ng n\u1EB7ng gia c\u1ED1 nh\u1ECBp c\u1EA7u ch\xEDnh tr\u01B0\u1EDBc rung ch\u1EA5n ph\xE1o k\xEDch."],
+  ["ep12_warlord_whistle", "ep12_beijing_harbin", "ep12Art2", 0, "Syndicate Officer Whistle", "C\xF2i Ch\u1EC9 Huy Thi\u1EBFt Gi\xE1p", "Officer Whistle", "C\xF2i Thi\u1EBFt Gi\xE1p", "Manchurian brass whistle bluffing past General Zhang\u2019s bridge sentries.", "C\xF2i \u0111\u1ED3ng s\u0129 quan gi\xFAp \u0111\xE1nh l\u1EEBa l\xEDnh g\xE1c c\u1EA7u c\u1EE7a T\u01B0\u1EDBng Tr\u01B0\u01A1ng."],
+  ["ep12_foundry_cipher", "ep12_beijing_harbin", "ep12Art2", 1, "Saint Sophia Cipher Book", "S\u1ED5 M\u1EADt M\xE3 Saint Sophia", "Foundry Cipher", "S\u1ED5 M\u1EADt M\xE3", "Leather codebook unlocking Harbin\u2019s underground foundry condenser vault.", "S\u1ED5 m\u1EADt m\xE3 m\u1EDF c\u1EEDa x\u01B0\u1EDFng \u0111\xFAc ng\u1EA7m b\xEAn d\u01B0\u1EDBi nh\xE0 th\u1EDD Saint Sophia."],
+  ["ep12_pressure_manifold", "ep12_beijing_harbin", "ep12Art2", 2, "Frosted Steam Manifold", "C\u1EE5m Van H\u01A1i Ph\u1EE7 B\u0103ng", "Steam Manifold", "C\u1EE5m Van H\u01A1i", "Brass pressure manifold preventing boiler rupture at -38\xB0C crossfire.", "C\u1EE5m van \u0111\u1ED3ng gi\u1EEF \u1ED5n \u0111\u1ECBnh \xE1p su\u1EA5t l\xF2 h\u01A1i gi\u1EEFa gi\xE1 r\xE9t -38\xB0C."],
+  ["ep12_harbin_condenser", "ep12_beijing_harbin", "ep12Art2", 3, "Harbin Dual Condenser", "T\u1EE5 \u0110i\u1EC7n K\xE9p C\xE1p Nh\u0129 T\xE2n", "Dual Condenser", "T\u1EE5 \u0110i\u1EC7n K\xE9p", "Twin-coil cryo condenser powering a clean break past Zhang\u2019s train.", "B\u1ED9 t\u1EE5 \u0111i\u1EC7n k\xE9p l\xF5i \u0111\u1ED3ng gi\xFAp \u0111o\xE0n t\xE0u t\u0103ng t\u1ED1c b\u1EE9t ph\xE1 qua s\xF4ng b\u0103ng."],
+  // EP. 13 — TOKYO – KYOTO
+  ["ep13_tokaido_key", "ep13_tokyo_kyoto", "ep13Art1", 0, "Tokaido Cab Key", "Ch\xECa Khoang Tokaido", "Tokaido Key", "Ch\xECa Tokaido", "Lacquered black-and-brass master key securing sleeper shutters beneath Fuji.", "Ch\xECa s\u01A1n m\xE0i \u0111en b\u1ECDc \u0111\u1ED3ng kh\xF3a ch\u1EB7t c\u1EEDa toa ng\u1EE7 d\u01B0\u1EDBi ch\xE2n n\xFAi Ph\xFA S\u0129."],
+  ["ep13_taisho_seal", "ep13_tokyo_kyoto", "ep13Art1", 1, "Taisho Dispatch Tag", "Th\u1EBB L\u1EC7nh Taisho", "Taisho Seal", "Th\u1EBB L\u1EC7nh Taisho", "Crimson-tasseled station tag granting Haruka\u2019s Kyoto platform clearance.", "Th\u1EBB l\u1EC7nh g\u1ED7 tua \u0111\u1ECF c\u1EA5p quy\u1EC1n th\xF4ng h\xE0nh v\xE0o s\xE2n ga Ho\xE0ng Gia Kyoto."],
+  ["ep13_rooftop_grapple", "ep13_tokyo_kyoto", "ep13Art1", 2, "Phantom Rooftop Grapple", "M\xF3c Neo N\xF3c T\xE0u", "Rooftop Grapple", "M\xF3c N\xF3c T\xE0u", "Blued-steel grapple confiscated from Kurokage during the rooftop duel.", "M\xF3c neo th\xE9p xanh t\u1ECBch thu t\u1EEB si\xEAu tr\u1ED9m Kurokage tr\xEAn n\xF3c toa t\xE0u."],
+  ["ep13_folding_lantern", "ep13_tokyo_kyoto", "ep13Art1", 3, "Tokaido Paper Lantern", "\u0110\xE8n L\u1ED3ng X\u1EBFp Tokaido", "Paper Lantern", "\u0110\xE8n L\u1ED3ng Gi\u1EA5y", "Brass-and-paper signal lantern alerting Kyoto guards of roof infiltrators.", "\u0110\xE8n l\u1ED3ng x\u1EBFp b\u1EB1ng \u0111\u1ED3ng b\xE1o hi\u1EC7u cho l\xEDnh ga Kyoto v\u1EC1 k\u1EBB \u0111\u1ED9t nh\u1EADp n\xF3c t\xE0u."],
+  ["ep13_kyoto_watch", "ep13_tokyo_kyoto", "ep13Art2", 0, "Kyoto Station Chronometer", "\u0110\u1ED3ng H\u1ED3 Ga Kyoto", "Kyoto Watch", "\u0110\u1ED3ng H\u1ED3 Kyoto", "Silver-inlaid Taisho pocket watch timing viaduct crossings under moonlight.", "\u0110\u1ED3ng h\u1ED3 b\u1ECF t\xFAi kh\u1EA3m b\u1EA1c c\u0103n chu\u1EA9n nh\u1ECBp t\xE0u ch\u1EA1y qua c\u1EA7u c\u1EA1n \u0111\xEAm tr\u0103ng."],
+  ["ep13_bamboo_scroll", "ep13_tokyo_kyoto", "ep13Art2", 1, "Bamboo Cipher Scroll Case", "\u1ED0ng Cu\u1ED9n M\u1EADt Th\u01B0 Tre", "Bamboo Case", "\u1ED0ng M\u1EADt Th\u01B0", "Carved bamboo-and-brass tube holding Phantom Guild\u2019s Kyoto heist map.", "\u1ED0ng tre ch\u1EA1m kh\u1EAFc ch\u1EE9a b\u1EA3n \u0111\u1ED3 \u0111\xE1nh c\u1EAFp c\u1EE7a b\u0103ng B\xF3ng \u0110\xEAm t\u1EA1i Kyoto."],
+  ["ep13_magnetic_clamp", "ep13_tokyo_kyoto", "ep13Art2", 2, "Mag-Rail Roof Clamp", "K\u1EB9p T\u1EEB T\xEDnh N\xF3c Ray", "Magnetic Clamp", "K\u1EB9p T\u1EEB T\xEDnh", "Blued-steel magnetic clamp trapping Kurokage\u2019s grapple on the sleeper roof.", "K\u1EB9p th\xE9p t\u1EEB t\xEDnh kh\xF3a ch\u1EB7t m\xF3c neo c\u1EE7a Kurokage tr\xEAn n\xF3c toa t\xE0u."],
+  ["ep13_fuji_moonstone_lens", "ep13_tokyo_kyoto", "ep13Art2", 3, "Fuji Moonstone Lens", "K\xEDnh Nguy\u1EC7t Th\u1EA1ch Ph\xFA S\u0129", "Moonstone Lens", "K\xEDnh Nguy\u1EC7t Th\u1EA1ch", "Iridescent crescent moonstone igniting under Mount Fuji\u2019s moonlight.", "Th\u1EA5u k\xEDnh \u0111\xE1 m\u1EB7t tr\u0103ng h\xECnh l\u01B0\u1EE1i li\u1EC1m t\u1ECFa s\xE1ng d\u01B0\u1EDBi \xE1nh tr\u0103ng Ph\xFA S\u0129."]
+];
+var EXPANSION_ARTIFACTS = SEEDS.reduce(
+  (acc, [id, episodeId, sheet, qIdx, name, nameVi, shortName, shortNameVi, description, descriptionVi]) => {
+    acc[id] = {
+      id,
+      episodeId,
+      sheet,
+      name,
+      nameVi,
+      shortName,
+      shortNameVi,
+      description,
+      descriptionVi,
+      quadrant: QUADS[qIdx]
+    };
+    return acc;
   },
-  ep2_hydrophone_tape: {
-    id: "ep2_hydrophone_tape",
-    episodeId: "ep2_baikal_icebreaker",
-    sheet: "ep02Artifacts",
-    isWidescreenSheet: true,
-    name: "Hydrophone Morse Tape",
-    nameVi: "Cu\u1ED9n B\u0103ng \u0110i\u1EC7n B\xE1o Th\u1EE7y \xC2m",
-    shortName: "Hydrophone Tape",
-    shortNameVi: "B\u0103ng Th\u1EE7y \xC2m",
-    description: "Perforated brass telegraph spool carrying White Guard ice-sledge patrol frequencies across Lake Baikal.",
-    descriptionVi: "Cu\u1ED9n b\u0103ng \u0111i\u1EC7n b\xE1o \u0111\u1EE5c l\u1ED7 ghi l\u1EA1i t\u1EA7n s\u1ED1 tu\u1EA7n tra c\u1EE7a \u0111\u1ED9i xe tr\u01B0\u1EE3t b\u0103ng B\u1EA1ch V\u1EC7 tr\xEAn H\u1ED3 Baikal.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep2_thermal_icepick: {
-    id: "ep2_thermal_icepick",
-    episodeId: "ep2_baikal_icebreaker",
-    sheet: "ep02Artifacts",
-    isWidescreenSheet: true,
-    name: "Thermal Coil Ice-Pick",
-    nameVi: "R\xECu Ph\xE1 B\u0103ng Cu\u1ED9n Nhi\u1EC7t",
-    shortName: "Thermal Ice-Pick",
-    shortNameVi: "R\xECu B\u0103ng Nhi\u1EC7t",
-    description: "Engraved brass mountaineering axe wrapped in an incandescent heating coil to cleave three-meter pack ice.",
-    descriptionVi: "Chi\u1EBFc r\xECu leo n\xFAi b\u1ECDc \u0111\u1ED3ng g\u1EAFn cu\u1ED9n d\xE2y nhi\u1EC7t r\u1EF1c \u0111\u1ECF gi\xFAp ch\xE9m xuy\xEAn l\u1EDBp b\u0103ng d\xE0y ba m\xE9t.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep2_baikal_cryo_key: {
-    id: "ep2_baikal_cryo_key",
-    episodeId: "ep2_baikal_icebreaker",
-    sheet: "ep02Artifacts",
-    isWidescreenSheet: true,
-    name: "Baikal Cryo-Key",
-    nameVi: "Ch\xECa Kh\xF3a B\u0103ng Gi\xE1 Baikal",
-    shortName: "Baikal Cryo-Key",
-    shortNameVi: "Ch\xECa Kh\xF3a Baikal",
-    description: "Ornate Tsar-era crystalline resonance key salvaged from the sunken stern rail vault beneath Lake Baikal.",
-    descriptionVi: "Ch\xECa kh\xF3a c\u1ED9ng h\u01B0\u1EDFng tinh th\u1EC3 th\u1EDDi Sa Ho\xE0ng tr\u1EE5c v\u1EDBt t\u1EEB h\u1EA7m t\xE0u ch\xECm d\u01B0\u1EDBi \u0111\xE1y H\u1ED3 Baikal.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 03 — FIRST-CLASS CIPHER ===
-  ep3_berth_passkey: {
-    id: "ep3_berth_passkey",
-    episodeId: "ep3_first_class_cipher",
-    sheet: "ep03Artifacts",
-    isWidescreenSheet: true,
-    name: "Conductor's Berth Passkey",
-    nameVi: "Ch\xECa Kh\xF3a Khoang H\u1EA1ng Nh\u1EA5t",
-    shortName: "Berth Passkey",
-    shortNameVi: "Ch\xECa Khoang Nh\u1EA5t",
-    description: "Polished silver-and-brass master key opening sealed First-Class sleeper berths and vestibule bulkheads.",
-    descriptionVi: "Ch\xECa kh\xF3a v\u1EA1n n\u0103ng b\u1EB1ng b\u1EA1c v\xE0 \u0111\u1ED3ng m\u1EDF c\xE1c khoang ng\u1EE7 h\u1EA1ng nh\u1EA5t v\xE0 c\u1EEDa th\xF4ng toa.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep3_violet_cufflink: {
-    id: "ep3_violet_cufflink",
-    episodeId: "ep3_first_class_cipher",
-    sheet: "ep03Artifacts",
-    isWidescreenSheet: true,
-    name: "Violet-Stained Cufflink",
-    nameVi: "Khuy M\u0103ng-S\xE9t D\xEDnh M\u1EF1c T\xEDm",
-    shortName: "Violet Cufflink",
-    shortNameVi: "Khuy M\u1EF1c T\xEDm",
-    description: "Monogrammed Okhrana silver cufflink smeared with fresh violet cipher ink\u2014irrefutable proof of the mole.",
-    descriptionVi: "Khuy tay b\u1EA1c kh\u1EAFc k\xFD hi\u1EC7u Okhrana d\xEDnh m\u1EF1c m\u1EADt m\xE3 t\xEDm t\u01B0\u01A1i\u2014b\u1EB1ng ch\u1EE9ng v\u1EA1ch m\u1EB7t gi\xE1n \u0111i\u1EC7p.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep3_cipher_loupe: {
-    id: "ep3_cipher_loupe",
-    episodeId: "ep3_first_class_cipher",
-    sheet: "ep03Artifacts",
-    isWidescreenSheet: true,
-    name: "Smolensk Cipher Loupe",
-    nameVi: "K\xEDnh L\xFAp Gi\u1EA3i M\xE3 Smolensk",
-    shortName: "Cipher Loupe",
-    shortNameVi: "K\xEDnh Gi\u1EA3i M\xE3",
-    description: "Multi-lens brass jeweler monocle calibrated to read micro-etched Okhrana overlays on railway manifests.",
-    descriptionVi: "K\xEDnh l\xFAp nhi\u1EC1u th\u1EA5u k\xEDnh b\u1EB1ng \u0111\u1ED3ng gi\xFAp \u0111\u1ECDc c\xE1c d\xF2ng m\u1EADt m\xE3 kh\u1EAFc si\xEAu nh\u1ECF tr\xEAn v\u1EADn \u0111\u01A1n.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep3_global_cipher_ledger: {
-    id: "ep3_global_cipher_ledger",
-    episodeId: "ep3_first_class_cipher",
-    sheet: "ep03Artifacts",
-    isWidescreenSheet: true,
-    name: "Global Cipher Ledger",
-    nameVi: "S\u1ED5 M\u1EADt M\xE3 \u0110\u01B0\u1EDDng S\u1EAFt To\xE0n C\u1EA7u",
-    shortName: "Cipher Ledger",
-    shortNameVi: "S\u1ED5 M\u1EADt M\xE3",
-    description: "Crimson leather brass-clasped codebook charting all 20 Eurasian & Trans-Oceanic Resonance Nodes.",
-    descriptionVi: "Cu\u1ED1n s\u1ED5 b\xECa da \u0111\u1ECF kh\xF3a \u0111\u1ED3ng ghi t\u1ECDa \u0111\u1ED9 v\xE0 t\u1EA7n s\u1ED1 c\u1EE7a to\xE0n b\u1ED9 20 Tr\u1EA1m C\u1ED9ng H\u01B0\u1EDFng.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 04 — ORIENT EXPRESS: SIRKECI ===
-  ep4_switch_lever_key: {
-    id: "ep4_switch_lever_key",
-    episodeId: "ep4_paris_istanbul",
-    sheet: "ep04Artifacts",
-    isWidescreenSheet: true,
-    name: "Sirkeci Switchyard Key",
-    nameVi: "Ch\xECa Kh\xF3a B\u1EBB Ghi Ga Sirkeci",
-    shortName: "Switchyard Key",
-    shortNameVi: "Ch\xECa B\u1EBB Ghi",
-    description: "Heavy Ottoman iron-and-brass switch lock key preventing Bosphorus smugglers from derailing Switch #4.",
-    descriptionVi: "Ch\xECa kh\xF3a s\u1EAFt b\u1ECDc \u0111\u1ED3ng th\u1EDDi Ottoman d\xF9ng \u0111\u1EC3 kh\xF3a ch\u1EB7t ghi t\xE0u s\u1ED1 4 kh\u1ECFi b\u1ECDn bu\xF4n l\u1EADu.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep4_ferry_pass: {
-    id: "ep4_ferry_pass",
-    episodeId: "ep4_paris_istanbul",
-    sheet: "ep04Artifacts",
-    isWidescreenSheet: true,
-    name: "Bosphorus Diplomatic Pass",
-    nameVi: "Gi\u1EA5y Th\xF4ng H\xE0nh Ngo\u1EA1i Giao Bosphorus",
-    shortName: "Diplomatic Pass",
-    shortNameVi: "Th\xF4ng H\xE0nh \u0110\u1ECF",
-    description: "Wax-sealed Ottoman transit folio granting unchallenged access past Kemal Bey\u2019s private salon guards.",
-    descriptionVi: "H\u1ED3 s\u01A1 th\xF4ng h\xE0nh \u0111\xF3ng d\u1EA5u s\xE1p \u0111\u1ECF cho ph\xE9p \u0111i qua l\xEDnh g\xE1c toa ri\xEAng c\u1EE7a Kemal Bey.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep4_prism_decoder: {
-    id: "ep4_prism_decoder",
-    episodeId: "ep4_paris_istanbul",
-    sheet: "ep04Artifacts",
-    isWidescreenSheet: true,
-    name: "Stained-Glass Prism Aperture",
-    nameVi: "L\u0103ng K\xEDnh Gi\u1EA3i M\xE3 K\xEDnh M\xE0u",
-    shortName: "Prism Decoder",
-    shortNameVi: "L\u0103ng K\xEDnh",
-    description: "Ornate brass optical prism that aligns Sirkeci\u2019s stained-glass rose window beams onto the hidden vault.",
-    descriptionVi: "L\u0103ng k\xEDnh \u0111\u1ED3ng tinh x\u1EA3o h\u1ED9i t\u1EE5 \xE1nh s\xE1ng t\u1EEB v\xF2m k\xEDnh m\xE0u ga Sirkeci \u0111\u1EC3 m\u1EDF h\u1EA7m b\xED m\u1EADt.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep4_ottoman_seal: {
-    id: "ep4_ottoman_seal",
-    episodeId: "ep4_paris_istanbul",
-    sheet: "ep04Artifacts",
-    isWidescreenSheet: true,
-    name: "Ottoman Resonance Seal",
-    nameVi: "\u1EA4n C\u1ED9ng H\u01B0\u1EDFng Ottoman",
-    shortName: "Ottoman Seal",
-    shortNameVi: "\u1EA4n Ottoman",
-    description: "Imperial gold-and-emerald mechanical seal guarding Node #4 beneath the Sirkeci Terminus clocktower.",
-    descriptionVi: "\u1EA4n c\u01A1 kh\xED v\xE0ng n\u1EA1m ng\u1ECDc l\u1EE5c b\u1EA3o canh gi\u1EEF Tr\u1EA1m C\u1ED9ng H\u01B0\u1EDFng s\u1ED1 4 d\u01B0\u1EDBi th\xE1p \u0111\u1ED3ng h\u1ED3 Sirkeci.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 05 — VENICE-SIMPLON TUNNEL ===
-  ep5_brake_key: {
-    id: "ep5_brake_key",
-    episodeId: "ep5_venice_simplon",
-    sheet: "ep05Artifacts",
-    isWidescreenSheet: true,
-    name: "Simplon Emergency Brake Key",
-    nameVi: "Ch\xECa Phanh Kh\u1EA9n C\u1EA5p Simplon",
-    shortName: "Brake Key",
-    shortNameVi: "Ch\xECa Phanh",
-    description: "Heavy Alpine railway brass brake handle engineered to arrest runaway speeds inside the 20km granite bore.",
-    descriptionVi: "Tay kh\xF3a phanh \u0111\u1ED3ng thau chuy\xEAn d\u1EE5ng cho \u0111\u01B0\u1EDDng h\u1EA7m xuy\xEAn n\xFAi Alps d\xE0i 20km.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep5_detonator_pliers: {
-    id: "ep5_detonator_pliers",
-    episodeId: "ep5_venice_simplon",
-    sheet: "ep05Artifacts",
-    isWidescreenSheet: true,
-    name: "Black-Hand Wire Cutters",
-    nameVi: "K\xECm C\u1EAFt D\xE2y K\xEDp N\u1ED5",
-    shortName: "Wire Cutters",
-    shortNameVi: "K\xECm C\u1EAFt D\xE2y",
-    description: "Insulated copper-wire shears and brass disarming pin used to neutralize Il Mascherato\u2019s tunnel charges.",
-    descriptionVi: "K\xECm c\xE1ch \u0111i\u1EC7n v\xE0 ch\u1ED1t v\xF4 hi\u1EC7u h\xF3a k\xEDp n\u1ED5 \u0111\u1ED3ng d\xF9ng \u0111\u1EC3 ph\xE1 b\u1EABy s\u1EADp h\u1EA7m c\u1EE7a Il Mascherato.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep5_lagoon_flare: {
-    id: "ep5_lagoon_flare",
-    episodeId: "ep5_venice_simplon",
-    sheet: "ep05Artifacts",
-    isWidescreenSheet: true,
-    name: "Lagoon Signal Flare Case",
-    nameVi: "H\u1ED9p Ph\xE1o S\xE1ng \u0110\u1EA7m Ph\xE1",
-    shortName: "Lagoon Flare",
-    shortNameVi: "Ph\xE1o S\xE1ng",
-    description: "Antique brass maritime flare cartridge illuminating pitch-black Alpine tunnel blackouts and lagoon gales.",
-    descriptionVi: "\u1ED0ng ph\xE1o s\xE1ng h\xE0ng h\u1EA3i b\u1EB1ng \u0111\u1ED3ng soi r\u1ECDi b\xF3ng t\u1ED1i \u0111\u1EB7c qu\xE1nh trong h\u1EA7m Simplon.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep5_venetian_mask: {
-    id: "ep5_venetian_mask",
-    episodeId: "ep5_venice_simplon",
-    sheet: "ep05Artifacts",
-    isWidescreenSheet: true,
-    name: "Venetian Resonance Mask",
-    nameVi: "M\u1EB7t N\u1EA1 C\u1ED9ng H\u01B0\u1EDFng Venice",
-    shortName: "Venetian Mask",
-    shortNameVi: "M\u1EB7t N\u1EA1 Venice",
-    description: "Ornate silver-and-gold mechanical masquerade mask attuning Alpine harmonic frequencies at the Swiss portal.",
-    descriptionVi: "M\u1EB7t n\u1EA1 c\u01A1 kh\xED b\u1EA1c m\u1EA1 v\xE0ng \u0111i\u1EC1u h\xF2a t\u1EA7n s\u1ED1 c\u1ED9ng h\u01B0\u1EDFng t\u1EA1i c\u1EEDa h\u1EA7m bi\xEAn gi\u1EDBi Th\u1EE5y S\u0129.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 06 — ST. MORITZ – JUNGFRAU ===
-  ep6_cogwheel_key: {
-    id: "ep6_cogwheel_key",
-    episodeId: "ep6_stmoritz_jungfrau",
-    sheet: "ep06Artifacts",
-    isWidescreenSheet: true,
-    name: "Landwasser Cogwheel Key",
-    nameVi: "Ch\xECa Kh\xF3a B\xE1nh R\u0103ng Landwasser",
-    shortName: "Cogwheel Key",
-    shortNameVi: "Ch\xECa B\xE1nh R\u0103ng",
-    description: "Frost-dusted Swiss rack-railway gear key locking max-torque climbs across the Landwasser stone viaduct.",
-    descriptionVi: "Ch\xECa kh\xF3a b\xE1nh r\u0103ng \u0111\u01B0\u1EDDng s\u1EAFt Th\u1EE5y S\u0129 gi\xFAp gi\u1EEF l\u1EF1c k\xE9o t\u1ED1i \u0111a khi leo c\u1EA7u \u0111\xE1 Landwasser.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep6_pendulum_tape: {
-    id: "ep6_pendulum_tape",
-    episodeId: "ep6_stmoritz_jungfrau",
-    sheet: "ep06Artifacts",
-    isWidescreenSheet: true,
-    name: "Glacier Pendulum Barograph",
-    nameVi: "Cu\u1ED9n \xC1p K\u1EBF Con L\u1EAFc S\xF4ng B\u0103ng",
-    shortName: "Pendulum Tape",
-    shortNameVi: "\xC1p K\u1EBF B\u0103ng",
-    description: "Brass observatory chronometer coil calibrated by Watchmaker Lukas to counter-resonate avalanche charges.",
-    descriptionVi: "Cu\u1ED9n \xE1p k\u1EBF \u0111\xE0i thi\xEAn v\u0103n do Th\u1EE3 \u0110\u1ED3ng H\u1ED3 Lukas hi\u1EC7u ch\u1EC9nh \u0111\u1EC3 tri\u1EC7t ti\xEAu s\xF3ng n\u1ED5 tuy\u1EBFt l\u1EDF.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep6_avalanche_axe: {
-    id: "ep6_avalanche_axe",
-    episodeId: "ep6_stmoritz_jungfrau",
-    sheet: "ep06Artifacts",
-    isWidescreenSheet: true,
-    name: "Engadin Avalanche Ice-Axe",
-    nameVi: "R\xECu Tuy\u1EBFt L\u1EDF Engadin",
-    shortName: "Avalanche Axe",
-    shortNameVi: "R\xECu Engadin",
-    description: "Polished brass-and-steel mountaineering axe forged to clear glacial ice walls at 3,454 meters.",
-    descriptionVi: "R\xECu leo n\xFAi b\u1EB1ng \u0111\u1ED3ng v\xE0 th\xE9p d\xF9ng \u0111\u1EC3 ph\xE1 v\xE1ch b\u0103ng \u1EDF \u0111\u1ED9 cao 3.454 m\xE9t tr\xEAn \u0111\u1EC9nh Jungfrau.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep6_alpine_tuning_fork: {
-    id: "ep6_alpine_tuning_fork",
-    episodeId: "ep6_stmoritz_jungfrau",
-    sheet: "ep06Artifacts",
-    isWidescreenSheet: true,
-    name: "Alpine Tuning Fork",
-    nameVi: "\xC2m Thoa C\u1ED9ng H\u01B0\u1EDFng Alps",
-    shortName: "Alpine Tuning Fork",
-    shortNameVi: "\xC2m Thoa Alps",
-    description: "Ornate twin-pronged crystal-and-brass fork whose harmonic chord stills Jungfraujoch blizzards.",
-    descriptionVi: "\xC2m thoa pha l\xEA b\u1ECDc \u0111\u1ED3ng ph\xE1t ra h\u1EE3p \xE2m \u0111i\u1EC1u h\xF2a l\xE0m d\u1ECBu c\u01A1n b\xE3o tuy\u1EBFt tr\xEAn \u0111\u1EC9nh Jungfraujoch.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 07 — LONDON – EDINBURGH ===
-  ep7_signal_box_key: {
-    id: "ep7_signal_box_key",
-    episodeId: "ep7_london_edinburgh",
-    sheet: "ep07Artifacts",
-    isWidescreenSheet: true,
-    name: "St Pancras Signal-Box Key",
-    nameVi: "Ch\xECa H\u1ED9p T\xEDn Hi\u1EC7u St Pancras",
-    shortName: "Signal-Box Key",
-    shortNameVi: "Ch\xECa T\xEDn Hi\u1EC7u",
-    description: "Heavy British brass interlocking key rerouting blackout signal blocks out of London St Pancras.",
-    descriptionVi: "Ch\xECa kh\xF3a li\xEAn \u0111\u1ED9ng b\u1EB1ng \u0111\u1ED3ng gi\xFAp chuy\u1EC3n h\u01B0\u1EDBng t\xEDn hi\u1EC7u kh\u1EA9n c\u1EA5p r\u1EDDi ga London St Pancras.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep7_scotsman_log: {
-    id: "ep7_scotsman_log",
-    episodeId: "ep7_london_edinburgh",
-    sheet: "ep07Artifacts",
-    isWidescreenSheet: true,
-    name: "Flying Scotsman Dispatch Log",
-    nameVi: "S\u1ED5 \u0110i\u1EC7n B\xE1o Flying Scotsman",
-    shortName: "Scotsman Log",
-    shortNameVi: "S\u1ED5 Scotsman",
-    description: "Leather-bound British rail folio exposing Sir Alistair Vance\u2019s North Sea sabotage timetable.",
-    descriptionVi: "H\u1ED3 s\u01A1 \u0111\u01B0\u1EDDng s\u1EAFt Anh Qu\u1ED1c ph\u01A1i b\xE0y l\u1ECBch tr\xECnh ph\xE1 ho\u1EA1i c\u1EA7u Forth c\u1EE7a Nam T\u01B0\u1EDBc Vance.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep7_rivet_gauge: {
-    id: "ep7_rivet_gauge",
-    episodeId: "ep7_london_edinburgh",
-    sheet: "ep07Artifacts",
-    isWidescreenSheet: true,
-    name: "Cantilever Rivet Caliper",
-    nameVi: "Th\u01B0\u1EDBc \u0110o \u0110inh T\xE1n C\u1EA7u V\xF2m",
-    shortName: "Rivet Gauge",
-    shortNameVi: "Th\u01B0\u1EDBc \u0110inh T\xE1n",
-    description: "Precision brass bridge-inspector caliper detecting tampered pins on the Firth of Forth cantilever.",
-    descriptionVi: "Th\u01B0\u1EDBc k\u1EB9p \u0111\u1ED3ng ch\xEDnh x\xE1c gi\xFAp ph\xE1t hi\u1EC7n ch\u1ED1t c\u1EA7u b\u1ECB th\xE1o l\u1ECFng gi\u1EEFa gi\xF3 b\xE3o bi\u1EC3n B\u1EAFc.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep7_forth_blueprint: {
-    id: "ep7_forth_blueprint",
-    episodeId: "ep7_london_edinburgh",
-    sheet: "ep07Artifacts",
-    isWidescreenSheet: true,
-    name: "Forth Bridge Blueprint",
-    nameVi: "B\u1EA3n Thi\u1EBFt K\u1EBF C\u1EA7u Forth",
-    shortName: "Forth Blueprint",
-    shortNameVi: "B\u1EA3n V\u1EBD Forth",
-    description: "Brass-ringed royal blue schematic encoding the harmonic stress points of the Firth of Forth span.",
-    descriptionVi: "B\u1EA3n v\u1EBD xanh ho\xE0ng gia k\u1EB9p v\xF2ng \u0111\u1ED3ng ghi l\u1EA1i c\xE1c \u0111i\u1EC3m c\u1ED9ng h\u01B0\u1EDFng k\u1EBFt c\u1EA5u c\u1EA7u Forth.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 08 — CAIRO – ASWAN ===
-  ep8_sand_seal_valve: {
-    id: "ep8_sand_seal_valve",
-    episodeId: "ep8_cairo_aswan",
-    sheet: "ep08Artifacts",
-    isWidescreenSheet: true,
-    name: "Nile Boiler Sand-Seal",
-    nameVi: "Van Ch\u1EAFn C\xE1t N\u1ED3i H\u01A1i S\xF4ng Nile",
-    shortName: "Sand-Seal Valve",
-    shortNameVi: "Van Ch\u1EAFn C\xE1t",
-    description: "Heavy brass-and-copper louver valve sealing locomotive cylinders against choking Khamsin sandstorms.",
-    descriptionVi: "Van \u0111\u1ED3ng ch\u1EAFn b\u1EE5i c\xE1t b\u1EA3o v\u1EC7 xi-lanh \u0111\u1EA7u m\xE1y kh\u1ECFi b\xE3o c\xE1t \u0111\u1ECF Khamsin d\u1ECDc s\xF4ng Nile.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep8_cataract_scroll: {
-    id: "ep8_cataract_scroll",
-    episodeId: "ep8_cairo_aswan",
-    sheet: "ep08Artifacts",
-    isWidescreenSheet: true,
-    name: "Aswan Cataract Survey Scroll",
-    nameVi: "Cu\u1ED9n Kh\u1EA3o S\xE1t Th\xE1c Gh\u1EC1nh Aswan",
-    shortName: "Cataract Scroll",
-    shortNameVi: "Cu\u1ED9n Aswan",
-    description: "Dr. Tariq\u2019s leather-cased Nile papyrus chart aligning the granite obelisk shadow line.",
-    descriptionVi: "B\u1EA3n \u0111\u1ED3 kh\u1EA3o c\u1ED5 b\u1ECDc da c\u1EE7a Ti\u1EBFn S\u0129 Tariq d\xF9ng \u0111\u1EC3 c\u0103n \u0111\u01B0\u1EDDng b\xF3ng th\xE1p \u0111\xE1 Aswan.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep8_khamsin_goggles: {
-    id: "ep8_khamsin_goggles",
-    episodeId: "ep8_cairo_aswan",
-    sheet: "ep08Artifacts",
-    isWidescreenSheet: true,
-    name: "Khamsin Amber Goggles",
-    nameVi: "K\xEDnh Ch\u1EAFn B\xE3o C\xE1t H\u1ED5 Ph\xE1ch",
-    shortName: "Khamsin Goggles",
-    shortNameVi: "K\xEDnh H\u1ED5 Ph\xE1ch",
-    description: "Vintage desert rail-engineer brass goggles filtering blinding Nile sandstorms and solar glare.",
-    descriptionVi: "K\xEDnh \u0111\u1ED3ng th\u1EA5u k\xEDnh h\u1ED5 ph\xE1ch gi\xFAp l\xE1i t\xE0u nh\xECn r\xF5 t\xEDn hi\u1EC7u gi\u1EEFa b\xE3o c\xE1t sa m\u1EA1c.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep8_aswan_solar_prism: {
-    id: "ep8_aswan_solar_prism",
-    episodeId: "ep8_cairo_aswan",
-    sheet: "ep08Artifacts",
-    isWidescreenSheet: true,
-    name: "Aswan Solar Prism",
-    nameVi: "L\u0103ng K\xEDnh M\u1EB7t Tr\u1EDDi Aswan",
-    shortName: "Solar Prism",
-    shortNameVi: "L\u0103ng K\xEDnh Aswan",
-    description: "Pyramid-cut golden crystal prism focusing desert sunlight to shatter the Relic Cartel\u2019s jammer.",
-    descriptionVi: "L\u0103ng k\xEDnh pha l\xEA v\xE0ng h\xECnh kim t\u1EF1 th\xE1p h\u1ED9i t\u1EE5 \xE1nh m\u1EB7t tr\u1EDDi ph\xE1 tan m\xE1y nhi\u1EC5u s\xF3ng.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 09 — MARRAKECH – HIGH ATLAS ===
-  ep9_viaduct_key: {
-    id: "ep9_viaduct_key",
-    episodeId: "ep9_marrakech_atlas",
-    sheet: "ep09Artifacts",
-    isWidescreenSheet: true,
-    name: "Sandstone Gorge Switch Key",
-    nameVi: "Ch\xECa Kh\xF3a Ghi H\u1EBBm N\xFAi Atlas",
-    shortName: "Gorge Key",
-    shortNameVi: "Ch\xECa H\u1EBBm N\xFAi",
-    description: "Forged Moorish bronze-and-iron key locking narrow sandstone trestle points above the High Atlas.",
-    descriptionVi: "Ch\xECa kh\xF3a \u0111\u1ED3ng r\xE8n ki\u1EC3u Moorish gi\u1EEF c\u1ED1 \u0111\u1ECBnh \u0111\u01B0\u1EDDng ray qua c\u1EA7u \u0111\xE1 \u0111\u1ECF d\xE3y Atlas.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep9_orion_star_chart: {
-    id: "ep9_orion_star_chart",
-    episodeId: "ep9_marrakech_atlas",
-    sheet: "ep09Artifacts",
-    isWidescreenSheet: true,
-    name: "Orion Star-Bearing Chart",
-    nameVi: "B\u1EA3n \u0110\u1ED3 Tinh T\xFA Orion",
-    shortName: "Star Chart",
-    shortNameVi: "B\u1EA3n \u0110\u1ED3 Sao",
-    description: "Navigator Amina\u2019s celestial chart and brass dividers exposing Kaid Mansour\u2019s false ravine bonfires.",
-    descriptionVi: "B\u1EA3n \u0111\u1ED3 sao v\xE0 compa \u0111\u1ED3ng c\u1EE7a Amina gi\xFAp nh\u1EADn di\u1EC7n \u0111\u1ED1ng l\u1EEDa b\u1EABy c\u1EE7a b\u1ECDn c\u01B0\u1EDBp.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep9_atlas_horn: {
-    id: "ep9_atlas_horn",
-    episodeId: "ep9_marrakech_atlas",
-    sheet: "ep09Artifacts",
-    isWidescreenSheet: true,
-    name: "Atlas Brass Signal Horn",
-    nameVi: "T\xF9 V\xE0 \u0110\u1ED3ng H\u1EBBm N\xFAi Atlas",
-    shortName: "Signal Horn",
-    shortNameVi: "T\xF9 V\xE0 \u0110\u1ED3ng",
-    description: "Engraved brass locomotive horn whose echoing canyon blast scatters ambush horsemen on the span.",
-    descriptionVi: "Chi\u1EBFc t\xF9 v\xE0 \u0111\u1ED3ng vang v\u1ECDng kh\u1EAFp h\u1EBBm n\xFAi \u0111\xE1 \u0111\u1ECF l\xE0m ho\u1EA3ng lo\u1EA1n \u0111\u1ED9i k\u1EF5 binh ph\u1EE5c k\xEDch.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep9_atlas_astrolabe: {
-    id: "ep9_atlas_astrolabe",
-    episodeId: "ep9_marrakech_atlas",
-    sheet: "ep09Artifacts",
-    isWidescreenSheet: true,
-    name: "Atlas Starlight Astrolabe",
-    nameVi: "Thi\xEAn V\u0103n B\xE0n \xC1nh Sao Atlas",
-    shortName: "Starlight Astrolabe",
-    shortNameVi: "Thi\xEAn V\u0103n B\xE0n",
-    description: "Intricate Moroccan brass-and-sapphire astrolabe locking onto Orion over the High Atlas sanctuary.",
-    descriptionVi: "Thi\xEAn v\u0103n b\xE0n \u0111\u1ED3ng n\u1EA1m ng\u1ECDc lam Ma-r\u1ED1c c\u0103n chu\u1EA9n ch\xF2m sao Orion qua \u0111\xE8o Atlas.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 10 — MOMBASA – NAIROBI ===
-  ep10_grounding_clamp: {
-    id: "ep10_grounding_clamp",
-    episodeId: "ep10_mombasa_nairobi",
-    sheet: "ep10Artifacts",
-    isWidescreenSheet: true,
-    name: "Copper Grounding Clamp",
-    nameVi: "K\u1EB9p Ti\u1EBFp \u0110\u1ECBa D\xE2y \u0110\u1ED3ng",
-    shortName: "Grounding Clamp",
-    shortNameVi: "K\u1EB9p Ti\u1EBFp \u0110\u1ECBa",
-    description: "Heavy braided copper-and-brass clamp channeling Rift Valley lightning safely into the ballast.",
-    descriptionVi: "K\u1EB9p \u0111\u1ED3ng b\u1EC7n d\xE0y d\u1EABn lu\u1ED3ng s\xE9t Thung L\u0169ng T\xE1ch Gi\xE3n xu\u1ED1ng n\u1EC1n \u0111\u01B0\u1EDDng ray an to\xE0n.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep10_geomagnetic_coil: {
-    id: "ep10_geomagnetic_coil",
-    episodeId: "ep10_mombasa_nairobi",
-    sheet: "ep10Artifacts",
-    isWidescreenSheet: true,
-    name: "Rift Induction Coil Reel",
-    nameVi: "Cu\u1ED9n C\u1EA3m \u1EE8ng \u0110\u1ECBa T\u1EEB",
-    shortName: "Induction Coil",
-    shortNameVi: "Cu\u1ED9n \u0110\u1ECBa T\u1EEB",
-    description: "Engineer Jomo\u2019s copper induction spool counteracting reversed polarity on the Great Rift iron rails.",
-    descriptionVi: "Cu\u1ED9n d\xE2y c\u1EA3m \u1EE9ng c\u1EE7a K\u1EF9 S\u01B0 Jomo gi\xFAp \u0111\u1EA3o ng\u01B0\u1EE3c l\u1EA1i c\u1EF1c t\xEDnh \u0111\u01B0\u1EDDng ray b\u1ECB nhi\u1EC5m t\u1EEB.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep10_rift_steam_gauge: {
-    id: "ep10_rift_steam_gauge",
-    episodeId: "ep10_mombasa_nairobi",
-    sheet: "ep10Artifacts",
-    isWidescreenSheet: true,
-    name: "Arc-Charged Steam Gauge",
-    nameVi: "\xC1p K\u1EBF H\u1ED3 Quang Thung L\u0169ng Rift",
-    shortName: "Rift Gauge",
-    shortNameVi: "\xC1p K\u1EBF Rift",
-    description: "Brass locomotive dial glowing with violet storm-charge to warn before lightning strikes the boiler.",
-    descriptionVi: "\u0110\u1ED3ng h\u1ED3 \xE1p su\u1EA5t ph\xE1t s\xE1ng t\xEDm b\xE1o tr\u01B0\u1EDBc th\u1EDDi \u0111i\u1EC3m tia s\xE9t \u0111\xE1nh v\xE0o \u0111\u1EA7u m\xE1y.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep10_rift_lodestone: {
-    id: "ep10_rift_lodestone",
-    episodeId: "ep10_mombasa_nairobi",
-    sheet: "ep10Artifacts",
-    isWidescreenSheet: true,
-    name: "Rift Valley Lodestone",
-    nameVi: "\u0110\xE1 Nam Ch\xE2m Thung L\u0169ng Rift",
-    shortName: "Rift Lodestone",
-    shortNameVi: "Nam Ch\xE2m Rift",
-    description: "Levitating geomagnetic iron-and-gold crystal orb neutralizing Prophetess Nyota\u2019s escarpment storm.",
-    descriptionVi: "Qu\u1EA3 c\u1EA7u tinh th\u1EC3 t\u1EEB tr\u01B0\u1EDDng l\u01A1 l\u1EEDng gi\xFAp d\u1EADp t\u1EAFt c\u01A1n b\xE3o s\xE9t c\u1EE7a Ti\xEAn Tri Nyota.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 11 — CALCUTTA – DARJEELING ===
-  ep11_brake_pin: {
-    id: "ep11_brake_pin",
-    episodeId: "ep11_calcutta_darjeeling",
-    sheet: "ep11Artifacts",
-    isWidescreenSheet: true,
-    name: "Batasia Coupling Brake Pin",
-    nameVi: "Ch\u1ED1t Phanh Kh\u1EDBp N\u1ED1i Batasia",
-    shortName: "Brake Pin",
-    shortNameVi: "Ch\u1ED1t Phanh",
-    description: "Heavy brass narrow-gauge coupling pin keeping carriages anchored on rain-slicked Batasia hairpins.",
-    descriptionVi: "Ch\u1ED1t phanh \u0111\u1ED3ng kh\u1ED5 h\u1EB9p gi\u1EEF ch\u1EB7t toa t\xE0u tr\xEAn kh\xFAc cua ch\u1EEF chi tr\u01A1n tr\u01B0\u1EE3t \u1EDF Darjeeling.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep11_ghum_prayer_seal: {
-    id: "ep11_ghum_prayer_seal",
-    episodeId: "ep11_calcutta_darjeeling",
-    sheet: "ep11Artifacts",
-    isWidescreenSheet: true,
-    name: "Ghum Cedar Monastery Seal",
-    nameVi: "\u1EA4n Tu Vi\u1EC7n G\u1ED7 Tuy\u1EBFt T\xF9ng Ghum",
-    shortName: "Monastery Seal",
-    shortNameVi: "\u1EA4n Tu Vi\u1EC7n",
-    description: "Carved cedar-and-brass scroll from Monk-Keeper Tenzin unlocking the cloudline sanctuary at 2,258m.",
-    descriptionVi: "Cu\u1ED9n \u1EA5n g\u1ED7 tuy\u1EBFt t\xF9ng c\u1EE7a S\u01B0 Th\u1EA7y Tenzin m\u1EDF c\u1EEDa th\xE1nh \u0111i\u1EC7n tr\xEAn m\xE2y \u1EDF \u0111\u1ED9 cao 2.258m.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep11_monsoon_flare: {
-    id: "ep11_monsoon_flare",
-    episodeId: "ep11_calcutta_darjeeling",
-    sheet: "ep11Artifacts",
-    isWidescreenSheet: true,
-    name: "Monsoon Ridge Signal Flare",
-    nameVi: "Ph\xE1o T\xEDn Hi\u1EC7u M\xF9a M\u01B0a",
-    shortName: "Monsoon Flare",
-    shortNameVi: "Ph\xE1o M\xF9a M\u01B0a",
-    description: "Brass mountain-rail flare canister piercing blinding Himalayan fog across the Darjeeling tea terraces.",
-    descriptionVi: "\u1ED0ng ph\xE1o s\xE1ng b\u1EB1ng \u0111\u1ED3ng xuy\xEAn qua m\xE0n s\u01B0\u01A1ng m\xF9 d\xE0y \u0111\u1EB7c tr\xEAn c\xE1c \u0111\u1ED3i ch\xE8 Himalaya.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep11_himalayan_bell: {
-    id: "ep11_himalayan_bell",
-    episodeId: "ep11_calcutta_darjeeling",
-    sheet: "ep11Artifacts",
-    isWidescreenSheet: true,
-    name: "Himalayan Bronze Bell",
-    nameVi: "Chu\xF4ng \u0110\u1ED3ng Himalaya",
-    shortName: "Bronze Bell",
-    shortNameVi: "Chu\xF4ng \u0110\u1ED3ng",
-    description: "Ornate carved bronze ritual bell whose single resonant chime banishes Master Raghav\u2019s Shadow Sect.",
-    descriptionVi: "Chi\u1EBFc chu\xF4ng \u0111\u1ED3ng ch\u1EA1m kh\u1EAFc tinh x\u1EA3o vang l\xEAn m\u1ED9t ti\u1EBFng \u0111\u1EE7 \u0111\u1EA9y l\xF9i \xC1m \u1EA2nh T\xF4ng.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 12 — BEIJING – HARBIN ===
-  ep12_truss_wrench: {
-    id: "ep12_truss_wrench",
-    episodeId: "ep12_beijing_harbin",
-    sheet: "ep12Artifacts",
-    isWidescreenSheet: true,
-    name: "Songhua Bridge Truss Wrench",
-    nameVi: "C\u1EDD L\xEA Gi\xE0n Th\xE9p S\xF4ng T\xF9ng Hoa",
-    shortName: "Truss Wrench",
-    shortNameVi: "C\u1EDD L\xEA C\u1EA7u",
-    description: "Frost-rimmed steel-and-brass wrench locking ice-load coupling pins on the Songhua River span.",
-    descriptionVi: "C\u1EDD l\xEA th\xE9p b\u1ECDc \u0111\u1ED3ng si\u1EBFt ch\u1EB7t ch\u1ED1t ch\u1ECBu t\u1EA3i b\u0103ng tr\xEAn c\u1EA7u s\u1EAFt s\xF4ng T\xF9ng Hoa.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep12_iceload_tube: {
-    id: "ep12_iceload_tube",
-    episodeId: "ep12_beijing_harbin",
-    sheet: "ep12Artifacts",
-    isWidescreenSheet: true,
-    name: "Ice-Load Blueprint Tube",
-    nameVi: "\u1ED0ng B\u1EA3n V\u1EBD T\u1EA3i Tr\u1ECDng B\u0103ng",
-    shortName: "Blueprint Tube",
-    shortNameVi: "\u1ED0ng B\u1EA3n V\u1EBD",
-    description: "Engineer Petrov\u2019s brass blueprint cylinder mapping weak piers along General Zhang\u2019s frozen crossing.",
-    descriptionVi: "\u1ED0ng \u0111\u1ED3ng \u0111\u1EF1ng b\u1EA3n v\u1EBD c\u1EE7a K\u1EF9 S\u01B0 Petrov ch\u1EC9 r\xF5 c\xE1c tr\u1EE5 c\u1EA7u y\u1EBFu tr\u01B0\u1EDBc h\u1ECFa l\u1EF1c \u0111\u1ECBch.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep12_searchlight_lens: {
-    id: "ep12_searchlight_lens",
-    episodeId: "ep12_beijing_harbin",
-    sheet: "ep12Artifacts",
-    isWidescreenSheet: true,
-    name: "Armored Searchlight Lens",
-    nameVi: "Th\u1EA5u K\xEDnh \u0110\xE8n Pha B\u1ECDc Th\xE9p",
-    shortName: "Searchlight Lens",
-    shortNameVi: "Th\u1EA5u K\xEDnh Pha",
-    description: "Faceted brass-rimmed locomotive spotlight lens cutting through sub-zero Manchurian blizzard glare.",
-    descriptionVi: "Th\u1EA5u k\xEDnh \u0111\xE8n pha \u0111a di\u1EC7n r\u1ECDi xuy\xEAn m\xE0n tuy\u1EBFt tr\u1EAFng v\xF9ng M\xE3n Ch\xE2u gi\xE1 l\u1EA1nh.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep12_harbin_condenser: {
-    id: "ep12_harbin_condenser",
-    episodeId: "ep12_beijing_harbin",
-    sheet: "ep12Artifacts",
-    isWidescreenSheet: true,
-    name: "Harbin Dual Condenser",
-    nameVi: "T\u1EE5 \u0110i\u1EC7n K\xE9p C\xE1p Nh\u0129 T\xE2n",
-    shortName: "Dual Condenser",
-    shortNameVi: "T\u1EE5 \u0110i\u1EC7n K\xE9p",
-    description: "Twin-coil copper-and-brass cryo condenser powering a clean break past Zhang\u2019s armored train.",
-    descriptionVi: "B\u1ED9 t\u1EE5 \u0111i\u1EC7n k\xE9p l\xF5i \u0111\u1ED3ng gi\xFAp \u0111o\xE0n t\xE0u t\u0103ng t\u1ED1c b\u1EE9t ph\xE1 kh\u1ECFi t\xE0u b\u1ECDc th\xE9p c\u1EE7a T\u01B0\u1EDBng Tr\u01B0\u01A1ng.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  },
-  // === EP. 13 — TOKYO – KYOTO ===
-  ep13_tokaido_key: {
-    id: "ep13_tokaido_key",
-    episodeId: "ep13_tokyo_kyoto",
-    sheet: "ep13Artifacts",
-    isWidescreenSheet: true,
-    name: "Tokaido Express Cab Key",
-    nameVi: "Ch\xECa Khoang L\xE1i T\u1ED1c H\xE0nh Tokaido",
-    shortName: "Tokaido Key",
-    shortNameVi: "Ch\xECa Tokaido",
-    description: "Lacquered black-and-brass Japanese railway master key securing sleeper shutters beneath Mount Fuji.",
-    descriptionVi: "Ch\xECa kh\xF3a s\u01A1n m\xE0i \u0111en b\u1ECDc \u0111\u1ED3ng kh\xF3a ch\u1EB7t to\xE0n b\u1ED9 c\u1EEDa toa ng\u1EE7 d\u01B0\u1EDBi ch\xE2n n\xFAi Ph\xFA S\u0129.",
-    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
-  },
-  ep13_taisho_seal: {
-    id: "ep13_taisho_seal",
-    episodeId: "ep13_tokyo_kyoto",
-    sheet: "ep13Artifacts",
-    isWidescreenSheet: true,
-    name: "Taisho Imperial Dispatch Tag",
-    nameVi: "Th\u1EBB L\u1EC7nh Ho\xE0ng Gia Taisho",
-    shortName: "Taisho Seal",
-    shortNameVi: "Th\u1EBB L\u1EC7nh Taisho",
-    description: "Crimson-tasseled wooden-and-brass station tag granting Haruka Sato\u2019s Kyoto platform clearance.",
-    descriptionVi: "Th\u1EBB l\u1EC7nh g\u1ED7 b\u1ECDc \u0111\u1ED3ng tua \u0111\u1ECF c\u1EA5p quy\u1EC1n th\xF4ng h\xE0nh v\xE0o s\xE2n ga Ho\xE0ng Gia Kyoto.",
-    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
-  },
-  ep13_rooftop_grapple: {
-    id: "ep13_rooftop_grapple",
-    episodeId: "ep13_tokyo_kyoto",
-    sheet: "ep13Artifacts",
-    isWidescreenSheet: true,
-    name: "Phantom Rooftop Grapple",
-    nameVi: "M\xF3c Neo N\xF3c T\xE0u B\xF3ng \u0110\xEAm",
-    shortName: "Rooftop Grapple",
-    shortNameVi: "M\xF3c N\xF3c T\xE0u",
-    description: "Sleek blued-steel and brass grapple confiscated from Kurokage during the Tokaido rooftop duel.",
-    descriptionVi: "M\xF3c neo th\xE9p xanh b\u1ECDc \u0111\u1ED3ng t\u1ECBch thu t\u1EEB si\xEAu tr\u1ED9m Kurokage tr\xEAn n\xF3c toa t\xE0u.",
-    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
-  },
-  ep13_fuji_moonstone_lens: {
-    id: "ep13_fuji_moonstone_lens",
-    episodeId: "ep13_tokyo_kyoto",
-    sheet: "ep13Artifacts",
-    isWidescreenSheet: true,
-    name: "Fuji Moonstone Lens",
-    nameVi: "Th\u1EA5u K\xEDnh Nguy\u1EC7t Th\u1EA1ch Ph\xFA S\u0129",
-    shortName: "Moonstone Lens",
-    shortNameVi: "K\xEDnh Nguy\u1EC7t Th\u1EA1ch",
-    description: "Iridescent crescent moonstone mounted in engraved brass, igniting under Mount Fuji\u2019s moonlight.",
-    descriptionVi: "Th\u1EA5u k\xEDnh \u0111\xE1 m\u1EB7t tr\u0103ng h\xECnh l\u01B0\u1EE1i li\u1EC1m t\u1ECFa s\xE1ng r\u1EF1c r\u1EE1 d\u01B0\u1EDBi \xE1nh tr\u0103ng \u0111\u1EC9nh Ph\xFA S\u0129.",
-    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
-  }
-};
-var EXPANSION_ARTIFACT_ORDER = Object.keys(
-  EXPANSION_ARTIFACTS
+  {}
 );
-var EPISODE_ARTIFACT_MAP = {
-  ep2_baikal_icebreaker: [
-    "ep2_steam_wrench",
-    "ep2_hydrophone_tape",
-    "ep2_thermal_icepick",
-    "ep2_baikal_cryo_key"
-  ],
-  ep3_first_class_cipher: [
-    "ep3_berth_passkey",
-    "ep3_violet_cufflink",
-    "ep3_cipher_loupe",
-    "ep3_global_cipher_ledger"
-  ],
-  ep4_paris_istanbul: [
-    "ep4_switch_lever_key",
-    "ep4_ferry_pass",
-    "ep4_prism_decoder",
-    "ep4_ottoman_seal"
-  ],
-  ep5_venice_simplon: [
-    "ep5_brake_key",
-    "ep5_detonator_pliers",
-    "ep5_lagoon_flare",
-    "ep5_venetian_mask"
-  ],
-  ep6_stmoritz_jungfrau: [
-    "ep6_cogwheel_key",
-    "ep6_pendulum_tape",
-    "ep6_avalanche_axe",
-    "ep6_alpine_tuning_fork"
-  ],
-  ep7_london_edinburgh: [
-    "ep7_signal_box_key",
-    "ep7_scotsman_log",
-    "ep7_rivet_gauge",
-    "ep7_forth_blueprint"
-  ],
-  ep8_cairo_aswan: [
-    "ep8_sand_seal_valve",
-    "ep8_cataract_scroll",
-    "ep8_khamsin_goggles",
-    "ep8_aswan_solar_prism"
-  ],
-  ep9_marrakech_atlas: [
-    "ep9_viaduct_key",
-    "ep9_orion_star_chart",
-    "ep9_atlas_horn",
-    "ep9_atlas_astrolabe"
-  ],
-  ep10_mombasa_nairobi: [
-    "ep10_grounding_clamp",
-    "ep10_geomagnetic_coil",
-    "ep10_rift_steam_gauge",
-    "ep10_rift_lodestone"
-  ],
-  ep11_calcutta_darjeeling: [
-    "ep11_brake_pin",
-    "ep11_ghum_prayer_seal",
-    "ep11_monsoon_flare",
-    "ep11_himalayan_bell"
-  ],
-  ep12_beijing_harbin: [
-    "ep12_truss_wrench",
-    "ep12_iceload_tube",
-    "ep12_searchlight_lens",
-    "ep12_harbin_condenser"
-  ],
-  ep13_tokyo_kyoto: [
-    "ep13_tokaido_key",
-    "ep13_taisho_seal",
-    "ep13_rooftop_grapple",
-    "ep13_fuji_moonstone_lens"
-  ]
-};
+var EXPANSION_ARTIFACT_ORDER = SEEDS.map((s) => s[0]);
+var EPISODE_ARTIFACT_MAP = SEEDS.reduce(
+  (acc, [id, episodeId]) => {
+    if (!acc[episodeId]) acc[episodeId] = [];
+    acc[episodeId].push(id);
+    return acc;
+  },
+  {}
+);
 
 // Midnight Express project-files/constants.ts
 var THEME = {
@@ -20883,10 +20311,18 @@ function buildAllExpansionGraphs(episodes, specs) {
     const itemA = epArts ? epArts[0] : SATCHEL_POOL[(epNum + 0) % SATCHEL_POOL.length];
     const itemB = epArts ? epArts[1] : SATCHEL_POOL[(epNum + 2) % SATCHEL_POOL.length];
     const itemC = epArts ? epArts[2] : SATCHEL_POOL[(epNum + 5) % SATCHEL_POOL.length];
-    const itemRelic = epArts ? epArts[3] : void 0;
+    const itemD = epArts?.[3];
+    const itemE = epArts?.[4];
+    const itemF = epArts?.[5];
+    const itemG = epArts?.[6];
+    const itemRelic = epArts?.[7];
     const nameA = SATCHEL_ITEMS[itemA]?.shortName ?? "Satchel Tool";
     const nameB = SATCHEL_ITEMS[itemB]?.shortName ?? "Cipher Gear";
     const nameC = SATCHEL_ITEMS[itemC]?.shortName ?? "Courier Gear";
+    const nameD = itemD ? SATCHEL_ITEMS[itemD]?.shortName ?? "Field Kit" : "Reserves";
+    const nameE = itemE ? SATCHEL_ITEMS[itemE]?.shortName ?? "Evidence" : "Clue";
+    const nameF = itemF ? SATCHEL_ITEMS[itemF]?.shortName ?? "Rail Gear" : "Steam Surge";
+    const nameG = itemG ? SATCHEL_ITEMS[itemG]?.shortName ?? "Deck Gear" : "Guard Gear";
     const nameRelic = itemRelic ? SATCHEL_ITEMS[itemRelic]?.shortName ?? s.relicName : s.relicName;
     const addEnd = (id, category, title, sub, epilogue, bonusScore, customBgPath) => {
       const def = {
@@ -21141,7 +20577,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "MIDNIGHT CRISIS TRIAGE",
       `Panic ripples through the rear carriages as ${s.allyName} steadies the lantern. "Hold the line\u2014if we lose the passengers now, we lose the whole train!"`,
       [
-        { id: `${n(7)}_calm`, label: `Restore Order & Share Reserves (+Composure)`, nextNodeId: n(9), requireMinTrust: 55, composureDelta: 12 },
+        { id: `${n(7)}_calm`, label: itemD ? `Restore Order & Claim ${nameD}` : `Restore Order & Share Reserves (+Composure)`, nextNodeId: n(9), requireMinTrust: 55, ...itemD ? { grantItem: itemD } : {}, composureDelta: 12 },
         { id: `${n(7)}_rush`, label: `Seal Quarantine Doors & Head for the Viaduct`, nextNodeId: n(10), trustDelta: -8, coalDelta: -6 },
         { id: `${n(7)}_mutiny`, label: `Ignore Passenger Panic & Lock Cab`, nextNodeId: n(7), endingId: bIds[3] }
       ]
@@ -21158,7 +20594,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       s.stage2Title,
       hasSpotlight(8) ? s.stage2Text : `${s.stage2Text} ${s.enemyName} levels a cold stare across the aisle: "Hand over the ${s.relicName}, and I might let your crew see dawn."`,
       [
-        { id: `${n(8)}_inv`, label: s.stage2Investigate, nextNodeId: n(11), trustDelta: 6 },
+        { id: `${n(8)}_inv`, label: itemE ? `${s.stage2Investigate} (+${nameE})` : s.stage2Investigate, nextNodeId: n(11), ...itemE ? { grantItem: itemE } : {}, trustDelta: 6 },
         { id: `${n(8)}_good`, label: s.stage2Good, nextNodeId: n(8), endingId: gIds[0] },
         { id: `${n(8)}_bad`, label: s.stage2Bad, nextNodeId: n(8), endingId: bIds[0] }
       ]
@@ -21175,7 +20611,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "VIADUCT PURSUIT",
       hasSpotlight(9) ? `${s.enemyName} pulls alongside on a roaring rail-draisine as high winds rattle the carriages across the ${ep.region} span.` : `${s.enemyName} pulls alongside on a roaring rail-draisine! "Give me the ${s.relicName} now, or I cut your brakes on this viaduct!"`,
       [
-        { id: `${n(9)}_steam`, label: `Full Boiler Surge \u2014 Outrun the Draisine!`, nextNodeId: n(11), requireMinCoal: 45, coalDelta: -14 },
+        { id: `${n(9)}_steam`, label: itemF ? `Full Surge & Grab ${nameF}` : `Full Boiler Surge \u2014 Outrun the Draisine!`, nextNodeId: n(11), requireMinCoal: 45, ...itemF ? { grantItem: itemF } : {}, coalDelta: -14 },
         { id: `${n(9)}_deck`, label: `Confront ${s.enemyName} on the Observation Deck`, nextNodeId: n(12), composureDelta: -10 },
         { id: `${n(9)}_dry`, label: `Coast Without Coal Across the Grade`, nextNodeId: n(9), endingId: bIds[1] }
       ]
@@ -21192,7 +20628,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "OBSERVATION DECK DUEL",
       hasSpotlight(10) ? `Gale-force wind lashes the brass railing as ${s.enemyName} raises a weapon, demanding the ${s.relicName}!` : `Gale-force wind lashes the rear brass railing as ${s.enemyName} aims straight at your chest. "End of the line! Toss me the ${s.relicName} before the storm takes you!"`,
       [
-        { id: `${n(10)}_steady`, label: `Hold Nerve & Disarm ${s.enemyName}`, nextNodeId: n(12), requireMinComposure: 50, composureDelta: -6 },
+        { id: `${n(10)}_steady`, label: itemG ? `Disarm ${s.enemyName} & Seize ${nameG}` : `Hold Nerve & Disarm ${s.enemyName}`, nextNodeId: n(12), requireMinComposure: 50, ...itemG ? { grantItem: itemG } : {}, composureDelta: -6 },
         { id: `${n(10)}_fast`, label: `Uncouple the Draisine Grapples & Retreat Inside`, nextNodeId: n(13), coalDelta: -8 },
         { id: `${n(10)}_fall`, label: `Lunge Across the Icy Outer Rail`, nextNodeId: n(10), endingId: dIds[5] }
       ]
@@ -99202,18 +98638,30 @@ var ASSETS_MANIFEST = {
   factionPortraits: "assets/images/portraits/art_deco_faction_enemy_portraits.png",
   inventoryIcons: "assets/images/ui/game_inventory_icon_set.png",
   artifactIcons2: "assets/images/ui/art_deco_artifact_icon_set_2.png",
-  ep02Artifacts: "assets/images/ui/ep02_baikal_artifacts.png",
-  ep03Artifacts: "assets/images/ui/ep03_cipher_artifacts.png",
-  ep04Artifacts: "assets/images/ui/ep04_istanbul_artifacts.png",
-  ep05Artifacts: "assets/images/ui/ep05_venice_artifacts.png",
-  ep06Artifacts: "assets/images/ui/ep06_alpine_artifacts.png",
-  ep07Artifacts: "assets/images/ui/ep07_scotsman_artifacts.png",
-  ep08Artifacts: "assets/images/ui/ep08_egypt_artifacts.png",
-  ep09Artifacts: "assets/images/ui/ep09_atlas_artifacts.png",
-  ep10Artifacts: "assets/images/ui/ep10_rift_artifacts.png",
-  ep11Artifacts: "assets/images/ui/ep11_himalaya_artifacts.png",
-  ep12Artifacts: "assets/images/ui/ep12_harbin_artifacts.png",
-  ep13Artifacts: "assets/images/ui/ep13_japan_artifacts.png"
+  ep02Art1: "assets/images/ui/ep02_artifacts_1.png",
+  ep02Art2: "assets/images/ui/ep02_artifacts_2.png",
+  ep03Art1: "assets/images/ui/ep03_artifacts_1.png",
+  ep03Art2: "assets/images/ui/ep03_artifacts_2.png",
+  ep04Art1: "assets/images/ui/ep04_artifacts_1.png",
+  ep04Art2: "assets/images/ui/ep04_artifacts_2.png",
+  ep05Art1: "assets/images/ui/ep05_artifacts_1.png",
+  ep05Art2: "assets/images/ui/ep05_artifacts_2.png",
+  ep06Art1: "assets/images/ui/ep06_artifacts_1.png",
+  ep06Art2: "assets/images/ui/ep06_artifacts_2.png",
+  ep07Art1: "assets/images/ui/ep07_artifacts_1.png",
+  ep07Art2: "assets/images/ui/ep07_artifacts_2.png",
+  ep08Art1: "assets/images/ui/ep08_artifacts_1.png",
+  ep08Art2: "assets/images/ui/ep08_artifacts_2.png",
+  ep09Art1: "assets/images/ui/ep09_artifacts_1.png",
+  ep09Art2: "assets/images/ui/ep09_artifacts_2.png",
+  ep10Art1: "assets/images/ui/ep10_artifacts_1.png",
+  ep10Art2: "assets/images/ui/ep10_artifacts_2.png",
+  ep11Art1: "assets/images/ui/ep11_artifacts_1.png",
+  ep11Art2: "assets/images/ui/ep11_artifacts_2.png",
+  ep12Art1: "assets/images/ui/ep12_artifacts_1.png",
+  ep12Art2: "assets/images/ui/ep12_artifacts_2.png",
+  ep13Art1: "assets/images/ui/ep13_artifacts_1.png",
+  ep13Art2: "assets/images/ui/ep13_artifacts_2.png"
 };
 var NARRATIVE_OUTLINE_STYLE = {
   WebkitTextStroke: "3.5px rgba(6, 10, 15, 0.98)",
@@ -102089,7 +101537,7 @@ function App() {
                   /* @__PURE__ */ jsx9(
                     "div",
                     {
-                      className: `${item.isWidescreenSheet ? "w-16 h-9" : "w-11 h-11"} shrink-0 border`,
+                      className: "w-11 h-11 shrink-0 border",
                       style: {
                         borderColor: THEME.colors.brassTrim,
                         backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
@@ -104713,7 +104161,7 @@ function App() {
                           /* @__PURE__ */ jsx9(
                             "div",
                             {
-                              className: `${item.isWidescreenSheet ? "w-36 h-[81px] sm:w-44 sm:h-[99px]" : "w-28 h-28 sm:w-32 sm:h-32"} shrink-0 rounded border`,
+                              className: "w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded border",
                               style: {
                                 borderColor: found ? THEME.colors.amberGold : "#334155",
                                 backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
