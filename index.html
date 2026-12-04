@@ -44,5 +44,17 @@
 <body>
   <div id="root"></div>
   <script type="module" src="./game.js"></script>
+  <script>
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'F10' && window.parent !== window) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (document.pointerLockElement) {
+          try { document.exitPointerLock(); } catch (_) {}
+        }
+        window.parent.postMessage({ type: 'PORTFOLIO_EXIT_GAME' }, '*');
+      }
+    }, true);
+  </script>
 </body>
 </html>
