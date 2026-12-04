@@ -96951,7 +96951,11 @@ var EndingCutsceneModal = ({
   onBgmDuckChange,
   onRewind,
   onNewDeparture,
-  onCloseTheater
+  onCloseTheater,
+  onReturnToDev,
+  onPrevEnding,
+  onNextEnding,
+  endingCounterLabel
 }) => {
   const locEnd = useMemo(() => localizeEnding(ending, lang), [ending, lang]);
   const catMeta = ENDING_CATEGORY_META[ending.category];
@@ -97301,6 +97305,46 @@ var EndingCutsceneModal = ({
                     ]
                   }
                 ),
+                !isLiveRun && onPrevEnding && /* @__PURE__ */ jsxs4(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      onCancelSpeech();
+                      onPrevEnding();
+                    },
+                    className: "px-3.5 py-1.5 border border-[#B8862D]/70 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] transition-colors",
+                    children: [
+                      "\u2190 Prev",
+                      endingCounterLabel ? ` (${endingCounterLabel})` : ""
+                    ]
+                  }
+                ),
+                !isLiveRun && onNextEnding && /* @__PURE__ */ jsx7(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      onCancelSpeech();
+                      onNextEnding();
+                    },
+                    className: "px-3.5 py-1.5 border border-[#B8862D]/70 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] transition-colors",
+                    children: "Next \u2192"
+                  }
+                ),
+                !isLiveRun && onReturnToDev && /* @__PURE__ */ jsx7(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      onCancelSpeech();
+                      onReturnToDev();
+                    },
+                    className: "px-4 py-1.5 border border-emerald-400 bg-emerald-500 hover:brightness-110 text-xs sm:text-sm font-black uppercase tracking-wider text-[#06090F]",
+                    style: { fontFamily: THEME.fonts.display },
+                    children: "Return to DEV-00"
+                  }
+                ),
                 !isLiveRun && onCloseTheater && /* @__PURE__ */ jsx7(
                   "button",
                   {
@@ -97544,6 +97588,46 @@ var EndingCutsceneModal = ({
                       /* @__PURE__ */ jsx7(RotateCw, { size: 14 }),
                       /* @__PURE__ */ jsx7("span", { children: "New Departure / Replay" })
                     ]
+                  }
+                ),
+                !isLiveRun && onPrevEnding && /* @__PURE__ */ jsxs4(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      onCancelSpeech();
+                      onPrevEnding();
+                    },
+                    className: "px-3.5 py-1.5 border border-[#B8862D]/70 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] transition-colors",
+                    children: [
+                      "\u2190 Prev",
+                      endingCounterLabel ? ` (${endingCounterLabel})` : ""
+                    ]
+                  }
+                ),
+                !isLiveRun && onNextEnding && /* @__PURE__ */ jsx7(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      onCancelSpeech();
+                      onNextEnding();
+                    },
+                    className: "px-3.5 py-1.5 border border-[#B8862D]/70 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] transition-colors",
+                    children: "Next \u2192"
+                  }
+                ),
+                !isLiveRun && onReturnToDev && /* @__PURE__ */ jsx7(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: () => {
+                      onCancelSpeech();
+                      onReturnToDev();
+                    },
+                    className: "px-4 py-1.5 border border-emerald-400 bg-emerald-500 hover:brightness-110 text-xs sm:text-sm font-black uppercase tracking-wider text-[#06090F]",
+                    style: { fontFamily: THEME.fonts.display },
+                    children: "Return to DEV-00"
                   }
                 ),
                 !isLiveRun && onCloseTheater && /* @__PURE__ */ jsx7(
@@ -103300,19 +103384,19 @@ function App() {
                       }, className: "p-2 rounded border border-cyan-500/50 bg-[#0F2438] text-cyan-300 font-bold uppercase", children: "\u{1F50A} Test TTS" }),
                       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
                         setIsDevRoomOpen(false);
-                        triggerEnding("ending_01", 0, trust, composure, satchel);
+                        setActiveTheaterEnding({ ending: ENDINGS["ending_01"], episodeId: "ep1_trans_siberian", fromDevRoom: true });
                       }, className: "p-2 rounded border border-rose-500/50 bg-[#2B0F1A] text-rose-300 font-bold uppercase", children: "\u{1F480} DEATH" }),
                       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
                         setIsDevRoomOpen(false);
-                        triggerEnding("ending_04", 0, trust, composure, satchel);
+                        setActiveTheaterEnding({ ending: ENDINGS["ending_04"], episodeId: "ep1_trans_siberian", fromDevRoom: true });
                       }, className: "p-2 rounded border border-orange-500/50 bg-[#2B160A] text-orange-300 font-bold uppercase", children: "\u{1F7E0} BAD" }),
                       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
                         setIsDevRoomOpen(false);
-                        triggerEnding("ending_07", 85, 85, 85, satchel);
+                        setActiveTheaterEnding({ ending: ENDINGS["ending_07"], episodeId: "ep1_trans_siberian", fromDevRoom: true });
                       }, className: "p-2 rounded border border-emerald-500/50 bg-[#0A261E] text-emerald-300 font-bold uppercase", children: "\u{1F7E2} GOOD" }),
                       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
                         setIsDevRoomOpen(false);
-                        triggerEnding("ending_10", 95, 95, 95, [...SATCHEL_ITEM_ORDER]);
+                        setActiveTheaterEnding({ ending: ENDINGS["ending_10"], episodeId: "ep1_trans_siberian", fromDevRoom: true });
                       }, className: "p-2 rounded border border-amber-400/70 bg-[#261B0A] text-[#FDE68A] font-bold uppercase", children: "\u{1F3C6} TRUE" }),
                       /* @__PURE__ */ jsx9("button", { type: "button", onClick: () => {
                         setIsDevRoomOpen(false);
@@ -103382,8 +103466,11 @@ function App() {
                         type: "button",
                         onClick: () => {
                           setIsDevRoomOpen(false);
-                          if (endItem.episodeId) setActiveEpisodeId(endItem.episodeId);
-                          triggerEnding(endItem.id, endItem.isVictory ? 90 : 0, endItem.isVictory ? 90 : trust, endItem.isVictory ? 90 : composure, endItem.category === "TRUE" ? [...SATCHEL_ITEM_ORDER] : satchel);
+                          setActiveTheaterEnding({
+                            ending: endItem,
+                            episodeId: endItem.episodeId ?? activeEpisodeId,
+                            fromDevRoom: true
+                          });
                         },
                         className: "p-3.5 rounded-lg border border-[#1E293B] bg-[#0C121C] hover:border-cyan-400 text-left flex items-center gap-3.5 transition-colors min-h-0 overflow-hidden",
                         children: [
@@ -106752,7 +106839,38 @@ function App() {
                 initGame();
               }
             },
-            onCloseTheater: () => setActiveTheaterEnding(null)
+            onCloseTheater: () => setActiveTheaterEnding(null),
+            onReturnToDev: activeTheaterEnding?.fromDevRoom ? () => {
+              setActiveTheaterEnding(null);
+              setIsDevRoomOpen(true);
+            } : void 0,
+            onPrevEnding: activeTheaterEnding?.fromDevRoom ? () => {
+              const allEndings = [...ENDING_LIST, ...EXPANSION_ENDING_LIST];
+              const curIdx = allEndings.findIndex((e) => e.id === activeTheaterEnding.ending.id);
+              const prevIdx = (curIdx - 1 + allEndings.length) % allEndings.length;
+              const nextEnd = allEndings[prevIdx];
+              setActiveTheaterEnding({
+                ending: nextEnd,
+                episodeId: nextEnd.episodeId ?? "ep1_trans_siberian",
+                fromDevRoom: true
+              });
+            } : void 0,
+            onNextEnding: activeTheaterEnding?.fromDevRoom ? () => {
+              const allEndings = [...ENDING_LIST, ...EXPANSION_ENDING_LIST];
+              const curIdx = allEndings.findIndex((e) => e.id === activeTheaterEnding.ending.id);
+              const nextIdx = (curIdx + 1) % allEndings.length;
+              const nextEnd = allEndings[nextIdx];
+              setActiveTheaterEnding({
+                ending: nextEnd,
+                episodeId: nextEnd.episodeId ?? "ep1_trans_siberian",
+                fromDevRoom: true
+              });
+            } : void 0,
+            endingCounterLabel: activeTheaterEnding?.fromDevRoom ? (() => {
+              const allEndings = [...ENDING_LIST, ...EXPANSION_ENDING_LIST];
+              const idx = allEndings.findIndex((e) => e.id === activeTheaterEnding.ending.id);
+              return `${Math.max(1, idx + 1)}/${allEndings.length}`;
+            })() : void 0
           }
         ),
         activeStoryCutscene && /* @__PURE__ */ jsx9(
