@@ -101994,9 +101994,9 @@ function App() {
                         if (unlocked) gameAudio.playHoverMicroTone();
                       },
                       onClick: () => handleSelectChoice(choice),
-                      className: `py-2.5 px-3.5 border text-left flex flex-row items-center justify-between gap-3 transition-colors duration-150 ${choiceVariantClasses} ${unlocked ? "cursor-pointer active:scale-[0.99]" : "opacity-45 cursor-not-allowed"}`,
+                      className: `py-2 px-3.5 border text-left flex flex-row items-center justify-between gap-3 transition-colors duration-150 ${choiceVariantClasses} ${unlocked ? "cursor-pointer active:scale-[0.99]" : "opacity-45 cursor-not-allowed"}`,
                       children: [
-                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5 min-w-0", children: [
+                        /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5 min-w-0 flex-1", children: [
                           /* @__PURE__ */ jsx9(
                             "span",
                             {
@@ -102012,9 +102012,9 @@ function App() {
                           /* @__PURE__ */ jsx9(
                             "span",
                             {
-                              className: "text-sm sm:text-base font-bold leading-snug truncate",
+                              className: "text-sm sm:text-[15px] font-bold leading-snug break-words",
                               style: HEADER_OUTLINE_STYLE,
-                              children: condenseChoiceLabel(locLabel, 54)
+                              children: locLabel
                             }
                           )
                         ] }),
