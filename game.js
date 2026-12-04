@@ -786,6 +786,251 @@ import {
 } from "lucide-react";
 import React6, { useCallback as useCallback3, useEffect as useEffect8, useMemo as useMemo3, useRef as useRef8, useState as useState7 } from "react";
 
+// Midnight Express project-files/artifactsCatalog.ts
+var EXPANSION_ARTIFACTS = {
+  // === EP. 02 — BAIKAL ICEBREAKER FERRY ===
+  ep2_steam_wrench: {
+    id: "ep2_steam_wrench",
+    episodeId: "ep2_baikal_icebreaker",
+    sheet: "ep02Artifacts",
+    isWidescreenSheet: true,
+    name: "Icebreaker Steam Wrench",
+    nameVi: "C\u1EDD L\xEA H\u01A1i N\u01B0\u1EDBc Ph\xE1 B\u0103ng",
+    shortName: "Steam Wrench",
+    shortNameVi: "C\u1EDD L\xEA H\u01A1i N\u01B0\u1EDBc",
+    description: "Heavy brass-and-steel naval boiler wrench forged to unfreeze jammed prow-ram steam manifolds.",
+    descriptionVi: "C\u1EDD l\xEA n\u1ED3i h\u01A1i h\u1EA3i qu\xE2n b\u1EB1ng \u0111\u1ED3ng v\xE0 th\xE9p d\xF9ng \u0111\u1EC3 th\xF4ng van h\u01A1i m\u0169i t\xE0u ph\xE1 b\u0103ng.",
+    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
+  },
+  ep2_hydrophone_tape: {
+    id: "ep2_hydrophone_tape",
+    episodeId: "ep2_baikal_icebreaker",
+    sheet: "ep02Artifacts",
+    isWidescreenSheet: true,
+    name: "Hydrophone Morse Tape",
+    nameVi: "Cu\u1ED9n B\u0103ng \u0110i\u1EC7n B\xE1o Th\u1EE7y \xC2m",
+    shortName: "Hydrophone Tape",
+    shortNameVi: "B\u0103ng Th\u1EE7y \xC2m",
+    description: "Perforated brass telegraph spool carrying White Guard ice-sledge patrol frequencies across Lake Baikal.",
+    descriptionVi: "Cu\u1ED9n b\u0103ng \u0111i\u1EC7n b\xE1o \u0111\u1EE5c l\u1ED7 ghi l\u1EA1i t\u1EA7n s\u1ED1 tu\u1EA7n tra c\u1EE7a \u0111\u1ED9i xe tr\u01B0\u1EE3t b\u0103ng B\u1EA1ch V\u1EC7 tr\xEAn H\u1ED3 Baikal.",
+    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
+  },
+  ep2_thermal_icepick: {
+    id: "ep2_thermal_icepick",
+    episodeId: "ep2_baikal_icebreaker",
+    sheet: "ep02Artifacts",
+    isWidescreenSheet: true,
+    name: "Thermal Coil Ice-Pick",
+    nameVi: "R\xECu Ph\xE1 B\u0103ng Cu\u1ED9n Nhi\u1EC7t",
+    shortName: "Thermal Ice-Pick",
+    shortNameVi: "R\xECu B\u0103ng Nhi\u1EC7t",
+    description: "Engraved brass mountaineering axe wrapped in an incandescent heating coil to cleave three-meter pack ice.",
+    descriptionVi: "Chi\u1EBFc r\xECu leo n\xFAi b\u1ECDc \u0111\u1ED3ng g\u1EAFn cu\u1ED9n d\xE2y nhi\u1EC7t r\u1EF1c \u0111\u1ECF gi\xFAp ch\xE9m xuy\xEAn l\u1EDBp b\u0103ng d\xE0y ba m\xE9t.",
+    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
+  },
+  ep2_baikal_cryo_key: {
+    id: "ep2_baikal_cryo_key",
+    episodeId: "ep2_baikal_icebreaker",
+    sheet: "ep02Artifacts",
+    isWidescreenSheet: true,
+    name: "Baikal Cryo-Key",
+    nameVi: "Ch\xECa Kh\xF3a B\u0103ng Gi\xE1 Baikal",
+    shortName: "Baikal Cryo-Key",
+    shortNameVi: "Ch\xECa Kh\xF3a Baikal",
+    description: "Ornate Tsar-era crystalline resonance key salvaged from the sunken stern rail vault beneath Lake Baikal.",
+    descriptionVi: "Ch\xECa kh\xF3a c\u1ED9ng h\u01B0\u1EDFng tinh th\u1EC3 th\u1EDDi Sa Ho\xE0ng tr\u1EE5c v\u1EDBt t\u1EEB h\u1EA7m t\xE0u ch\xECm d\u01B0\u1EDBi \u0111\xE1y H\u1ED3 Baikal.",
+    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
+  },
+  // === EP. 03 — FIRST-CLASS CIPHER ===
+  ep3_berth_passkey: {
+    id: "ep3_berth_passkey",
+    episodeId: "ep3_first_class_cipher",
+    sheet: "ep03Artifacts",
+    isWidescreenSheet: true,
+    name: "Conductor's Berth Passkey",
+    nameVi: "Ch\xECa Kh\xF3a Khoang H\u1EA1ng Nh\u1EA5t",
+    shortName: "Berth Passkey",
+    shortNameVi: "Ch\xECa Khoang Nh\u1EA5t",
+    description: "Polished silver-and-brass master key opening sealed First-Class sleeper berths and vestibule bulkheads.",
+    descriptionVi: "Ch\xECa kh\xF3a v\u1EA1n n\u0103ng b\u1EB1ng b\u1EA1c v\xE0 \u0111\u1ED3ng m\u1EDF c\xE1c khoang ng\u1EE7 h\u1EA1ng nh\u1EA5t v\xE0 c\u1EEDa th\xF4ng toa.",
+    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
+  },
+  ep3_violet_cufflink: {
+    id: "ep3_violet_cufflink",
+    episodeId: "ep3_first_class_cipher",
+    sheet: "ep03Artifacts",
+    isWidescreenSheet: true,
+    name: "Violet-Stained Cufflink",
+    nameVi: "Khuy M\u0103ng-S\xE9t D\xEDnh M\u1EF1c T\xEDm",
+    shortName: "Violet Cufflink",
+    shortNameVi: "Khuy M\u1EF1c T\xEDm",
+    description: "Monogrammed Okhrana silver cufflink smeared with fresh violet cipher ink\u2014irrefutable proof of the mole.",
+    descriptionVi: "Khuy tay b\u1EA1c kh\u1EAFc k\xFD hi\u1EC7u Okhrana d\xEDnh m\u1EF1c m\u1EADt m\xE3 t\xEDm t\u01B0\u01A1i\u2014b\u1EB1ng ch\u1EE9ng v\u1EA1ch m\u1EB7t gi\xE1n \u0111i\u1EC7p.",
+    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
+  },
+  ep3_cipher_loupe: {
+    id: "ep3_cipher_loupe",
+    episodeId: "ep3_first_class_cipher",
+    sheet: "ep03Artifacts",
+    isWidescreenSheet: true,
+    name: "Smolensk Cipher Loupe",
+    nameVi: "K\xEDnh L\xFAp Gi\u1EA3i M\xE3 Smolensk",
+    shortName: "Cipher Loupe",
+    shortNameVi: "K\xEDnh Gi\u1EA3i M\xE3",
+    description: "Multi-lens brass jeweler monocle calibrated to read micro-etched Okhrana overlays on railway manifests.",
+    descriptionVi: "K\xEDnh l\xFAp nhi\u1EC1u th\u1EA5u k\xEDnh b\u1EB1ng \u0111\u1ED3ng gi\xFAp \u0111\u1ECDc c\xE1c d\xF2ng m\u1EADt m\xE3 kh\u1EAFc si\xEAu nh\u1ECF tr\xEAn v\u1EADn \u0111\u01A1n.",
+    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
+  },
+  ep3_global_cipher_ledger: {
+    id: "ep3_global_cipher_ledger",
+    episodeId: "ep3_first_class_cipher",
+    sheet: "ep03Artifacts",
+    isWidescreenSheet: true,
+    name: "Global Cipher Ledger",
+    nameVi: "S\u1ED5 M\u1EADt M\xE3 \u0110\u01B0\u1EDDng S\u1EAFt To\xE0n C\u1EA7u",
+    shortName: "Cipher Ledger",
+    shortNameVi: "S\u1ED5 M\u1EADt M\xE3",
+    description: "Crimson leather brass-clasped codebook charting all 20 Eurasian & Trans-Oceanic Resonance Nodes.",
+    descriptionVi: "Cu\u1ED1n s\u1ED5 b\xECa da \u0111\u1ECF kh\xF3a \u0111\u1ED3ng ghi t\u1ECDa \u0111\u1ED9 v\xE0 t\u1EA7n s\u1ED1 c\u1EE7a to\xE0n b\u1ED9 20 Tr\u1EA1m C\u1ED9ng H\u01B0\u1EDFng.",
+    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
+  },
+  // === EP. 04 — ORIENT EXPRESS: SIRKECI ===
+  ep4_switch_lever_key: {
+    id: "ep4_switch_lever_key",
+    episodeId: "ep4_paris_istanbul",
+    sheet: "ep04Artifacts",
+    isWidescreenSheet: true,
+    name: "Sirkeci Switchyard Key",
+    nameVi: "Ch\xECa Kh\xF3a B\u1EBB Ghi Ga Sirkeci",
+    shortName: "Switchyard Key",
+    shortNameVi: "Ch\xECa B\u1EBB Ghi",
+    description: "Heavy Ottoman iron-and-brass switch lock key preventing Bosphorus smugglers from derailing Switch #4.",
+    descriptionVi: "Ch\xECa kh\xF3a s\u1EAFt b\u1ECDc \u0111\u1ED3ng th\u1EDDi Ottoman d\xF9ng \u0111\u1EC3 kh\xF3a ch\u1EB7t ghi t\xE0u s\u1ED1 4 kh\u1ECFi b\u1ECDn bu\xF4n l\u1EADu.",
+    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
+  },
+  ep4_ferry_pass: {
+    id: "ep4_ferry_pass",
+    episodeId: "ep4_paris_istanbul",
+    sheet: "ep04Artifacts",
+    isWidescreenSheet: true,
+    name: "Bosphorus Diplomatic Pass",
+    nameVi: "Gi\u1EA5y Th\xF4ng H\xE0nh Ngo\u1EA1i Giao Bosphorus",
+    shortName: "Diplomatic Pass",
+    shortNameVi: "Th\xF4ng H\xE0nh \u0110\u1ECF",
+    description: "Wax-sealed Ottoman transit folio granting unchallenged access past Kemal Bey\u2019s private salon guards.",
+    descriptionVi: "H\u1ED3 s\u01A1 th\xF4ng h\xE0nh \u0111\xF3ng d\u1EA5u s\xE1p \u0111\u1ECF cho ph\xE9p \u0111i qua l\xEDnh g\xE1c toa ri\xEAng c\u1EE7a Kemal Bey.",
+    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
+  },
+  ep4_prism_decoder: {
+    id: "ep4_prism_decoder",
+    episodeId: "ep4_paris_istanbul",
+    sheet: "ep04Artifacts",
+    isWidescreenSheet: true,
+    name: "Stained-Glass Prism Aperture",
+    nameVi: "L\u0103ng K\xEDnh Gi\u1EA3i M\xE3 K\xEDnh M\xE0u",
+    shortName: "Prism Decoder",
+    shortNameVi: "L\u0103ng K\xEDnh",
+    description: "Ornate brass optical prism that aligns Sirkeci\u2019s stained-glass rose window beams onto the hidden vault.",
+    descriptionVi: "L\u0103ng k\xEDnh \u0111\u1ED3ng tinh x\u1EA3o h\u1ED9i t\u1EE5 \xE1nh s\xE1ng t\u1EEB v\xF2m k\xEDnh m\xE0u ga Sirkeci \u0111\u1EC3 m\u1EDF h\u1EA7m b\xED m\u1EADt.",
+    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
+  },
+  ep4_ottoman_seal: {
+    id: "ep4_ottoman_seal",
+    episodeId: "ep4_paris_istanbul",
+    sheet: "ep04Artifacts",
+    isWidescreenSheet: true,
+    name: "Ottoman Resonance Seal",
+    nameVi: "\u1EA4n C\u1ED9ng H\u01B0\u1EDFng Ottoman",
+    shortName: "Ottoman Seal",
+    shortNameVi: "\u1EA4n Ottoman",
+    description: "Imperial gold-and-emerald mechanical seal guarding Node #4 beneath the Sirkeci Terminus clocktower.",
+    descriptionVi: "\u1EA4n c\u01A1 kh\xED v\xE0ng n\u1EA1m ng\u1ECDc l\u1EE5c b\u1EA3o canh gi\u1EEF Tr\u1EA1m C\u1ED9ng H\u01B0\u1EDFng s\u1ED1 4 d\u01B0\u1EDBi th\xE1p \u0111\u1ED3ng h\u1ED3 Sirkeci.",
+    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
+  },
+  // === EP. 05 — VENICE-SIMPLON TUNNEL ===
+  ep5_brake_key: {
+    id: "ep5_brake_key",
+    episodeId: "ep5_venice_simplon",
+    sheet: "ep05Artifacts",
+    isWidescreenSheet: true,
+    name: "Simplon Emergency Brake Key",
+    nameVi: "Ch\xECa Phanh Kh\u1EA9n C\u1EA5p Simplon",
+    shortName: "Brake Key",
+    shortNameVi: "Ch\xECa Phanh",
+    description: "Heavy Alpine railway brass brake handle engineered to arrest runaway speeds inside the 20km granite bore.",
+    descriptionVi: "Tay kh\xF3a phanh \u0111\u1ED3ng thau chuy\xEAn d\u1EE5ng cho \u0111\u01B0\u1EDDng h\u1EA7m xuy\xEAn n\xFAi Alps d\xE0i 20km.",
+    quadrant: { col: 0, row: 0, bgPos: "0% 0%" }
+  },
+  ep5_detonator_pliers: {
+    id: "ep5_detonator_pliers",
+    episodeId: "ep5_venice_simplon",
+    sheet: "ep05Artifacts",
+    isWidescreenSheet: true,
+    name: "Black-Hand Wire Cutters",
+    nameVi: "K\xECm C\u1EAFt D\xE2y K\xEDp N\u1ED5",
+    shortName: "Wire Cutters",
+    shortNameVi: "K\xECm C\u1EAFt D\xE2y",
+    description: "Insulated copper-wire shears and brass disarming pin used to neutralize Il Mascherato\u2019s tunnel charges.",
+    descriptionVi: "K\xECm c\xE1ch \u0111i\u1EC7n v\xE0 ch\u1ED1t v\xF4 hi\u1EC7u h\xF3a k\xEDp n\u1ED5 \u0111\u1ED3ng d\xF9ng \u0111\u1EC3 ph\xE1 b\u1EABy s\u1EADp h\u1EA7m c\u1EE7a Il Mascherato.",
+    quadrant: { col: 1, row: 0, bgPos: "100% 0%" }
+  },
+  ep5_lagoon_flare: {
+    id: "ep5_lagoon_flare",
+    episodeId: "ep5_venice_simplon",
+    sheet: "ep05Artifacts",
+    isWidescreenSheet: true,
+    name: "Lagoon Signal Flare Case",
+    nameVi: "H\u1ED9p Ph\xE1o S\xE1ng \u0110\u1EA7m Ph\xE1",
+    shortName: "Lagoon Flare",
+    shortNameVi: "Ph\xE1o S\xE1ng",
+    description: "Antique brass maritime flare cartridge illuminating pitch-black Alpine tunnel blackouts and lagoon gales.",
+    descriptionVi: "\u1ED0ng ph\xE1o s\xE1ng h\xE0ng h\u1EA3i b\u1EB1ng \u0111\u1ED3ng soi r\u1ECDi b\xF3ng t\u1ED1i \u0111\u1EB7c qu\xE1nh trong h\u1EA7m Simplon.",
+    quadrant: { col: 0, row: 1, bgPos: "0% 100%" }
+  },
+  ep5_venetian_mask: {
+    id: "ep5_venetian_mask",
+    episodeId: "ep5_venice_simplon",
+    sheet: "ep05Artifacts",
+    isWidescreenSheet: true,
+    name: "Venetian Resonance Mask",
+    nameVi: "M\u1EB7t N\u1EA1 C\u1ED9ng H\u01B0\u1EDFng Venice",
+    shortName: "Venetian Mask",
+    shortNameVi: "M\u1EB7t N\u1EA1 Venice",
+    description: "Ornate silver-and-gold mechanical masquerade mask attuning Alpine harmonic frequencies at the Swiss portal.",
+    descriptionVi: "M\u1EB7t n\u1EA1 c\u01A1 kh\xED b\u1EA1c m\u1EA1 v\xE0ng \u0111i\u1EC1u h\xF2a t\u1EA7n s\u1ED1 c\u1ED9ng h\u01B0\u1EDFng t\u1EA1i c\u1EEDa h\u1EA7m bi\xEAn gi\u1EDBi Th\u1EE5y S\u0129.",
+    quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
+  }
+};
+var EXPANSION_ARTIFACT_ORDER = Object.keys(
+  EXPANSION_ARTIFACTS
+);
+var EPISODE_ARTIFACT_MAP = {
+  ep2_baikal_icebreaker: [
+    "ep2_steam_wrench",
+    "ep2_hydrophone_tape",
+    "ep2_thermal_icepick",
+    "ep2_baikal_cryo_key"
+  ],
+  ep3_first_class_cipher: [
+    "ep3_berth_passkey",
+    "ep3_violet_cufflink",
+    "ep3_cipher_loupe",
+    "ep3_global_cipher_ledger"
+  ],
+  ep4_paris_istanbul: [
+    "ep4_switch_lever_key",
+    "ep4_ferry_pass",
+    "ep4_prism_decoder",
+    "ep4_ottoman_seal"
+  ],
+  ep5_venice_simplon: [
+    "ep5_brake_key",
+    "ep5_detonator_pliers",
+    "ep5_lagoon_flare",
+    "ep5_venetian_mask"
+  ]
+};
+
 // Midnight Express project-files/constants.ts
 var THEME = {
   colors: {
@@ -2298,7 +2543,7 @@ var SPEAKERS = {
     }
   }
 };
-var SATCHEL_ITEMS = {
+var BASE_SATCHEL_ITEMS = {
   key: {
     id: "key",
     sheet: "inventoryIcons",
@@ -2388,6 +2633,10 @@ var SATCHEL_ITEMS = {
     quadrant: { col: 1, row: 1, bgPos: "100% 100%" }
   }
 };
+var SATCHEL_ITEMS = {
+  ...BASE_SATCHEL_ITEMS,
+  ...EXPANSION_ARTIFACTS
+};
 var SATCHEL_ITEM_ORDER = [
   "key",
   "telegram",
@@ -2398,6 +2647,15 @@ var SATCHEL_ITEM_ORDER = [
   "serum",
   "astrolabe"
 ];
+var ALL_SATCHEL_ITEM_ORDER = [
+  ...SATCHEL_ITEM_ORDER,
+  ...EXPANSION_ARTIFACT_ORDER
+];
+function getEpisodeSatchelOrder(episodeId) {
+  const exp = EPISODE_ARTIFACT_MAP[episodeId];
+  if (exp && exp.length > 0) return exp;
+  return SATCHEL_ITEM_ORDER;
+}
 var ENDING_CATEGORY_META = {
   DEATH: {
     id: "DEATH",
@@ -20149,9 +20407,15 @@ function buildAllExpansionGraphs(episodes, specs) {
       s11: `assets/images/scenes/ep${epPad}_s11_switchyard.png`,
       s12: `assets/images/scenes/ep${epPad}_s12_sanctum.png`
     };
-    const itemA = SATCHEL_POOL[(epNum + 0) % SATCHEL_POOL.length];
-    const itemB = SATCHEL_POOL[(epNum + 2) % SATCHEL_POOL.length];
-    const itemC = SATCHEL_POOL[(epNum + 5) % SATCHEL_POOL.length];
+    const epArts = EPISODE_ARTIFACT_MAP[s.epId];
+    const itemA = epArts ? epArts[0] : SATCHEL_POOL[(epNum + 0) % SATCHEL_POOL.length];
+    const itemB = epArts ? epArts[1] : SATCHEL_POOL[(epNum + 2) % SATCHEL_POOL.length];
+    const itemC = epArts ? epArts[2] : SATCHEL_POOL[(epNum + 5) % SATCHEL_POOL.length];
+    const itemRelic = epArts ? epArts[3] : void 0;
+    const nameA = SATCHEL_ITEMS[itemA]?.shortName ?? "Satchel Tool";
+    const nameB = SATCHEL_ITEMS[itemB]?.shortName ?? "Cipher Gear";
+    const nameC = SATCHEL_ITEMS[itemC]?.shortName ?? "Courier Gear";
+    const nameRelic = itemRelic ? SATCHEL_ITEMS[itemRelic]?.shortName ?? s.relicName : s.relicName;
     const addEnd = (id, category, title, sub, epilogue, bonusScore, customBgPath) => {
       const def = {
         id,
@@ -20320,7 +20584,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "BOILER & PRESSURE CHECK",
       hasSpotlight(2) ? `Coal dust swirls in the cab beside the tampered regulator valve while a spare wrench gleams in the locker.` : `Coal dust swirls in the cab as ${s.allyName} taps the tampered regulator valve. "Someone bled the pressure line\u2014grab that spare wrench before the boiler starves!"`,
       [
-        { id: `${n(2)}_take`, label: `Secure Satchel Tool & Reinforce Boiler (+Item)`, nextNodeId: n(5), grantItem: itemA, coalDelta: 8 },
+        { id: `${n(2)}_take`, label: `Secure ${nameA} & Reinforce Boiler`, nextNodeId: n(5), grantItem: itemA, coalDelta: 8 },
         { id: `${n(2)}_push`, label: `Push Throttle Past Redline to Outrun Scouts`, nextNodeId: n(6), coalDelta: -15, composureDelta: -8 },
         { id: `${n(2)}_rupture`, label: `Weld the Stuck Valve While Under Full Steam`, nextNodeId: n(2), endingId: dIds[1] }
       ]
@@ -20337,7 +20601,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "INTERCEPTED CIPHER DISPATCH",
       hasSpotlight(3) ? `Brass keys clatter as an encrypted dispatch from ${s.factionName} prints onto paper tape.` : `Brass keys clatter as a coded ${s.factionName} tape unspools. ${s.allyName} whispers, "Listen to that key\u2014${s.enemyName} is already aboard!"`,
       [
-        { id: `${n(3)}_decode`, label: `Decode Frequency & Pocket Cipher Gear (+Item)`, nextNodeId: n(5), grantItem: itemB, trustDelta: 5 },
+        { id: `${n(3)}_decode`, label: `Decode Frequency & Claim ${nameB}`, nextNodeId: n(5), grantItem: itemB, trustDelta: 5 },
         { id: `${n(3)}_jam`, label: `Jam Enemy Radio & Alert Garrison Escort`, nextNodeId: n(7), composureDelta: -6 },
         { id: `${n(3)}_trap`, label: `Broadcast Openly on ${s.factionName} Channel`, nextNodeId: n(3), endingId: dIds[2] }
       ]
@@ -20354,7 +20618,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "PASSENGER BRIEFING",
       hasSpotlight(4) ? `Suspicious glances pass across velvet booths. ${cont.characterEntanglement}` : `Suspicious glances pass across velvet booths as ${s.allyName} leans in. "Watch the couriers\u2014half these passengers are wearing borrowed names." ${cont.characterEntanglement}`,
       [
-        { id: `${n(4)}_seize`, label: `Quietly Confiscate Courier Case (+Item)`, nextNodeId: n(6), grantItem: itemC, trustDelta: 6 },
+        { id: `${n(4)}_seize`, label: `Confiscate Courier Case (${nameC})`, nextNodeId: n(6), grantItem: itemC, trustDelta: 6 },
         { id: `${n(4)}_toast`, label: `Rally Passengers to Guard the Vestibules`, nextNodeId: n(7), trustDelta: 10, coalDelta: -5 },
         { id: `${n(4)}_poison`, label: `Sample the Unsealed Decanter in the Pantry`, nextNodeId: n(4), endingId: dIds[3] }
       ]
@@ -20371,7 +20635,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "GARRISON CAR STANDOFF",
       `${s.factionName} infiltrators cut the corridor lights! ${s.enemyName} steps from the smoke: "Drop your lanterns! Nobody crosses toward ${s.stage2Loc} alive!"`,
       [
-        { id: `${n(5)}_use`, label: `Use Recovered Gear to Bypass Garrison Lock`, nextNodeId: n(8), requireItem: itemA, trustDelta: 8 },
+        { id: `${n(5)}_use`, label: `Bypass Garrison Lock Using ${nameA}`, nextNodeId: n(8), requireItem: itemA, trustDelta: 8 },
         { id: `${n(5)}_fight`, label: `Charge Through the Smoke with ${s.allyName}`, nextNodeId: n(9), coalDelta: -10, composureDelta: -10 },
         { id: `${n(5)}_surr`, label: `Negotiate Safe Passage with Bribe`, nextNodeId: n(5), endingId: bIds[6] }
       ]
@@ -20388,7 +20652,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "THE SEALED BAGGAGE VAULT",
       hasSpotlight(6) ? `Heavy steel doors guard the cargo manifest where ${s.enemyName} tried to pry open the ${s.relicName} crate.` : `Heavy steel doors guard the cargo manifest while ${s.allyName} examines fresh pry-marks. "${s.enemyName} already tested this lock\u2014help me secure the ${s.relicName} crate!"`,
       [
-        { id: `${n(6)}_pick`, label: `Unlock Vault Silently Using Cipher Tool`, nextNodeId: n(8), requireItem: itemB, composureDelta: 5 },
+        { id: `${n(6)}_pick`, label: `Unlock Vault Silently Using ${nameB}`, nextNodeId: n(8), requireItem: itemB, composureDelta: 5 },
         { id: `${n(6)}_force`, label: `Crowbar the Auxiliary Hatch & Check Infirmary`, nextNodeId: n(10), coalDelta: -8 },
         { id: `${n(6)}_boom`, label: `Snap the Primary Brass Seal Without Inspection`, nextNodeId: n(6), endingId: dIds[4] }
       ]
@@ -20473,7 +20737,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "THE OUTER RELIC CHAMBER",
       `You reach the outer vault holding ${s.relicName}. ${s.allyName} grips the brass wheel: "One turn opens the inner sanctum\u2014are you ready to finish this?"`,
       [
-        { id: `${n(11)}_sanctum`, label: `Enter Inner Sanctum for True Harmonization`, nextNodeId: n(14), composureDelta: -5 },
+        { id: `${n(11)}_sanctum`, label: itemRelic ? `Claim ${nameRelic} & Enter Inner Sanctum` : `Enter Inner Sanctum for True Harmonization`, nextNodeId: n(14), ...itemRelic ? { grantItem: itemRelic } : {}, composureDelta: -5 },
         { id: `${n(11)}_clean`, label: `Extract ${s.relicName} & Depart Before Dawn`, nextNodeId: n(11), endingId: gIds[3] },
         { id: `${n(11)}_decoy`, label: `Grab the Unchecked Crate in Haste`, nextNodeId: n(11), endingId: bIds[2] }
       ]
@@ -20490,7 +20754,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       "SWITCHYARD SHOWDOWN",
       `Dawn approaches as ${s.allyName} holds the switch tower. "They are charging the points\u2014throw the lever before ${s.factionName} traps us here!"`,
       [
-        { id: `${n(12)}_vault`, label: `Unlock Hidden Sanctum Spur with Satchel Relic`, nextNodeId: n(14), requireItem: itemC, trustDelta: 8 },
+        { id: `${n(12)}_vault`, label: `Open Hidden Sanctum Spur with ${nameC}`, nextNodeId: n(14), requireItem: itemC, trustDelta: 8 },
         { id: `${n(12)}_allywin`, label: `Throw the Main Switch & Clear the Frontier`, nextNodeId: n(12), endingId: gIds[2] },
         { id: `${n(12)}_cipher`, label: `Abandon Telegraph Logs to Speed Departure`, nextNodeId: n(12), endingId: bIds[4] }
       ]
@@ -20525,7 +20789,7 @@ function buildAllExpansionGraphs(episodes, specs) {
       hasSpotlight(14) ? `${s.stage3Text} ${cont.archonCell} secret exposed: ${cont.secretDossierReveal}` : `${s.stage3Text} ${s.allyName} points to the open vault: "At last\u2014seal the ${s.relicName} before they breach the doors!" ${cont.archonCell} secret exposed: ${cont.secretDossierReveal}`,
       [
         { id: `${n(14)}_true_main`, label: s.stage3True, nextNodeId: n(14), endingId: tIds[0] },
-        { id: `${n(14)}_true_item`, label: `Attune ${s.relicName} via Satchel Resonance`, nextNodeId: n(14), requireItem: itemA, endingId: tIds[1] },
+        { id: `${n(14)}_true_item`, label: `Attune ${nameRelic} via Satchel Resonance`, nextNodeId: n(14), requireItem: itemRelic ?? itemA, endingId: tIds[1] },
         { id: `${n(14)}_true_trust`, label: `Unite ${s.allyName} & Crew to Capture ${s.factionName}`, nextNodeId: n(14), requireMinTrust: 65, endingId: tIds[2] },
         { id: `${n(14)}_true_coal`, label: `Full Overdrive \u2014 Shatter ${s.enemyName}'s Pursuit`, nextNodeId: n(14), requireMinCoal: 50, endingId: tIds[4] },
         { id: `${n(14)}_good_safe`, label: `Stabilize Outer Seal & Depart Safely`, nextNodeId: n(14), endingId: gIds[6] },
@@ -98465,7 +98729,11 @@ var ASSETS_MANIFEST = {
   portraits: "assets/images/portraits/art_deco_train_passenger_portraits.png",
   factionPortraits: "assets/images/portraits/art_deco_faction_enemy_portraits.png",
   inventoryIcons: "assets/images/ui/game_inventory_icon_set.png",
-  artifactIcons2: "assets/images/ui/art_deco_artifact_icon_set_2.png"
+  artifactIcons2: "assets/images/ui/art_deco_artifact_icon_set_2.png",
+  ep02Artifacts: "assets/images/ui/ep02_baikal_artifacts.png",
+  ep03Artifacts: "assets/images/ui/ep03_cipher_artifacts.png",
+  ep04Artifacts: "assets/images/ui/ep04_istanbul_artifacts.png",
+  ep05Artifacts: "assets/images/ui/ep05_venice_artifacts.png"
 };
 var NARRATIVE_OUTLINE_STYLE = {
   WebkitTextStroke: "3.5px rgba(6, 10, 15, 0.98)",
@@ -99028,6 +99296,7 @@ function App() {
   const [ledgerPage, setLedgerPage] = useState7(0);
   const [ledgerViewMode, setLedgerViewMode] = useState7("ENDINGS");
   const [ledgerArtifactPage, setLedgerArtifactPage] = useState7(0);
+  const [ledgerArtifactEpFilter, setLedgerArtifactEpFilter] = useState7("ALL");
   const [medalsCarouselEp, setMedalsCarouselEp] = useState7("ep1_trans_siberian");
   const [medalTierFilter, setMedalTierFilter] = useState7("ALL");
   const [medalsPage, setMedalsPage] = useState7(0);
@@ -101096,22 +101365,33 @@ function App() {
                   ] }),
                   /* @__PURE__ */ jsx9("div", { className: "w-12 sm:w-16 h-2 rounded bg-black/80 border border-[#B8862D]/40 overflow-hidden hidden md:block", children: /* @__PURE__ */ jsx9("div", { className: "h-full transition-all duration-300", style: { width: `${composure}%`, backgroundColor: composure < critThreshold ? "#F87171" : "#4ADE80" } }) })
                 ] }),
-                /* @__PURE__ */ jsxs6(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => openPreviewGallery({ episodeId: activeEpisodeId, category: "ALL" }),
-                    title: lang === "vi" ? `V\u1EADt ph\u1EA9m (${satchel.length}/8)` : `Satchel Artifacts (${satchel.length}/8)`,
-                    className: "hidden sm:inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded border border-[#B8862D]/60 bg-[#111827] text-xs sm:text-sm font-bold text-[#FDE68A] hover:border-[#E5A93C]",
-                    children: [
-                      /* @__PURE__ */ jsx9("span", { children: "\u{1F392}" }),
-                      /* @__PURE__ */ jsxs6("span", { children: [
-                        satchel.length,
-                        "/8"
-                      ] })
-                    ]
-                  }
-                )
+                (() => {
+                  const epSatchelOrder = getEpisodeSatchelOrder(activeEpisodeId);
+                  const epSatchelOwned = satchel.filter((id) => epSatchelOrder.includes(id)).length;
+                  return /* @__PURE__ */ jsxs6(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => {
+                        gameAudio.playCrispClick();
+                        setLedgerViewMode("ARTIFACTS");
+                        setLedgerArtifactEpFilter(activeEpisodeId);
+                        setLedgerArtifactPage(0);
+                        setIsLedgerOpen(true);
+                      },
+                      title: lang === "vi" ? `V\u1EADt ph\u1EA9m (${epSatchelOwned}/${epSatchelOrder.length})` : `Satchel Artifacts (${epSatchelOwned}/${epSatchelOrder.length})`,
+                      className: "hidden sm:inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded border border-[#B8862D]/60 bg-[#111827] text-xs sm:text-sm font-bold text-[#FDE68A] hover:border-[#E5A93C]",
+                      children: [
+                        /* @__PURE__ */ jsx9("span", { children: "\u{1F392}" }),
+                        /* @__PURE__ */ jsxs6("span", { children: [
+                          epSatchelOwned,
+                          "/",
+                          epSatchelOrder.length
+                        ] })
+                      ]
+                    }
+                  );
+                })()
               ] }),
               /* @__PURE__ */ jsxs6("div", { className: "col-span-4 flex items-center justify-end gap-2 shrink-0", children: [
                 /* @__PURE__ */ jsxs6(
@@ -101329,7 +101609,7 @@ function App() {
                   /* @__PURE__ */ jsx9(
                     "div",
                     {
-                      className: "w-11 h-11 shrink-0 border",
+                      className: `${item.isWidescreenSheet ? "w-16 h-9" : "w-11 h-11"} shrink-0 border`,
                       style: {
                         borderColor: THEME.colors.brassTrim,
                         backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
@@ -102388,7 +102668,7 @@ function App() {
             {
               label: ui.ledger,
               badge: `${unlockedEndings.length}/560 ENDINGS`,
-              desc: lang === "vi" ? "Tra c\u1EE9u 560 k\u1EBFt c\u1EE5c v\xE0 8 b\u1EA3o v\u1EADt thu th\u1EADp xuy\xEAn su\u1ED1t 20 t\u1EADp." : "Inspect all 560 endings and 8 satchel artifacts across 20 Episodes.",
+              desc: lang === "vi" ? `Tra c\u1EE9u 560 k\u1EBFt c\u1EE5c v\xE0 ${ALL_SATCHEL_ITEM_ORDER.length} b\u1EA3o v\u1EADt thu th\u1EADp xuy\xEAn su\u1ED1t 20 t\u1EADp.` : `Inspect all 560 endings and ${ALL_SATCHEL_ITEM_ORDER.length} satchel artifacts across 20 Episodes.`,
               bg: ASSETS_MANIFEST.sealed_baggage_vault_carriage,
               icon: /* @__PURE__ */ jsx9(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
               accent: "#E5A93C",
@@ -102468,7 +102748,9 @@ function App() {
                   ui.endingsCountLabel,
                   " \xB7 ",
                   lifetimeClues.length,
-                  "/8 ",
+                  "/",
+                  ALL_SATCHEL_ITEM_ORDER.length,
+                  " ",
                   ui.artifactsCountLabel,
                   " \xB7 ",
                   unlockedAchievements.length + unlockedSagaMedals.length,
@@ -102827,7 +103109,9 @@ function App() {
                   ui.endingsCountLabel,
                   " \xB7 ",
                   lifetimeClues.length,
-                  "/8 ",
+                  "/",
+                  ALL_SATCHEL_ITEM_ORDER.length,
+                  " ",
                   ui.artifactsCountLabel,
                   " \xB7 ",
                   unlockedAchievements.length + unlockedSagaMedals.length,
@@ -103573,9 +103857,14 @@ function App() {
           const totalEndingPages = Math.max(1, Math.ceil(filteredEndings.length / perPage));
           const safeEndingPage = Math.min(ledgerPage, totalEndingPages - 1);
           const endingPageItems = filteredEndings.slice(safeEndingPage * perPage, (safeEndingPage + 1) * perPage);
-          const totalArtifactPages = Math.ceil(SATCHEL_ITEM_ORDER.length / 4);
+          const filteredArtifacts = ALL_SATCHEL_ITEM_ORDER.filter((id) => {
+            if (ledgerArtifactEpFilter === "ALL") return true;
+            const itemEp = SATCHEL_ITEMS[id]?.episodeId ?? "ep1_trans_siberian";
+            return itemEp === ledgerArtifactEpFilter;
+          });
+          const totalArtifactPages = Math.max(1, Math.ceil(filteredArtifacts.length / 4));
           const safeArtifactPage = Math.min(ledgerArtifactPage, totalArtifactPages - 1);
-          const artifactPageItems = SATCHEL_ITEM_ORDER.slice(safeArtifactPage * 4, (safeArtifactPage + 1) * 4);
+          const artifactPageItems = filteredArtifacts.slice(safeArtifactPage * 4, (safeArtifactPage + 1) * 4);
           const activeEpMeta = EPISODES[ledgerCarouselEp];
           return /* @__PURE__ */ jsx9(
             TacticalModalShell,
@@ -103619,7 +103908,9 @@ function App() {
                       ui.artifactsCountLabel,
                       " (",
                       lifetimeClues.length,
-                      "/8)"
+                      "/",
+                      ALL_SATCHEL_ITEM_ORDER.length,
+                      ")"
                     ]
                   }
                 ),
@@ -103649,7 +103940,9 @@ function App() {
                   ui.endingsCountLabel,
                   " \xB7 ",
                   lifetimeClues.length,
-                  "/8 ",
+                  "/",
+                  ALL_SATCHEL_ITEM_ORDER.length,
+                  " ",
                   ui.artifactsCountLabel,
                   " \xB7 ",
                   unlockedAchievements.length + unlockedSagaMedals.length,
@@ -103869,52 +104162,86 @@ function App() {
                   );
                 }) })
               ] }) : (
-                /* ARTIFACTS 2x2 BENTO CAROUSEL (4 Artifacts per Page) */
-                /* @__PURE__ */ jsx9("div", { className: "h-full grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: artifactPageItems.map((itemId) => {
-                  const item = SATCHEL_ITEMS[itemId];
-                  const locItem = localizeSatchelItem(item, lang);
-                  const found = satchel.includes(itemId) || lifetimeClues.includes(itemId);
-                  return /* @__PURE__ */ jsxs6(
-                    "div",
-                    {
-                      className: "rounded-lg p-5 border bg-[#06090F] flex items-center gap-5",
-                      style: { borderColor: found ? THEME.colors.amberGold : "#1E293B" },
-                      children: [
-                        /* @__PURE__ */ jsx9(
-                          "div",
-                          {
-                            className: "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 shrink-0 rounded border",
-                            style: {
-                              borderColor: found ? THEME.colors.amberGold : "#334155",
-                              backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
-                              backgroundSize: "200% 200%",
-                              backgroundPosition: item.quadrant.bgPos,
-                              filter: found ? "none" : "grayscale(100%) brightness(0.55)"
-                            }
-                          }
-                        ),
-                        /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1 flex flex-col justify-center gap-2.5", children: [
-                          /* @__PURE__ */ jsxs6("div", { children: [
-                            /* @__PURE__ */ jsx9(
-                              "h3",
-                              {
-                                className: "text-lg sm:text-xl font-bold uppercase tracking-wide truncate mb-1",
-                                style: {
-                                  color: found ? THEME.colors.amberGold : "#F1F5F9",
-                                  fontFamily: THEME.fonts.display
-                                },
-                                children: locItem.shortName
+                /* ARTIFACTS 2x2 BENTO CAROUSEL (4 Artifacts per Page + Episode Filter) */
+                /* @__PURE__ */ jsxs6("div", { className: "h-full flex flex-col gap-3", children: [
+                  /* @__PURE__ */ jsxs6("div", { className: "flex flex-wrap items-center justify-between gap-2 shrink-0 bg-[#06090F] border border-[#1E293B] rounded-lg px-4 py-2", children: [
+                    /* @__PURE__ */ jsx9("div", { className: "flex flex-wrap items-center gap-1.5", children: [
+                      { id: "ALL", label: `${lang === "vi" ? "T\u1EA5t C\u1EA3" : "ALL"} (${ALL_SATCHEL_ITEM_ORDER.length})` },
+                      { id: "ep1_trans_siberian", label: "EP. 01 (8)" },
+                      { id: "ep2_baikal_icebreaker", label: "EP. 02 (4)" },
+                      { id: "ep3_first_class_cipher", label: "EP. 03 (4)" },
+                      { id: "ep4_paris_istanbul", label: "EP. 04 (4)" },
+                      { id: "ep5_venice_simplon", label: "EP. 05 (4)" }
+                    ].map((epOpt) => /* @__PURE__ */ jsx9(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setLedgerArtifactEpFilter(epOpt.id);
+                          setLedgerArtifactPage(0);
+                        },
+                        className: `min-h-[34px] px-3 rounded border text-xs font-bold uppercase tracking-wider transition-colors ${ledgerArtifactEpFilter === epOpt.id ? "bg-[#E5A93C] border-[#E5A93C] text-[#06090F]" : "bg-[#0C121C] border-[#1E293B] text-slate-300 hover:border-[#E5A93C]"}`,
+                        children: epOpt.label
+                      },
+                      epOpt.id
+                    )) }),
+                    /* @__PURE__ */ jsxs6("span", { className: "text-xs font-mono text-slate-400", children: [
+                      filteredArtifacts.length,
+                      " ",
+                      ui.artifactsCountLabel
+                    ] })
+                  ] }),
+                  /* @__PURE__ */ jsx9("div", { className: "flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 grid-rows-2 gap-4", children: artifactPageItems.map((itemId) => {
+                    const item = SATCHEL_ITEMS[itemId];
+                    const locItem = localizeSatchelItem(item, lang);
+                    const found = satchel.includes(itemId) || lifetimeClues.includes(itemId);
+                    const itemEpCode = EPISODES[item.episodeId ?? "ep1_trans_siberian"]?.code ?? "EP. 01";
+                    return /* @__PURE__ */ jsxs6(
+                      "div",
+                      {
+                        className: "rounded-lg p-4 sm:p-5 border bg-[#06090F] flex items-center gap-4 sm:gap-5 min-h-0 overflow-hidden",
+                        style: { borderColor: found ? THEME.colors.amberGold : "#1E293B" },
+                        children: [
+                          /* @__PURE__ */ jsx9(
+                            "div",
+                            {
+                              className: `${item.isWidescreenSheet ? "w-36 h-[81px] sm:w-44 sm:h-[99px]" : "w-28 h-28 sm:w-32 sm:h-32"} shrink-0 rounded border`,
+                              style: {
+                                borderColor: found ? THEME.colors.amberGold : "#334155",
+                                backgroundImage: `url(${ASSETS_MANIFEST[item.sheet]})`,
+                                backgroundSize: "200% 200%",
+                                backgroundPosition: item.quadrant.bgPos,
+                                filter: found ? "none" : "grayscale(100%) brightness(0.55)"
                               }
-                            ),
-                            /* @__PURE__ */ jsx9("p", { className: "text-base sm:text-[17px] text-slate-200 leading-relaxed", children: locItem.description })
-                          ] }),
-                          /* @__PURE__ */ jsx9("div", { className: "pt-2 border-t border-[#1E293B] flex items-center", children: /* @__PURE__ */ jsx9("span", { className: `text-xs sm:text-sm px-3 py-1 rounded border font-bold uppercase tracking-wider ${found ? "border-emerald-500/60 bg-emerald-950/70 text-emerald-300" : "border-slate-700 bg-[#0C121C] text-slate-300"}`, children: found ? ui.inSatchel : ui.notFound }) })
-                        ] })
-                      ]
-                    },
-                    itemId
-                  );
-                }) })
+                            }
+                          ),
+                          /* @__PURE__ */ jsxs6("div", { className: "min-w-0 flex-1 flex flex-col justify-center gap-2", children: [
+                            /* @__PURE__ */ jsxs6("div", { children: [
+                              /* @__PURE__ */ jsx9(
+                                "h3",
+                                {
+                                  className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1",
+                                  style: {
+                                    color: found ? THEME.colors.amberGold : "#F1F5F9",
+                                    fontFamily: THEME.fonts.display
+                                  },
+                                  children: locItem.shortName
+                                }
+                              ),
+                              /* @__PURE__ */ jsx9("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: locItem.description })
+                            ] }),
+                            /* @__PURE__ */ jsxs6("div", { className: "pt-2 border-t border-[#1E293B] flex items-center justify-between gap-2", children: [
+                              /* @__PURE__ */ jsx9("span", { className: `text-xs sm:text-sm px-3 py-0.5 rounded border font-bold uppercase tracking-wider ${found ? "border-emerald-500/60 bg-emerald-950/70 text-emerald-300" : "border-slate-700 bg-[#0C121C] text-slate-300"}`, children: found ? ui.inSatchel : ui.notFound }),
+                              /* @__PURE__ */ jsx9("span", { className: "text-xs font-mono font-bold px-2.5 py-0.5 rounded border border-[#B8862D]/50 bg-[#0C121C] text-[#E5A93C]", children: itemEpCode })
+                            ] })
+                          ] })
+                        ]
+                      },
+                      itemId
+                    );
+                  }) })
+                ] })
               )
             }
           );
