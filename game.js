@@ -22194,13 +22194,24 @@ for (const spec of EPISODE_SAGA_SPECS) {
       icon: spec.allyIcon,
       title: `Arrival: ${ep.region}`,
       desc: `Survive Stage 1 alongside ${spec.allyName} and confront ${spec.factionName}.`,
-      guide: `Story Medal: Choose either "${spec.stage1Bold}" or "${spec.stage1Diplomatic}" in Stage 1.`,
+      guide: `Story Medal: Choose either "${spec.stage1Bold}" or "${spec.stage1Diplomatic}" in Stage 1 and finish ${ep.code}.`,
+      points: 50
+    },
+    {
+      id: `ep${epNum}_medal_bold`,
+      episodeId: spec.epId,
+      code: `${ep.code} \u2022 II`,
+      tier: "story",
+      icon: "\u{1F682}",
+      title: `Bold Gambit: ${ep.code}`,
+      desc: `Press forward through ${spec.stage1Bold} to reach a decisive ${ep.code} outcome.`,
+      guide: `Story Medal: Complete ${ep.code} via any Victory or Bad ending.`,
       points: 50
     },
     {
       id: `ep${epNum}_medal_ally`,
       episodeId: spec.epId,
-      code: `${ep.code} \u2022 II`,
+      code: `${ep.code} \u2022 III`,
       tier: "easy_medium",
       icon: "\u{1F91D}",
       title: `${spec.allyName}'s Counsel`,
@@ -22211,7 +22222,7 @@ for (const spec of EPISODE_SAGA_SPECS) {
     {
       id: `ep${epNum}_medal_good`,
       episodeId: spec.epId,
-      code: `${ep.code} \u2022 III`,
+      code: `${ep.code} \u2022 IV`,
       tier: "easy_medium",
       icon: "\u{1F3C5}",
       title: `Keeper of ${spec.relicName}`,
@@ -22220,15 +22231,48 @@ for (const spec of EPISODE_SAGA_SPECS) {
       points: 150
     },
     {
+      id: `ep${epNum}_medal_ledger`,
+      episodeId: spec.epId,
+      code: `${ep.code} \u2022 V`,
+      tier: "easy_medium",
+      icon: "\u{1F4DC}",
+      title: `Field Archivist: ${ep.code}`,
+      desc: `Secure ${spec.factionName} intelligence and clear ${ep.code} with steady Composure.`,
+      guide: `Easy/Medium: Clear ${ep.code} with a Victory ending while maintaining Trust or Composure >= 50.`,
+      points: 125
+    },
+    {
       id: `ep${epNum}_medal_true`,
       episodeId: spec.epId,
-      code: `${ep.code} \u2022 IV`,
+      code: `${ep.code} \u2022 VI`,
       tier: "hard",
       icon: "\u{1F451}",
       title: `Mastery: ${spec.trueTitle}`,
       desc: `Uncover Stage 3's hidden vault and defeat ${spec.enemyName} (${spec.factionName}).`,
       guide: `Hard Guide: Stage 1 \u2192 avoid reckless option; Stage 2 \u2192 choose "${spec.stage2Investigate}"; Stage 3 \u2192 choose "${spec.stage3True}".`,
       points: 300
+    },
+    {
+      id: `ep${epNum}_medal_shadow`,
+      episodeId: spec.epId,
+      code: `${ep.code} \u2022 VII`,
+      tier: "hard",
+      icon: "\u2694\uFE0F",
+      title: `Vault Duelist: ${spec.enemyName}`,
+      desc: `Outmaneuver ${spec.enemyName} in Stage 3 and unlock the ${ep.code} TRUE Ending.`,
+      guide: `Hard Guide: Reach Stage 3 in ${ep.code} and execute "${spec.stage3True}" against ${spec.enemyName}.`,
+      points: 325
+    },
+    {
+      id: `ep${epNum}_medal_perfect`,
+      episodeId: spec.epId,
+      code: `${ep.code} \u2022 VIII`,
+      tier: "hard",
+      icon: "\u{1F48E}",
+      title: `Sovereign Express: ${ep.code}`,
+      desc: `Claim the ${ep.code} TRUE Ending (${spec.trueTitle}) with Trust and Composure >= 60.`,
+      guide: `Hard Guide: Reach "${spec.trueTitle}" while keeping both Trust and Composure at 60 or higher.`,
+      points: 400
     }
   ];
   for (const m of medals) {
@@ -100405,12 +100449,21 @@ function App() {
       expansionAudio.playEndingSfx(ending.category);
       if (targetEpId !== "ep1_trans_siberian") {
         const epNum = EPISODES[targetEpId]?.order ?? 2;
-        const newSagaMedals = [];
+        const newSagaMedals = [`ep${epNum}_medal_story`];
+        if (ending.isVictory || ending.category === "BAD") {
+          newSagaMedals.push(`ep${epNum}_medal_bold`);
+        }
         if (ending.isVictory) {
-          newSagaMedals.push(`ep${epNum}_medal_story`, `ep${epNum}_medal_good`, `ep${epNum}_medal_ally`);
+          newSagaMedals.push(`ep${epNum}_medal_good`, `ep${epNum}_medal_ally`);
+          if (finalTrust >= 50 || finalComposure >= 50) {
+            newSagaMedals.push(`ep${epNum}_medal_ledger`);
+          }
         }
         if (ending.category === "TRUE") {
-          newSagaMedals.push(`ep${epNum}_medal_true`);
+          newSagaMedals.push(`ep${epNum}_medal_true`, `ep${epNum}_medal_shadow`);
+          if (finalTrust >= 60 && finalComposure >= 60) {
+            newSagaMedals.push(`ep${epNum}_medal_perfect`);
+          }
         }
         if (newSagaMedals.length > 0) {
           setUnlockedSagaMedals((prev) => {
@@ -102684,7 +102737,7 @@ function App() {
             },
             {
               label: achUi.medalsBtn,
-              badge: `${unlockedAchievements.length + unlockedSagaMedals.length}/141 MEDALS`,
+              badge: `${unlockedAchievements.length + unlockedSagaMedals.length}/${ACHIEVEMENT_LIST.length + EXPANSION_MEDAL_LIST.length} MEDALS`,
               desc: lang === "vi" ? "Theo d\xF5i huy ch\u01B0\u01A1ng Story, Easy-Med v\xE0 Hard k\xE8m h\u01B0\u1EDBng d\u1EABn m\u1EDF kh\xF3a." : "Track Story, Easy-Med, and Hard commendations with unlock guides.",
               bg: ASSETS_MANIFEST.armored_command_garrison_car,
               icon: /* @__PURE__ */ jsx9(Trophy, { size: 18, className: "text-amber-300" }),
@@ -104310,7 +104363,8 @@ function App() {
                   activeEpMeta.region,
                   " \xB7 ",
                   unlockedAchievements.length + unlockedSagaMedals.length,
-                  "/141"
+                  "/",
+                  ACHIEVEMENT_LIST.length + EXPANSION_MEDAL_LIST.length
                 ] })
               ] }),
               footerRight: /* @__PURE__ */ jsxs6("div", { className: "flex items-center gap-2.5", children: [
