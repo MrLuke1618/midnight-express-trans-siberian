@@ -170,10 +170,18 @@
         </div>
       </div>
 
+      <!-- 4-Stage Departure Progress Strip -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-family:'Courier Prime',monospace;font-size:11px;letter-spacing:0.06em;">
+        <div id="mx-st-0" style="padding:5px 8px;border:1px solid #334155;border-radius:4px;background:#0F172A;color:#94A3B8;text-align:center;">1. FIREBOX</div>
+        <div id="mx-st-1" style="padding:5px 8px;border:1px solid #1E293B;border-radius:4px;background:#0B101B;color:#64748B;text-align:center;">2. MANIFEST</div>
+        <div id="mx-st-2" style="padding:5px 8px;border:1px solid #1E293B;border-radius:4px;background:#0B101B;color:#64748B;text-align:center;">3. TELEGRAPH</div>
+        <div id="mx-st-3" style="padding:5px 8px;border:1px solid #1E293B;border-radius:4px;background:#0B101B;color:#64748B;text-align:center;">4. DEPARTURE</div>
+      </div>
+
       <!-- Actual File Size Readout -->
       <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Courier Prime',monospace;font-size:12px;color:#CBD5E1;letter-spacing:0.08em;">
-        <span id="mx-status-label">LOADING EXPRESS ENGINE...</span>
-        <span id="mx-bytes-readout" style="color:#F4EFE6;">0.00 MB / 3.94 MB</span>
+        <span id="mx-status-label">STAGE 1/4 · STOKING FIREBOX &amp; COAL TENDER</span>
+        <span id="mx-bytes-readout" style="color:#F4EFE6;">0.00 MB / 2.80 MB</span>
       </div>
     </div>
 
@@ -185,15 +193,30 @@
 
   <script>
     (function () {
-      var FALLBACK_TOTAL_BYTES = 4130753;
+      var FALLBACK_TOTAL_BYTES = 2936012;
+      var MIN_DURATION_MS = 3200;
+      var startTime = performance.now();
+
       var loaderEl = document.getElementById('mx-loader');
       var trainEl = document.getElementById('mx-train-wrap');
       var railEl = document.getElementById('mx-rail-fill');
       var pctEl = document.getElementById('mx-pct-readout');
       var bytesEl = document.getElementById('mx-bytes-readout');
       var statusEl = document.getElementById('mx-status-label');
+      var stageEls = [
+        document.getElementById('mx-st-0'),
+        document.getElementById('mx-st-1'),
+        document.getElementById('mx-st-2'),
+        document.getElementById('mx-st-3'),
+      ];
+      var stageLabels = [
+        'STAGE 1/4 · STOKING FIREBOX & COAL TENDER',
+        'STAGE 2/4 · BOARDING PASSENGERS & CIPHER MANIFEST',
+        'STAGE 3/4 · CALIBRATING SIGNALS & TELEGRAPH',
+        'STAGE 4/4 · ALL ABOARD — DEPARTING FOR LAKE BAIKAL',
+      ];
 
-      var targetPct = 0;
+      var downloadPct = 0;
       var renderPct = 0;
       var receivedBytes = 0;
       var totalBytes = FALLBACK_TOTAL_BYTES;
@@ -204,9 +227,32 @@
         return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
       }
 
+      function updateStagePills(pct) {
+        var activeStage = pct < 25 ? 0 : pct < 55 ? 1 : pct < 85 ? 2 : 3;
+        if (statusEl) {
+          statusEl.textContent = stageLabels[activeStage];
+        }
+        for (var i = 0; i < stageEls.length; i += 1) {
+          var el = stageEls[i];
+          if (!el) continue;
+          if (i < activeStage || (pct >= 100 && i === 3)) {
+            el.style.borderColor = '#34D399';
+            el.style.background = '#0A261E';
+            el.style.color = '#6EE7B7';
+          } else if (i === activeStage) {
+            el.style.borderColor = '#E5A93C';
+            el.style.background = '#1C160A';
+            el.style.color = '#FACC15';
+          } else {
+            el.style.borderColor = '#1E293B';
+            el.style.background = '#0B101B';
+            el.style.color = '#64748B';
+          }
+        }
+      }
+
       function paintProgress(pct) {
         var clamped = Math.max(0, Math.min(100, pct));
-        // Train nose enters from left and reaches 100% at the right station
         if (trainEl) {
           trainEl.style.left = clamped.toFixed(2) + '%';
           trainEl.style.transform = 'translateX(' + (-clamped).toFixed(2) + '%)';
@@ -216,12 +262,12 @@
         if (bytesEl) {
           bytesEl.textContent = formatMB(receivedBytes) + ' / ' + formatMB(totalBytes);
         }
+        updateStagePills(clamped);
       }
 
       function finishTransition() {
         if (sceneStarted) return;
         sceneStarted = true;
-        if (statusEl) statusEl.textContent = 'ALL ABOARD — DEPARTING NOW';
         paintProgress(100);
         setTimeout(function () {
           if (loaderEl) {
@@ -233,16 +279,20 @@
               }
             }, 480);
           }
-        }, 220);
+        }, 260);
       }
 
-      function tickAnimation() {
-        renderPct += (targetPct - renderPct) * 0.22;
-        if (targetPct >= 100 && renderPct > 99.4) {
+      function tickAnimation(now) {
+        var elapsed = now - startTime;
+        var timePct = Math.min(100, (elapsed / MIN_DURATION_MS) * 100);
+        var effectiveTarget = downloadDone ? timePct : Math.min(downloadPct, timePct);
+
+        renderPct += (effectiveTarget - renderPct) * 0.25;
+        if (downloadDone && timePct >= 100 && renderPct > 99.2) {
           renderPct = 100;
         }
         paintProgress(renderPct);
-        if (downloadDone && renderPct >= 100) {
+        if (downloadDone && timePct >= 100 && renderPct >= 100) {
           finishTransition();
           return;
         }
@@ -257,7 +307,7 @@
         s.src = './game.js';
         s.onload = function () {
           receivedBytes = totalBytes;
-          targetPct = 100;
+          downloadPct = 100;
           downloadDone = true;
         };
         document.body.appendChild(s);
@@ -279,8 +329,7 @@
             return reader.read().then(function (result) {
               if (result.done) {
                 if (receivedBytes > 0) totalBytes = receivedBytes;
-                targetPct = 100;
-                if (statusEl) statusEl.textContent = 'IGNITING STEAM ENGINE...';
+                downloadPct = 100;
                 var blob = new Blob(chunks, { type: 'application/javascript' });
                 var blobUrl = URL.createObjectURL(blob);
                 return import(blobUrl).then(function () {
@@ -291,7 +340,7 @@
               chunks.push(result.value);
               receivedBytes += result.value.byteLength;
               if (receivedBytes > totalBytes) totalBytes = receivedBytes;
-              targetPct = Math.min(99, (receivedBytes / totalBytes) * 100);
+              downloadPct = Math.min(99, (receivedBytes / totalBytes) * 100);
               return pump();
             });
           }
