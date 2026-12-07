@@ -19766,26 +19766,12 @@ import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
 var HoverGuideContext = createContext(null);
 function extractGuideFromTarget(target) {
   if (!(target instanceof HTMLElement)) return null;
-  const el = target.closest(
-    '[data-guide], button, a, select, input, [role="button"]'
-  );
+  const el = target.closest("[data-guide]");
   if (!el) return null;
   const customText = el.getAttribute("data-guide")?.trim();
   const hotkey = el.getAttribute("data-guide-key")?.trim() || void 0;
   if (customText) {
     return { text: customText, hotkey };
-  }
-  const aria = el.getAttribute("aria-label")?.trim();
-  if (aria && aria.length > 2) {
-    return { text: aria, hotkey };
-  }
-  const title = el.getAttribute("title")?.trim();
-  if (title && title.length > 2) {
-    return { text: title, hotkey };
-  }
-  const rawText = el.innerText?.replace(/\s+/g, " ").trim();
-  if (rawText && rawText.length > 1 && rawText.length <= 90) {
-    return { text: rawText, hotkey };
   }
   return null;
 }
@@ -19842,15 +19828,15 @@ var HoverGuideBar = ({ defaultText, className = "" }) => {
     {
       "data-testid": "hover-guide-bar",
       "aria-live": "polite",
-      className: `min-h-[36px] shrink-0 border-t border-[#B8862D]/35 bg-[#050810]/95 px-4 py-1.5 flex items-center gap-2.5 select-none ${className}`,
+      className: `min-h-[52px] shrink-0 border-t border-[#B8862D]/45 bg-[#050810]/98 px-4 sm:px-5 py-2.5 flex items-center gap-3 select-none ${className}`,
       children: [
         /* @__PURE__ */ jsxs2(
           "span",
           {
-            className: "shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#B8862D]/60 bg-[#0C121C] text-[11px] font-bold uppercase tracking-wider text-[#E5A93C]",
+            className: "shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-[#B8862D]/70 bg-[#0C121C] text-xs font-bold uppercase tracking-wider text-[#E5A93C]",
             style: { fontFamily: THEME.fonts.mono },
             children: [
-              /* @__PURE__ */ jsx3(HelpCircle, { size: 12, className: "shrink-0" }),
+              /* @__PURE__ */ jsx3(HelpCircle, { size: 14, className: "shrink-0" }),
               /* @__PURE__ */ jsx3("span", { children: "GUIDE" })
             ]
           }
@@ -19858,7 +19844,7 @@ var HoverGuideBar = ({ defaultText, className = "" }) => {
         guide?.hotkey && /* @__PURE__ */ jsx3(
           "span",
           {
-            className: "shrink-0 px-1.5 py-0.5 rounded border border-cyan-400/50 bg-[#0B1628] text-[11px] font-bold text-cyan-300",
+            className: "shrink-0 px-2 py-0.5 rounded border border-cyan-400/60 bg-[#0B1628] text-xs font-bold text-cyan-300",
             style: { fontFamily: THEME.fonts.mono },
             children: guide.hotkey
           }
@@ -19866,7 +19852,7 @@ var HoverGuideBar = ({ defaultText, className = "" }) => {
         /* @__PURE__ */ jsx3(
           "span",
           {
-            className: `text-xs sm:text-[13px] leading-snug ${guide ? "text-[#F8F3E6]" : "text-slate-400 italic"}`,
+            className: `text-sm sm:text-base leading-snug ${guide ? "font-medium text-[#F8F3E6]" : "text-slate-300"}`,
             style: { fontFamily: THEME.fonts.serif },
             children: displayText
           }
@@ -19885,7 +19871,7 @@ var TacticalModalShell = ({
   icon,
   accentColor,
   zIndex = 60,
-  defaultGuide = "Hover any button, tab, or card to see what it does.",
+  defaultGuide = "Move your cursor over any button, tab, or card to see what will happen when you click it.",
   onClose,
   closeLabel = "CLOSE",
   headerTabs,
@@ -19950,6 +19936,8 @@ var TacticalModalShell = ({
                       onClose();
                     },
                     "aria-label": `${closeLabel} [ESC]`,
+                    "data-guide": "Close this window and return to the previous screen without losing your progress.",
+                    "data-guide-key": "[ESC]",
                     style: { fontFamily: THEME.fonts.mono },
                     className: "min-h-[38px] px-3 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs font-bold tracking-wider text-slate-200 hover:text-white flex items-center justify-center gap-1.5 transition-colors",
                     children: [
@@ -19962,7 +19950,6 @@ var TacticalModalShell = ({
               ] })
             ] }),
             /* @__PURE__ */ jsx4("div", { className: `flex-1 min-h-0 overflow-hidden ${bodyClassName}`, children }),
-            /* @__PURE__ */ jsx4(HoverGuideBar, { defaultText: defaultGuide }),
             (footerLeft || footerRight) && /* @__PURE__ */ jsxs3("footer", { className: "min-h-14 shrink-0 border-t border-[#B8862D]/40 bg-[#06090F]/90 px-5 py-2.5 flex items-center justify-between gap-4", children: [
               /* @__PURE__ */ jsx4(
                 "div",
@@ -19973,7 +19960,8 @@ var TacticalModalShell = ({
                 }
               ),
               footerRight && /* @__PURE__ */ jsx4("div", { className: "flex items-center gap-2.5 shrink-0", children: footerRight })
-            ] })
+            ] }),
+            /* @__PURE__ */ jsx4(HoverGuideBar, { defaultText: defaultGuide })
           ]
         }
       ) })
@@ -101986,6 +101974,7 @@ function App() {
                               setAchievementToastQueue((prev) => prev.slice(1));
                             },
                             "aria-label": "Dismiss Achievement",
+                            "data-guide": lang === "vi" ? "\u0110\xF3ng th\xF4ng b\xE1o huy ch\u01B0\u01A1ng n\xE0y kh\u1ECFi m\xE0n h\xECnh." : "Dismiss this medal notification from the screen.",
                             className: "p-1 rounded border border-slate-700/80 bg-[#0C121C] text-slate-300 hover:text-white hover:border-[#E5A93C] shrink-0",
                             children: /* @__PURE__ */ jsx11(X3, { size: 15 })
                           }
@@ -102098,6 +102087,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? "\u0110\xF3ng th\u1EBB th\xF4ng tin v\u1EADt ph\u1EA9m n\xE0y \u0111\u1EC3 ti\u1EBFp t\u1EE5c \u0111\u1ECDc." : "Close this item inspection banner and return to the scene.",
                       onClick: () => {
                         setSelectedSatchelInspect(null);
                         setRecentItemToast(null);
@@ -102114,6 +102104,8 @@ function App() {
             "button",
             {
               type: "button",
+              "data-guide": lang === "vi" ? "Hi\u1EC7n l\u1EA1i khung tho\u1EA1i, ch\u1EC9 s\u1ED1 v\xE0 c\xE1c l\u1EF1a ch\u1ECDn h\xE0nh \u0111\u1ED9ng." : "Restore the story dialogue box, meters, and choice buttons.",
+              "data-guide-key": "[H]",
               onClick: () => {
                 gameAudio.playCrispClick();
                 setIsUiHidden(false);
@@ -102199,6 +102191,7 @@ function App() {
                               });
                             },
                             title: "Click to Preview Full Character / Enemy Portrait",
+                            "data-guide": lang === "vi" ? "Ph\xF3ng to ch\xE2n dung nh\xE2n v\u1EADt n\xE0y \u0111\u1EC3 xem r\xF5 chi ti\u1EBFt v\xE0 ti\u1EC3u s\u1EED." : "Open the full-size portrait and dossier for this character.",
                             className: "w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 [@media(max-height:640px)]:!w-24 [@media(max-height:640px)]:!h-24 shrink-0 border-2 shadow-inner self-center cursor-zoom-in transition-transform hover:scale-105 hover:brightness-115 relative group",
                             style: {
                               borderColor: ringColor,
@@ -102350,6 +102343,8 @@ function App() {
                     {
                       type: "button",
                       autoFocus: true,
+                      "data-guide": midSceneIndex + 1 < midSceneQueue.length ? lang === "vi" ? "Chuy\u1EC3n sang nh\u1ECBp c\u1EA3nh ti\u1EBFp theo \u0111\u1EC3 xem di\u1EC5n bi\u1EBFn k\u1EBF ti\u1EBFp." : "Advance to the next scene beat and see how the encounter unfolds." : lang === "vi" ? "Ho\xE0n t\u1EA5t nh\u1ECBp ph\u1EA3n h\u1ED3i v\xE0 m\u1EDF l\u1EA1i c\xE1c l\u1EF1a ch\u1ECDn h\xE0nh \u0111\u1ED9ng." : "Continue past this reaction beat and reveal your next set of choices.",
+                      "data-guide-key": "[ENTER]",
                       onClick: () => {
                         gameAudio.playCrispClick();
                         if (midSceneIndex + 1 < midSceneQueue.length) {
@@ -102391,6 +102386,8 @@ function App() {
                     {
                       type: "button",
                       "data-testid": `story-choice-${index}`,
+                      "data-guide": !unlocked ? lang === "vi" ? "L\u1EF1a ch\u1ECDn n\xE0y \u0111ang b\u1ECB kh\xF3a v\xEC thi\u1EBFu v\u1EADt ph\u1EA9m ho\u1EB7c \u0111\u1ED9 tin c\u1EADy c\u1EA7n thi\u1EBFt." : "This option is currently locked until you gather the required clue or trust." : isLethalChoice ? lang === "vi" ? "Th\u1EF1c hi\u1EC7n l\u1EF1a ch\u1ECDn m\u1EA1o hi\u1EC3m cao n\xE0y. C\xF3 th\u1EC3 g\xE2y th\u01B0\u01A1ng t\xEDch ho\u1EB7c m\u1EA5t c\u1EA3nh." : "Take this high-risk action. It may trigger a dangerous or lethal outcome." : isClueChoice ? lang === "vi" ? "S\u1EED d\u1EE5ng manh m\u1ED1i ho\u1EB7c \u0111\u1ED9 tin c\u1EADy \u0111\xE3 c\xF3 \u0111\u1EC3 m\u1EDF h\u01B0\u1EDBng gi\u1EA3i quy\u1EBFt \u0111\u1EB7c bi\u1EC7t." : "Use your collected clue or trust to unlock a special story outcome." : lang === "vi" ? "Ch\u1ECDn h\xE0nh \u0111\u1ED9ng n\xE0y \u0111\u1EC3 \u0111\u1EA9y di\u1EC5n bi\u1EBFn c\xE2u chuy\u1EC7n sang b\u01B0\u1EDBc ti\u1EBFp theo." : "Select this action to advance the story and face its immediate consequence.",
+                      "data-guide-key": `[${index + 1}]`,
                       onMouseEnter: () => {
                         if (unlocked) gameAudio.playHoverMicroTone();
                       },
@@ -102501,6 +102498,8 @@ function App() {
                   {
                     type: "button",
                     disabled: !choice,
+                    "data-guide": choice ? lang === "vi" ? `Ch\u1ECDn nhanh ph\u01B0\u01A1ng \xE1n #${idx + 1} tr\xEAn m\xE0n h\xECnh.` : `Trigger story choice #${idx + 1} directly from the touch bar.` : lang === "vi" ? "Kh\xF4ng c\xF3 l\u1EF1a ch\u1ECDn \u1EDF v\u1ECB tr\xED n\xE0y." : "No choice is available in this slot.",
+                    "data-guide-key": `[${idx + 1}]`,
                     onPointerDown: (e) => {
                       e.preventDefault();
                       if (choice) handleSelectChoice(choice);
@@ -102524,6 +102523,8 @@ function App() {
                 "button",
                 {
                   type: "button",
+                  "data-guide": lang === "vi" ? "Hi\u1EC3n th\u1ECB to\xE0n b\u1ED9 c\xE2u tho\u1EA1i ngay l\u1EADp t\u1EE9c m\xE0 kh\xF4ng c\u1EA7n ch\u1EDD ch\u1EA1y ch\u1EEF." : "Reveal the full dialogue line immediately without waiting for the typewriter effect.",
+                  "data-guide-key": "[SPACE]",
                   onPointerDown: (e) => {
                     e.preventDefault();
                     completeTypewriter();
@@ -102541,6 +102542,7 @@ function App() {
                 "button",
                 {
                   type: "button",
+                  "data-guide": lang === "vi" ? "M\u1EDF S\u1ED5 Tay Thuy\u1EC1n Tr\u01B0\u1EDFng \u0111\u1EC3 xem l\u1EA1i c\xE1c c\u1EA3nh v\xE0 manh m\u1ED1i \u0111\xE3 m\u1EDF." : "Open the Conductor Ledger to review unlocked scenes and story clues.",
                   onPointerDown: (e) => {
                     e.preventDefault();
                     gameAudio.playCrispClick();
@@ -102844,6 +102846,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": tab.id === 0 ? lang === "vi" ? "Xem b\u1ED1i c\u1EA3nh th\u1EBF gi\u1EDBi 1923 v\xE0 m\u1EE5c ti\xEAu v\u01B0\u1EE3t 20 ch\u1EB7ng t\xE0u." : "Learn the 1923 setting and how your 20-episode expedition works." : tab.id === 1 ? lang === "vi" ? "T\xECm hi\u1EC3u 3 ch\u1EC9 s\u1ED1 s\u1ED1ng c\xF2n: Than, Ni\u1EC1m Tin v\xE0 B\xECnh T\u0129nh." : "Understand the 3 survival meters: Coal, Passenger Trust, and Composure." : tab.id === 2 ? lang === "vi" ? "Xem c\xE1ch nh\u1ECBp l\u1EF1a ch\u1ECDn v\xE0 kh\xF3a manh m\u1ED1i ho\u1EA1t \u0111\u1ED9ng." : "See how dialogue beats, clue locks, and 560 endings branch." : lang === "vi" ? "Th\u1EED b\u1EA5m m\u1ED9t l\u1EF1a ch\u1ECDn m\u1EABu \u0111\u1EC3 xem ph\u1EA3n h\u1ED3i ngay l\u1EADp t\u1EE9c." : "Test a sample decision to preview live resource feedback.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setPrologueStep(tab.id);
@@ -102865,6 +102868,7 @@ function App() {
                   {
                     type: "button",
                     disabled: prologueStep === 0,
+                    "data-guide": lang === "vi" ? "Quay l\u1EA1i th\u1EBB h\u01B0\u1EDBng d\u1EABn tr\u01B0\u1EDBc \u0111\xF3." : "Return to the previous tutorial card.",
                     onClick: () => setPrologueStep((s) => s > 0 ? s - 1 : 0),
                     className: "min-h-[40px] px-4 py-1.5 rounded border border-[#1E293B] bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-slate-200 disabled:opacity-35",
                     children: [
@@ -102877,6 +102881,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Chuy\u1EC3n sang th\u1EBB h\u01B0\u1EDBng d\u1EABn ti\u1EBFp theo." : "Advance to the next tutorial card to learn more controls.",
                     onClick: () => setPrologueStep((s) => s + 1),
                     style: { fontFamily: THEME.fonts.display },
                     className: "min-h-[40px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] text-sm font-bold uppercase tracking-wider",
@@ -102886,6 +102891,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Ho\xE0n t\u1EA5t h\u01B0\u1EDBng d\u1EABn v\xE0 b\u1EAFt \u0111\u1EA7u chuy\u1EBFn t\xE0u ngay." : "Finish the tutorial and launch Episode 01 immediately.",
                     onClick: () => {
                       try {
                         window.localStorage.setItem("me_prologue_v2_done", "1");
@@ -103031,6 +103037,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? "Th\u1EED th\xEAm than v\xE0o l\xF2 h\u01A1i \u0111\u1EC3 xem hi\u1EC7u \u1EE9ng +10 Than." : "Practice stoking the boiler to preview a +10 Coal reward.",
                         onClick: () => {
                           gameAudio.playPowerupChime();
                           setProloguePracticeChoice(lang === "vi" ? "\u{1F525} +10 Than! L\xF2 h\u01A1i b\xF9ng ch\xE1y s\u1EB5n s\xE0ng r\u1EDDi ga." : "\u{1F525} +10 Coal! The firebox roars as steam builds.");
@@ -103046,6 +103053,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? "Th\u1EED tr\u1EA5n an h\xE0nh kh\xE1ch \u0111\u1EC3 xem hi\u1EC7u \u1EE9ng +10 Ni\u1EC1m Tin." : "Practice calming passengers to preview a +10 Trust reward.",
                         onClick: () => {
                           gameAudio.playPowerupChime();
                           setProloguePracticeChoice(lang === "vi" ? "\u{1F91D} +10 Ni\u1EC1m Tin! H\xE0nh kh\xE1ch y\xEAn t\xE2m \u1ED5n \u0111\u1ECBnh ch\u1ED7 ng\u1ED3i." : "\u{1F91D} +10 Trust! Sleeper passengers calm down.");
@@ -103234,6 +103242,7 @@ function App() {
                 "button",
                 {
                   type: "button",
+                  "data-guide": gameState.status === "START" ? lang === "vi" ? "\u0110\xF3ng b\u1EA3ng n\xE0y v\xE0 kh\u1EDFi h\xE0nh T\u1EADp 01 ngay l\u1EADp t\u1EE9c." : "Close this menu and board the train for Episode 01." : lang === "vi" ? "\u0110\xF3ng b\u1EA3ng n\xE0y v\xE0 quay l\u1EA1i c\u1EA3nh \u0111ang ch\u01A1i." : "Close this menu and resume your active expedition.",
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setIsStartArchiveOpen(false);
@@ -103337,6 +103346,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? "Xem m\u1EE5c \u0111i\u1EC1u h\u01B0\u1EDBng tr\u01B0\u1EDBc \u0111\xF3 trong danh s\xE1ch." : "Cycle to the previous expedition navigation card.",
                             onClick: () => {
                               gameAudio.playCrispClick();
                               setCmdNavIdx((i) => (i - 1 + navSlides.length) % navSlides.length);
@@ -103354,6 +103364,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? "Xem m\u1EE5c \u0111i\u1EC1u h\u01B0\u1EDBng ti\u1EBFp theo trong danh s\xE1ch." : "Cycle to the next expedition navigation card.",
                             onClick: () => {
                               gameAudio.playCrispClick();
                               setCmdNavIdx((i) => (i + 1) % navSlides.length);
@@ -103368,6 +103379,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": activeNav.desc,
                         onClick: () => {
                           gameAudio.playCrispClick();
                           activeNav.onClick();
@@ -103398,6 +103410,8 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt gi\u1ECDng \u0111\u1ECDc AI cho l\u1EDDi tho\u1EA1i nh\xE2n v\u1EADt." : "Toggle spoken AI voice cues on or off during dialogue.",
+                          "data-guide-key": "[V]",
                           onClick: () => {
                             const next = !isVoiceEnabled;
                             setIsVoiceEnabled(next);
@@ -103423,6 +103437,8 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt nh\u1EA1c n\u1EC1n th\xEDch \u1EE9ng theo t\u1EEBng v\xF9ng." : "Mute or unmute the adaptive regional background soundtrack.",
+                          "data-guide-key": "[M]",
                           onClick: () => {
                             setIsMusicMuted((m) => !m);
                             gameAudio.playCrispClick();
@@ -103469,6 +103485,7 @@ function App() {
                         {
                           type: "button",
                           "data-testid": "reset-progress-btn",
+                          "data-guide": resetConfirmPending ? lang === "vi" ? "Nh\u1EA5n l\u1EA7n n\u1EEFa \u0111\u1EC3 x\xF3a to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 v\xE0 huy ch\u01B0\u01A1ng." : "Click once more to permanently erase all saved episodes, clues, and medals." : lang === "vi" ? "X\xF3a to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 \u0111\xE3 l\u01B0u \u0111\u1EC3 ch\u01A1i l\u1EA1i t\u1EEB con s\u1ED1 0 (c\u1EA7n x\xE1c nh\u1EADn)." : "Reset all saved progress and medals back to zero (requires second click).",
                           onClick: handleResetAllProgress,
                           onBlur: () => setResetConfirmPending(false),
                           className: `min-h-[32px] px-3 rounded text-xs font-bold uppercase tracking-wider border transition-all shrink-0 ${resetConfirmPending ? "bg-rose-600 hover:bg-rose-500 border-rose-300 text-white shadow-[0_0_12px_rgba(244,63,94,0.4)]" : "bg-[#190B10] hover:bg-[#2A1019] border-rose-500/50 text-rose-300"}`,
@@ -103485,6 +103502,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? "Xem kho l\u01B0u tr\u1EEF ho\u1EB7c c\xF4ng c\u1EE5 QA tr\u01B0\u1EDBc \u0111\xF3." : "Cycle to the previous archive or QA tool card.",
                             onClick: () => {
                               gameAudio.playCrispClick();
                               setCmdArchiveIdx((i) => (i - 1 + archiveSlides.length) % archiveSlides.length);
@@ -103502,6 +103520,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? "Xem kho l\u01B0u tr\u1EEF ho\u1EB7c c\xF4ng c\u1EE5 QA ti\u1EBFp theo." : "Cycle to the next archive or QA tool card.",
                             onClick: () => {
                               gameAudio.playCrispClick();
                               setCmdArchiveIdx((i) => (i + 1) % archiveSlides.length);
@@ -103516,6 +103535,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": activeArchive.desc,
                         onClick: () => {
                           gameAudio.playCrispClick();
                           activeArchive.onClick();
@@ -103597,6 +103617,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang k\u1EBFt c\u1EE5c th\u1EED nghi\u1EC7m tr\u01B0\u1EDBc \u0111\xF3 trong DEV-00." : "Show the previous page of ending cutscenes in DEV-00.",
                     onClick: () => setDevEndingPage((p) => (p - 1 + devTotalPages) % devTotalPages),
                     className: "min-h-[38px] px-3.5 rounded border border-cyan-500/50 bg-[#0C121C] hover:border-cyan-400 text-xs font-bold uppercase text-cyan-300",
                     children: "\u25C0 Prev"
@@ -103611,6 +103632,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang k\u1EBFt c\u1EE5c th\u1EED nghi\u1EC7m ti\u1EBFp theo trong DEV-00." : "Show the next page of ending cutscenes in DEV-00.",
                     onClick: () => setDevEndingPage((p) => (p + 1) % devTotalPages),
                     className: "min-h-[38px] px-3.5 rounded border border-cyan-500/50 bg-[#0C121C] hover:border-cyan-400 text-xs font-bold uppercase text-cyan-300",
                     children: "Next \u25B6"
@@ -103680,6 +103702,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "M\u1EDF h\u01B0\u1EDBng d\u1EABn ho\u1EA1t h\u1ECDa 4 b\u01B0\u1EDBc \u0111\u1EC3 ki\u1EC3m tra giao di\u1EC7n t\xE2n th\u1EE7." : "Open the 4-step animated tutorial to test onboarding cards and practice choices.",
                           onClick: () => {
                             setIsDevRoomOpen(false);
                             setPrologueStep(0);
@@ -103793,6 +103816,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? `Ph\xE1t th\u1EED c\u1EA3nh k\u1EBFt c\u1EE5c "${endItem.title}" (${endItem.category}) m\xE0 kh\xF4ng l\xE0m h\u1ECFng ti\u1EBFn \u0111\u1ED9 l\u01B0u.` : `Preview the "${endItem.title}" (${endItem.category}) ending theater without overwriting your save.`,
                         onClick: () => {
                           setIsDevRoomOpen(false);
                           setActiveTheaterEnding({
@@ -103825,223 +103849,283 @@ function App() {
             }
           );
         })(),
-        isGameMenuOpen && /* @__PURE__ */ jsx11(MenuOverlay, { tone: "neutral", zIndex: 40, children: /* @__PURE__ */ jsxs8(
-          "div",
-          {
-            className: "w-[98vw] lg:w-[min(96vw,calc(94dvh*16/9))] h-[96dvh] lg:h-auto lg:aspect-video max-h-[96dvh] flex flex-col items-center justify-between border-2 p-4 sm:p-6 shadow-2xl overflow-y-auto lg:overflow-hidden [@media(max-height:520px)]:!overflow-y-auto",
-            style: {
-              aspectRatio: "16 / 9",
-              backgroundColor: THEME.colors.cobaltBlack,
-              borderColor: THEME.colors.amberGold,
-              boxShadow: "0 0 0 3px #1C1412, 0 0 0 5px #B8862D"
-            },
-            children: [
-              /* @__PURE__ */ jsx11(
-                "h2",
-                {
-                  className: "text-3xl md:text-4xl font-black mb-1 uppercase tracking-wider text-center",
-                  style: {
-                    color: THEME.colors.amberGold,
-                    fontFamily: THEME.fonts.display
-                  },
-                  children: ui.menu
-                }
-              ),
-              /* @__PURE__ */ jsxs8(
-                "p",
-                {
-                  className: "text-sm uppercase tracking-widest mb-4 text-center",
-                  style: { color: THEME.colors.mutedParchment },
-                  children: [
-                    currentNode.clockTime,
-                    " \u2022 ",
-                    localizedNode.location
-                  ]
-                }
-              ),
-              /* @__PURE__ */ jsxs8("div", { className: "w-full flex flex-col gap-2.5", children: [
-                /* @__PURE__ */ jsxs8(
-                  "button",
+        isGameMenuOpen && /* @__PURE__ */ jsx11(MenuOverlay, { tone: "neutral", zIndex: 40, children: /* @__PURE__ */ jsxs8(HoverGuideProvider, { className: "w-[98vw] lg:w-[min(96vw,calc(94dvh*16/9))] h-[96dvh] lg:h-auto lg:aspect-video max-h-[96dvh] flex flex-col border-2 shadow-2xl overflow-hidden", children: [
+          /* @__PURE__ */ jsxs8(
+            "div",
+            {
+              className: "flex-1 min-h-0 flex flex-col items-center justify-between p-4 sm:p-6 overflow-y-auto lg:overflow-hidden [@media(max-height:520px)]:!overflow-y-auto",
+              style: {
+                backgroundColor: THEME.colors.cobaltBlack,
+                borderColor: THEME.colors.amberGold,
+                boxShadow: "0 0 0 3px #1C1412, 0 0 0 5px #B8862D"
+              },
+              children: [
+                /* @__PURE__ */ jsx11(
+                  "h2",
                   {
-                    type: "button",
-                    autoFocus: true,
-                    onClick: () => {
-                      gameAudio.playCrispClick();
-                      setIsGameMenuOpen(false);
-                    },
-                    className: "w-full min-h-[48px] px-5 py-2.5 border-2 font-bold text-lg uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110",
+                    className: "text-3xl md:text-4xl font-black mb-1 uppercase tracking-wider text-center",
                     style: {
-                      backgroundColor: THEME.colors.amberGold,
-                      borderColor: THEME.colors.antiqueIvory,
-                      color: THEME.colors.cobaltBlack,
+                      color: THEME.colors.amberGold,
                       fontFamily: THEME.fonts.display
                     },
+                    children: ui.menu
+                  }
+                ),
+                /* @__PURE__ */ jsxs8(
+                  "p",
+                  {
+                    className: "text-sm uppercase tracking-widest mb-4 text-center",
+                    style: { color: THEME.colors.mutedParchment },
                     children: [
-                      /* @__PURE__ */ jsx11(Play3, { size: 18 }),
-                      /* @__PURE__ */ jsx11("span", { children: ui.resumeJourney })
+                      currentNode.clockTime,
+                      " \u2022 ",
+                      localizedNode.location
                     ]
                   }
                 ),
-                /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2", children: [
+                /* @__PURE__ */ jsxs8("div", { className: "w-full flex flex-col gap-2.5", children: [
                   /* @__PURE__ */ jsxs8(
                     "button",
                     {
                       type: "button",
+                      autoFocus: true,
+                      "data-guide": lang === "vi" ? "\u0110\xF3ng menu t\u1EA1m d\u1EEBng v\xE0 ti\u1EBFp t\u1EE5c chuy\u1EBFn t\xE0u \u0111ang ch\u01A1i." : "Close the pause menu and return to your active scene.",
+                      "data-guide-key": "[ESC]",
                       onClick: () => {
-                        const nextMuted = gameAudio.toggleMute();
-                        setIsSfxMuted(nextMuted);
+                        gameAudio.playCrispClick();
+                        setIsGameMenuOpen(false);
                       },
-                      className: "min-h-[48px] px-3 py-2 border font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                      className: "w-full min-h-[48px] px-5 py-2.5 border-2 font-bold text-lg uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-110",
                       style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim,
-                        color: isSfxMuted ? THEME.colors.mutedParchment : THEME.colors.amberGold,
+                        backgroundColor: THEME.colors.amberGold,
+                        borderColor: THEME.colors.antiqueIvory,
+                        color: THEME.colors.cobaltBlack,
                         fontFamily: THEME.fonts.display
                       },
                       children: [
-                        isSfxMuted ? /* @__PURE__ */ jsx11(VolumeX, { size: 16 }) : /* @__PURE__ */ jsx11(Volume2, { size: 16 }),
-                        /* @__PURE__ */ jsxs8("span", { children: [
-                          ui.sfxLabel,
-                          ": ",
-                          isSfxMuted ? ui.offLabel : ui.onLabel
-                        ] })
+                        /* @__PURE__ */ jsx11(Play3, { size: 18 }),
+                        /* @__PURE__ */ jsx11("span", { children: ui.resumeJourney })
                       ]
                     }
                   ),
+                  /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2", children: [
+                    /* @__PURE__ */ jsxs8(
+                      "button",
+                      {
+                        type: "button",
+                        "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt hi\u1EC7u \u1EE9ng \xE2m thanh (SFX) trong game." : "Mute or unmute sound effects (clicks, steam, alarms, and chimes).",
+                        onClick: () => {
+                          const nextMuted = gameAudio.toggleMute();
+                          setIsSfxMuted(nextMuted);
+                        },
+                        className: "min-h-[48px] px-3 py-2 border font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        style: {
+                          backgroundColor: THEME.colors.walnutMahogany,
+                          borderColor: THEME.colors.brassTrim,
+                          color: isSfxMuted ? THEME.colors.mutedParchment : THEME.colors.amberGold,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: [
+                          isSfxMuted ? /* @__PURE__ */ jsx11(VolumeX, { size: 16 }) : /* @__PURE__ */ jsx11(Volume2, { size: 16 }),
+                          /* @__PURE__ */ jsxs8("span", { children: [
+                            ui.sfxLabel,
+                            ": ",
+                            isSfxMuted ? ui.offLabel : ui.onLabel
+                          ] })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs8(
+                      "button",
+                      {
+                        type: "button",
+                        "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt nh\u1EA1c n\u1EC1n th\xEDch \u1EE9ng c\u1EE7a t\u1EEBng t\u1EADp." : "Mute or unmute the adaptive background music for each episode.",
+                        "data-guide-key": "[M]",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setIsMusicMuted((prev) => {
+                            const next = !prev;
+                            gameAudio.setBgmMuted(next);
+                            return next;
+                          });
+                        },
+                        className: "min-h-[48px] px-3 py-2 border font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        style: {
+                          backgroundColor: THEME.colors.walnutMahogany,
+                          borderColor: THEME.colors.brassTrim,
+                          color: isMusicMuted ? THEME.colors.mutedParchment : THEME.colors.amberGold,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: [
+                          isMusicMuted ? /* @__PURE__ */ jsx11(VolumeX, { size: 16 }) : /* @__PURE__ */ jsx11(Volume2, { size: 16 }),
+                          /* @__PURE__ */ jsxs8("span", { children: [
+                            ui.musicLabel,
+                            ": ",
+                            isMusicMuted ? ui.offLabel : ui.onLabel
+                          ] })
+                        ]
+                      }
+                    )
+                  ] }),
+                  /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2", children: [
+                    /* @__PURE__ */ jsxs8(
+                      "button",
+                      {
+                        type: "button",
+                        "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt gi\u1ECDng \u0111\u1ECDc AI cho l\u1EDDi tho\u1EA1i nh\xE2n v\u1EADt." : "Toggle spoken AI voice cues on or off during dialogue.",
+                        "data-guide-key": "[V]",
+                        onClick: () => {
+                          const next = !isVoiceEnabled;
+                          setIsVoiceEnabled(next);
+                          if (!next) cancelSpeech();
+                          gameAudio.playCrispClick();
+                        },
+                        className: "min-h-[48px] px-3 py-2 border font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        style: {
+                          backgroundColor: THEME.colors.walnutMahogany,
+                          borderColor: THEME.colors.brassTrim,
+                          color: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.mutedParchment,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: [
+                          isVoiceEnabled ? /* @__PURE__ */ jsx11(Volume2, { size: 15 }) : /* @__PURE__ */ jsx11(VolumeX, { size: 15 }),
+                          /* @__PURE__ */ jsxs8("span", { children: [
+                            ui.voice,
+                            ": ",
+                            isVoiceEnabled ? ui.onLabel : ui.offLabel
+                          ] })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs8(
+                      "button",
+                      {
+                        type: "button",
+                        "data-guide": lang === "vi" ? "M\u1EDF Ph\xF2ng Gi\u1ECDng \u0110\u1ECDc \u0111\u1EC3 ch\u1ECDn nh\xE2n v\u1EADt \u0111\u1ECDc v\xE0 nghe th\u1EED." : "Open Voice & Persona Studio to pick narrator voices and preview cues.",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setIsVoiceRulebookOpen(true);
+                        },
+                        className: "min-h-[48px] px-3 py-2 border font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        style: {
+                          backgroundColor: THEME.colors.walnutMahogany,
+                          borderColor: THEME.colors.amberGold,
+                          color: THEME.colors.antiqueIvory,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: [
+                          /* @__PURE__ */ jsx11(Sliders, { size: 15, style: { color: THEME.colors.amberGold } }),
+                          /* @__PURE__ */ jsx11("span", { children: ui.voiceRules })
+                        ]
+                      }
+                    )
+                  ] }),
                   /* @__PURE__ */ jsxs8(
-                    "button",
+                    "div",
                     {
-                      type: "button",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        setIsMusicMuted((prev) => {
-                          const next = !prev;
-                          gameAudio.setBgmMuted(next);
-                          return next;
-                        });
-                      },
-                      className: "min-h-[48px] px-3 py-2 border font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim,
-                        color: isMusicMuted ? THEME.colors.mutedParchment : THEME.colors.amberGold,
-                        fontFamily: THEME.fonts.display
-                      },
+                      className: "mb-2.5 p-2.5 border text-left text-xs bg-amber-950/35",
+                      style: { borderColor: THEME.colors.amberGold },
                       children: [
-                        isMusicMuted ? /* @__PURE__ */ jsx11(VolumeX, { size: 16 }) : /* @__PURE__ */ jsx11(Volume2, { size: 16 }),
-                        /* @__PURE__ */ jsxs8("span", { children: [
-                          ui.musicLabel,
-                          ": ",
-                          isMusicMuted ? ui.offLabel : ui.onLabel
-                        ] })
-                      ]
-                    }
-                  )
-                ] }),
-                /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2", children: [
-                  /* @__PURE__ */ jsxs8(
-                    "button",
-                    {
-                      type: "button",
-                      onClick: () => {
-                        const next = !isVoiceEnabled;
-                        setIsVoiceEnabled(next);
-                        if (!next) cancelSpeech();
-                        gameAudio.playCrispClick();
-                      },
-                      className: "min-h-[48px] px-3 py-2 border font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim,
-                        color: isVoiceEnabled ? THEME.colors.amberGold : THEME.colors.mutedParchment,
-                        fontFamily: THEME.fonts.display
-                      },
-                      children: [
-                        isVoiceEnabled ? /* @__PURE__ */ jsx11(Volume2, { size: 15 }) : /* @__PURE__ */ jsx11(VolumeX, { size: 15 }),
-                        /* @__PURE__ */ jsxs8("span", { children: [
-                          ui.voice,
-                          ": ",
-                          isVoiceEnabled ? ui.onLabel : ui.offLabel
-                        ] })
+                        /* @__PURE__ */ jsxs8("div", { className: "font-black uppercase tracking-wider mb-0.5", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display }, children: [
+                          "\u{1F4A1} ",
+                          lang === "vi" ? "C\xE1ch Qua M\xE0n (M\u1EDF Kh\xF3a T\u1EADp Ti\u1EBFp Theo)" : "How to Clear This Episode"
+                        ] }),
+                        /* @__PURE__ */ jsx11("p", { className: "leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "Gi\u1EEF Than (Coal), Ni\u1EC1m Tin (Trust) & B\xECnh T\u0129nh (Composure) > 0% \u0111\u1EBFn b\xECnh minh (GOOD / TRUE Ending). Thu th\u1EADp v\u1EADt ph\u1EA9m \u1EDF c\xE1c toa \u0111\u1EA7u \u0111\u1EC3 m\u1EDF l\u1EF1a ch\u1ECDn an to\xE0n khi g\u1EB7p nguy hi\u1EC3m \u26A0\uFE0F." : "Keep Coal, Trust & Composure above 0% until Dawn (GOOD or TRUE Ending) to unlock the next Episode. Grab Satchel Artifacts early to unlock safe options against \u26A0\uFE0F lethal threats." })
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxs8(
+                  checkpointHistory.length > 0 && /* @__PURE__ */ jsx11(
                     "button",
                     {
                       type: "button",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        setIsVoiceRulebookOpen(true);
-                      },
-                      className: "min-h-[48px] px-3 py-2 border font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                      "data-guide": lang === "vi" ? "Quay l\u1EA1i \u0111i\u1EC3m ki\u1EC3m tra tr\u01B0\u1EDBc \u0111\xF3 \u0111\u1EC3 ch\u1ECDn h\u01B0\u1EDBng \u0111i kh\xE1c." : "Rewind immediately to your previous checkpoint before the last choice.",
+                      "data-guide-key": "[Z]",
+                      onClick: rewindToLastCheckpoint,
+                      className: "w-full min-h-[46px] px-4 py-2 border-2 font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
                       style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
+                        backgroundColor: "rgba(113, 63, 18, 0.85)",
                         borderColor: THEME.colors.amberGold,
+                        color: "#FDE047",
+                        fontFamily: THEME.fonts.display
+                      },
+                      children: /* @__PURE__ */ jsx11("span", { children: ui.rewindCheckpointCta ?? "\u23EA Instant Checkpoint Rewind (Resume Prior Decision)" })
+                    }
+                  ),
+                  /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2", children: [
+                    /* @__PURE__ */ jsxs8(
+                      "button",
+                      {
+                        type: "button",
+                        "data-guide": lang === "vi" ? "M\u1EDF Kho L\u01B0u Tr\u1EEF \u0111\u1EC3 xem l\u1EA1i to\xE0n b\u1ED9 560 k\u1EBFt c\u1EE5c, hi\u1EC7n v\u1EADt v\xE0 huy ch\u01B0\u01A1ng \u0111\xE3 m\u1EDF." : "Open the Conductor Ledger to browse all 560 endings, recovered artifacts, and earned medals.",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setIsLedgerOpen(true);
+                        },
+                        className: "min-h-[48px] px-3 py-2 border font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        style: {
+                          backgroundColor: THEME.colors.walnutMahogany,
+                          borderColor: THEME.colors.brassTrim,
+                          color: THEME.colors.antiqueIvory,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: [
+                          /* @__PURE__ */ jsx11(BookOpen, { size: 16 }),
+                          /* @__PURE__ */ jsxs8("span", { children: [
+                            ui.ledger,
+                            " (",
+                            unlockedEndings.length,
+                            "/560)"
+                          ] })
+                        ]
+                      }
+                    ),
+                    /* @__PURE__ */ jsxs8(
+                      "button",
+                      {
+                        type: "button",
+                        "data-guide": lang === "vi" ? "Xem danh s\xE1ch 141 huy ch\u01B0\u01A1ng v\xE0 \u0111i\u1EC1u ki\u1EC7n m\u1EDF kh\xF3a." : "Open Brass Medals & Commissions to track your 141 achievements.",
+                        onClick: () => {
+                          gameAudio.playCrispClick();
+                          setIsAchievementsOpen(true);
+                        },
+                        className: "min-h-[48px] px-3 py-2 border-2 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                        style: {
+                          backgroundColor: THEME.colors.walnutMahogany,
+                          borderColor: THEME.colors.amberGold,
+                          color: THEME.colors.amberGold,
+                          fontFamily: THEME.fonts.display
+                        },
+                        children: [
+                          /* @__PURE__ */ jsx11(Trophy, { size: 16 }),
+                          /* @__PURE__ */ jsxs8("span", { children: [
+                            achUi.medalsBtn,
+                            " (",
+                            unlockedAchievements.length,
+                            "/65)"
+                          ] })
+                        ]
+                      }
+                    )
+                  ] }),
+                  /* @__PURE__ */ jsxs8(
+                    "button",
+                    {
+                      type: "button",
+                      "data-guide": lang === "vi" ? "Xem h\u01B0\u1EDBng d\u1EABn lu\u1EADt ch\u01A1i, ch\u1EC9 s\u1ED1 sinh t\u1ED3n v\xE0 m\u1EB9o qua m\xE0n." : "View survival rules, meter mechanics, and tips for reaching Dawn.",
+                      onClick: () => {
+                        gameAudio.playCrispClick();
+                        setIsHowToPlayOpen(true);
+                      },
+                      className: "w-full min-h-[48px] px-4 py-2 border font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
+                      style: {
+                        backgroundColor: THEME.colors.walnutMahogany,
+                        borderColor: THEME.colors.brassTrim,
                         color: THEME.colors.antiqueIvory,
                         fontFamily: THEME.fonts.display
                       },
                       children: [
-                        /* @__PURE__ */ jsx11(Sliders, { size: 15, style: { color: THEME.colors.amberGold } }),
-                        /* @__PURE__ */ jsx11("span", { children: ui.voiceRules })
-                      ]
-                    }
-                  )
-                ] }),
-                /* @__PURE__ */ jsxs8(
-                  "div",
-                  {
-                    className: "mb-2.5 p-2.5 border text-left text-xs bg-amber-950/35",
-                    style: { borderColor: THEME.colors.amberGold },
-                    children: [
-                      /* @__PURE__ */ jsxs8("div", { className: "font-black uppercase tracking-wider mb-0.5", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display }, children: [
-                        "\u{1F4A1} ",
-                        lang === "vi" ? "C\xE1ch Qua M\xE0n (M\u1EDF Kh\xF3a T\u1EADp Ti\u1EBFp Theo)" : "How to Clear This Episode"
-                      ] }),
-                      /* @__PURE__ */ jsx11("p", { className: "leading-snug", style: { color: THEME.colors.antiqueIvory }, children: lang === "vi" ? "Gi\u1EEF Than (Coal), Ni\u1EC1m Tin (Trust) & B\xECnh T\u0129nh (Composure) > 0% \u0111\u1EBFn b\xECnh minh (GOOD / TRUE Ending). Thu th\u1EADp v\u1EADt ph\u1EA9m \u1EDF c\xE1c toa \u0111\u1EA7u \u0111\u1EC3 m\u1EDF l\u1EF1a ch\u1ECDn an to\xE0n khi g\u1EB7p nguy hi\u1EC3m \u26A0\uFE0F." : "Keep Coal, Trust & Composure above 0% until Dawn (GOOD or TRUE Ending) to unlock the next Episode. Grab Satchel Artifacts early to unlock safe options against \u26A0\uFE0F lethal threats." })
-                    ]
-                  }
-                ),
-                checkpointHistory.length > 0 && /* @__PURE__ */ jsx11(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: rewindToLastCheckpoint,
-                    className: "w-full min-h-[46px] px-4 py-2 border-2 font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
-                    style: {
-                      backgroundColor: "rgba(113, 63, 18, 0.85)",
-                      borderColor: THEME.colors.amberGold,
-                      color: "#FDE047",
-                      fontFamily: THEME.fonts.display
-                    },
-                    children: /* @__PURE__ */ jsx11("span", { children: ui.rewindCheckpointCta ?? "\u23EA Instant Checkpoint Rewind (Resume Prior Decision)" })
-                  }
-                ),
-                /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2", children: [
-                  /* @__PURE__ */ jsxs8(
-                    "button",
-                    {
-                      type: "button",
-                      "data-guide": lang === "vi" ? "M\u1EDF Kho L\u01B0u Tr\u1EEF \u0111\u1EC3 xem l\u1EA1i to\xE0n b\u1ED9 560 k\u1EBFt c\u1EE5c, hi\u1EC7n v\u1EADt v\xE0 huy ch\u01B0\u01A1ng \u0111\xE3 m\u1EDF." : "Open the Conductor Ledger to browse all 560 endings, recovered artifacts, and earned medals.",
-                      onClick: () => {
-                        gameAudio.playCrispClick();
-                        setIsLedgerOpen(true);
-                      },
-                      className: "min-h-[48px] px-3 py-2 border font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
-                      style: {
-                        backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.brassTrim,
-                        color: THEME.colors.antiqueIvory,
-                        fontFamily: THEME.fonts.display
-                      },
-                      children: [
-                        /* @__PURE__ */ jsx11(BookOpen, { size: 16 }),
-                        /* @__PURE__ */ jsxs8("span", { children: [
-                          ui.ledger,
-                          " (",
-                          unlockedEndings.length,
-                          "/560)"
-                        ] })
+                        /* @__PURE__ */ jsx11(HelpCircle2, { size: 18 }),
+                        /* @__PURE__ */ jsx11("span", { children: ui.howToPlay })
                       ]
                     }
                   ),
@@ -104049,104 +104133,65 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? "Kh\u1EDFi \u0111\u1ED9ng l\u1EA1i t\u1EADp hi\u1EC7n t\u1EA1i t\u1EEB \u0111\u1EA7u \u0111\u1EC3 th\u1EED chi\u1EBFn thu\u1EADt m\u1EDBi." : "Restart the current episode from the beginning with fresh meters.",
                       onClick: () => {
-                        gameAudio.playCrispClick();
-                        setIsAchievementsOpen(true);
+                        setIsGameMenuOpen(false);
+                        startRun(
+                          gameStateRef.current.level,
+                          levelStartScoreRef.current
+                        );
                       },
-                      className: "min-h-[48px] px-3 py-2 border-2 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 hover:brightness-125",
+                      className: "w-full min-h-[48px] px-4 py-2 border font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
                       style: {
                         backgroundColor: THEME.colors.walnutMahogany,
-                        borderColor: THEME.colors.amberGold,
-                        color: THEME.colors.amberGold,
+                        borderColor: THEME.colors.brassTrim,
+                        color: THEME.colors.antiqueIvory,
                         fontFamily: THEME.fonts.display
                       },
                       children: [
-                        /* @__PURE__ */ jsx11(Trophy, { size: 16 }),
-                        /* @__PURE__ */ jsxs8("span", { children: [
-                          achUi.medalsBtn,
-                          " (",
-                          unlockedAchievements.length,
-                          "/65)"
-                        ] })
+                        /* @__PURE__ */ jsx11(RotateCw2, { size: 18 }),
+                        /* @__PURE__ */ jsx11("span", { children: ui.tryAgain })
+                      ]
+                    }
+                  ),
+                  /* @__PURE__ */ jsxs8(
+                    "button",
+                    {
+                      type: "button",
+                      "data-guide": lang === "vi" ? "Tho\xE1t v\u1EC1 m\xE0n h\xECnh ch\xEDnh (ti\u1EBFn \u0111\u1ED9 \u0111\xE3 m\u1EDF v\u1EABn \u0111\u01B0\u1EE3c l\u01B0u)." : "Exit back to the Title Screen. Unlocked endings and medals stay saved.",
+                      onClick: () => {
+                        cancelSpeech();
+                        setIsGameMenuOpen(false);
+                        setIsHowToPlayOpen(false);
+                        setIsLedgerOpen(false);
+                        setIsAchievementsOpen(false);
+                        setIsVoiceRulebookOpen(false);
+                        setGameState((prev) => ({ ...prev, status: "START" }));
+                      },
+                      className: "w-full min-h-[48px] px-4 py-2 border font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
+                      style: {
+                        backgroundColor: THEME.colors.crimsonVelvet,
+                        borderColor: THEME.colors.brassTrim,
+                        color: THEME.colors.antiqueIvory,
+                        fontFamily: THEME.fonts.display
+                      },
+                      children: [
+                        /* @__PURE__ */ jsx11(X3, { size: 18 }),
+                        /* @__PURE__ */ jsx11("span", { children: ui.quitToMenu })
                       ]
                     }
                   )
-                ] }),
-                /* @__PURE__ */ jsxs8(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      gameAudio.playCrispClick();
-                      setIsHowToPlayOpen(true);
-                    },
-                    className: "w-full min-h-[48px] px-4 py-2 border font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.brassTrim,
-                      color: THEME.colors.antiqueIvory,
-                      fontFamily: THEME.fonts.display
-                    },
-                    children: [
-                      /* @__PURE__ */ jsx11(HelpCircle2, { size: 18 }),
-                      /* @__PURE__ */ jsx11("span", { children: ui.howToPlay })
-                    ]
-                  }
-                ),
-                /* @__PURE__ */ jsxs8(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      setIsGameMenuOpen(false);
-                      startRun(
-                        gameStateRef.current.level,
-                        levelStartScoreRef.current
-                      );
-                    },
-                    className: "w-full min-h-[48px] px-4 py-2 border font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
-                    style: {
-                      backgroundColor: THEME.colors.walnutMahogany,
-                      borderColor: THEME.colors.brassTrim,
-                      color: THEME.colors.antiqueIvory,
-                      fontFamily: THEME.fonts.display
-                    },
-                    children: [
-                      /* @__PURE__ */ jsx11(RotateCw2, { size: 18 }),
-                      /* @__PURE__ */ jsx11("span", { children: ui.tryAgain })
-                    ]
-                  }
-                ),
-                /* @__PURE__ */ jsxs8(
-                  "button",
-                  {
-                    type: "button",
-                    onClick: () => {
-                      cancelSpeech();
-                      setIsGameMenuOpen(false);
-                      setIsHowToPlayOpen(false);
-                      setIsLedgerOpen(false);
-                      setIsAchievementsOpen(false);
-                      setIsVoiceRulebookOpen(false);
-                      setGameState((prev) => ({ ...prev, status: "START" }));
-                    },
-                    className: "w-full min-h-[48px] px-4 py-2 border font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 hover:brightness-125",
-                    style: {
-                      backgroundColor: THEME.colors.crimsonVelvet,
-                      borderColor: THEME.colors.brassTrim,
-                      color: THEME.colors.antiqueIvory,
-                      fontFamily: THEME.fonts.display
-                    },
-                    children: [
-                      /* @__PURE__ */ jsx11(X3, { size: 18 }),
-                      /* @__PURE__ */ jsx11("span", { children: ui.quitToMenu })
-                    ]
-                  }
-                )
-              ] })
-            ]
-          }
-        ) }),
+                ] })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsx11(
+            HoverGuideBar,
+            {
+              defaultText: lang === "vi" ? "R\xEA chu\u1ED9t v\xE0o n\xFAt \u0111\u1EC3 xem ch\u1EE9c n\u0103ng chi ti\u1EBFt tr\u01B0\u1EDBc khi nh\u1EA5n." : "Move your cursor over any menu button to see what will happen when you click it."
+            }
+          )
+        ] }) }),
         isVoiceRulebookOpen && /* @__PURE__ */ jsx11(
           TacticalModalShell,
           {
@@ -104162,6 +104207,8 @@ function App() {
               "button",
               {
                 type: "button",
+                "data-guide": lang === "vi" ? "\u0110\xF3ng Ph\xF2ng Gi\u1ECDng \u0110\u1ECDc v\xE0 l\u01B0u thi\u1EBFt l\u1EADp ng\u01B0\u1EDDi k\u1EC3 chuy\u1EC7n \u0111\xE3 ch\u1ECDn." : "Close Voice & Persona Studio and save your selected narrator settings.",
+                "data-guide-key": "[ESC]",
                 onClick: () => {
                   gameAudio.playCrispClick();
                   setIsVoiceRulebookOpen(false);
@@ -104192,6 +104239,7 @@ function App() {
                           {
                             type: "button",
                             "aria-label": "Previous Narrator Persona",
+                            "data-guide": lang === "vi" ? "Chuy\u1EC3n sang phong c\xE1ch ng\u01B0\u1EDDi k\u1EC3 chuy\u1EC7n tr\u01B0\u1EDBc \u0111\xF3 v\xE0 nghe th\u1EED." : "Switch to the previous narrator persona and hear a live sample.",
                             onClick: () => selectPersonaByIdx(curPersonaIdx - 1),
                             className: "min-h-[28px] px-2.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
                             children: "\u25C0"
@@ -104207,6 +104255,7 @@ function App() {
                           {
                             type: "button",
                             "aria-label": "Next Narrator Persona",
+                            "data-guide": lang === "vi" ? "Chuy\u1EC3n sang phong c\xE1ch ng\u01B0\u1EDDi k\u1EC3 chuy\u1EC7n ti\u1EBFp theo v\xE0 nghe th\u1EED." : "Switch to the next narrator persona and hear a live sample.",
                             onClick: () => selectPersonaByIdx(curPersonaIdx + 1),
                             className: "min-h-[28px] px-2.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
                             children: "\u25B6"
@@ -104223,6 +104272,7 @@ function App() {
                       {
                         type: "button",
                         "aria-label": localizePersona(NARRATOR_PERSONAS[pId], lang).name,
+                        "data-guide": lang === "vi" ? `Ch\u1ECDn phong c\xE1ch k\u1EC3 chuy\u1EC7n "${localizePersona(NARRATOR_PERSONAS[pId], lang).name}" v\xE0 nghe th\u1EED gi\u1ECDng.` : `Select the "${localizePersona(NARRATOR_PERSONAS[pId], lang).name}" narrator persona and play a sample line.`,
                         onClick: () => selectPersonaByIdx(i),
                         className: `h-2 flex-1 rounded-full transition-all ${i === curPersonaIdx ? "bg-[#E5A93C]" : "bg-[#1E293B] hover:bg-slate-600"}`
                       },
@@ -104255,6 +104305,7 @@ function App() {
                               {
                                 type: "button",
                                 "aria-label": "Previous Custom Voice",
+                                "data-guide": lang === "vi" ? "Ch\u1ECDn gi\u1ECDng \u0111\u1ECDc h\u1EC7 th\u1ED1ng tr\u01B0\u1EDBc \u0111\xF3 \u0111\u1EC3 ghi \u0111\xE8 gi\u1ECDng m\u1EB7c \u0111\u1ECBnh." : "Cycle to the previous browser system voice override.",
                                 onClick: () => stepVoice(-1),
                                 className: "min-h-[28px] px-2.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
                                 children: "\u25C0"
@@ -104270,6 +104321,7 @@ function App() {
                               {
                                 type: "button",
                                 "aria-label": "Next Custom Voice",
+                                "data-guide": lang === "vi" ? "Ch\u1ECDn gi\u1ECDng \u0111\u1ECDc h\u1EC7 th\u1ED1ng ti\u1EBFp theo \u0111\u1EC3 ghi \u0111\xE8 gi\u1ECDng m\u1EB7c \u0111\u1ECBnh." : "Cycle to the next browser system voice override.",
                                 onClick: () => stepVoice(1),
                                 className: "min-h-[28px] px-2.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs font-bold text-[#E5A93C]",
                                 children: "\u25B6"
@@ -104302,6 +104354,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? "Chuy\u1EC3n \u0111\u1ED5i gi\u1EEFa ch\u1EBF \u0111\u1ED9 m\u1ED9t gi\u1ECDng k\u1EC3 ho\u1EB7c nhi\u1EC1u gi\u1ECDng nh\xE2n v\u1EADt ri\xEAng bi\u1EC7t." : "Switch between a single narrator voice or distinct voices per character.",
                         onClick: () => {
                           gameAudio.playCrispClick();
                           setMultiActorVoiceMode((prev) => !prev);
@@ -104321,6 +104374,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? `\u0110\u1EB7t nh\u1ECBp ng\u1EAFt ngh\u1EC9 gi\u1EEFa c\xE1c c\xE2u tho\u1EA1i \u1EDF m\u1EE9c ${opt.label}.` : `Set the speech pause cadence between sentences to ${opt.label}.`,
                         onClick: () => {
                           gameAudio.playCrispClick();
                           setVoicePauseScale(opt.val);
@@ -104353,6 +104407,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "Xem h\u1ED3 s\u01A1 gi\u1ECDng \u0111\u1ECDc c\u1EE7a nh\xE2n v\u1EADt tr\u01B0\u1EDBc \u0111\xF3." : "Inspect the previous character voice archetype in the cast.",
                           onClick: () => {
                             gameAudio.playCrispClick();
                             setVoiceCastIdx((safeCastIdx - 1 + SPEAKER_ORDER.length) % SPEAKER_ORDER.length);
@@ -104365,6 +104420,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "Xem h\u1ED3 s\u01A1 gi\u1ECDng \u0111\u1ECDc c\u1EE7a nh\xE2n v\u1EADt ti\u1EBFp theo." : "Inspect the next character voice archetype in the cast.",
                           onClick: () => {
                             gameAudio.playCrispClick();
                             setVoiceCastIdx((safeCastIdx + 1) % SPEAKER_ORDER.length);
@@ -104381,6 +104437,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? `Ph\xF3ng to ch\xE2n dung \u0111\u1EA7y \u0111\u1EE7 c\u1EE7a ${locSp.name}.` : `Open the full-screen portrait preview for ${locSp.name}.`,
                           onClick: () => openPreviewGallery({
                             episodeId: "ep1_trans_siberian",
                             category: sp.sheet === "factionPortraits" ? "enemy" : "cast",
@@ -104424,6 +104481,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? `Nghe th\u1EED c\xE2u tho\u1EA1i m\u1EABu c\u1EE7a ${locSp.name} b\u1EB1ng gi\u1ECDng hi\u1EC7n t\u1EA1i.` : `Play a live voice audition of ${locSp.name}'s signature line.`,
                             onClick: () => speakText(locSp.sampleLine, spId, true),
                             className: "min-h-[40px] px-5 py-2 rounded border border-[#B8862D]/80 bg-[#06090F] hover:bg-[#E5A93C] hover:text-[#06090F] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] flex items-center gap-2 transition-colors",
                             children: [
@@ -104474,6 +104532,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Chuy\u1EC3n sang danh s\xE1ch 560 k\u1EBFt c\u1EE5c theo t\u1EEBng t\u1EADp." : "Switch to the Endings tab to browse all 560 endings by episode.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setLedgerViewMode("ENDINGS");
@@ -104492,6 +104551,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Chuy\u1EC3n sang kho hi\u1EC7n v\u1EADt \u0111\u1EC3 xem c\xE1c manh m\u1ED1i \u0111\xE3 thu th\u1EADp." : "Switch to the Artifacts tab to inspect collected clues across episodes.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setLedgerViewMode("ARTIFACTS");
@@ -104512,6 +104572,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "M\u1EDF b\u1EA3ng Huy Ch\u01B0\u01A1ng & Nhi\u1EC7m V\u1EE5 \u0111\u1EC3 xem 141 th\xE0nh t\u1EF1u." : "Switch to Brass Medals & Commissions to view your 141 achievements.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setIsLedgerOpen(false);
@@ -104549,6 +104610,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Quay l\u1EA1i trang k\u1EBFt c\u1EE5c tr\u01B0\u1EDBc \u0111\xF3." : "Go back to the previous page of endings for this episode.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setLedgerPage(Math.max(0, safeEndingPage - 1));
@@ -104570,6 +104632,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang k\u1EBFt c\u1EE5c ti\u1EBFp theo c\u1EE7a t\u1EADp n\xE0y." : "Advance to the next page of endings for this episode.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setLedgerPage(Math.min(totalEndingPages - 1, safeEndingPage + 1));
@@ -104587,6 +104650,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Quay l\u1EA1i trang hi\u1EC7n v\u1EADt tr\u01B0\u1EDBc \u0111\xF3." : "Go back to the previous page of artifacts.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setLedgerArtifactPage(Math.max(0, safeArtifactPage - 1));
@@ -104608,6 +104672,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang hi\u1EC7n v\u1EADt ti\u1EBFp theo." : "Advance to the next page of artifacts.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setLedgerArtifactPage(Math.min(totalArtifactPages - 1, safeArtifactPage + 1));
@@ -104628,6 +104693,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? "Chuy\u1EC3n sang t\u1EADp tr\u01B0\u1EDBc \u0111\xF3 \u0111\u1EC3 xem danh s\xE1ch k\u1EBFt c\u1EE5c." : "Switch to the previous episode to inspect its endings.",
                         onClick: () => {
                           gameAudio.playCrispClick();
                           const idx = EPISODE_ORDER.indexOf(ledgerCarouselEp);
@@ -104650,6 +104716,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": lang === "vi" ? "Chuy\u1EC3n sang t\u1EADp ti\u1EBFp theo \u0111\u1EC3 xem danh s\xE1ch k\u1EBFt c\u1EE5c." : "Switch to the next episode to inspect its endings.",
                         onClick: () => {
                           gameAudio.playCrispClick();
                           const idx = EPISODE_ORDER.indexOf(ledgerCarouselEp);
@@ -104665,6 +104732,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": cat === "ALL" ? lang === "vi" ? "Hi\u1EC3n th\u1ECB to\xE0n b\u1ED9 c\xE1c lo\u1EA1i k\u1EBFt c\u1EE5c c\u1EE7a t\u1EADp n\xE0y." : "Show all ending categories for this episode." : lang === "vi" ? `Ch\u1EC9 l\u1ECDc c\xE1c k\u1EBFt c\u1EE5c thu\u1ED9c nh\xF3m ${cat}.` : `Filter endings to show only ${cat} outcomes.`,
                       onClick: () => {
                         gameAudio.playCrispClick();
                         setLedgerCategoryFilter(cat);
@@ -104737,6 +104805,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? `Ph\xE1t l\u1EA1i \u0111o\u1EA1n phim k\u1EBFt c\u1EE5c "${locEnd.title}" \u0111\xE3 m\u1EDF kh\xF3a.` : `Replay the unlocked "${locEnd.title}" ending cutscene in theater mode.`,
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setActiveTheaterEnding({ ending: end, episodeId: ledgerCarouselEp });
@@ -104764,6 +104833,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "Hi\u1EC3n th\u1ECB to\xE0n b\u1ED9 hi\u1EC7n v\u1EADt t\u1EEB c\u1EA3 20 t\u1EADp." : "Reset the filter and show artifacts from all 20 episodes.",
                           onClick: () => {
                             gameAudio.playCrispClick();
                             setLedgerArtifactEpFilter("ALL");
@@ -104908,6 +104978,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Quay l\u1EA1i trang huy ch\u01B0\u01A1ng tr\u01B0\u1EDBc \u0111\xF3." : "Go back to the previous page of medals for this episode.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setMedalsPage(Math.max(0, safePage - 1));
@@ -104929,6 +105000,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang huy ch\u01B0\u01A1ng ti\u1EBFp theo c\u1EE7a t\u1EADp n\xE0y." : "Advance to the next page of medals for this episode.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setMedalsPage(Math.min(totalPages - 1, safePage + 1));
@@ -104950,6 +105022,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "Chuy\u1EC3n sang t\u1EADp tr\u01B0\u1EDBc \u0111\xF3 \u0111\u1EC3 xem huy ch\u01B0\u01A1ng." : "Switch to the previous episode to browse its medals.",
                           onClick: () => {
                             gameAudio.playCrispClick();
                             const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
@@ -104972,6 +105045,7 @@ function App() {
                         "button",
                         {
                           type: "button",
+                          "data-guide": lang === "vi" ? "Chuy\u1EC3n sang t\u1EADp ti\u1EBFp theo \u0111\u1EC3 xem huy ch\u01B0\u01A1ng." : "Switch to the next episode to browse its medals.",
                           onClick: () => {
                             gameAudio.playCrispClick();
                             const idx = EPISODE_ORDER.indexOf(medalsCarouselEp);
@@ -104992,6 +105066,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": t.id === "ALL" ? lang === "vi" ? "Hi\u1EC3n th\u1ECB t\u1EA5t c\u1EA3 huy ch\u01B0\u01A1ng \u1EDF m\u1ECDi c\u1EA5p \u0111\u1ED9." : "Show all medals across every difficulty tier." : t.id === "story" ? lang === "vi" ? "L\u1ECDc c\xE1c huy ch\u01B0\u01A1ng c\u1ED1t truy\u1EC7n d\u1EC5 \u0111\u1EA1t \u0111\u01B0\u1EE3c." : "Filter to show story-progression medals." : t.id === "easy_medium" ? lang === "vi" ? "L\u1ECDc c\xE1c huy ch\u01B0\u01A1ng th\u1EED th\xE1ch m\u1EE9c trung b\xECnh." : "Filter to show easy and medium challenge medals." : lang === "vi" ? "L\u1ECDc c\xE1c huy ch\u01B0\u01A1ng kh\xF3 k\xE8m h\u01B0\u1EDBng d\u1EABn m\u1EDF kh\xF3a chi ti\u1EBFt." : "Filter to show hard medals with detailed unlock guides.",
                         onClick: () => {
                           gameAudio.playCrispClick();
                           setMedalTierFilter(t.id);
@@ -105063,6 +105138,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? `M\u1EDF h\u01B0\u1EDBng d\u1EABn t\u1EEBng b\u01B0\u1EDBc \u0111\u1EC3 \u0111\u1EA1t huy ch\u01B0\u01A1ng ${ach.code}.` : `Open step-by-step instructions to unlock medal ${ach.code}.`,
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setActiveMedalGuideModal({
@@ -105128,6 +105204,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? `M\u1EDF h\u01B0\u1EDBng d\u1EABn t\u1EEBng b\u01B0\u1EDBc \u0111\u1EC3 \u0111\u1EA1t huy ch\u01B0\u01A1ng ${m.code}.` : `Open step-by-step instructions to unlock medal ${m.code}.`,
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setActiveMedalGuideModal({
@@ -105199,6 +105276,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? "\u0110\xF3ng b\u1EA3ng h\u01B0\u1EDBng d\u1EABn huy ch\u01B0\u01A1ng n\xE0y." : "Close this medal guide popup and return to the medal grid.",
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setActiveMedalGuideModal(null);
@@ -105226,6 +105304,7 @@ function App() {
                             "button",
                             {
                               type: "button",
+                              "data-guide": lang === "vi" ? "\u0110\xF3ng b\u1EA3ng h\u01B0\u1EDBng d\u1EABn huy ch\u01B0\u01A1ng n\xE0y." : "Close this medal guide popup and return to the medal grid.",
                               onClick: () => {
                                 gameAudio.playCrispClick();
                                 setActiveMedalGuideModal(null);
@@ -105344,6 +105423,7 @@ function App() {
                 {
                   type: "button",
                   autoFocus: true,
+                  "data-guide": lang === "vi" ? "\u0110\xF3ng b\u1EA3ng h\u01B0\u1EDBng d\u1EABn lu\u1EADt ch\u01A1i v\xE0 quay l\u1EA1i m\xE0n tr\u01B0\u1EDBc." : "Close the How to Play guide and return to the previous screen.",
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setIsHowToPlayOpen(false);
@@ -105471,6 +105551,8 @@ function App() {
                     {
                       type: "button",
                       "data-testid": "instant-checkpoint-rewind-btn",
+                      "data-guide": lang === "vi" ? "Quay ng\u01B0\u1EE3c v\u1EC1 ngay tr\u01B0\u1EDBc quy\u1EBFt \u0111\u1ECBnh cu\u1ED1i c\xF9ng \u0111\u1EC3 th\u1EED l\u1EF1a ch\u1ECDn an to\xE0n h\u01A1n." : "Rewind immediately to your last checkpoint before defeat so you can choose another path.",
+                      "data-guide-key": "[Z]",
                       onClick: rewindToLastCheckpoint,
                       className: "w-full min-h-[48px] mb-3 px-4 py-2.5 border-2 font-black text-sm sm:text-base uppercase tracking-wider transition-all hover:brightness-110 flex items-center justify-center gap-2 shadow-lg",
                       style: {
@@ -105514,6 +105596,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? "M\u1EDF B\u1EA3n \u0110\u1ED3 Th\u1EBF Gi\u1EDBi v\xE0 chuy\u1EC3n th\u1EB3ng t\u1EDBi ch\u1EB7ng k\u1EBF ti\u1EBFp." : "Open the World Map and advance directly to the next episode stop.",
                       onClick: () => {
                         const fromIdx = EPISODE_ORDER.indexOf(activeEpisodeId);
                         const nxt = EPISODES[activeEpisodeId].nextEpisodeId;
@@ -105654,6 +105737,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? "M\u1EDF B\u1EA3n \u0110\u1ED3 Th\u1EBF Gi\u1EDBi v\xE0 chuy\u1EC3n th\u1EB3ng t\u1EDBi ch\u1EB7ng k\u1EBF ti\u1EBFp." : "Open the World Map and advance directly to the next episode stop.",
                       onClick: () => {
                         const fromIdx = EPISODE_ORDER.indexOf(activeEpisodeId);
                         const nxt = EPISODES[activeEpisodeId].nextEpisodeId;
@@ -105716,6 +105800,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem b\u1EA3n \u0111\u1ED3 tuy\u1EBFn \u0111\u01B0\u1EDDng 20 t\u1EADp to\xE0n c\u1EA7u v\xE0 ch\u1ECDn \u0111i\u1EC3m d\u1EEBng." : "View the 20-stop global railway map and pick an episode route.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setWorldMapPhase("MAP");
@@ -105731,6 +105816,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem chi ti\u1EBFt \u0111\u1ED3ng minh, k\u1EBB \u0111\u1ECBch, c\u1ED5 v\u1EADt v\xE0 m\u1EA1ch truy\u1EC7n c\u1EE7a t\u1EADp \u0111ang ch\u1ECDn." : "Open the full briefing for this episode with cast portraits, relic intel, and story ties.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setWorldMapPhase("BRIEFING");
@@ -105759,6 +105845,7 @@ function App() {
                 "button",
                 {
                   type: "button",
+                  "data-guide": lang === "vi" ? `M\u1EDF h\u1ED3 s\u01A1 chi ti\u1EBFt c\u1EE7a ${sel.code} \u0111\u1EC3 xem nh\xE2n v\u1EADt, m\u1ED1i \u0111e d\u1ECDa v\xE0 c\u1ED5 v\u1EADt tr\u01B0\u1EDBc khi l\xEAn t\xE0u.` : `Inspect ${sel.code} to preview its cast portraits, faction threats, and story thread before boarding.`,
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setWorldMapPhase("BRIEFING");
@@ -105772,6 +105859,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Quay l\u1EA1i b\u1EA3n \u0111\u1ED3 th\u1EBF gi\u1EDBi \u0111\u1EC3 ch\u1ECDn t\u1EADp kh\xE1c." : "Return to the World Map to browse and select a different episode stop.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setWorldMapPhase("MAP");
@@ -105788,6 +105876,7 @@ function App() {
                   {
                     type: "button",
                     "data-testid": "world-map-preview-btn",
+                    "data-guide": lang === "vi" ? "M\u1EDF th\u01B0 vi\u1EC7n \u1EA3nh \u0111\u1EC3 ph\xF3ng to to\xE0n b\u1ED9 nh\xE2n v\u1EADt, k\u1EBB \u0111\u1ECBch v\xE0 b\u1ED1i c\u1EA3nh c\u1EE7a t\u1EADp n\xE0y." : "Open the gallery lightbox to inspect every character, enemy, and scene for this episode.",
                     onClick: () => openPreviewGallery({
                       episodeId: activeEpisodeId,
                       category: "ALL"
@@ -105804,6 +105893,7 @@ function App() {
                   {
                     type: "button",
                     disabled: !unlocked,
+                    "data-guide": unlocked ? lang === "vi" ? `L\xEAn t\xE0u v\xE0 b\u1EAFt \u0111\u1EA7u h\xE0nh tr\xECnh ${sel.code} ngay l\u1EADp t\u1EE9c.` : `Board the train and launch ${sel.code} from the opening scene.` : lang === "vi" ? `H\xE3y ho\xE0n th\xE0nh t\u1EADp ${curIdx} tr\u01B0\u1EDBc \u0111\u1EC3 m\u1EDF kh\xF3a ch\u1EB7ng n\xE0y.` : `Locked until you clear Episode ${String(curIdx).padStart(2, "0")} with a Good or True ending.`,
                     onClick: () => {
                       setWorldMapPhase("MAP");
                       setIsWorldMapOpen(false);
@@ -105832,6 +105922,7 @@ function App() {
                     {
                       type: "button",
                       disabled: !prevEp,
+                      "data-guide": prevEp ? lang === "vi" ? `Di chuy\u1EC3n \u0111i\u1EC3m ch\u1ECDn v\u1EC1 ch\u1EB7ng tr\u01B0\u1EDBc (${prevEp.code}: ${prevEp.title}).` : `Explore the previous chapter stop (${prevEp.code}: ${prevEp.title}) on the route.` : lang === "vi" ? "B\u1EA1n \u0111ang \u1EDF ch\u1EB7ng kh\u1EDFi \u0111\u1EA7u c\u1EE7a h\xE0nh tr\xECnh." : "You are already at the first episode stop on the railway.",
                       onClick: () => stepEpisode(curIdx - 1),
                       "aria-label": prevEp ? `Previous: ${prevEp.code}` : "No previous episode",
                       className: "shrink-0 flex flex-col items-center justify-center px-3 py-4 rounded-lg border border-[#B8862D]/60 bg-[#06090F] hover:border-[#E5A93C] text-[#E5A93C] transition-all disabled:opacity-25 disabled:cursor-not-allowed",
@@ -105936,6 +106027,7 @@ function App() {
                             "button",
                             {
                               type: "button",
+                              "data-guide": lang === "vi" ? `Ch\u1ECDn ${ep.code} (${ep.title} \xB7 ${ep.region}) \u0111\u1EC3 xem tuy\u1EBFn \u0111\u01B0\u1EDDng; nh\u1EA5n \u0111\xFAp \u0111\u1EC3 m\u1EDF h\u1ED3 s\u01A1 chi ti\u1EBFt.` : `Select ${ep.code} (${ep.title} \xB7 ${ep.region}) on the map, or double-click to open its briefing.`,
                               onClick: () => {
                                 gameAudio.playCrispClick();
                                 const fromIdx = EPISODE_ORDER.indexOf(activeEpisodeId);
@@ -105973,6 +106065,7 @@ function App() {
                     {
                       type: "button",
                       disabled: !nextEp,
+                      "data-guide": nextEp ? lang === "vi" ? `Di chuy\u1EC3n \u0111i\u1EC3m ch\u1ECDn sang ch\u1EB7ng ti\u1EBFp theo (${nextEp.code}: ${nextEp.title}).` : `Explore the next chapter stop (${nextEp.code}: ${nextEp.title}) and preview its route.` : lang === "vi" ? "B\u1EA1n \u0111ang \u1EDF ch\u1EB7ng cu\u1ED1i c\xF9ng c\u1EE7a h\xE0nh tr\xECnh." : "You have reached the final episode stop on the railway.",
                       onClick: () => stepEpisode(curIdx + 1),
                       "aria-label": nextEp ? `Next: ${nextEp.code}` : "No next episode",
                       className: "shrink-0 flex flex-col items-center justify-center px-3 py-4 rounded-lg border border-[#B8862D]/60 bg-[#06090F] hover:border-[#E5A93C] text-[#E5A93C] transition-all disabled:opacity-25 disabled:cursor-not-allowed",
@@ -106023,6 +106116,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? `Ph\xF3ng to ch\xE2n dung \u0111\u1ED3ng minh: ${EPISODE_CAST[activeEpisodeId].allyName}.` : `Zoom in on ally portrait: ${EPISODE_CAST[activeEpisodeId].allyName}.`,
                             onClick: () => openPreviewGallery({
                               episodeId: activeEpisodeId,
                               category: "cast",
@@ -106049,6 +106143,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? `Ph\xF3ng to ch\xE2n dung k\u1EBB \u0111\u1ECBch: ${EPISODE_CAST[activeEpisodeId].enemyName}.` : `Zoom in on adversary portrait: ${EPISODE_CAST[activeEpisodeId].enemyName}.`,
                             onClick: () => openPreviewGallery({
                               episodeId: activeEpisodeId,
                               category: "enemy",
@@ -106157,6 +106252,7 @@ function App() {
                   {
                     type: "button",
                     "data-testid": "saga-grand-plot-toggle",
+                    "data-guide": sagaShowGrandPlot ? lang === "vi" ? "\u0110\xF3ng b\u1EA3n \u0111\u1ED3 \xE2m m\u01B0u to\xE0n v\u0169 tr\u1EE5 v\xE0 quay l\u1EA1i t\u1EEBng t\u1EADp." : "Close the Universe Conspiracy overview and return to the episode view." : lang === "vi" ? "M\u1EDF t\xF3m t\u1EAFt \xE2m m\u01B0u to\xE0n v\u0169 tr\u1EE5 xuy\xEAn su\u1ED1t 20 t\u1EADp." : "Reveal the overarching Universe Conspiracy connecting all 20 episodes.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setSagaShowGrandPlot((prev) => !prev);
@@ -106205,6 +106301,7 @@ function App() {
                   {
                     type: "button",
                     "data-testid": "saga-prev-btn",
+                    "data-guide": lang === "vi" ? "Xem bi\xEAn ni\xEAn s\u1EED c\u1EE7a t\u1EADp tr\u01B0\u1EDBc \u0111\xF3." : "Explore the previous episode chronicle, cast, and regional scenes.",
                     onClick: () => selectSagaEpisode(
                       EPISODE_ORDER[(epIdx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length],
                       "prev"
@@ -106226,6 +106323,7 @@ function App() {
                   {
                     type: "button",
                     "data-testid": "saga-next-btn",
+                    "data-guide": lang === "vi" ? "Xem bi\xEAn ni\xEAn s\u1EED c\u1EE7a t\u1EADp ti\u1EBFp theo." : "Explore the next episode chronicle, cast, and regional scenes.",
                     onClick: () => selectSagaEpisode(
                       EPISODE_ORDER[(epIdx + 1) % EPISODE_ORDER.length],
                       "next"
@@ -106279,6 +106377,7 @@ function App() {
                           "button",
                           {
                             type: "button",
+                            "data-guide": lang === "vi" ? `\u0110\xF3ng t\xF3m t\u1EAFt v\u0169 tr\u1EE5 v\xE0 quay l\u1EA1i xem chi ti\u1EBFt ${ep.code}.` : `Close the Universe Conspiracy summary and return to ${ep.code}.`,
                             onClick: () => setSagaShowGrandPlot(false),
                             className: "self-start min-h-[38px] px-4 py-2 rounded border border-[#E5A93C] bg-[#E5A93C] text-[#06090F] text-xs font-black uppercase tracking-wider",
                             children: [
@@ -106435,6 +106534,7 @@ function App() {
                                       "button",
                                       {
                                         type: "button",
+                                        "data-guide": lang === "vi" ? "Xem \u1EA3nh b\u1ED1i c\u1EA3nh tr\u01B0\u1EDBc \u0111\xF3 c\u1EE7a t\u1EADp n\xE0y." : "Cycle to the previous regional artwork preview for this episode.",
                                         onClick: () => {
                                           gameAudio.playCrispClick();
                                           setSagaSceneIdx((sagaSceneIdx - 1 + uniqueScenes.length) % uniqueScenes.length);
@@ -106452,6 +106552,7 @@ function App() {
                                       "button",
                                       {
                                         type: "button",
+                                        "data-guide": lang === "vi" ? "Xem \u1EA3nh b\u1ED1i c\u1EA3nh ti\u1EBFp theo c\u1EE7a t\u1EADp n\xE0y." : "Cycle to the next regional artwork preview for this episode.",
                                         onClick: () => {
                                           gameAudio.playCrispClick();
                                           setSagaSceneIdx((sagaSceneIdx + 1) % uniqueScenes.length);
@@ -106465,6 +106566,8 @@ function App() {
                                     "button",
                                     {
                                       type: "button",
+                                      "data-guide": lang === "vi" ? "M\u1EDF th\u01B0 vi\u1EC7n \u1EA3nh \u0111\u1EC3 xem to\xE0n m\xE0n h\xECnh c\xE1c b\u1ED1i c\u1EA3nh c\u1EE7a t\u1EADp n\xE0y." : "Open the full-screen gallery for this episode\u2019s encounter artwork.",
+                                      "data-guide-key": "[G]",
                                       onClick: () => openPreviewGallery({
                                         episodeId: sagaCarouselEp,
                                         category: "encounter",
@@ -106485,6 +106588,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? "Xem t\xF3m t\u1EAFt c\u1ED1t truy\u1EC7n, \u0111\u1ED3ng minh v\xE0 k\u1EBB \u0111\u1ECBch c\u1EE7a t\u1EADp." : "View the episode summary alongside ally and enemy cards.",
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setSagaBriefTab("BRIEF");
@@ -106497,6 +106601,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? "Xem m\u1EA1ch truy\u1EC7n n\u1ED1i ti\u1EBFp v\xE0 m\u1ED1i li\xEAn h\u1EC7 \u1EA9n gi\u1EEFa c\xE1c nh\xE2n v\u1EADt." : "Inspect incoming story threads and secret character ties.",
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setSagaBriefTab("INTEL");
@@ -106533,6 +106638,7 @@ function App() {
                                 {
                                   type: "button",
                                   "data-testid": "saga-ally-card",
+                                  "data-guide": lang === "vi" ? `Ph\xF3ng to ch\xE2n dung v\xE0 vai tr\xF2 c\u1EE7a \u0111\u1ED3ng minh ${cast.allyName}.` : `Preview full-size portrait and role details for ally ${cast.allyName}.`,
                                   onClick: () => openPreviewGallery({
                                     episodeId: sagaCarouselEp,
                                     category: "cast",
@@ -106569,6 +106675,7 @@ function App() {
                                 {
                                   type: "button",
                                   "data-testid": "saga-enemy-card",
+                                  "data-guide": lang === "vi" ? `Ph\xF3ng to ch\xE2n dung v\xE0 m\u1ED1i \u0111e d\u1ECDa c\u1EE7a ${cast.enemyName}.` : `Preview full-size portrait and threat details for foe ${cast.enemyName}.`,
                                   onClick: () => openPreviewGallery({
                                     episodeId: sagaCarouselEp,
                                     category: "enemy",
@@ -106659,6 +106766,7 @@ function App() {
                               {
                                 type: "button",
                                 disabled: !epUnlocked,
+                                "data-guide": epUnlocked ? lang === "vi" ? `L\xEAn t\xE0u v\xE0 b\u1EAFt \u0111\u1EA7u ch\u01A1i ${ep.code} ngay b\xE2y gi\u1EDD.` : `Board the train and start ${ep.code} from the opening scene.` : lang === "vi" ? `C\u1EA7n ho\xE0n th\xE0nh t\u1EADp ${epIdx} tr\u01B0\u1EDBc \u0111\u1EC3 m\u1EDF kh\xF3a t\u1EADp n\xE0y.` : `Locked until you clear Episode ${String(epIdx).padStart(2, "0")} first.`,
                                 onClick: () => {
                                   setActiveEpisodeId(sagaCarouselEp);
                                   setIsSagaOpen(false);
@@ -106673,6 +106781,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? "M\u1EDF to\xE0n b\u1ED9 kho \u1EA3nh nh\xE2n v\u1EADt, k\u1EBB \u0111\u1ECBch v\xE0 c\u1EA3nh quay c\u1EE7a t\u1EADp n\xE0y." : "Open the complete gallery of cast, enemies, and scenes for this episode.",
                                 onClick: () => openPreviewGallery({
                                   episodeId: sagaCarouselEp,
                                   category: "ALL"
@@ -106724,6 +106833,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang \u0111i\u1EC3m d\u1EEBng tr\u01B0\u1EDBc \u0111\xF3 tr\xEAn b\u1EA3n \u0111\u1ED3 h\xE0nh tr\xECnh." : "View the previous page of stops along the expedition route.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setRouteMapPage(Math.max(0, safePage - 1));
@@ -106745,6 +106855,7 @@ function App() {
                   "button",
                   {
                     type: "button",
+                    "data-guide": lang === "vi" ? "Xem trang \u0111i\u1EC3m d\u1EEBng ti\u1EBFp theo tr\xEAn b\u1EA3n \u0111\u1ED3 h\xE0nh tr\xECnh." : "View the next page of stops along the expedition route.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setRouteMapPage(Math.min(totalPages - 1, safePage + 1));
@@ -106815,6 +106926,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? `Xem th\u01B0 vi\u1EC7n \u1EA3nh b\u1ED1i c\u1EA3nh c\u1EE7a ch\u1EB7ng ${ep?.code ?? stop.time}.` : `Open the encounter artwork gallery for ${ep?.code ?? stop.time}.`,
                                 onClick: () => openPreviewGallery({ episodeId: epId, category: "encounter" }),
                                 className: "min-h-[34px] px-3 py-1 rounded border border-[#B8862D]/70 bg-[#0C121C]/90 hover:border-[#E5A93C] text-xs font-bold uppercase text-[#E5A93C] transition-colors",
                                 children: "\u{1F5BC}\uFE0F Preview"
@@ -106824,6 +106936,7 @@ function App() {
                               "button",
                               {
                                 type: "button",
+                                "data-guide": lang === "vi" ? `Nh\u1EA3y th\u1EB3ng v\u1EC1 \u0111i\u1EC3m d\u1EEBng "${stop.label}" v\u1EDBi ch\u1EC9 s\u1ED1 \u0111\xE3 l\u01B0u.` : `Rewind directly to "${stop.label}" with your saved Coal, Trust, and Composure.`,
                                 onClick: () => {
                                   gameAudio.playCrispClick();
                                   setCurrentNodeId(inHistory.nodeId);
@@ -106896,6 +107009,7 @@ function App() {
                         {
                           type: "button",
                           disabled: !unlocked,
+                          "data-guide": !unlocked ? lang === "vi" ? `C\u1EA7n \u0111\u1EA1t th\xEAm \u0111i\u1EC3m t\xEDch l\u0169y (${up.costScore} \u0111i\u1EC3m) \u0111\u1EC3 m\u1EDF kh\xF3a n\xE2ng c\u1EA5p n\xE0y.` : `Locked until you reach ${up.costScore} cumulative points across runs.` : equipped ? lang === "vi" ? "Th\xE1o n\xE2ng c\u1EA5p n\xE0y kh\u1ECFi \u0111\u1EA7u m\xE1y cho l\u01B0\u1EE3t ch\u1EA1y t\u1EDBi." : "Unequip this locomotive upgrade from your active loadout." : lang === "vi" ? "Trang b\u1ECB n\xE2ng c\u1EA5p n\xE0y \u0111\u1EC3 nh\u1EADn hi\u1EC7u \u1EE9ng h\u1ED7 tr\u1EE3 ngay khi kh\u1EDFi h\xE0nh." : "Equip this locomotive upgrade to gain its bonus on your next departure.",
                           onClick: () => {
                             gameAudio.playCrispClick();
                             setEquippedUpgrades((prev) => {
@@ -106943,6 +107057,7 @@ function App() {
                 {
                   type: "button",
                   "data-testid": `gallery-tab-${tab.id}`,
+                  "data-guide": tab.id === "ALL" ? lang === "vi" ? "Hi\u1EC3n th\u1ECB to\xE0n b\u1ED9 ch\xE2n dung, k\u1EBB \u0111\u1ECBch v\xE0 b\u1ED1i c\u1EA3nh c\u1EE7a t\u1EADp." : "Show all cast portraits, adversaries, and encounter scenes for this episode." : tab.id === "cast" ? lang === "vi" ? "Ch\u1EC9 l\u1ECDc ch\xE2n dung c\xE1c nh\xE2n v\u1EADt \u0111\u1ED3ng minh." : "Filter the gallery to show only ally and crew portraits." : tab.id === "enemy" ? lang === "vi" ? "Ch\u1EC9 l\u1ECDc ch\xE2n dung phe \u0111\u1ECBch v\xE0 th\u1EE7 l\u0129nh." : "Filter the gallery to show only enemy and faction portraits." : lang === "vi" ? "Ch\u1EC9 l\u1ECDc tranh b\u1ED1i c\u1EA3nh c\xE1c toa t\xE0u v\xE0 nh\xE0 ga." : "Filter the gallery to show only regional train and station scenes.",
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setGalleryCategory(tab.id);
@@ -106961,6 +107076,7 @@ function App() {
                 "button",
                 {
                   type: "button",
+                  "data-guide": galleryCleanArt ? lang === "vi" ? "Hi\u1EC7n l\u1EA1i b\u1EA3ng th\xF4ng tin nh\xE2n v\u1EADt v\xE0 c\u1ED1t truy\u1EC7n b\xEAn c\u1EA1nh tranh." : "Restore the character lore and continuity panel beside the artwork." : lang === "vi" ? "\u1EA8n ch\u1EEF \u0111\u1EC3 ph\xF3ng to t\u1ED1i \u0111a b\u1EE9c tranh tr\xEAn to\xE0n m\xE0n h\xECnh." : "Hide side panels to view the artwork unobstructed across the full frame.",
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setGalleryCleanArt((prev) => !prev);
@@ -106979,6 +107095,7 @@ function App() {
                   "data-testid": "gallery-live-fx-toggle",
                   "aria-pressed": galleryLiveFx,
                   disabled: !isGalleryEncounter,
+                  "data-guide": !isGalleryEncounter ? lang === "vi" ? "Hi\u1EC7u \u1EE9ng th\u1EDDi ti\u1EBFt \u0111\u1ED9ng ch\u1EC9 \xE1p d\u1EE5ng cho tranh b\u1ED1i c\u1EA3nh." : "Live weather effects are available when viewing encounter scene artwork." : lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt hi\u1EC7u \u1EE9ng tuy\u1EBFt, m\u01B0a ho\u1EB7c b\u1EE5i s\xE1ng \u0111\u1ED9ng tr\xEAn tranh." : "Toggle animated weather particles (snow, rain, or embers) over the scene.",
                   onClick: () => {
                     if (!isGalleryEncounter) return;
                     gameAudio.playCrispClick();
@@ -107009,6 +107126,7 @@ function App() {
                 {
                   type: "button",
                   "data-testid": "gallery-prev-btn",
+                  "data-guide": lang === "vi" ? "Xem b\u1EE9c \u1EA3nh tr\u01B0\u1EDBc \u0111\xF3 trong danh m\u1EE5c hi\u1EC7n t\u1EA1i." : "View the previous portrait or scene in the current gallery filter.",
                   onClick: () => stepGalleryItem(-1),
                   disabled: galleryEntries.length <= 1,
                   className: "min-h-[40px] px-4 py-1.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] disabled:opacity-35",
@@ -107024,6 +107142,7 @@ function App() {
                 {
                   type: "button",
                   "data-testid": "gallery-next-btn",
+                  "data-guide": lang === "vi" ? "Xem b\u1EE9c \u1EA3nh ti\u1EBFp theo trong danh m\u1EE5c hi\u1EC7n t\u1EA1i." : "View the next portrait or scene in the current gallery filter.",
                   onClick: () => stepGalleryItem(1),
                   disabled: galleryEntries.length <= 1,
                   className: "min-h-[40px] px-4 py-1.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C] disabled:opacity-35",
@@ -107058,6 +107177,7 @@ function App() {
                       "button",
                       {
                         type: "button",
+                        "data-guide": galleryFullSheet ? lang === "vi" ? "C\u1EAFt c\u1EADn c\u1EA3nh l\u1EA1i ch\xE2n dung nh\xE2n v\u1EADt hi\u1EC7n t\u1EA1i." : "Crop back in to focus on this character\u2019s individual portrait." : lang === "vi" ? "Xem to\xE0n b\u1ED9 b\u1EA3ng sprite g\u1ED1c g\u1ED3m nhi\u1EC1u nh\xE2n v\u1EADt." : "Reveal the full uncropped multi-character sprite sheet.",
                         onClick: () => {
                           gameAudio.playCrispClick();
                           setGalleryFullSheet((prev) => !prev);
@@ -107140,6 +107260,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? "Chuy\u1EC3n th\u01B0 vi\u1EC7n \u1EA3nh sang t\u1EADp tr\u01B0\u1EDBc \u0111\xF3." : "Switch the gallery to inspect artwork from the previous episode.",
                       onClick: () => {
                         const idx = EPISODE_ORDER.indexOf(galleryEpisodeId);
                         const nextEp = EPISODE_ORDER[(idx - 1 + EPISODE_ORDER.length) % EPISODE_ORDER.length];
@@ -107170,6 +107291,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? "Chuy\u1EC3n th\u01B0 vi\u1EC7n \u1EA3nh sang t\u1EADp ti\u1EBFp theo." : "Switch the gallery to inspect artwork from the next episode.",
                       onClick: () => {
                         const idx = EPISODE_ORDER.indexOf(galleryEpisodeId);
                         const nextEp = EPISODE_ORDER[(idx + 1) % EPISODE_ORDER.length];
@@ -107197,6 +107319,7 @@ function App() {
                     "button",
                     {
                       type: "button",
+                      "data-guide": lang === "vi" ? `Nghe th\u1EED c\xE2u tho\u1EA1i \u0111\u1EB7c tr\u01B0ng c\u1EE7a ${activeGalleryItem.title}.` : `Play the signature spoken voice line for ${activeGalleryItem.title}.`,
                       onClick: () => {
                         const sp = SPEAKERS[activeGalleryItem.speakerId];
                         if (sp) speakText(localizeSpeaker(sp, lang).sampleLine, sp.id, true);
