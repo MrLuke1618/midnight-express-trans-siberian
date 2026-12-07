@@ -1,6 +1,5 @@
 var __defProp = Object.defineProperty;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __esm = (fn, res) => function __init() {
   return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
 };
@@ -8,7 +7,6 @@ var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
-var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 
 // Midnight Express project-files/utils/playground-fake.ts
 var playground_fake_exports = {};
@@ -25,22 +23,22 @@ var FakePlaygroundSDK;
 var init_playground_fake = __esm({
   "Midnight Express project-files/utils/playground-fake.ts"() {
     FakePlaygroundSDK = class {
+      isInitialized = false;
+      onGameEvent = null;
+      onPlayerPresence = null;
+      onLobbyStatus = null;
+      onError = null;
+      lobbyId = "fake-lobby-123";
+      gameId = "fake-game-456";
+      // My local identity (determined dynamically or injected)
+      myPlayerId = "player-1";
+      isHost = true;
+      // The shared players list in the lobby
+      players = [];
+      channel;
+      joinIntervalId = null;
+      playersCount = 1;
       constructor() {
-        __publicField(this, "isInitialized", false);
-        __publicField(this, "onGameEvent", null);
-        __publicField(this, "onPlayerPresence", null);
-        __publicField(this, "onLobbyStatus", null);
-        __publicField(this, "onError", null);
-        __publicField(this, "lobbyId", "fake-lobby-123");
-        __publicField(this, "gameId", "fake-game-456");
-        // My local identity (determined dynamically or injected)
-        __publicField(this, "myPlayerId", "player-1");
-        __publicField(this, "isHost", true);
-        // The shared players list in the lobby
-        __publicField(this, "players", []);
-        __publicField(this, "channel");
-        __publicField(this, "joinIntervalId", null);
-        __publicField(this, "playersCount", 1);
         const injectedPlayerId = window.__PLAYER_ID__;
         if (injectedPlayerId) {
           console.log(
@@ -786,7 +784,7 @@ import {
   VolumeX,
   X as X3
 } from "lucide-react";
-import React8, { useCallback as useCallback4, useEffect as useEffect9, useMemo as useMemo4, useRef as useRef9, useState as useState8 } from "react";
+import React7, { useCallback as useCallback4, useEffect as useEffect9, useMemo as useMemo4, useRef as useRef9, useState as useState8 } from "react";
 
 // Midnight Express project-files/artifactsCatalog.ts
 var QUADS = [
@@ -1010,6 +1008,7 @@ var THEME = {
   },
   fonts: {
     display: "'Cinzel', 'Playfair Display', Georgia, serif",
+    sans: "'Inter', 'Plus Jakarta Sans', 'Noto Sans', system-ui, -apple-system, sans-serif",
     serif: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
     mono: "'Courier Prime', monospace"
   },
@@ -16048,6 +16047,1120 @@ var STORY_NODES_GLOBAL3 = {
   }
 };
 
+// Midnight Express project-files/i18nMissingPack.ts
+var MISSING_STORY_NODES = {
+  "zh-CN": {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 \u514B\u62C9\u65AF\u8BFA\u4E9A\u5C14\u65AF\u514B\u53D1\u8F66",
+      location: "4\u53F7\u7AD9\u53F0 \u2022 \u514B\u62C9\u65AF\u8BFA\u4E9A\u5C14\u65AF\u514B\u4E2D\u592E\u8F66\u7AD9",
+      enemyName: "\u56DB\u5927\u654C\u5BF9\u52BF\u529B\u4E0E -45\xB0C \u66B4\u98CE\u96EA",
+      text: "20:00\u3002\u66B4\u96EA\u8B66\u62A5\u9E23\u54CD\u3002\u6B66\u88C5\u58EB\u5175\u3001\u68C0\u75AB\u533B\u751F\u4E0E\u8D70\u79C1\u72AF\u521A\u767B\u4E0A\u5217\u8F66\u3002\u4F60\u5148\u53BB\u89C1\u8C01\uFF1F",
+      choices: {
+        c_2000_command_car: "\u5DE1\u89C6\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u7684\u88C5\u7532\u8F66\u53A2 (+\u5DE6\u8F6E)",
+        c_2000_infirmary_car: "\u524D\u5F80\u533B\u52A1\u5BA4\u62DC\u8BBF\u83AB\u7F57\u4F50\u5A03\u533B\u751F (+\u8840\u6E05)",
+        c_2000_intercept_jackal: "\u5728\u884C\u674E\u8F66\u53A2\u62E6\u622A\u683C\u91CC\u6208\u91CC (+\u788E\u7247)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "\u94C1\u8F68\u4E0A\u7684\u6212\u4E25\u4EE4",
+      location: "\u88C5\u7532\u6307\u6325\u4E0E\u9A7B\u519B\u8F66\u53A2",
+      enemyName: "\u5965\u5C14\u6D1B\u592B\u4E0A\u6821 \u2022 \u94C1\u8840\u7763\u519B\u5E9C",
+      text: "\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u6234\u7740\u624B\u5957\u7684\u624B\u91CD\u91CD\u7838\u5728\u53D1\u5149\u7684\u7425\u73C0\u8272\u897F\u4F2F\u5229\u4E9A\u6218\u672F\u5730\u56FE\u53F0\uFF1A\u201C\u542C\u597D\u4E86\uFF0C\u6C83\u5C14\u79D1\u592B\uFF01\u62FF\u4E0A\u7763\u519B\u5E9C\u5BC6\u7801\u5DE6\u8F6E\u3002\u8981\u4E48\u5E2E\u6211\u6E05\u7406\u62C9\u6492\u8DEF\u9694\u79BB\u75C5\u623F\uFF0C\u8981\u4E48\u572823:00\u524D\u6838\u5B9E\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u7684\u89E3\u836F\uFF01\u201D",
+      choices: {
+        c_2045_to_infirmary: "\u62FF\u4E0A\u5BC6\u7801\u5DE6\u8F6E\uFF0C\u524D\u5F80\u89C6\u5BDF\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u7684\u9694\u79BB\u533B\u52A1\u8F66\u53A2",
+        c_2045_to_jackal: "\u4ECE\u5965\u5C14\u6D1B\u592B\u6D77\u56FE\u684C\u4E0A\u53D6\u8D70\u9ED1\u66DC\u77F3\u661F\u76D8\uFF0C\u8FFD\u6355\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B",
+        c_2045_defy_orlov_reckless: "[\u9AD8\u5371\u98CE\u9669] \u88AD\u51FB\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\uFF0C\u8BD5\u56FE\u72EC\u81EA\u593A\u53D6\u9A7B\u519B\u8F66\u53A2\uFF01"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "\u7EEF\u7EA2\u62C9\u6492\u8DEF\u89E3\u6BD2\u5242",
+      location: "\u62C9\u6492\u8DEF\u533B\u52A1\u5BA4\u4E0E\u9694\u79BB\u8F66\u53A2",
+      enemyName: "\u5BD2\u971C\u5B62\u5B50\u9694\u79BB\u75AB\u60C5",
+      text: "\u7EEF\u7EA2\u5929\u9E45\u7ED2\u5E18\u5E55\u540E\uFF0C\u8986\u6EE1\u51B0\u971C\u7684\u75C5\u4EBA\u5728\u5E7D\u84DD\u66B4\u96EA\u5149\u5F71\u4E0B\u98A4\u6296\u3002\u7EF4\u62C9\xB7\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u6276\u6B63\u9EC4\u94DC\u62A4\u76EE\u955C\uFF0C\u9012\u7ED9\u4F60\u4E00\u4E2A\u53D1\u5149\u7684\u7EA2\u8272\u836F\u76D2\uFF1A\u201C\u62FF\u7740\u7EEF\u7EA2\u62C9\u6492\u8DEF\u8840\u6E05\u74F6\uFF0C\u5217\u8F66\u957F\uFF01\u5C0F\u5FC3\u2014\u2014\u521A\u624D\u6709\u4EBA\u5728\u540E\u90E8\u91D1\u5E93\u9644\u8FD1\u53D1\u73B0\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\uFF01\u201D",
+      choices: {
+        c_2130_take_serum_to_jackal: "\u6536\u597D\u7EEF\u7EA2\u62C9\u6492\u8DEF\u8840\u6E05\u74F6\uFF0C\u4E8E22:15\u4E0E\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\u5BF9\u5CD9",
+        c_2130_take_astrolabe_to_2300: "\u62FF\u53D6\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u7684\u9ED1\u66DC\u77F3\u661F\u76D8\u7F57\u76D8\uFF0C\u4E3A23:00\u505A\u51C6\u5907",
+        c_2130_enter_ward_unprotected: "[\u81F4\u547D\u98CE\u9669] \u4E0D\u6234\u8840\u6E05\u9762\u7F69\u5F3A\u884C\u95EF\u5165\u7834\u88C2\u7684\u5B62\u5B50\u9694\u79BB\u5BA4\uFF01"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "\u4E0E\u9ED1\u8F68\u8C7A\u72FC\u7684\u4EA4\u6613",
+      location: "\u88C5\u7532\u8FDE\u63A5\u5ECA \u2022 \u9ED1\u8F68\u4F0F\u51FB",
+      enemyName: "\u201C\u8C7A\u72FC\u201D\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B",
+      text: "\u201C\u8C7A\u72FC\u201D\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\u5728\u94A2\u94C1\u8D70\u5ECA\u5410\u51FA\u4E00\u53E3\u70DF\u96FE\uFF0C\u6307\u95F4\u7FFB\u8F6C\u7740\u9EC4\u94DC\u7B3C\u88C5\u7684\u901A\u53E4\u65AF\u9668\u77F3\u788E\u7247\u3002\u201C\u82CD\u767D\u5148\u9A71\u6B63\u5728\u901A\u53E4\u65AF\u9668\u77F3\u5751\u6808\u6865\u7B49\u7740\uFF0C\u5217\u8F66\u957F\u3002\u62FF\u4E0A\u661F\u8FB0\u788E\u7247\u4E0E\u7F57\u76D8\u2014\u2014\u53EA\u8981\u8BA9\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u522B\u76EF\u7740\u6211\uFF01\u201D",
+      choices: {
+        c_2215_seize_shard: "\u593A\u4E0B\u901A\u53E4\u65AF\u9668\u77F3\u788E\u7247\uFF0C\u9501\u95ED\u8D70\u5ECA\u51C6\u590723:00\u5DE1\u903B",
+        c_2215_revolver_arrest: "[\u5BC6\u7801\u5DE6\u8F6E] \u7528\u67AA\u6307\u4F4F\u57FA\u7F57\u592B\uFF0C\u7F34\u83B7\u4ED6\u7684\u9ED1\u66DC\u77F3\u661F\u76D8"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "\u53D1\u5149\u9668\u77F3\u5751\u4E4B\u4E3B",
+      location: "\u901A\u53E4\u65AF\u5F02\u8C61\u9668\u77F3\u5751\u4E0E\u51B0\u5C01\u6808\u6865",
+      enemyName: "\u82CD\u767D\u5148\u9A71 \u2022 \u971C\u9B42\u4E4B\u4E3B",
+      text: "\u91D1\u8272\u6781\u5149\u523A\u7834\u66B4\u96EA\uFF0C\u84DD\u8272\u6C34\u6676\u5DE8\u67F1\u8038\u7ACB\u5728\u94C1\u5236\u6808\u6865\u4E0B\u65B9\uFF01\u82CD\u767D\u5148\u9A71\u5728\u6D3B\u4F53\u5BD2\u971C\u7684\u88F9\u631F\u4E0B\u73B0\u8EAB\uFF0C\u800C\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\u6B63\u5C06\u70B8\u836F\u7ED1\u5728\u6865\u6841\u67B6\u4E0A\u3002",
+      choices: {
+        c_0130_astrolabe_navigate: "\u7528\u9ED1\u66DC\u77F3\u661F\u76D8\u7F57\u76D8\u6821\u51C6\u78C1\u66B4\u5F02\u8C61\u5E76\u7EE7\u7EED\u524D\u8FDB",
+        c_0130_revolver_foil_jackal: "[\u5BC6\u7801\u5DE6\u8F6E] \u5C04\u65AD\u57FA\u7F57\u592B\u7684\u5F15\u7206\u7EBF\uFF0C\u593A\u53D6\u901A\u53E4\u65AF\u788E\u7247",
+        c_0130_harbinger_abyss_death: "[\u81F4\u547D\u98CE\u9669] \u5728\u6BEB\u65E0\u9632\u62A4\u7684\u6808\u6865\u8FB9\u7F18\u6B63\u9762\u5BF9\u6297\u82CD\u767D\u5148\u9A71\uFF01",
+        c_0130_jackal_hijack_bad: "[\u9AD8\u5371\u98CE\u9669] \u4EFB\u7531\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\u5728\u6808\u6865\u4E0A\u89E3\u5F00\u540E\u90E8\u8F66\u53A2"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 \u5F81\u670D\u5341\u4E8C\u5C0F\u65F6\u82E6\u6218",
+      location: "\u8D1D\u52A0\u5C14\u6E56\u7834\u51B0\u8239\u6E21\u53E3 \u2022 08:00 \u9ECE\u660E\u7EC8\u7AE0",
+      text: "08:00\u6574\uFF01\u4ECE\u514B\u62C9\u65AF\u8BFA\u4E9A\u5C14\u65AF\u514B\u51FA\u53D1\u5386\u7ECF\u5341\u4E8C\u5C0F\u65F6\u82E6\u6218\uFF0820:00\u201308:00\uFF09\uFF0C\u5348\u591C\u7279\u5FEB\u9A76\u5165\u9633\u5149\u7167\u8000\u7684\u8D1D\u52A0\u5C14\u6E56\u7834\u51B0\u8239\u7801\u5934\uFF0C\u505C\u9760\u5728\u5B8F\u4F1F\u7684\u94A2\u94C1\u7834\u51B0\u8239\u65C1\u3002\u516B\u4F4D\u89D2\u8272\u90FD\u5728\u7B49\u5F85\u4F60\u7684\u6700\u7EC8\u6307\u4EE4\uFF01",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} \u771F\u7ED3\u5C40 28] \u9E23\u54CD\u53CC\u6C7D\u7B1B\uFF0C08:00\u51C6\u65F6\u767B\u4E0A\u8D1D\u52A0\u5C14\u6E56\u7834\u51B0\u8239\uFF01",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} \u771F\u7ED3\u5C40 27 \u2022 \u901A\u53E4\u65AF\u788E\u7247] \u7F14\u7ED3\u901A\u53E4\u65AF\u661F\u8FB0\u788E\u7247\u4E4B\u5951\u7EA6",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} \u597D\u7ED3\u5C40 25 \u2022 \u62C9\u6492\u8DEF\u8840\u6E05] \u6B22\u5E86\u62C9\u6492\u8DEF\u533B\u52A1\u5BA4\u7684\u5947\u8FF9",
+        c_0800_good_ending_26_garrison: "[\u{1F305} \u597D\u7ED3\u5C40 26 \u2022 \u5BC6\u7801\u5DE6\u8F6E] \u5BA3\u544A\u88C5\u7532\u9A7B\u519B\u8F66\u53A2\u7684\u505C\u6218\u534F\u5B9A"
+      }
+    }
+  },
+  es: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 Salida de Krasnoyarsk",
+      location: "And\xE9n 4 \u2022 Estaci\xF3n Central de Krasnoyarsk",
+      enemyName: "Cuatro facciones rivales y ventisca a -45\xB0C",
+      text: "20:00. Suenan las sirenas de ventisca. Soldados armados, m\xE9dicos de cuarentena y contrabandistas acaban de abordar tu tren. \xBFA qui\xE9n enfrentas primero?",
+      choices: {
+        c_2000_command_car: "Inspeccionar el vag\xF3n blindado de Orlov (+Rev\xF3lver)",
+        c_2000_infirmary_car: "Visitar a la Dra. Morozova en enfermer\xEDa (+Suero)",
+        c_2000_intercept_jackal: "Acorralar a Grigori en el furg\xF3n (+Fragmento)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "Ley marcial sobre los rieles",
+      location: "Vag\xF3n Blindado de Mando y Guarnici\xF3n",
+      enemyName: "Coronel Orlov \u2022 Directorio de Hierro",
+      text: 'El coronel Orlov golpea con su pu\xF1o enguantado el mapa t\xE1ctico transiberiano: "\xA1Escucha bien, Volkov! Toma este Rev\xF3lver Cifrado. Ay\xFAdame a purgar el Pabell\xF3n L\xE1zaro o verifica el ant\xEDdoto de la Dra. Morozova antes de las 23:00."',
+      choices: {
+        c_2045_to_infirmary: "Tomar el Rev\xF3lver Cifrado e inspeccionar el vag\xF3n m\xE9dico de la Dra. Morozova",
+        c_2045_to_jackal: "Tomar el Astrolabio de Obsidiana de la mesa y cazar a Grigori Kirov",
+        c_2045_defy_orlov_reckless: "[Peligro] \xA1Atacar al coronel Orlov e intentar tomar el vag\xF3n solo!"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "El ant\xEDdoto carmes\xED de L\xE1zaro",
+      location: "Enfermer\xEDa M\xE9dica L\xE1zaro y Cuarentena",
+      enemyName: "Brote de esporas g\xE9lidas",
+      text: 'Tras cortinas de terciopelo carmes\xED, pacientes cubiertos de escarcha tiemblan bajo la luz azul de la tormenta. La Dra. Vera Morozova ajusta sus gafas y te entrega un estuche rojo: "\xA1Toma el Suero Carmes\xED, maquinista! \xA1Cuidado, vieron a Grigori Kirov cerca de la b\xF3veda!"',
+      choices: {
+        c_2130_take_serum_to_jackal: "Asegurar el Suero L\xE1zaro y enfrentar a Grigori Kirov a las 22:15",
+        c_2130_take_astrolabe_to_2300: "Tomar el Astrolabio de Obsidiana de la Dra. Morozova para las 23:00",
+        c_2130_enter_ward_unprotected: "[Riesgo letal] \xA1Entrar a la c\xE1mara de esporas sin m\xE1scara ni suero!"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "Pacto con el Chacal del Riel Negro",
+      location: "Vest\xEDbulo Blindado \u2022 Emboscada Riel Negro",
+      enemyName: 'Grigori "El Chacal" Kirov',
+      text: 'Grigori "El Chacal" Kirov exhala humo en el pasillo de acero girando un fragmento de Tunguska enjaulado en lat\xF3n: "El Heraldo P\xE1lido espera en el viaducto del cr\xE1ter. Toma este fragmento y la br\xFAjula, \xA1pero mant\xE9n lejos a Orlov!"',
+      choices: {
+        c_2215_seize_shard: "Confiscar el Fragmento de Tunguska y asegurar la patrulla de las 23:00",
+        c_2215_revolver_arrest: "[Rev\xF3lver Cifrado] Apuntar a Kirov y quitarle su Astrolabio de Obsidiana"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "Soberano del cr\xE1ter luminoso",
+      location: "Cr\xE1ter de Tunguska y Viaducto Helado",
+      enemyName: "El Heraldo P\xE1lido \u2022 Soberano Espectral",
+      text: "\xA1Monolitos azules se alzan bajo el viaducto mientras auroras doradas cortan la tormenta! El Heraldo P\xE1lido aparece envuelto en escarcha viva mientras Grigori Kirov coloca cargas en las vigas del puente.",
+      choices: {
+        c_0130_astrolabe_navigate: "Trazar la anomal\xEDa magn\xE9tica con el Astrolabio de Obsidiana y avanzar",
+        c_0130_revolver_foil_jackal: "[Rev\xF3lver Cifrado] Cortar de un disparo el detonador de Kirov y tomar el Fragmento",
+        c_0130_harbinger_abyss_death: "[Riesgo letal] \xA1Desafiar al Heraldo P\xE1lido en el borde sin protecci\xF3n!",
+        c_0130_jackal_hijack_bad: "[Peligro] Dejar que Grigori Kirov desenganche los vagones traseros"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 La traves\xEDa de 12 horas conquistada",
+      location: "Muelle del Rompehielos Baikal \u2022 Amanecer 08:00",
+      text: "\xA108:00 en punto! Tras doce arduas horas desde Krasnoyarsk (20:00\u201308:00), el Expreso de Medianoche llega al muelle soleado del Lago Baikal junto al gran rompehielos de acero. \xA1Los ocho personajes esperan tu orden final!",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} FINAL REAL 28] \xA1Sonar ambos silbatos y abordar el rompehielos a las 08:00!",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} FINAL REAL 27 \u2022 Fragmento] Sellar el Pacto de la Estrella de Tunguska",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} BUEN FINAL 25 \u2022 Suero L\xE1zaro] Celebrar el milagro de la enfermer\xEDa",
+        c_0800_good_ending_26_garrison: "[\u{1F305} BUEN FINAL 26 \u2022 Rev\xF3lver] Proclamar la tregua de la guarnici\xF3n blindada"
+      }
+    }
+  },
+  hi: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 \u0915\u094D\u0930\u093E\u0938\u094D\u0928\u094B\u092F\u093E\u0930\u094D\u0938\u094D\u0915 \u092A\u094D\u0930\u0938\u094D\u0925\u093E\u0928",
+      location: "\u092A\u094D\u0932\u0947\u091F\u092B\u093C\u0949\u0930\u094D\u092E 4 \u2022 \u0915\u094D\u0930\u093E\u0938\u094D\u0928\u094B\u092F\u093E\u0930\u094D\u0938\u094D\u0915 \u0938\u0947\u0902\u091F\u094D\u0930\u0932 \u0921\u093F\u092A\u094B",
+      enemyName: "\u091A\u093E\u0930 \u092A\u094D\u0930\u0924\u093F\u0926\u094D\u0935\u0902\u0926\u094D\u0935\u0940 \u0917\u0941\u091F \u0914\u0930 -45\xB0C \u092C\u0930\u094D\u092B\u0940\u0932\u093E \u0924\u0942\u092B\u093C\u093E\u0928",
+      text: "20:00\u0964 \u092C\u0930\u094D\u092B\u0940\u0932\u0947 \u0924\u0942\u092B\u093C\u093E\u0928 \u0915\u0947 \u0938\u093E\u092F\u0930\u0928 \u0917\u0942\u0902\u091C \u0930\u0939\u0947 \u0939\u0948\u0902\u0964 \u0938\u0936\u0938\u094D\u0924\u094D\u0930 \u0938\u0948\u0928\u093F\u0915, \u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0921\u0949\u0915\u094D\u091F\u0930 \u0914\u0930 \u0924\u0938\u094D\u0915\u0930 \u0905\u092D\u0940 \u091F\u094D\u0930\u0947\u0928 \u092E\u0947\u0902 \u091A\u0922\u093C\u0947 \u0939\u0948\u0902\u0964 \u0906\u092A \u092A\u0939\u0932\u0947 \u0915\u093F\u0938\u0915\u093E \u0938\u093E\u092E\u0928\u093E \u0915\u0930\u0947\u0902\u0917\u0947?",
+      choices: {
+        c_2000_command_car: "\u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u0915\u0947 \u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0915\u094B\u091A \u0915\u0940 \u091C\u093E\u0902\u091A (+\u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930)",
+        c_2000_infirmary_car: "\u091A\u093F\u0915\u093F\u0924\u094D\u0938\u093E \u0915\u0915\u094D\u0937 \u092E\u0947\u0902 \u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0938\u0947 \u092E\u093F\u0932\u0947\u0902 (+\u0938\u0940\u0930\u092E)",
+        c_2000_intercept_jackal: "\u0938\u093E\u092E\u093E\u0928 \u0915\u094B\u091A \u092E\u0947\u0902 \u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0915\u094B \u0918\u0947\u0930\u0947\u0902 (+\u091F\u0941\u0915\u0921\u093C\u093E)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "\u0932\u094C\u0939 \u092A\u091F\u0930\u093F\u092F\u094B\u0902 \u092A\u0930 \u092E\u093E\u0930\u094D\u0936\u0932 \u0932\u0949",
+      location: "\u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0915\u092E\u093E\u0902\u0921 \u0914\u0930 \u0917\u0948\u0930\u0940\u0938\u0928 \u0915\u094B\u091A",
+      enemyName: "\u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u2022 \u0932\u094C\u0939 \u0928\u093F\u0926\u0947\u0936\u093E\u0932\u092F",
+      text: '\u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u091A\u092E\u0915\u0924\u0947 \u091F\u094D\u0930\u093E\u0902\u0938-\u0938\u093E\u0907\u092C\u0947\u0930\u093F\u092F\u0928 \u092E\u093E\u0928\u091A\u093F\u0924\u094D\u0930 \u092A\u0930 \u092E\u0941\u091F\u094D\u0920\u0940 \u092E\u093E\u0930\u0924\u0947 \u0939\u0948\u0902: "\u0927\u094D\u092F\u093E\u0928 \u0938\u0947 \u0938\u0941\u0928\u094B, \u0935\u094B\u0932\u094D\u0915\u094B\u0935! \u092F\u0939 \u0938\u093E\u0907\u092B\u0930 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930 \u0932\u094B\u0964 \u092F\u093E \u0924\u094B \u0932\u093E\u091C\u093C\u0930\u0938 \u0935\u093E\u0930\u094D\u0921 \u0938\u093E\u092B \u0915\u0930\u0928\u0947 \u092E\u0947\u0902 \u092E\u0926\u0926 \u0915\u0930\u094B, \u092F\u093E 23:00 \u0938\u0947 \u092A\u0939\u0932\u0947 \u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0915\u0947 \u090F\u0902\u091F\u0940\u0921\u094B\u091F \u0915\u0940 \u092A\u0941\u0937\u094D\u091F\u093F \u0915\u0930\u094B!"',
+      choices: {
+        c_2045_to_infirmary: "\u0938\u093E\u0907\u092B\u0930 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930 \u0932\u0947\u0902 \u0914\u0930 \u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0915\u0947 \u092E\u0947\u0921\u093F\u0915\u0932 \u0915\u094B\u091A \u0915\u0940 \u091C\u093E\u0902\u091A \u0915\u0930\u0947\u0902",
+        c_2045_to_jackal: "\u0913\u0930\u094D\u0932\u094B\u0935 \u0915\u0940 \u092E\u0947\u091C\u093C \u0938\u0947 \u0911\u092C\u094D\u0938\u093F\u0921\u093F\u092F\u0928 \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u0932\u0947\u0902 \u0914\u0930 \u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0915\u094B \u0916\u094B\u091C\u0947\u0902",
+        c_2045_defy_orlov_reckless: "[\u0916\u0924\u0930\u093E] \u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u092A\u0930 \u0939\u092E\u0932\u093E \u0915\u0930\u0947\u0902 \u0914\u0930 \u0905\u0915\u0947\u0932\u0947 \u0915\u094B\u091A \u092A\u0930 \u0915\u092C\u094D\u091C\u093C\u093E \u0915\u0930\u0947\u0902!"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "\u0915\u094D\u0930\u093F\u092E\u0938\u0928 \u0932\u093E\u091C\u093C\u0930\u0938 \u090F\u0902\u091F\u0940\u0921\u094B\u091F",
+      location: "\u0932\u093E\u091C\u093C\u0930\u0938 \u092E\u0947\u0921\u093F\u0915\u0932 \u0907\u0928\u094D\u092B\u093C\u0930\u094D\u092E\u0930\u0940 \u0914\u0930 \u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0915\u094B\u091A",
+      enemyName: "\u092B\u094D\u0930\u0949\u0938\u094D\u091F-\u0938\u094D\u092A\u094B\u0930 \u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u092A\u094D\u0930\u0915\u094B\u092A",
+      text: '\u0932\u093E\u0932 \u092E\u0916\u092E\u0932\u0940 \u092A\u0930\u094D\u0926\u094B\u0902 \u0915\u0947 \u092A\u0940\u091B\u0947 \u092C\u0930\u094D\u092B \u0938\u0947 \u0922\u0915\u0947 \u092E\u0930\u0940\u091C\u093C \u0928\u0940\u0932\u0940 \u0924\u0942\u092B\u093C\u093E\u0928\u0940 \u0930\u094B\u0936\u0928\u0940 \u092E\u0947\u0902 \u0915\u093E\u0902\u092A \u0930\u0939\u0947 \u0939\u0948\u0902\u0964 \u0921\u0949. \u0935\u0947\u0930\u093E \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0906\u092A\u0915\u094B \u090F\u0915 \u091A\u092E\u0915\u0924\u093E \u0932\u093E\u0932 \u0915\u0947\u0938 \u0926\u0947\u0924\u0940 \u0939\u0948\u0902: "\u092F\u0939 \u0915\u094D\u0930\u093F\u092E\u0938\u0928 \u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E \u0932\u0947\u0902, \u0915\u0902\u0921\u0915\u094D\u091F\u0930! \u0914\u0930 \u0938\u093E\u0935\u0927\u093E\u0928\u2014\u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0915\u093F\u0930\u094B\u0935 \u0915\u094B \u0905\u092D\u0940 \u092A\u093F\u091B\u0932\u0947 \u0935\u0949\u0932\u094D\u091F \u0915\u0947 \u092A\u093E\u0938 \u0926\u0947\u0916\u093E \u0917\u092F\u093E \u0939\u0948!"',
+      choices: {
+        c_2130_take_serum_to_jackal: "\u0915\u094D\u0930\u093F\u092E\u0938\u0928 \u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0915\u0930\u0947\u0902 \u0914\u0930 22:15 \u092A\u0930 \u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0938\u0947 \u092D\u093F\u0921\u093C\u0947\u0902",
+        c_2130_take_astrolabe_to_2300: "\u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0915\u093E \u0911\u092C\u094D\u0938\u093F\u0921\u093F\u092F\u0928 \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u0915\u092E\u094D\u092A\u093E\u0938 \u0932\u0947\u0915\u0930 23:00 \u0915\u0940 \u0924\u0948\u092F\u093E\u0930\u0940 \u0915\u0930\u0947\u0902",
+        c_2130_enter_ward_unprotected: "[\u091C\u093E\u0928\u0932\u0947\u0935\u093E \u091C\u094B\u0916\u093F\u092E] \u092C\u093F\u0928\u093E \u0938\u0940\u0930\u092E \u092E\u093E\u0938\u094D\u0915 \u0915\u0947 \u091F\u0942\u091F\u0947 \u0938\u094D\u092A\u094B\u0930 \u0915\u0915\u094D\u0937 \u092E\u0947\u0902 \u092A\u094D\u0930\u0935\u0947\u0936 \u0915\u0930\u0947\u0902!"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "\u092C\u094D\u0932\u0948\u0915-\u0930\u0947\u0932 \u091C\u0948\u0915\u0932 \u0938\u0947 \u0938\u094C\u0926\u093E",
+      location: "\u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0917\u0932\u093F\u092F\u093E\u0930\u093E \u2022 \u092C\u094D\u0932\u0948\u0915-\u0930\u0947\u0932 \u0918\u093E\u0924",
+      enemyName: '\u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 "\u0926 \u091C\u0948\u0915\u0932" \u0915\u093F\u0930\u094B\u0935',
+      text: '\u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0915\u093F\u0930\u094B\u0935 \u0938\u094D\u091F\u0940\u0932 \u0917\u0932\u093F\u092F\u093E\u0930\u0947 \u092E\u0947\u0902 \u0927\u0941\u0906\u0902 \u091B\u094B\u0921\u093C\u0924\u0947 \u0939\u0941\u090F \u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0909\u0932\u094D\u0915\u093E\u092A\u093F\u0902\u0921 \u0915\u093E \u091F\u0941\u0915\u0921\u093C\u093E \u0909\u091B\u093E\u0932\u0924\u093E \u0939\u0948: "\u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0915\u094D\u0930\u0947\u091F\u0930 \u091F\u094D\u0930\u0947\u0938\u094D\u091F\u0932 \u092A\u0930 \u0907\u0902\u0924\u091C\u093C\u093E\u0930 \u0915\u0930 \u0930\u0939\u093E \u0939\u0948\u0964 \u092F\u0939 \u0938\u094D\u091F\u093E\u0930-\u0936\u093E\u0930\u094D\u0921 \u0914\u0930 \u0915\u092E\u094D\u092A\u093E\u0938 \u0932\u094B\u2014\u092C\u0938 \u0913\u0930\u094D\u0932\u094B\u0935 \u0915\u094B \u092E\u0941\u091D\u0938\u0947 \u0926\u0942\u0930 \u0930\u0916\u094B!"',
+      choices: {
+        c_2215_seize_shard: "\u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0909\u0932\u094D\u0915\u093E\u092A\u093F\u0902\u0921 \u091F\u0941\u0915\u0921\u093C\u093E \u091C\u093C\u092C\u094D\u0924 \u0915\u0930\u0947\u0902 \u0914\u0930 23:00 \u0917\u0936\u094D\u0924 \u0915\u0947 \u0932\u093F\u090F \u0926\u0930\u0935\u093E\u091C\u093C\u093E \u092C\u0902\u0926 \u0915\u0930\u0947\u0902",
+        c_2215_revolver_arrest: "[\u0938\u093E\u0907\u092B\u0930 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930] \u0915\u093F\u0930\u094B\u0935 \u092A\u0930 \u092C\u0902\u0926\u0942\u0915 \u0924\u093E\u0928\u0947\u0902 \u0914\u0930 \u0909\u0938\u0915\u093E \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u091B\u0940\u0928 \u0932\u0947\u0902"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "\u091A\u092E\u0915\u0924\u0947 \u0915\u094D\u0930\u0947\u091F\u0930 \u0915\u093E \u0938\u092E\u094D\u0930\u093E\u091F",
+      location: "\u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0935\u093F\u0938\u0902\u0917\u0924\u093F \u0915\u094D\u0930\u0947\u091F\u0930 \u0914\u0930 \u091C\u092E\u0940 \u0939\u0941\u0908 \u091F\u094D\u0930\u0947\u0938\u094D\u091F\u0932",
+      enemyName: "\u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u2022 \u092B\u094D\u0930\u0949\u0938\u094D\u091F-\u0935\u094D\u0930\u0947\u0925 \u0938\u092E\u094D\u0930\u093E\u091F",
+      text: "\u0932\u094B\u0939\u0947 \u0915\u0947 \u092A\u0941\u0932 \u0915\u0947 \u0928\u0940\u091A\u0947 \u0928\u0940\u0932\u0947 \u0915\u094D\u0930\u093F\u0938\u094D\u091F\u0932 \u0938\u094D\u0924\u0902\u092D \u0916\u0921\u093C\u0947 \u0939\u0948\u0902 \u0914\u0930 \u0938\u0941\u0928\u0939\u0930\u0940 \u0911\u0930\u094B\u0930\u093E \u0915\u093F\u0930\u0923\u0947\u0902 \u0924\u0942\u092B\u093C\u093E\u0928 \u0915\u094B \u091A\u0940\u0930\u0924\u0940 \u0939\u0948\u0902! \u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u091C\u0940\u0935\u093F\u0924 \u092A\u093E\u0932\u0947 \u092E\u0947\u0902 \u092A\u094D\u0930\u0915\u091F \u0939\u094B\u0924\u093E \u0939\u0948 \u091C\u092C\u0915\u093F \u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u092A\u0941\u0932 \u092A\u0930 \u0935\u093F\u0938\u094D\u092B\u094B\u091F\u0915 \u0932\u0917\u093E \u0930\u0939\u093E \u0939\u0948\u0964",
+      choices: {
+        c_0130_astrolabe_navigate: "\u0911\u092C\u094D\u0938\u093F\u0921\u093F\u092F\u0928 \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u0915\u092E\u094D\u092A\u093E\u0938 \u0938\u0947 \u091A\u0941\u0902\u092C\u0915\u0940\u092F \u0935\u093F\u0938\u0902\u0917\u0924\u093F \u092E\u093E\u092A\u0947\u0902 \u0914\u0930 \u0906\u0917\u0947 \u092C\u0922\u093C\u0947\u0902",
+        c_0130_revolver_foil_jackal: "[\u0938\u093E\u0907\u092B\u0930 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930] \u0915\u093F\u0930\u094B\u0935 \u0915\u093E \u0921\u0947\u091F\u094B\u0928\u0947\u091F\u0930 \u0924\u093E\u0930 \u0915\u093E\u091F\u0947\u0902 \u0914\u0930 \u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u091F\u0941\u0915\u0921\u093C\u093E \u0932\u0947\u0902",
+        c_0130_harbinger_abyss_death: "[\u091C\u093E\u0928\u0932\u0947\u0935\u093E \u091C\u094B\u0916\u093F\u092E] \u092C\u093F\u0928\u093E \u0938\u0941\u0930\u0915\u094D\u0937\u093E \u0915\u0947 \u092A\u0941\u0932 \u0915\u0947 \u0915\u093F\u0928\u093E\u0930\u0947 \u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0915\u094B \u091A\u0941\u0928\u094C\u0924\u0940 \u0926\u0947\u0902!",
+        c_0130_jackal_hijack_bad: "[\u0916\u0924\u0930\u093E] \u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0915\u093F\u0930\u094B\u0935 \u0915\u094B \u092A\u0941\u0932 \u092A\u0930 \u092A\u093F\u091B\u0932\u0947 \u0921\u093F\u092C\u094D\u092C\u0947 \u0905\u0932\u0917 \u0915\u0930\u0928\u0947 \u0926\u0947\u0902"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 \u092C\u093E\u0930\u0939 \u0918\u0902\u091F\u0947 \u0915\u093E \u0938\u0902\u0918\u0930\u094D\u0937 \u091C\u0940\u0924\u093E",
+      location: "\u092C\u0948\u0915\u093E\u0932 \u091D\u0940\u0932 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u0921\u0949\u0915 \u2022 08:00 \u092D\u094B\u0930 \u0938\u092E\u093E\u092A\u0928",
+      text: "\u0920\u0940\u0915 08:00! \u0915\u094D\u0930\u093E\u0938\u094D\u0928\u094B\u092F\u093E\u0930\u094D\u0938\u094D\u0915 \u0938\u0947 12 \u0915\u0920\u093F\u0928 \u0918\u0902\u091F\u094B\u0902 (20:00\u201308:00) \u0915\u0947 \u092C\u093E\u0926 \u092E\u093F\u0921\u0928\u093E\u0907\u091F \u090F\u0915\u094D\u0938\u092A\u094D\u0930\u0947\u0938 \u0927\u0942\u092A \u0938\u0947 \u091A\u092E\u0915\u0924\u0947 \u092C\u0948\u0915\u093E\u0932 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u091F\u0930\u094D\u092E\u093F\u0928\u0932 \u092A\u0930 \u092A\u0939\u0941\u0902\u091A \u0917\u0908\u0964 \u0938\u092D\u0940 \u0906\u0920 \u092A\u093E\u0924\u094D\u0930 \u0906\u092A\u0915\u0947 \u0905\u0902\u0924\u093F\u092E \u0906\u0926\u0947\u0936 \u0915\u0940 \u092A\u094D\u0930\u0924\u0940\u0915\u094D\u0937\u093E \u0915\u0930 \u0930\u0939\u0947 \u0939\u0948\u0902!",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} \u0905\u0938\u0932\u0940 \u0905\u0902\u0924 28] \u091C\u0941\u0921\u093C\u0935\u093E\u0902 \u0938\u0940\u091F\u0940 \u092C\u091C\u093E\u090F\u0902 \u0914\u0930 08:00 \u092A\u0930 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u092A\u0930 \u091A\u0922\u093C\u0947\u0902!",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} \u0905\u0938\u0932\u0940 \u0905\u0902\u0924 27 \u2022 \u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u091F\u0941\u0915\u0921\u093C\u093E] \u0938\u094D\u091F\u093E\u0930-\u0936\u093E\u0930\u094D\u0921 \u0915\u0940 \u0938\u0902\u0927\u093F \u092A\u0942\u0930\u0940 \u0915\u0930\u0947\u0902",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} \u0905\u091A\u094D\u091B\u093E \u0905\u0902\u0924 25 \u2022 \u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E] \u0907\u0928\u094D\u092B\u093C\u0930\u094D\u092E\u0930\u0940 \u0915\u0947 \u091A\u092E\u0924\u094D\u0915\u093E\u0930 \u0915\u093E \u091C\u0936\u094D\u0928 \u092E\u0928\u093E\u090F\u0902",
+        c_0800_good_ending_26_garrison: "[\u{1F305} \u0905\u091A\u094D\u091B\u093E \u0905\u0902\u0924 26 \u2022 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930] \u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0917\u0948\u0930\u0940\u0938\u0928 \u0915\u0940 \u092F\u0941\u0926\u094D\u0927\u0935\u093F\u0930\u093E\u092E \u0938\u0902\u0927\u093F \u0918\u094B\u0937\u093F\u0924 \u0915\u0930\u0947\u0902"
+      }
+    }
+  },
+  ar: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 \u0627\u0644\u0645\u063A\u0627\u062F\u0631\u0629 \u0645\u0646 \u0643\u0631\u0627\u0633\u0646\u0648\u064A\u0627\u0631\u0633\u0643",
+      location: "\u0627\u0644\u0631\u0635\u064A\u0641 4 \u2022 \u0645\u062D\u0637\u0629 \u0643\u0631\u0627\u0633\u0646\u0648\u064A\u0627\u0631\u0633\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064A\u0629",
+      enemyName: "\u0623\u0631\u0628\u0639 \u0641\u0635\u0627\u0626\u0644 \u0645\u062A\u0646\u0627\u0641\u0633\u0629 \u0648\u0639\u0627\u0635\u0641\u0629 -45\xB0\u0645",
+      text: "20:00. \u062A\u0639\u0648\u064A \u0635\u0641\u0627\u0631\u0627\u062A \u0627\u0644\u0639\u0627\u0635\u0641\u0629 \u0627\u0644\u062B\u0644\u062C\u064A\u0629. \u0635\u0639\u062F \u062C\u0646\u0648\u062F \u0645\u0633\u0644\u062D\u0648\u0646 \u0648\u0623\u0637\u0628\u0627\u0621 \u062D\u062C\u0631 \u0635\u062D\u064A \u0648\u0645\u0647\u0631\u0628\u0648\u0646 \u0625\u0644\u0649 \u0642\u0637\u0627\u0631\u0643. \u0628\u0645\u0646 \u062A\u0628\u062F\u0623 \u0627\u0644\u0645\u0648\u0627\u062C\u0647\u0629\u061F",
+      choices: {
+        c_2000_command_car: "\u062A\u0641\u0642\u062F \u0627\u0644\u0639\u0631\u0628\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629 \u0644\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 (+\u0645\u0633\u062F\u0633)",
+        c_2000_infirmary_car: "\u0632\u064A\u0627\u0631\u0629 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627 \u0641\u064A \u0627\u0644\u0639\u064A\u0627\u062F\u0629 (+\u0645\u0635\u0644)",
+        c_2000_intercept_jackal: "\u0645\u062D\u0627\u0635\u0631\u0629 \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0641\u064A \u0639\u0631\u0628\u0629 \u0627\u0644\u0623\u0645\u062A\u0639\u0629 (+\u0634\u0638\u064A\u0629)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "\u0627\u0644\u0623\u062D\u0643\u0627\u0645 \u0627\u0644\u0639\u0631\u0641\u064A\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0643\u0643 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629",
+      location: "\u0639\u0631\u0628\u0629 \u0627\u0644\u0642\u064A\u0627\u062F\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629 \u0648\u0627\u0644\u062D\u0627\u0645\u064A\u0629",
+      enemyName: "\u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u2022 \u0627\u0644\u0645\u062F\u064A\u0631\u064A\u0629 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629",
+      text: '\u064A\u0636\u0631\u0628 \u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u062E\u0631\u064A\u0637\u0629 \u0633\u064A\u0628\u064A\u0631\u064A\u0627 \u0627\u0644\u0645\u0636\u064A\u0626\u0629 \u0628\u0642\u0628\u0636\u062A\u0647: "\u0627\u0633\u0645\u0639 \u062C\u064A\u062F\u0627\u064B \u064A\u0627 \u0641\u0648\u0644\u0643\u0648\u0641! \u062E\u0630 \u0645\u0633\u062F\u0633 \u0627\u0644\u0634\u064A\u0641\u0631\u0629 \u0647\u0630\u0627. \u0625\u0645\u0627 \u0623\u0646 \u062A\u0633\u0627\u0639\u062F\u0646\u064A \u0641\u064A \u062A\u0637\u0647\u064A\u0631 \u062C\u0646\u0627\u062D \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0623\u0648 \u062A\u062A\u062D\u0642\u0642 \u0645\u0646 \u062A\u0631\u064A\u0627\u0642 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627 \u0642\u0628\u0644 23:00!"',
+      choices: {
+        c_2045_to_infirmary: "\u062E\u0630 \u0645\u0633\u062F\u0633 \u0627\u0644\u0634\u064A\u0641\u0631\u0629 \u0648\u062A\u0641\u0642\u062F \u0639\u0631\u0628\u0629 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \u0627\u0644\u0637\u0628\u064A\u0629 \u0644\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627",
+        c_2045_to_jackal: "\u062E\u0630 \u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628 \u0627\u0644\u0633\u0628\u062C\u064A \u0645\u0646 \u0637\u0627\u0648\u0644\u0629 \u0623\u0648\u0631\u0644\u0648\u0641 \u0648\u0637\u0627\u0631\u062F \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0643\u064A\u0631\u0648\u0641",
+        c_2045_defy_orlov_reckless: "[\u062E\u0637\u0631 \u062C\u0633\u064A\u0645] \u0647\u0627\u062C\u0645 \u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u0648\u062D\u0627\u0648\u0644 \u0627\u0644\u0627\u0633\u062A\u064A\u0644\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u0639\u0631\u0628\u0629 \u0648\u062D\u062F\u0643!"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "\u062A\u0631\u064A\u0627\u0642 \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0627\u0644\u0642\u0631\u0645\u0632\u064A",
+      location: "\u0639\u064A\u0627\u062F\u0629 \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0627\u0644\u0637\u0628\u064A\u0629 \u0648\u0639\u0631\u0628\u0629 \u0627\u0644\u062D\u062C\u0631",
+      enemyName: "\u062A\u0641\u0634\u064A \u0623\u0628\u0648\u0627\u063A \u0627\u0644\u0635\u0642\u064A\u0639",
+      text: '\u062E\u0644\u0641 \u0627\u0644\u0633\u062A\u0627\u0626\u0631 \u0627\u0644\u0642\u0631\u0645\u0632\u064A\u0629 \u064A\u0631\u062A\u062C\u0641 \u0627\u0644\u0645\u0631\u0636\u0649 \u062A\u062D\u062A \u0636\u0648\u0621 \u0627\u0644\u0639\u0627\u0635\u0641\u0629 \u0627\u0644\u0623\u0632\u0631\u0642. \u062A\u0639\u062F\u0651\u0644 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0641\u064A\u0631\u0627 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627 \u0646\u0638\u0627\u0631\u062A\u0647\u0627 \u0648\u062A\u0646\u0627\u0648\u0644\u0643 \u0639\u0644\u0628\u0629 \u062D\u0645\u0631\u0627\u0621: "\u062E\u0630 \u0642\u0627\u0631\u0648\u0631\u0629 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0623\u064A\u0647\u0627 \u0627\u0644\u0642\u0627\u0626\u062F! \u0648\u0627\u062D\u0630\u0631\u2014\u0631\u064F\u0635\u062F \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0643\u064A\u0631\u0648\u0641 \u0642\u0631\u0628 \u0627\u0644\u062E\u0632\u0646\u0629 \u0627\u0644\u062E\u0644\u0641\u064A\u0629!"',
+      choices: {
+        c_2130_take_serum_to_jackal: "\u062A\u0623\u0645\u064A\u0646 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0627\u0644\u0642\u0631\u0645\u0632\u064A \u0648\u0645\u0648\u0627\u062C\u0647\u0629 \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0643\u064A\u0631\u0648\u0641 \u0639\u0646\u062F 22:15",
+        c_2130_take_astrolabe_to_2300: "\u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628 \u0627\u0644\u0633\u0628\u062C\u064A \u0648\u0627\u0644\u0627\u0633\u062A\u0639\u062F\u0627\u062F \u0644\u0644\u0633\u0627\u0639\u0629 23:00",
+        c_2130_enter_ward_unprotected: "[\u062E\u0637\u0631 \u0645\u0645\u064A\u062A] \u0627\u0642\u062A\u062D\u0627\u0645 \u063A\u0631\u0641\u0629 \u0627\u0644\u0623\u0628\u0648\u0627\u063A \u0627\u0644\u0645\u062E\u062A\u0631\u0642\u0629 \u062F\u0648\u0646 \u0642\u0646\u0627\u0639 \u0627\u0644\u0645\u0635\u0644!"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "\u0635\u0641\u0642\u0629 \u0645\u0639 \u0627\u0628\u0646 \u0622\u0648\u0649 \u0627\u0644\u0633\u0643\u0629 \u0627\u0644\u0633\u0648\u062F\u0627\u0621",
+      location: "\u0627\u0644\u0631\u062F\u0647\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629 \u2022 \u0643\u0645\u064A\u0646 \u0627\u0644\u0633\u0643\u0629 \u0627\u0644\u0633\u0648\u062F\u0627\u0621",
+      enemyName: '\u063A\u0631\u064A\u063A\u0648\u0631\u064A "\u0627\u0628\u0646 \u0622\u0648\u0649" \u0643\u064A\u0631\u0648\u0641',
+      text: '\u064A\u0646\u0641\u062B \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0643\u064A\u0631\u0648\u0641 \u0627\u0644\u062F\u062E\u0627\u0646 \u0641\u064A \u0627\u0644\u0645\u0645\u0631 \u0627\u0644\u0641\u0648\u0644\u0627\u0630\u064A \u0645\u0642\u0644\u0628\u0627\u064B \u0634\u0638\u064A\u0629 \u0646\u064A\u0632\u0643 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627: "\u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u064A\u0646\u062A\u0638\u0631 \u0639\u0646\u062F \u062C\u0633\u0631 \u0627\u0644\u0641\u0648\u0647\u0629. \u062E\u0630 \u0627\u0644\u0634\u0638\u064A\u0629 \u0648\u0627\u0644\u0628\u0648\u0635\u0644\u0629\u2014\u0641\u0642\u0637 \u0623\u0628\u0639\u062F \u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u0639\u0646\u064A!"',
+      choices: {
+        c_2215_seize_shard: "\u0627\u0644\u0627\u0633\u062A\u064A\u0644\u0627\u0621 \u0639\u0644\u0649 \u0634\u0638\u064A\u0629 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627 \u0648\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0631\u062F\u0647\u0629 \u0644\u062F\u0648\u0631\u064A\u0629 23:00",
+        c_2215_revolver_arrest: "[\u0645\u0633\u062F\u0633 \u0627\u0644\u0634\u064A\u0641\u0631\u0629] \u062A\u0647\u062F\u064A\u062F \u0643\u064A\u0631\u0648\u0641 \u0628\u0627\u0644\u0633\u0644\u0627\u062D \u0648\u0627\u0646\u062A\u0632\u0627\u0639 \u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628 \u0627\u0644\u0633\u0628\u062C\u064A"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "\u0633\u064A\u062F \u0627\u0644\u0641\u0648\u0647\u0629 \u0627\u0644\u0645\u062A\u0648\u0647\u062C\u0629",
+      location: "\u0641\u0648\u0647\u0629 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627 \u0648\u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u0645\u062A\u062C\u0645\u062F",
+      enemyName: "\u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u2022 \u0633\u064A\u062F \u0623\u0637\u064A\u0627\u0641 \u0627\u0644\u0635\u0642\u064A\u0639",
+      text: "\u062A\u0634\u0645\u062E \u0645\u0633\u0644\u0627\u062A \u0628\u0644\u0648\u0631\u064A\u0629 \u0632\u0631\u0642\u0627\u0621 \u062A\u062D\u062A \u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u062D\u062F\u064A\u062F\u064A \u0628\u064A\u0646\u0645\u0627 \u062A\u062E\u062A\u0631\u0642 \u0623\u0634\u0639\u0629 \u0627\u0644\u0634\u0641\u0642 \u0627\u0644\u0630\u0647\u0628\u064A\u0629 \u0627\u0644\u0639\u0627\u0635\u0641\u0629! \u064A\u062A\u062C\u0633\u062F \u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u0641\u064A \u0631\u062F\u0627\u0621 \u0645\u0646 \u0627\u0644\u0635\u0642\u064A\u0639 \u0627\u0644\u062D\u064A \u0628\u064A\u0646\u0645\u0627 \u064A\u0632\u0631\u0639 \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0645\u062A\u0641\u062C\u0631\u0627\u062A \u0639\u0644\u0649 \u0639\u0648\u0627\u0631\u0636 \u0627\u0644\u062C\u0633\u0631.",
+      choices: {
+        c_0130_astrolabe_navigate: "\u0631\u0633\u0645 \u0627\u0644\u0634\u0630\u0648\u0630 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A \u0628\u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628 \u0627\u0644\u0633\u0628\u062C\u064A \u0648\u0627\u0644\u062A\u0642\u062F\u0645",
+        c_0130_revolver_foil_jackal: "[\u0645\u0633\u062F\u0633 \u0627\u0644\u0634\u064A\u0641\u0631\u0629] \u0625\u0637\u0644\u0627\u0642 \u0627\u0644\u0646\u0627\u0631 \u0639\u0644\u0649 \u0633\u0644\u0643 \u0627\u0644\u0645\u0641\u062C\u0631 \u0648\u0627\u0644\u0627\u0633\u062A\u064A\u0644\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u0634\u0638\u064A\u0629",
+        c_0130_harbinger_abyss_death: "[\u062E\u0637\u0631 \u0645\u0645\u064A\u062A] \u062A\u062D\u062F\u064A \u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u0639\u0644\u0649 \u062D\u0627\u0641\u0629 \u0627\u0644\u062C\u0633\u0631 \u0627\u0644\u0645\u0643\u0634\u0648\u0641\u0629!",
+        c_0130_jackal_hijack_bad: "[\u062E\u0637\u0631] \u062A\u0631\u0643 \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0643\u064A\u0631\u0648\u0641 \u064A\u0641\u0635\u0644 \u0627\u0644\u0639\u0631\u0628\u0627\u062A \u0627\u0644\u062E\u0644\u0641\u064A\u0629 \u0641\u0648\u0642 \u0627\u0644\u062C\u0633\u0631"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 \u0642\u0647\u0631 \u0635\u0631\u0627\u0639 \u0627\u0644\u0627\u062B\u0646\u062A\u064A \u0639\u0634\u0631\u0629 \u0633\u0627\u0639\u0629",
+      location: "\u0631\u0635\u064A\u0641 \u0643\u0627\u0633\u062D\u0629 \u0627\u0644\u062C\u0644\u064A\u062F \u0628\u0627\u064A\u0643\u0627\u0644 \u2022 \u0641\u062C\u0631 08:00",
+      text: "08:00 \u062A\u0645\u0627\u0645\u0627\u064B! \u0628\u0639\u062F \u0627\u062B\u0646\u062A\u064A \u0639\u0634\u0631\u0629 \u0633\u0627\u0639\u0629 \u0634\u0627\u0642\u0629 \u0645\u0646 \u0643\u0631\u0627\u0633\u0646\u0648\u064A\u0627\u0631\u0633\u0643 (20:00\u201308:00)\u060C \u064A\u062F\u062E\u0644 \u0642\u0637\u0627\u0631 \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0644\u064A\u0644 \u0625\u0644\u0649 \u0645\u062D\u0637\u0629 \u0628\u0627\u064A\u0643\u0627\u0644 \u0627\u0644\u0645\u0634\u0645\u0633\u0629 \u0628\u062C\u0627\u0646\u0628 \u0643\u0627\u0633\u062D\u0629 \u0627\u0644\u062C\u0644\u064A\u062F \u0627\u0644\u0639\u0645\u0644\u0627\u0642\u0629. \u062C\u0645\u064A\u0639 \u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0627\u0644\u062B\u0645\u0627\u0646\u064A \u0628\u0627\u0646\u062A\u0638\u0627\u0631 \u0623\u0645\u0631\u0643 \u0627\u0644\u0623\u062E\u064A\u0631!",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} \u0627\u0644\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 28] \u0623\u0637\u0644\u0642 \u0627\u0644\u0635\u0627\u0641\u0631\u062A\u064A\u0646 \u0648\u0627\u0635\u0639\u062F \u0643\u0627\u0633\u062D\u0629 \u0627\u0644\u062C\u0644\u064A\u062F \u0639\u0646\u062F 08:00!",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} \u0627\u0644\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 27 \u2022 \u0627\u0644\u0634\u0638\u064A\u0629] \u0625\u0628\u0631\u0627\u0645 \u0639\u0647\u062F \u0634\u0638\u064A\u0629 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} \u0646\u0647\u0627\u064A\u0629 \u062C\u064A\u062F\u0629 25 \u2022 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633] \u0627\u0644\u0627\u062D\u062A\u0641\u0627\u0644 \u0628\u0645\u0639\u062C\u0632\u0629 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \u0627\u0644\u0637\u0628\u064A\u0629",
+        c_0800_good_ending_26_garrison: "[\u{1F305} \u0646\u0647\u0627\u064A\u0629 \u062C\u064A\u062F\u0629 26 \u2022 \u0627\u0644\u0645\u0633\u062F\u0633] \u0625\u0639\u0644\u0627\u0646 \u0647\u062F\u0646\u0629 \u0627\u0644\u062D\u0627\u0645\u064A\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629"
+      }
+    }
+  },
+  pt: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 Partida de Krasnoyarsk",
+      location: "Plataforma 4 \u2022 Esta\xE7\xE3o Central de Krasnoyarsk",
+      enemyName: "Quatro fac\xE7\xF5es rivais e nevasca a -45\xB0C",
+      text: "20:00. Sirenes de nevasca uivam. Soldados armados, m\xE9dicos de quarentena e contrabandistas acabaram de embarcar. Quem voc\xEA enfrenta primeiro?",
+      choices: {
+        c_2000_command_car: "Inspecionar o vag\xE3o blindado de Orlov (+Rev\xF3lver)",
+        c_2000_infirmary_car: "Visitar a Dra. Morozova na enfermaria (+Soro)",
+        c_2000_intercept_jackal: "Encurralar Grigori no vag\xE3o de bagagem (+Fragmento)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "Lei marcial nos trilhos de ferro",
+      location: "Vag\xE3o Blindado de Comando e Guarni\xE7\xE3o",
+      enemyName: "Coronel Orlov \u2022 Diret\xF3rio de Ferro",
+      text: 'O coronel Orlov bate o punho no mapa t\xE1tico transiberiano: "Ou\xE7a bem, Volkov! Pegue este Rev\xF3lver Cifrado. Ajude-me a purgar a Ala L\xE1zaro ou comprove o ant\xEDdoto da Dra. Morozova antes das 23:00!"',
+      choices: {
+        c_2045_to_infirmary: "Pegar o Rev\xF3lver Cifrado e inspecionar o vag\xE3o m\xE9dico da Dra. Morozova",
+        c_2045_to_jackal: "Pegar o Astrol\xE1bio de Obsidiana da mesa e ca\xE7ar Grigori Kirov",
+        c_2045_defy_orlov_reckless: "[Risco Alto] Atacar o coronel Orlov e tentar tomar o vag\xE3o sozinho!"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "O ant\xEDdoto carmesim de L\xE1zaro",
+      location: "Enfermaria M\xE9dica L\xE1zaro e Quarentena",
+      enemyName: "Surto de esporos g\xE9lidos",
+      text: 'Atr\xE1s de cortinas carmesins, pacientes cobertos de geada tremem sob a luz azul da tormenta. A Dra. Vera Morozova entrega um estojo vermelho: "Leve o Soro L\xE1zaro, maquinista! Cuidado\u2014viram Grigori Kirov perto do cofre traseiro!"',
+      choices: {
+        c_2130_take_serum_to_jackal: "Proteger o Soro L\xE1zaro e confrontar Grigori Kirov \xE0s 22:15",
+        c_2130_take_astrolabe_to_2300: "Pegar o Astrol\xE1bio de Obsidiana da Dra. Morozova para as 23:00",
+        c_2130_enter_ward_unprotected: "[Risco Letal] Entrar na c\xE2mara de esporos sem m\xE1scara de soro!"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "Acordo com o Chacal do Trilho Negro",
+      location: "Vest\xEDbulo Blindado \u2022 Emboscada Trilho Negro",
+      enemyName: 'Grigori "O Chacal" Kirov',
+      text: 'Grigori "O Chacal" Kirov solta fuma\xE7a no corredor de a\xE7o girando um fragmento de Tunguska: "O Arauto P\xE1lido espera no viaduto da cratera. Pegue o fragmento e a b\xFAssola\u2014s\xF3 mantenha Orlov longe de mim!"',
+      choices: {
+        c_2215_seize_shard: "Tomar o Fragmento de Tunguska e trancar o vest\xEDbulo para a ronda das 23:00",
+        c_2215_revolver_arrest: "[Rev\xF3lver Cifrado] Render Kirov sob a mira da arma e tomar seu Astrol\xE1bio"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "Soberano da cratera brilhante",
+      location: "Cratera de Tunguska e Viaduto Congelado",
+      enemyName: "O Arauto P\xE1lido \u2022 Soberano Glacial",
+      text: "Mon\xF3litos azuis se erguem sob o viaduto enquanto auroras douradas rasgam a tempestade! O Arauto P\xE1lido surge envolto em geada viva enquanto Grigori Kirov instala cargas explosivas nas vigas.",
+      choices: {
+        c_0130_astrolabe_navigate: "Mapear a anomalia magn\xE9tica com o Astrol\xE1bio de Obsidiana e avan\xE7ar",
+        c_0130_revolver_foil_jackal: "[Rev\xF3lver Cifrado] Cortar a tiro o detonador de Kirov e pegar o Fragmento",
+        c_0130_harbinger_abyss_death: "[Risco Letal] Desafiar o Arauto P\xE1lido na borda desprotegida do viaduto!",
+        c_0130_jackal_hijack_bad: "[Risco Alto] Deixar Grigori Kirov desengatar os vag\xF5es traseiros"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 A jornada de 12 horas conquistada",
+      location: "Doca do Quebra-Gelo Baikal \u2022 Amanhecer 08:00",
+      text: "08:00 em ponto! Ap\xF3s doze horas exaustivas desde Krasnoyarsk (20:00\u201308:00), o Expresso da Meia-Noite chega ao terminal ensolarado do Lago Baikal ao lado do grande quebra-gelo. Todos os oito personagens aguardam sua ordem final!",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} FINAL REAL 28] Soar os dois apitos e embarcar no quebra-gelo \xE0s 08:00!",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} FINAL REAL 27 \u2022 Fragmento] Selar o Pacto do Fragmento de Tunguska",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} BOM FINAL 25 \u2022 Soro L\xE1zaro] Celebrar o milagre da enfermaria",
+        c_0800_good_ending_26_garrison: "[\u{1F305} BOM FINAL 26 \u2022 Rev\xF3lver] Proclamar a tr\xE9gua da guarni\xE7\xE3o blindada"
+      }
+    }
+  },
+  fr: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 D\xE9part de Krasno\xEFarsk",
+      location: "Quai 4 \u2022 Gare Centrale de Krasno\xEFarsk",
+      enemyName: "Quatre factions rivales et blizzard \xE0 -45\xB0C",
+      text: "20:00. Les sir\xE8nes du blizzard hurlent. Soldats arm\xE9s, m\xE9decins de quarantaine et contrebandiers viennent de monter \xE0 bord. Qui confrontez-vous en premier ?",
+      choices: {
+        c_2000_command_car: "Inspecter le wagon blind\xE9 d\u2019Orlov (+Revolver)",
+        c_2000_infirmary_car: "Voir la Dre Morozova \xE0 l\u2019infirmerie (+S\xE9rum)",
+        c_2000_intercept_jackal: "Coincer Grigori dans le fourgon (+\xC9clat)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "Loi martiale sur les rails",
+      location: "Wagon Blind\xE9 de Commandement et Garnison",
+      enemyName: "Colonel Orlov \u2022 Directoire de Fer",
+      text: "Le colonel Orlov frappe la carte tactique transsib\xE9rienne : \xAB \xC9coute bien, Volkov ! Prends ce Revolver Chiffr\xE9. Aide-moi \xE0 purger l\u2019aile Lazare ou v\xE9rifie l\u2019antidote de Morozova avant 23:00 ! \xBB",
+      choices: {
+        c_2045_to_infirmary: "Prendre le Revolver Chiffr\xE9 et inspecter le wagon m\xE9dical de Morozova",
+        c_2045_to_jackal: "Prendre l\u2019Astrolabe d\u2019Obsidienne et traquer Grigori Kirov",
+        c_2045_defy_orlov_reckless: "[Risque] Attaquer le colonel Orlov et tenter de prendre le wagon seul !"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "L\u2019antidote pourpre de Lazare",
+      location: "Infirmerie M\xE9dicale Lazare et Quarantaine",
+      enemyName: "\xC9pid\xE9mie de spores glaciales",
+      text: "Derri\xE8re des rideaux pourpres, des patients couverts de givre tremblent sous la lumi\xE8re bleue. La Dre Vera Morozova vous tend un \xE9tui rouge : \xAB Prenez le S\xE9rum Lazare, chef ! Attention\u2014Grigori Kirov r\xF4de pr\xE8s du coffre arri\xE8re ! \xBB",
+      choices: {
+        c_2130_take_serum_to_jackal: "S\xE9curiser le S\xE9rum Lazare et affronter Grigori Kirov \xE0 22:15",
+        c_2130_take_astrolabe_to_2300: "Prendre l\u2019Astrolabe d\u2019Obsidienne de Morozova pour 23:00",
+        c_2130_enter_ward_unprotected: "[Risque mortel] Entrer dans la salle des spores sans masque ni s\xE9rum !"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "Pacte avec le Chacal du Rail Noir",
+      location: "Vestibule Blind\xE9 \u2022 Embuscade Rail Noir",
+      enemyName: "Grigori \xAB Le Chacal \xBB Kirov",
+      text: "Grigori \xAB Le Chacal \xBB Kirov souffle sa fum\xE9e dans le couloir d\u2019acier en faisant tourner un \xE9clat de Toungouska : \xAB Le H\xE9raut P\xE2le attend au viaduc du crat\xE8re. Prends l\u2019\xE9clat et la boussole\u2014tiens juste Orlov loin de moi ! \xBB",
+      choices: {
+        c_2215_seize_shard: "Saisir l\u2019\xC9clat de Toungouska et verrouiller pour la ronde de 23:00",
+        c_2215_revolver_arrest: "[Revolver Chiffr\xE9] Tenir Kirov en joue et prendre son Astrolabe d\u2019Obsidienne"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "Souverain du crat\xE8re lumineux",
+      location: "Crat\xE8re de Toungouska et Viaduc Gel\xE9",
+      enemyName: "Le H\xE9raut P\xE2le \u2022 Souverain Spectral",
+      text: "Des monolithes bleus s\u2019\xE9l\xE8vent sous le viaduc tandis que des aurores dor\xE9es percent la temp\xEAte ! Le H\xE9raut P\xE2le appara\xEEt dans un voile de givre vivant alors que Grigori Kirov pose des charges sur le pont.",
+      choices: {
+        c_0130_astrolabe_navigate: "Cartographier l\u2019anomalie magn\xE9tique avec l\u2019Astrolabe et avancer",
+        c_0130_revolver_foil_jackal: "[Revolver Chiffr\xE9] Couper le fil du d\xE9tonateur d\u2019un tir et prendre l\u2019\xC9clat",
+        c_0130_harbinger_abyss_death: "[Risque mortel] D\xE9fier le H\xE9raut P\xE2le au bord du viaduc sans protection !",
+        c_0130_jackal_hijack_bad: "[Risque] Laisser Grigori Kirov d\xE9teler les wagons arri\xE8re"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 La lutte de 12 heures remport\xE9e",
+      location: "Quai du Brise-Glace Ba\xEFkal \u2022 Aube 08:00",
+      text: "08:00 pile ! Apr\xE8s douze heures \xE9prouvantes depuis Krasno\xEFarsk (20:00\u201308:00), le Midnight Express atteint le terminal ensoleill\xE9 du lac Ba\xEFkal face au grand brise-glace d\u2019acier. Les huit personnages attendent votre ordre final !",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} VRAIE FIN 28] Actionner les sifflets et embarquer sur le brise-glace \xE0 08:00 !",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} VRAIE FIN 27 \u2022 \xC9clat] Sceller le Pacte de l\u2019\xC9clat de Toungouska",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} BONNE FIN 25 \u2022 S\xE9rum Lazare] C\xE9l\xE9brer le miracle de l\u2019infirmerie",
+        c_0800_good_ending_26_garrison: "[\u{1F305} BONNE FIN 26 \u2022 Revolver] Proclamer la tr\xEAve de la garnison blind\xE9e"
+      }
+    }
+  },
+  ja: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 \u30AF\u30E9\u30B9\u30CE\u30E4\u30EB\u30B9\u30AF\u767A\u8ECA",
+      location: "4\u756A\u30DB\u30FC\u30E0 \u2022 \u30AF\u30E9\u30B9\u30CE\u30E4\u30EB\u30B9\u30AF\u4E2D\u592E\u99C5",
+      enemyName: "4\u3064\u306E\u6575\u5BFE\u52E2\u529B\u3068 -45\xB0C \u306E\u731B\u5439\u96EA",
+      text: "20:00\u3002\u5439\u96EA\u306E\u30B5\u30A4\u30EC\u30F3\u304C\u9CF4\u308A\u97FF\u304F\u3002\u6B66\u88C5\u5175\u3001\u9694\u96E2\u533B\u3001\u5BC6\u8F38\u696D\u8005\u304C\u5217\u8ECA\u306B\u4E57\u308A\u8FBC\u3093\u3060\u3002\u6700\u521D\u306B\u8AB0\u3068\u5BFE\u5CD9\u3059\u308B\uFF1F",
+      choices: {
+        c_2000_command_car: "\u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u306E\u88C5\u7532\u8ECA\u4E21\u3092\u8996\u5BDF (+\u62F3\u9283)",
+        c_2000_infirmary_car: "\u533B\u52D9\u5BA4\u306E\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u3092\u8A2A\u306D\u308B (+\u8840\u6E05)",
+        c_2000_intercept_jackal: "\u8377\u7269\u8ECA\u3067\u30B0\u30EA\u30B4\u30EA\u30FC\u3092\u8FFD\u3044\u8A70\u3081\u308B (+\u6B20\u7247)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "\u9244\u8DEF\u306E\u6212\u53B3\u4EE4",
+      location: "\u88C5\u7532\u53F8\u4EE4\u30FB\u99D0\u5C6F\u8ECA\u4E21",
+      enemyName: "\u30AA\u30EB\u30ED\u30D5\u5927\u4F50 \u2022 \u9244\u8840\u7DCF\u76E3\u90E8",
+      text: "\u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u306F\u8F1D\u304F\u30B7\u30D9\u30EA\u30A2\u6226\u8853\u5730\u56F3\u306B\u62F3\u3092\u53E9\u304D\u3064\u3051\u305F\u3002\u300C\u3088\u304F\u805E\u3051\u3001\u30F4\u30A9\u30EB\u30B3\u30D5\uFF01\u3053\u306E\u6697\u53F7\u62F3\u9283\u3092\u6301\u3066\u300223:00\u307E\u3067\u306B\u30E9\u30B6\u30ED\u9694\u96E2\u75C5\u68DF\u3092\u7C9B\u6E05\u3059\u308B\u304B\u3001\u30E2\u30ED\u30BE\u30EF\u306E\u89E3\u6BD2\u5264\u3092\u8A3C\u660E\u3057\u308D\uFF01\u300D",
+      choices: {
+        c_2045_to_infirmary: "\u6697\u53F7\u62F3\u9283\u3092\u53D7\u3051\u53D6\u308A\u3001\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u306E\u533B\u52D9\u8ECA\u4E21\u3092\u8996\u5BDF\u3059\u308B",
+        c_2045_to_jackal: "\u5730\u56F3\u5353\u304B\u3089\u9ED2\u66DC\u77F3\u306E\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u3092\u53D6\u308A\u3001\u30B0\u30EA\u30B4\u30EA\u30FC\u3092\u8FFD\u3046",
+        c_2045_defy_orlov_reckless: "[\u5371\u967A] \u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u306B\u6311\u307F\u3001\u5358\u72EC\u3067\u88C5\u7532\u8ECA\u4E21\u306E\u5236\u5727\u3092\u8A66\u307F\u308B\uFF01"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "\u6DF1\u7D05\u306E\u30E9\u30B6\u30ED\u89E3\u6BD2\u5264",
+      location: "\u30E9\u30B6\u30ED\u533B\u52D9\u30FB\u9694\u96E2\u8ECA\u4E21",
+      enemyName: "\u6C37\u971C\u80DE\u5B50\u306E\u9694\u96E2\u611F\u67D3",
+      text: "\u6DF1\u7D05\u306E\u30AB\u30FC\u30C6\u30F3\u306E\u5965\u3067\u971C\u306B\u8986\u308F\u308C\u305F\u60A3\u8005\u304C\u9752\u3044\u5439\u96EA\u306E\u5149\u306B\u9707\u3048\u3066\u3044\u308B\u3002\u30F4\u30A7\u30E9\u30FB\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u306F\u8D64\u3044\u30B1\u30FC\u30B9\u3092\u624B\u6E21\u3057\u305F\u3002\u300C\u6DF1\u7D05\u306E\u30E9\u30B6\u30ED\u8840\u6E05\u3088\uFF01\u6C17\u3092\u3064\u3051\u3066\u2014\u5F8C\u90E8\u91D1\u5EAB\u4ED8\u8FD1\u3067\u30B0\u30EA\u30B4\u30EA\u30FC\u304C\u76EE\u6483\u3055\u308C\u305F\u308F\uFF01\u300D",
+      choices: {
+        c_2130_take_serum_to_jackal: "\u6DF1\u7D05\u306E\u30E9\u30B6\u30ED\u8840\u6E05\u3092\u78BA\u4FDD\u3057\u300122:15\u306B\u30B0\u30EA\u30B4\u30EA\u30FC\u3068\u5BFE\u5CD9\u3059\u308B",
+        c_2130_take_astrolabe_to_2300: "\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u306E\u9ED2\u66DC\u77F3\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u3092\u53D7\u3051\u53D6\u308A23:00\u306B\u5099\u3048\u308B",
+        c_2130_enter_ward_unprotected: "[\u81F4\u547D\u7684\u30EA\u30B9\u30AF] \u8840\u6E05\u30DE\u30B9\u30AF\u306A\u3057\u3067\u7834\u640D\u3057\u305F\u80DE\u5B50\u9694\u96E2\u5BA4\u306B\u7A81\u5165\u3059\u308B\uFF01"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "\u9ED2\u8ECC\u306E\u30B8\u30E3\u30C3\u30AB\u30EB\u3068\u306E\u53D6\u5F15",
+      location: "\u88C5\u7532\u9023\u7D50\u5ECA\u4E0B \u2022 \u9ED2\u8ECC\u306E\u5F85\u3061\u4F0F\u305B",
+      enemyName: "\u201C\u30B8\u30E3\u30C3\u30AB\u30EB\u201D \u30B0\u30EA\u30B4\u30EA\u30FC\u30FB\u30AD\u30ED\u30D5",
+      text: "\u30B0\u30EA\u30B4\u30EA\u30FC\u30FB\u30AD\u30ED\u30D5\u306F\u92FC\u9244\u306E\u5ECA\u4E0B\u3067\u7159\u3092\u5410\u304D\u3001\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u9695\u77F3\u306E\u6B20\u7247\u3092\u5F04\u3076\u3002\u300C\u84BC\u767D\u306E\u5148\u99C6\u8005\u304C\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u30FB\u30AF\u30EC\u30FC\u30BF\u30FC\u306E\u9244\u6A4B\u3067\u5F85\u3063\u3066\u3044\u308B\u3002\u6B20\u7247\u3068\u7F85\u91DD\u76E4\u3092\u6301\u3066\u2014\u30AA\u30EB\u30ED\u30D5\u3092\u4FFA\u304B\u3089\u9060\u3056\u3051\u3066\u304F\u308C\uFF01\u300D",
+      choices: {
+        c_2215_seize_shard: "\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u9695\u77F3\u306E\u6B20\u7247\u3092\u596A\u53D6\u3057\u300123:00\u306E\u5DE1\u56DE\u306B\u5099\u3048\u65BD\u9320\u3059\u308B",
+        c_2215_revolver_arrest: "[\u6697\u53F7\u62F3\u9283] \u30AD\u30ED\u30D5\u306B\u9283\u3092\u5411\u3051\u3001\u9ED2\u66DC\u77F3\u306E\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u3092\u596A\u3046"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "\u8F1D\u304F\u30AF\u30EC\u30FC\u30BF\u30FC\u306E\u4E3B",
+      location: "\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u7570\u5909\u30AF\u30EC\u30FC\u30BF\u30FC\u3068\u6C37\u7D50\u9244\u6A4B",
+      enemyName: "\u84BC\u767D\u306E\u5148\u99C6\u8005 \u2022 \u6C37\u970A\u306E\u541B\u4E3B",
+      text: "\u91D1\u8272\u306E\u30AA\u30FC\u30ED\u30E9\u304C\u5D50\u3092\u8CAB\u304D\u3001\u9244\u6A4B\u306E\u4E0B\u306B\u9752\u3044\u7D50\u6676\u306E\u5DE8\u67F1\u304C\u305D\u3073\u3048\u308B\uFF01\u84BC\u767D\u306E\u5148\u99C6\u8005\u304C\u751F\u304D\u305F\u6C37\u971C\u3092\u7E8F\u3063\u3066\u73FE\u308C\u3001\u540C\u6642\u306B\u30B0\u30EA\u30B4\u30EA\u30FC\u304C\u6A4B\u6841\u306B\u7206\u85AC\u3092\u4ED5\u639B\u3051\u3066\u3044\u308B\u3002",
+      choices: {
+        c_0130_astrolabe_navigate: "\u9ED2\u66DC\u77F3\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u3067\u78C1\u6C17\u7570\u5E38\u3092\u89B3\u6E2C\u3057\u524D\u9032\u3059\u308B",
+        c_0130_revolver_foil_jackal: "[\u6697\u53F7\u62F3\u9283] \u30AD\u30ED\u30D5\u306E\u8D77\u7206\u7DDA\u3092\u6483\u3061\u629C\u304D\u3001\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u306E\u6B20\u7247\u3092\u596A\u3046",
+        c_0130_harbinger_abyss_death: "[\u81F4\u547D\u7684\u30EA\u30B9\u30AF] \u9632\u8B77\u306A\u3057\u3067\u9244\u6A4B\u306E\u7AEF\u3067\u84BC\u767D\u306E\u5148\u99C6\u8005\u306B\u7ACB\u3061\u5411\u304B\u3046\uFF01",
+        c_0130_jackal_hijack_bad: "[\u5371\u967A] \u9244\u6A4B\u306E\u4E0A\u3067\u30B0\u30EA\u30B4\u30EA\u30FC\u306B\u5F8C\u90E8\u8ECA\u4E21\u3092\u5207\u308A\u96E2\u3055\u305B\u308B"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 12\u6642\u9593\u306E\u6B7B\u95D8\u3092\u5236\u8987",
+      location: "\u30D0\u30A4\u30AB\u30EB\u6E56\u7815\u6C37\u8239\u57E0\u982D \u2022 08:00 \u591C\u660E\u3051\u306E\u7D42\u5E55",
+      text: "08:00\u30B8\u30E3\u30B9\u30C8\uFF01\u30AF\u30E9\u30B9\u30CE\u30E4\u30EB\u30B9\u30AF\u304B\u3089\u306E\u904E\u9177\u306A12\u6642\u9593\uFF0820:00\u201308:00\uFF09\u3092\u4E57\u308A\u8D8A\u3048\u3001\u30DF\u30C3\u30C9\u30CA\u30A4\u30C8\u30FB\u30A8\u30AF\u30B9\u30D7\u30EC\u30B9\u306F\u671D\u65E5\u306B\u8F1D\u304F\u30D0\u30A4\u30AB\u30EB\u6E56\u7815\u6C37\u8239\u30BF\u30FC\u30DF\u30CA\u30EB\u3078\u5230\u7740\u3057\u305F\u30028\u4EBA\u306E\u767B\u5834\u4EBA\u7269\u304C\u3042\u306A\u305F\u306E\u6700\u5F8C\u306E\u547D\u4EE4\u3092\u5F85\u3063\u3066\u3044\u308B\uFF01",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} \u30C8\u30A5\u30EB\u30FC\u30A8\u30F3\u30C9 28] \u6C7D\u7B1B\u3092\u9CF4\u3089\u3057\u300108:00\u306B\u30D0\u30A4\u30AB\u30EB\u7815\u6C37\u8239\u3078\u4E57\u8239\u3059\u308B\uFF01",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} \u30C8\u30A5\u30EB\u30FC\u30A8\u30F3\u30C9 27 \u2022 \u6B20\u7247] \u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u661F\u7247\u306E\u76DF\u7D04\u3092\u7D50\u3076",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} \u30B0\u30C3\u30C9\u30A8\u30F3\u30C9 25 \u2022 \u8840\u6E05] \u30E9\u30B6\u30ED\u533B\u52D9\u5BA4\u306E\u5947\u8DE1\u3092\u795D\u3046",
+        c_0800_good_ending_26_garrison: "[\u{1F305} \u30B0\u30C3\u30C9\u30A8\u30F3\u30C9 26 \u2022 \u62F3\u9283] \u88C5\u7532\u99D0\u5C6F\u8ECA\u4E21\u306E\u505C\u6226\u3092\u5BA3\u8A00\u3059\u308B"
+      }
+    }
+  },
+  ko: {
+    node_2000_krasnoyarsk_boarding: {
+      title: "20:00 \u2022 \uD06C\uB77C\uC2A4\uB178\uC57C\uB974\uC2A4\uD06C \uCD9C\uBC1C",
+      location: "4\uBC88 \uD50C\uB7AB\uD3FC \u2022 \uD06C\uB77C\uC2A4\uB178\uC57C\uB974\uC2A4\uD06C \uC911\uC559\uC5ED",
+      enemyName: "\uB124 \uB77C\uC774\uBC8C \uC138\uB825\uACFC \uC601\uD558 45\xB0C \uB208\uBCF4\uB77C",
+      text: "20:00. \uB208\uBCF4\uB77C \uC0AC\uC774\uB80C\uC774 \uC6B8\uB9B0\uB2E4. \uBB34\uC7A5 \uAD70\uC778, \uACA9\uB9AC \uC758\uC0AC, \uBC00\uC218\uC5C5\uC790\uAC00 \uBC29\uAE08 \uC5F4\uCC28\uC5D0 \uC62C\uB790\uB2E4. \uB204\uAD6C\uB97C \uBA3C\uC800 \uC0C1\uB300\uD558\uACA0\uB294\uAC00?",
+      choices: {
+        c_2000_command_car: "\uC624\uB97C\uB85C\uD504 \uB300\uB839\uC758 \uC7A5\uAC11 \uC9C0\uD718\uCC28 \uC810\uAC80 (+\uB9AC\uBCFC\uBC84)",
+        c_2000_infirmary_car: "\uC758\uBB34\uC2E4\uC758 \uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC \uBC29\uBB38 (+\uD608\uCCAD)",
+        c_2000_intercept_jackal: "\uD654\uBB3C\uCE78\uC5D0\uC11C \uADF8\uB9AC\uACE0\uB9AC \uD3EC\uC704 (+\uD30C\uD3B8)"
+      }
+    },
+    node_2045_armored_command: {
+      title: "\uCCA0\uB85C \uC704\uC758 \uACC4\uC5C4\uB839",
+      location: "\uC7A5\uAC11 \uC9C0\uD718 \uBC0F \uC8FC\uB454 \uCC28\uB7C9",
+      enemyName: "\uC624\uB97C\uB85C\uD504 \uB300\uB839 \u2022 \uCCA0\uD608 \uCD1D\uAC10\uBD80",
+      text: '\uC624\uB97C\uB85C\uD504 \uB300\uB839\uC774 \uBE5B\uB098\uB294 \uC2DC\uBCA0\uB9AC\uC544 \uC791\uC804 \uC9C0\uB3C4\uB97C \uB0B4\uB9AC\uCCE4\uB2E4. "\uC798 \uB4E4\uC5B4, \uBCFC\uCF54\uD504! \uC774 \uC554\uD638 \uB9AC\uBCFC\uBC84\uB97C \uBC1B\uC544\uB77C. \uB77C\uC790\uB85C \uACA9\uB9AC \uBCD1\uB3D9\uC744 \uC815\uD654\uD558\uB4E0\uAC00, 23:00 \uC804\uAE4C\uC9C0 \uBAA8\uB85C\uC870\uBC14\uC758 \uD574\uB3C5\uC81C\uB97C \uC785\uC99D\uD574\uB77C!"',
+      choices: {
+        c_2045_to_infirmary: "\uC554\uD638 \uB9AC\uBCFC\uBC84\uB97C \uCC59\uACA8 \uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uC758 \uC758\uBB34 \uCC28\uB7C9\uC744 \uC810\uAC80\uD55C\uB2E4",
+        c_2045_to_jackal: "\uD0C1\uC790\uC5D0\uC11C \uD751\uC694\uC11D \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0\uB97C \uCC59\uACA8 \uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504\uB97C \uCD94\uC801\uD55C\uB2E4",
+        c_2045_defy_orlov_reckless: "[\uC704\uD5D8] \uC624\uB97C\uB85C\uD504 \uB300\uB839\uC744 \uACF5\uACA9\uD574 \uD63C\uC790 \uC7A5\uAC11 \uCC28\uB7C9 \uC7A5\uC545\uC744 \uC2DC\uB3C4\uD55C\uB2E4!"
+      }
+    },
+    node_2130_medical_infirmary: {
+      title: "\uC9C4\uD64D\uBE5B \uB77C\uC790\uB85C \uD574\uB3C5\uC81C",
+      location: "\uB77C\uC790\uB85C \uC758\uBB34\uC2E4 \uBC0F \uACA9\uB9AC \uCC28\uB7C9",
+      enemyName: "\uC11C\uB9AC \uD3EC\uC790 \uACA9\uB9AC \uBC1C\uBCD1",
+      text: '\uC9C4\uD64D\uBE5B \uCEE4\uD2BC \uB4A4\uC5D0\uC11C \uC11C\uB9AC\uC5D0 \uB36E\uC778 \uD658\uC790\uB4E4\uC774 \uD478\uB978 \uB208\uBCF4\uB77C \uBE5B \uC544\uB798 \uB5A8\uACE0 \uC788\uB2E4. \uBCA0\uB77C \uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uAC00 \uBD89\uC740 \uC0C1\uC790\uB97C \uAC74\uB128\uB2E4. "\uB77C\uC790\uB85C \uD608\uCCAD\uC744 \uCC59\uAE30\uC138\uC694, \uCC28\uC7A5\uB2D8! \uC870\uC2EC\uD574\uC694\u2014\uBC29\uAE08 \uB4A4\uCABD \uAE08\uACE0 \uADFC\uCC98\uC5D0\uC11C \uADF8\uB9AC\uACE0\uB9AC\uAC00 \uBAA9\uACA9\uB410\uC5B4\uC694!"',
+      choices: {
+        c_2130_take_serum_to_jackal: "\uB77C\uC790\uB85C \uD608\uCCAD\uC744 \uD655\uBCF4\uD558\uACE0 22:15\uC5D0 \uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504\uC640 \uB300\uBA74\uD55C\uB2E4",
+        c_2130_take_astrolabe_to_2300: "\uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uC758 \uD751\uC694\uC11D \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0\uB97C \uCC59\uACA8 23:00\uC5D0 \uB300\uBE44\uD55C\uB2E4",
+        c_2130_enter_ward_unprotected: "[\uCE58\uBA85\uC801 \uC704\uD5D8] \uD608\uCCAD \uB9C8\uC2A4\uD06C \uC5C6\uC774 \uD30C\uC190\uB41C \uD3EC\uC790 \uACA9\uB9AC\uC2E4\uB85C \uB4E4\uC5B4\uAC04\uB2E4!"
+      }
+    },
+    node_2215_jackal_parley: {
+      title: "\uAC80\uC740 \uCCA0\uB85C\uC758 \uC790\uCE7C\uACFC\uC758 \uAC70\uB798",
+      location: "\uC7A5\uAC11 \uC5F0\uACB0 \uD1B5\uB85C \u2022 \uAC80\uC740 \uCCA0\uB85C \uB9E4\uBCF5",
+      enemyName: '"\uC790\uCE7C" \uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504',
+      text: '\uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504\uAC00 \uAC15\uCCA0 \uBCF5\uB3C4\uC5D0\uC11C \uC5F0\uAE30\uB97C \uB0B4\uBFDC\uC73C\uBA70 \uD241\uAD6C\uC2A4\uCE74 \uC6B4\uC11D \uD30C\uD3B8\uC744 \uAD74\uB9B0\uB2E4. "\uCC3D\uBC31\uD55C \uC804\uC870\uAC00 \uD241\uAD6C\uC2A4\uCE74 \uBD84\uD654\uAD6C \uCCA0\uAD50\uC5D0\uC11C \uAE30\uB2E4\uB9B0\uB2E4. \uD30C\uD3B8\uACFC \uB098\uCE68\uBC18\uC744 \uAC00\uC838\uAC00\u2014\uC624\uB97C\uB85C\uD504\uB9CC \uB0B4\uAC8C\uC11C \uB5BC\uC5B4\uB193\uC73C\uB77C\uACE0!"',
+      choices: {
+        c_2215_seize_shard: "\uD241\uAD6C\uC2A4\uCE74 \uC6B4\uC11D \uD30C\uD3B8\uC744 \uC555\uC218\uD558\uACE0 23:00 \uC21C\uCC30\uC744 \uC704\uD574 \uD1B5\uB85C\uB97C \uC7A0\uADFC\uB2E4",
+        c_2215_revolver_arrest: "[\uC554\uD638 \uB9AC\uBCFC\uBC84] \uD0A4\uB85C\uD504\uB97C \uCD1D\uC73C\uB85C \uACA8\uB204\uACE0 \uD751\uC694\uC11D \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0\uB97C \uBE7C\uC557\uB294\uB2E4"
+      }
+    },
+    node_0130_tunguska_trestle: {
+      title: "\uBE5B\uB098\uB294 \uBD84\uD654\uAD6C\uC758 \uAD70\uC8FC",
+      location: "\uD241\uAD6C\uC2A4\uCE74 \uC774\uC0C1 \uBD84\uD654\uAD6C\uC640 \uC5BC\uC5B4\uBD99\uC740 \uCCA0\uAD50",
+      enemyName: "\uCC3D\uBC31\uD55C \uC804\uC870 \u2022 \uC11C\uB9AC \uC6D0\uD63C\uC758 \uAD70\uC8FC",
+      text: "\uD669\uAE08\uBE5B \uC624\uB85C\uB77C\uAC00 \uD3ED\uD48D\uC744 \uAC00\uB974\uACE0 \uCCA0\uAD50 \uC544\uB798 \uD478\uB978 \uC218\uC815 \uAC70\uC11D\uB4E4\uC774 \uC19F\uC544\uC624\uB978\uB2E4! \uCC3D\uBC31\uD55C \uC804\uC870\uAC00 \uC0B4\uC544\uC788\uB294 \uC11C\uB9AC\uC5D0 \uC2F8\uC5EC \uB098\uD0C0\uB098\uACE0, \uADF8\uB9AC\uACE0\uB9AC\uB294 \uAD50\uAC01\uC5D0 \uD3ED\uC57D\uC744 \uC124\uCE58\uD558\uACE0 \uC788\uB2E4.",
+      choices: {
+        c_0130_astrolabe_navigate: "\uD751\uC694\uC11D \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0\uB85C \uC790\uAE30 \uC774\uC0C1\uC744 \uAD00\uCE21\uD558\uBA70 \uC804\uC9C4\uD55C\uB2E4",
+        c_0130_revolver_foil_jackal: "[\uC554\uD638 \uB9AC\uBCFC\uBC84] \uD0A4\uB85C\uD504\uC758 \uAE30\uD3ED\uC120\uC744 \uC3D8\uC544 \uB04A\uACE0 \uD241\uAD6C\uC2A4\uCE74 \uD30C\uD3B8\uC744 \uD68C\uC218\uD55C\uB2E4",
+        c_0130_harbinger_abyss_death: "[\uCE58\uBA85\uC801 \uC704\uD5D8] \uBCF4\uD638 \uC7A5\uBE44 \uC5C6\uC774 \uCCA0\uAD50 \uB05D\uC5D0\uC11C \uCC3D\uBC31\uD55C \uC804\uC870\uC5D0 \uB9DE\uC120\uB2E4!",
+        c_0130_jackal_hijack_bad: "[\uC704\uD5D8] \uCCA0\uAD50 \uC704\uC5D0\uC11C \uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504\uAC00 \uD6C4\uBC29 \uAC1D\uCC28\uB97C \uBD84\uB9AC\uD558\uAC8C \uB454\uB2E4"
+      }
+    },
+    node_0630_baikal_icebreaker_dock: {
+      title: "08:00 \u2022 12\uC2DC\uAC04\uC758 \uC0AC\uD22C\uB97C \uC815\uBCF5\uD558\uB2E4",
+      location: "\uBC14\uC774\uCE7C \uD638\uC218 \uC1C4\uBE59\uC120 \uBD80\uB450 \u2022 08:00 \uC5EC\uBA85\uC758 \uC885\uC7A5",
+      text: "\uC815\uAC01 08:00! \uD06C\uB77C\uC2A4\uB178\uC57C\uB974\uC2A4\uD06C\uC5D0\uC11C \uCD9C\uBC1C\uD55C 12\uC2DC\uAC04\uC758 \uC0AC\uD22C(20:00\u201308:00) \uB05D\uC5D0 \uBBF8\uB4DC\uB098\uC787 \uC775\uC2A4\uD504\uB808\uC2A4\uAC00 \uD587\uC0B4 \uBE44\uCE58\uB294 \uBC14\uC774\uCE7C \uC1C4\uBE59\uC120 \uD130\uBBF8\uB110\uC5D0 \uB3C4\uCC29\uD588\uB2E4. \uC5EC\uB35F \uC778\uBB3C \uBAA8\uB450\uAC00 \uB2F9\uC2E0\uC758 \uB9C8\uC9C0\uB9C9 \uBA85\uB839\uC744 \uAE30\uB2E4\uB9B0\uB2E4!",
+      choices: {
+        c_0800_true_ending_28_admiral: "[\u{1F451} \uC9C4 \uC5D4\uB529 28] \uC30D\uAE30\uC801\uC744 \uC6B8\uB9AC\uACE0 08:00 \uC815\uAC01\uC5D0 \uBC14\uC774\uCE7C \uC1C4\uBE59\uC120\uC5D0 \uC2B9\uC120\uD55C\uB2E4!",
+        c_0800_true_ending_27_star_shard: "[\u{1F451} \uC9C4 \uC5D4\uB529 27 \u2022 \uD241\uAD6C\uC2A4\uCE74 \uD30C\uD3B8] \uC131\uC6B4 \uD30C\uD3B8\uC758 \uC11C\uC57D\uC744 \uB9FA\uB294\uB2E4",
+        c_0800_good_ending_25_infirmary: "[\u{1F305} \uAD7F \uC5D4\uB529 25 \u2022 \uB77C\uC790\uB85C \uD608\uCCAD] \uB77C\uC790\uB85C \uC758\uBB34\uC2E4\uC758 \uAE30\uC801\uC744 \uCD95\uD558\uD55C\uB2E4",
+        c_0800_good_ending_26_garrison: "[\u{1F305} \uAD7F \uC5D4\uB529 26 \u2022 \uC554\uD638 \uB9AC\uBCFC\uBC84] \uC7A5\uAC11 \uC8FC\uB454 \uCC28\uB7C9\uC758 \uD734\uC804\uC744 \uC120\uD3EC\uD55C\uB2E4"
+      }
+    }
+  }
+};
+var MISSING_ENDINGS = {
+  "zh-CN": {
+    ending_21: {
+      title: "\u51B0\u5C01\u9694\u79BB\u75C5\u623F\u4E4B\u761F\u75AB",
+      subtitle: "\u6B7B\u4EA1\u7ED3\u5C40 \u2022 \u7F3A\u4E4F\u62C9\u6492\u8DEF\u8840\u6E05\u800C\u6B7B\u4E8E\u5BD2\u971C\u5B62\u5B50\u70ED",
+      epilogue: "\u672A\u643A\u5E26\u7EEF\u7EA2\u62C9\u6492\u8DEF\u8840\u6E05\u4FBF\u95EF\u5165\u7834\u88C2\u7684\u9694\u79BB\u75C5\u623F\uFF0C\u7ED3\u6676\u5B62\u5B50\u4ECE\u5185\u90E8\u51BB\u7ED3\u4E86\u4F60\u7684\u80BA\u90E8\uFF0C\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u542B\u6CEA\u9501\u4E0A\u4E86\u73BB\u7483\u95E8\u3002"
+    },
+    ending_22: {
+      title: "\u5760\u5165\u901A\u53E4\u65AF\u9668\u77F3\u5751\u6DF1\u6E0A",
+      subtitle: "\u6B7B\u4EA1\u7ED3\u5C40 \u2022 \u5728\u51B0\u5C01\u6808\u6865\u88AB\u82CD\u767D\u5148\u9A71\u51FB\u843D\u8131\u8F68",
+      epilogue: "\u82CD\u767D\u5148\u9A71\u4ECE\u4E0B\u65B9\u7684\u901A\u53E4\u65AF\u9668\u77F3\u5751\u5524\u8D77\u84DD\u8272\u78C1\u971C\u5DE8\u67F1\uFF0C\u6298\u65AD\u94A2\u94C1\u6841\u67B6\uFF0C\u5C06\u6574\u5217\u673A\u8F66\u62D6\u5165\u53D1\u5149\u6DF1\u6E0A\u3002"
+    },
+    ending_23: {
+      title: "\u94C1\u8840\u7763\u519B\u5E9C\u519B\u4E8B\u6212\u4E25",
+      subtitle: "\u574F\u7ED3\u5C40 \u2022 \u5728\u88C5\u7532\u6307\u6325\u8F66\u53A2\u88AB\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u7F62\u514D",
+      epilogue: "\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u5728\u88C5\u7532\u8F66\u53A2\u5BA3\u5E03\u4F60\u4E0D\u518D\u80DC\u4EFB\u6307\u6325\u3002\u4F60\u88AB\u6234\u4E0A\u9563\u94D0\u9501\u5728\u6218\u672F\u5730\u56FE\u65C1\uFF0C\u773C\u7741\u7741\u770B\u7740\u4ED6\u628A\u7279\u5FEB\u53D8\u6210\u94A2\u94C1\u56DA\u8F66\u3002"
+    },
+    ending_24: {
+      title: "\u9ED1\u8F68\u8F9B\u8FEA\u52A0\u52AB\u6301",
+      subtitle: "\u574F\u7ED3\u5C40 \u2022 \u88AB\u201C\u8C7A\u72FC\u201D\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\u7B97\u8BA1\u593A\u6743",
+      epilogue: "\u683C\u91CC\u6208\u91CC\xB7\u57FA\u7F57\u592B\u5728\u901A\u53E4\u65AF\u6808\u6865\u5F15\u7206\u8FDE\u7ED3\u70B8\u836F\uFF0C\u4E58\u96EA\u6A47\u673A\u8F66\u643A\u6C99\u7687\u91D1\u5E93\u9003\u5165\u98CE\u96EA\uFF0C\u7559\u4E0B\u6B8B\u7834\u7684\u5217\u8F66\u3002"
+    },
+    ending_25: {
+      title: "\u62C9\u6492\u8DEF\u533B\u52A1\u5BA4\u7684\u5947\u8FF9",
+      subtitle: "\u597D\u7ED3\u5C40 \u2022 \u4EE5\u83AB\u7F57\u4F50\u5A03\u7684\u7EEF\u7EA2\u8840\u6E05\u6CBB\u6108\u5168\u90E8\u75AB\u60C5",
+      epilogue: "\u51ED\u501F\u7EEF\u7EA2\u62C9\u6492\u8DEF\u8840\u6E05\u74F6\uFF0C\u4F60\u4E0E\u7EF4\u62C9\xB7\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u5728\u9ECE\u660E\u524D\u6CBB\u6108\u4E86\u6BCF\u4F4D\u611F\u67D3\u4E58\u5BA2\u3002\u9694\u79BB\u5E18\u5728\u6E29\u6696\u6668\u5149\u4E2D\u62C9\u5F00\uFF0C\u5217\u8F66\u9A76\u5165\u8D1D\u52A0\u5C14\u6E56\u3002"
+    },
+    ending_26: {
+      title: "\u88C5\u7532\u9A7B\u519B\u505C\u6218\u534F\u5B9A",
+      subtitle: "\u597D\u7ED3\u5C40 \u2022 \u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u4E0E\u683C\u91CC\u6208\u91CC\u643A\u624B\u6297\u51FB\u66B4\u96EA",
+      epilogue: "\u51ED\u501F\u7763\u519B\u5E9C\u5BC6\u7801\u5DE6\u8F6E\u4E0E\u8721\u5C01\u5BC6\u7535\uFF0C\u4F60\u8FEB\u4F7F\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u4E0E\u683C\u91CC\u6208\u91CC\u7ED3\u6210\u6218\u672F\u540C\u76DF\uFF0C\u5408\u529B\u5B88\u4F4F\u5341\u4E8C\u5C0F\u65F6\u5BD2\u591C\u4E2D\u7684\u6BCF\u4E00\u8282\u8F66\u53A2\u3002"
+    },
+    ending_27: {
+      title: "\u901A\u53E4\u65AF\u661F\u8FB0\u788E\u7247\u4E4B\u5951\u7EA6",
+      subtitle: "\u771F\u7ED3\u5C40 \u2022 \u4EE5\u788E\u7247\u4E0E\u661F\u76D8\u5B89\u629A\u82CD\u767D\u5148\u9A71",
+      epilogue: "\u5728\u51B0\u5C01\u6808\u6865\u9876\u7AEF\u5C06\u9ED1\u66DC\u77F3\u661F\u76D8\u7F57\u76D8\u4E0E\u901A\u53E4\u65AF\u9668\u77F3\u788E\u7247\u6821\u51C6\u5BF9\u9F50\uFF0C\u4F60\u4E0E\u82CD\u767D\u5148\u9A71\u7F14\u7ED3\u53E4\u8001\u5951\u7EA6\u2014\u2014\u66B4\u96EA\u88C2\u5F00\uFF0C\u91D1\u8272\u6781\u5149\u94FA\u6EE1\u957F\u7A7A\u3002"
+    },
+    ending_28: {
+      title: "08:00 \u8D1D\u52A0\u5C14\u6E56\u7834\u51B0\u8239\u7EDF\u5E05",
+      subtitle: "\u771F\u7ED3\u5C40 \u2022 \u5341\u4E8C\u5C0F\u65F6\u51C6\u70B9\u62B5\u8FBE\u4E0E\u7834\u51B0\u8230\u961F\u9ECE\u660E\u62A4\u822A",
+      epilogue: "08:00\u6574\uFF0C\u5348\u591C\u7279\u5FEB\u7A33\u7A33\u505C\u9760\u8D1D\u52A0\u5C14\u6E56\u7834\u51B0\u8239\u7801\u5934\uFF0C\u6C7D\u7B1B\u5728\u91D1\u8272\u6E56\u9762\u4E0A\u9F50\u9E23\u3002\u516B\u4F4D\u89D2\u8272\u5411\u4F60\u4F20\u5947\u7684\u5341\u4E8C\u5C0F\u65F6\u6307\u6325\u81F4\u656C\u3002"
+    }
+  },
+  es: {
+    ending_21: {
+      title: "Plaga del pabell\xF3n helado",
+      subtitle: "Final Mortal \u2022 Sucumbiste a la fiebre sin el Suero L\xE1zaro",
+      epilogue: "Al entrar en la sala de cuarentena sin el Suero Carmes\xED, las esporas cristalinas congelan tus pulmones mientras la Dra. Morozova sella las puertas."
+    },
+    ending_22: {
+      title: "Reclamado por el abismo de Tunguska",
+      subtitle: "Final Mortal \u2022 Descarrilado por El Heraldo P\xE1lido en el viaducto",
+      epilogue: "El Heraldo P\xE1lido invoca un pilar de escarcha magn\xE9tica azul desde el cr\xE1ter, partiendo las vigas de acero y precipitando la locomotora al abismo."
+    },
+    ending_23: {
+      title: "Bloqueo marcial del Directorio de Hierro",
+      subtitle: "Mal Final \u2022 Depuesto por el coronel Orlov en el vag\xF3n de mando",
+      epilogue: "El coronel Orlov te declara incapaz de mandar. Encadenado junto al mapa t\xE1ctico, ves a sus soldados convertir el expreso en un tren prisi\xF3n."
+    },
+    ending_24: {
+      title: "Secuestrado por el Sindicato Riel Negro",
+      subtitle: 'Mal Final \u2022 Superado por Grigori "El Chacal" Kirov',
+      epilogue: "Grigori Kirov detona los enganches en el viaducto de Tunguska y huye en trineos motorizados con el tesoro imperial, dejando tu tren varado."
+    },
+    ending_25: {
+      title: "Milagro de la Enfermer\xEDa L\xE1zaro",
+      subtitle: "Buen Final \u2022 Brote curado con el Suero Carmes\xED de Morozova",
+      epilogue: "Con el Suero L\xE1zaro, t\xFA y la Dra. Vera Morozova curan a cada pasajero antes del alba. Las cortinas se abren al sol al entrar en el Baikal."
+    },
+    ending_26: {
+      title: "Tregua de la Guarnici\xF3n Blindada",
+      subtitle: "Buen Final \u2022 Orlov y Kirov unidos contra la tormenta",
+      epilogue: "Con el Rev\xF3lver Cifrado y el Telegrama Sellado, fuerzas una alianza t\xE1ctica entre Orlov y Kirov para defender cada vag\xF3n durante las 12 horas."
+    },
+    ending_27: {
+      title: "Pacto de la Estrella de Tunguska",
+      subtitle: "Final Verdadero \u2022 El Heraldo P\xE1lido apaciguado con Fragmento y Astrolabio",
+      epilogue: "Al alinear el Astrolabio de Obsidiana con el Fragmento de Tunguska sobre el viaducto, sellas un pacto ancestral que disipa la tormenta en auroras doradas."
+    },
+    ending_28: {
+      title: "08:00 Almirante del Rompehielos Baikal",
+      subtitle: "Final Verdadero \u2022 Llegada triunfal tras 12 horas al amanecer",
+      epilogue: "A las 08:00 en punto, el Expreso de Medianoche atraca en el muelle del Baikal mientras los silbatos resuenan. Los 8 personajes saludan tu mando legendario."
+    }
+  },
+  hi: {
+    ending_21: {
+      title: "\u091C\u092E\u0947 \u0939\u0941\u090F \u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0935\u093E\u0930\u094D\u0921 \u0915\u0940 \u092E\u0939\u093E\u092E\u093E\u0930\u0940",
+      subtitle: "\u092E\u0943\u0924\u094D\u092F\u0941 \u0905\u0902\u0924 \u2022 \u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E \u0915\u0947 \u092C\u093F\u0928\u093E \u092B\u094D\u0930\u0949\u0938\u094D\u091F-\u0938\u094D\u092A\u094B\u0930 \u092C\u0941\u0916\u093E\u0930 \u0938\u0947 \u092E\u0943\u0924\u094D\u092F\u0941",
+      epilogue: "\u0915\u094D\u0930\u093F\u092E\u0938\u0928 \u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E \u0915\u0947 \u092C\u093F\u0928\u093E \u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0915\u0915\u094D\u0937 \u092E\u0947\u0902 \u091C\u093E\u0928\u0947 \u092A\u0930 \u0915\u094D\u0930\u093F\u0938\u094D\u091F\u0932\u0940\u092F \u092C\u0940\u091C\u093E\u0923\u0941 \u0906\u092A\u0915\u0947 \u092B\u0947\u092B\u0921\u093C\u094B\u0902 \u0915\u094B \u091C\u092E\u093E \u0926\u0947\u0924\u0947 \u0939\u0948\u0902 \u0914\u0930 \u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0926\u0930\u0935\u093E\u091C\u093C\u093E \u092C\u0902\u0926 \u0915\u0930 \u0926\u0947\u0924\u0940 \u0939\u0948\u0902\u0964"
+    },
+    ending_22: {
+      title: "\u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0915\u094D\u0930\u0947\u091F\u0930 \u0930\u0938\u093E\u0924\u0932 \u092E\u0947\u0902 \u0938\u092E\u093E\u0927\u093F",
+      subtitle: "\u092E\u0943\u0924\u094D\u092F\u0941 \u0905\u0902\u0924 \u2022 \u091C\u092E\u0940 \u0939\u0941\u0908 \u091F\u094D\u0930\u0947\u0938\u094D\u091F\u0932 \u092A\u0930 \u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0926\u094D\u0935\u093E\u0930\u093E \u092A\u091F\u0930\u0940 \u0938\u0947 \u0909\u0924\u093E\u0930\u093E \u0917\u092F\u093E",
+      epilogue: "\u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0928\u0940\u091A\u0947 \u0915\u094D\u0930\u0947\u091F\u0930 \u0938\u0947 \u0928\u0940\u0932\u0947 \u091A\u0941\u0902\u092C\u0915\u0940\u092F \u092A\u093E\u0932\u0947 \u0915\u093E \u0938\u094D\u0924\u0902\u092D \u0909\u0920\u093E\u0924\u093E \u0939\u0948, \u091C\u093F\u0938\u0938\u0947 \u0938\u094D\u091F\u0940\u0932 \u0915\u093E \u092A\u0941\u0932 \u091F\u0942\u091F \u091C\u093E\u0924\u093E \u0939\u0948 \u0914\u0930 \u0907\u0902\u091C\u0928 \u091A\u092E\u0915\u0924\u0940 \u0916\u093E\u0908 \u092E\u0947\u0902 \u0917\u093F\u0930 \u091C\u093E\u0924\u093E \u0939\u0948\u0964"
+    },
+    ending_23: {
+      title: "\u0932\u094C\u0939 \u0928\u093F\u0926\u0947\u0936\u093E\u0932\u092F \u0915\u093E \u092E\u093E\u0930\u094D\u0936\u0932 \u0932\u0949\u0915\u0906\u0909\u091F",
+      subtitle: "\u092C\u0941\u0930\u093E \u0905\u0902\u0924 \u2022 \u0915\u092E\u093E\u0902\u0921 \u0915\u094B\u091A \u092E\u0947\u0902 \u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u0926\u094D\u0935\u093E\u0930\u093E \u0905\u092A\u0926\u0938\u094D\u0925",
+      epilogue: "\u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u0906\u092A\u0915\u094B \u0915\u092E\u093E\u0928 \u0915\u0947 \u0905\u092F\u094B\u0917\u094D\u092F \u0918\u094B\u0937\u093F\u0924 \u0915\u0930 \u0926\u0947\u0924\u0947 \u0939\u0948\u0902\u0964 \u092C\u0947\u0921\u093C\u093F\u092F\u094B\u0902 \u092E\u0947\u0902 \u091C\u0915\u0921\u093C\u0947 \u0906\u092A \u0909\u0928\u0915\u0940 \u0938\u0947\u0928\u093E \u0915\u094B \u090F\u0915\u094D\u0938\u092A\u094D\u0930\u0947\u0938 \u0915\u094B \u0932\u094C\u0939 \u091C\u0947\u0932 \u091F\u094D\u0930\u0947\u0928 \u092E\u0947\u0902 \u092C\u0926\u0932\u0924\u0947 \u0926\u0947\u0916\u0924\u0947 \u0939\u0948\u0902\u0964"
+    },
+    ending_24: {
+      title: "\u092C\u094D\u0932\u0948\u0915-\u0930\u0947\u0932 \u0938\u093F\u0902\u0921\u093F\u0915\u0947\u091F \u0926\u094D\u0935\u093E\u0930\u093E \u0905\u092A\u0939\u0930\u0923",
+      subtitle: '\u092C\u0941\u0930\u093E \u0905\u0902\u0924 \u2022 \u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 "\u0926 \u091C\u0948\u0915\u0932" \u0915\u093F\u0930\u094B\u0935 \u0926\u094D\u0935\u093E\u0930\u093E \u092E\u093E\u0924',
+      epilogue: "\u0917\u094D\u0930\u093F\u0917\u094B\u0930\u0940 \u0915\u093F\u0930\u094B\u0935 \u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u092A\u0941\u0932 \u092A\u0930 \u0935\u093F\u0938\u094D\u092B\u094B\u091F \u0915\u0930 \u0936\u093E\u0939\u0940 \u0916\u091C\u093C\u093E\u0928\u0947 \u0915\u0947 \u0938\u093E\u0925 \u0938\u094D\u0932\u0947\u091C-\u0907\u0902\u091C\u0928 \u092A\u0930 \u092B\u0930\u093E\u0930 \u0939\u094B \u091C\u093E\u0924\u093E \u0939\u0948 \u0914\u0930 \u0906\u092A\u0915\u0940 \u091F\u0942\u091F\u0940 \u091F\u094D\u0930\u0947\u0928 \u092B\u0902\u0938 \u091C\u093E\u0924\u0940 \u0939\u0948\u0964"
+    },
+    ending_25: {
+      title: "\u0932\u093E\u091C\u093C\u0930\u0938 \u0907\u0928\u094D\u092B\u093C\u0930\u094D\u092E\u0930\u0940 \u0915\u093E \u091A\u092E\u0924\u094D\u0915\u093E\u0930",
+      subtitle: "\u0905\u091A\u094D\u091B\u093E \u0905\u0902\u0924 \u2022 \u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0915\u0947 \u0915\u094D\u0930\u093F\u092E\u0938\u0928 \u0938\u0940\u0930\u092E \u0938\u0947 \u092A\u094D\u0930\u0915\u094B\u092A \u0938\u092E\u093E\u092A\u094D\u0924",
+      epilogue: "\u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E \u0938\u0947 \u0906\u092A \u0914\u0930 \u0921\u0949. \u0935\u0947\u0930\u093E \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u092D\u094B\u0930 \u0938\u0947 \u092A\u0939\u0932\u0947 \u0939\u0930 \u0938\u0902\u0915\u094D\u0930\u092E\u093F\u0924 \u092F\u093E\u0924\u094D\u0930\u0940 \u0915\u094B \u0920\u0940\u0915 \u0915\u0930 \u0926\u0947\u0924\u0947 \u0939\u0948\u0902\u0964 \u092C\u0948\u0915\u093E\u0932 \u092A\u0939\u0941\u0901\u091A\u0924\u0947 \u0939\u0940 \u092A\u0930\u094D\u0926\u0947 \u0938\u0941\u0928\u0939\u0930\u0940 \u0927\u0942\u092A \u092E\u0947\u0902 \u0916\u0941\u0932\u0924\u0947 \u0939\u0948\u0902\u0964"
+    },
+    ending_26: {
+      title: "\u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0917\u0948\u0930\u0940\u0938\u0928 \u0915\u0940 \u092F\u0941\u0926\u094D\u0927\u0935\u093F\u0930\u093E\u092E \u0938\u0902\u0927\u093F",
+      subtitle: "\u0905\u091A\u094D\u091B\u093E \u0905\u0902\u0924 \u2022 \u0924\u0942\u092B\u093C\u093E\u0928 \u0915\u0947 \u0916\u093F\u0932\u093E\u092B \u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u0914\u0930 \u0915\u093F\u0930\u094B\u0935 \u090F\u0915\u091C\u0941\u091F",
+      epilogue: "\u0938\u093E\u0907\u092B\u0930 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930 \u0914\u0930 \u0938\u0940\u0932\u092C\u0902\u0926 \u0924\u093E\u0930 \u0915\u0947 \u092C\u0932 \u092A\u0930 \u0906\u092A \u0913\u0930\u094D\u0932\u094B\u0935 \u0914\u0930 \u0915\u093F\u0930\u094B\u0935 \u0915\u0947 \u092C\u0940\u091A \u0938\u093E\u092E\u0930\u093F\u0915 \u0938\u0902\u0927\u093F \u0915\u0930\u093E\u0924\u0947 \u0939\u0948\u0902, \u091C\u093F\u0938\u0938\u0947 12 \u0918\u0902\u091F\u0947 \u0939\u0930 \u0921\u093F\u092C\u094D\u092C\u093E \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0930\u0939\u0924\u093E \u0939\u0948\u0964"
+    },
+    ending_27: {
+      title: "\u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0938\u094D\u091F\u093E\u0930-\u0936\u093E\u0930\u094D\u0921 \u0915\u0940 \u0938\u0902\u0927\u093F",
+      subtitle: "\u0905\u0938\u0932\u0940 \u0905\u0902\u0924 \u2022 \u091F\u0941\u0915\u0921\u093C\u0947 \u0914\u0930 \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u0938\u0947 \u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0936\u093E\u0902\u0924",
+      epilogue: "\u091C\u092E\u0947 \u092A\u0941\u0932 \u092A\u0930 \u0911\u092C\u094D\u0938\u093F\u0921\u093F\u092F\u0928 \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u0914\u0930 \u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u091F\u0941\u0915\u0921\u093C\u0947 \u0915\u094B \u0938\u0902\u0930\u0947\u0916\u093F\u0924 \u0915\u0930 \u0906\u092A \u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0938\u0947 \u092A\u094D\u0930\u093E\u091A\u0940\u0928 \u0938\u0902\u0927\u093F \u0915\u0930\u0924\u0947 \u0939\u0948\u0902 \u0914\u0930 \u092C\u0930\u094D\u092B\u0940\u0932\u093E \u0924\u0942\u092B\u093C\u093E\u0928 \u0938\u0941\u0928\u0939\u0930\u0940 \u0911\u0930\u094B\u0930\u093E \u092E\u0947\u0902 \u092C\u0926\u0932 \u091C\u093E\u0924\u093E \u0939\u0948\u0964"
+    },
+    ending_28: {
+      title: "08:00 \u092C\u0948\u0915\u093E\u0932 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u0915\u0947 \u090F\u0921\u092E\u093F\u0930\u0932",
+      subtitle: "\u0905\u0938\u0932\u0940 \u0905\u0902\u0924 \u2022 \u092D\u094B\u0930 \u092E\u0947\u0902 12 \u0918\u0902\u091F\u0947 \u0915\u0940 \u092D\u0935\u094D\u092F \u092F\u093E\u0924\u094D\u0930\u093E \u0914\u0930 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u090F\u0938\u094D\u0915\u0949\u0930\u094D\u091F",
+      epilogue: "\u0920\u0940\u0915 08:00 \u092C\u091C\u0947 \u092E\u093F\u0921\u0928\u093E\u0907\u091F \u090F\u0915\u094D\u0938\u092A\u094D\u0930\u0947\u0938 \u092C\u0948\u0915\u093E\u0932 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u0921\u0949\u0915 \u092A\u0930 \u0930\u0941\u0915\u0924\u0940 \u0939\u0948\u0964 \u0938\u0941\u0928\u0939\u0930\u0947 \u092A\u093E\u0928\u0940 \u092A\u0930 \u0938\u0940\u091F\u093F\u092F\u093E\u0902 \u0917\u0942\u0902\u091C\u0924\u0940 \u0939\u0948\u0902 \u0914\u0930 \u0938\u092D\u0940 8 \u092A\u093E\u0924\u094D\u0930 \u0906\u092A\u0915\u094B \u0938\u0932\u093E\u092E \u0915\u0930\u0924\u0947 \u0939\u0948\u0902\u0964"
+    }
+  },
+  ar: {
+    ending_21: {
+      title: "\u0648\u0628\u0627\u0621 \u062C\u0646\u0627\u062D \u0627\u0644\u062D\u062C\u0631 \u0627\u0644\u0645\u062A\u062C\u0645\u062F",
+      subtitle: "\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0645\u0648\u062A \u2022 \u0627\u0644\u0627\u0633\u062A\u0633\u0644\u0627\u0645 \u0644\u062D\u0645\u0649 \u0627\u0644\u0623\u0628\u0648\u0627\u063A \u062F\u0648\u0646 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633",
+      epilogue: "\u0628\u062F\u062E\u0648\u0644 \u062C\u0646\u0627\u062D \u0627\u0644\u062D\u062C\u0631 \u062F\u0648\u0646 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0627\u0644\u0642\u0631\u0645\u0632\u064A\u060C \u062A\u062A\u062C\u0645\u062F \u0631\u0626\u062A\u0627\u0643 \u0628\u0627\u0644\u0628\u0648\u063A \u0627\u0644\u0628\u0644\u0648\u0631\u064A \u0628\u064A\u0646\u0645\u0627 \u062A\u063A\u0644\u0642 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627 \u0627\u0644\u0623\u0628\u0648\u0627\u0628 \u0627\u0644\u0632\u062C\u0627\u062C\u064A\u0629."
+    },
+    ending_22: {
+      title: "\u0627\u0628\u062A\u0644\u0639\u062A\u0647 \u0647\u0627\u0648\u064A\u0629 \u0641\u0648\u0647\u0629 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627",
+      subtitle: "\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0645\u0648\u062A \u2022 \u062E\u0631\u0648\u062C \u0627\u0644\u0642\u0637\u0627\u0631 \u0639\u0646 \u0645\u0633\u0627\u0631\u0647 \u0628\u064A\u062F \u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628",
+      epilogue: "\u064A\u0633\u062A\u062F\u0639\u064A \u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u0639\u0645\u0648\u062F\u0627\u064B \u0645\u0646 \u0627\u0644\u0635\u0642\u064A\u0639 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A \u0627\u0644\u0623\u0632\u0631\u0642 \u0645\u0646 \u0627\u0644\u0641\u0648\u0647\u0629\u060C \u0645\u062D\u0637\u0645\u0627\u064B \u0639\u0648\u0627\u0631\u0636 \u0627\u0644\u062C\u0633\u0631 \u0648\u0645\u064F\u0633\u0642\u0637\u0627\u064B \u0627\u0644\u0642\u0627\u0637\u0631\u0629 \u0641\u064A \u0627\u0644\u0647\u0627\u0648\u064A\u0629."
+    },
+    ending_23: {
+      title: "\u0627\u0644\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0639\u0631\u0641\u064A \u0644\u0644\u0645\u062F\u064A\u0631\u064A\u0629 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629",
+      subtitle: "\u0646\u0647\u0627\u064A\u0629 \u0633\u064A\u0626\u0629 \u2022 \u0639\u0632\u0644\u0643 \u0628\u064A\u062F \u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u0641\u064A \u0639\u0631\u0628\u0629 \u0627\u0644\u0642\u064A\u0627\u062F\u0629",
+      epilogue: "\u064A\u0639\u0644\u0646\u0643 \u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D \u0644\u0644\u0642\u064A\u0627\u062F\u0629. \u0645\u0642\u064A\u062F\u0627\u064B \u0628\u0627\u0644\u0623\u063A\u0644\u0627\u0644 \u0642\u0631\u0628 \u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0627\u0644\u062A\u0643\u062A\u064A\u0643\u064A\u0629\u060C \u062A\u0634\u0627\u0647\u062F \u062C\u0646\u0648\u062F\u0647 \u064A\u062D\u0648\u0644\u0648\u0646 \u0627\u0644\u0642\u0637\u0627\u0631 \u0625\u0644\u0649 \u0633\u062C\u0646 \u062D\u062F\u064A\u062F\u064A."
+    },
+    ending_24: {
+      title: "\u0627\u062E\u062A\u0637\u0627\u0641 \u0646\u0642\u0627\u0628\u0629 \u0627\u0644\u0633\u0643\u0629 \u0627\u0644\u0633\u0648\u062F\u0627\u0621",
+      subtitle: '\u0646\u0647\u0627\u064A\u0629 \u0633\u064A\u0626\u0629 \u2022 \u0627\u0644\u062A\u0641\u0648\u0642 \u0639\u0644\u064A\u0643 \u0645\u0646 \u063A\u0631\u064A\u063A\u0648\u0631\u064A "\u0627\u0628\u0646 \u0622\u0648\u0649" \u0643\u064A\u0631\u0648\u0641',
+      epilogue: "\u064A\u0641\u062C\u0631 \u063A\u0631\u064A\u063A\u0648\u0631\u064A \u0643\u064A\u0631\u0648\u0641 \u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0639\u0631\u0628\u0627\u062A \u0639\u0646\u062F \u062C\u0633\u0631 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627 \u0648\u064A\u0647\u0631\u0628 \u0628\u0643\u0646\u0632 \u0627\u0644\u0625\u0645\u0628\u0631\u0627\u0637\u0648\u0631\u064A\u0629 \u0639\u0644\u0649 \u0632\u0644\u0627\u062C\u0627\u062A \u0622\u0644\u064A\u0629 \u062A\u0627\u0631\u0643\u0627\u064B \u0642\u0637\u0627\u0631\u0643 \u0645\u0639\u0637\u0644\u0627\u064B."
+    },
+    ending_25: {
+      title: "\u0645\u0639\u062C\u0632\u0629 \u0639\u064A\u0627\u062F\u0629 \u0644\u0627\u0632\u0627\u0631\u0648\u0633",
+      subtitle: "\u0646\u0647\u0627\u064A\u0629 \u062C\u064A\u062F\u0629 \u2022 \u0634\u0641\u0627\u0621 \u0627\u0644\u0648\u0628\u0627\u0621 \u0628\u0645\u0635\u0644 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627 \u0627\u0644\u0642\u0631\u0645\u0632\u064A",
+      epilogue: "\u0628\u0641\u0636\u0644 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633\u060C \u062A\u0639\u0627\u0644\u062C \u0623\u0646\u062A \u0648\u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0641\u064A\u0631\u0627 \u0643\u0644 \u0645\u0635\u0627\u0628 \u0642\u0628\u0644 \u0627\u0644\u0641\u062C\u0631. \u062A\u0646\u0641\u062A\u062D \u0627\u0644\u0633\u062A\u0627\u0626\u0631 \u0639\u0644\u0649 \u0634\u0645\u0633 \u062F\u0627\u0641\u0626\u0629 \u0639\u0646\u062F \u062F\u062E\u0648\u0644 \u0628\u062D\u064A\u0631\u0629 \u0628\u0627\u064A\u0643\u0627\u0644."
+    },
+    ending_26: {
+      title: "\u0647\u062F\u0646\u0629 \u0627\u0644\u062D\u0627\u0645\u064A\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629",
+      subtitle: "\u0646\u0647\u0627\u064A\u0629 \u062C\u064A\u062F\u0629 \u2022 \u062A\u0648\u062D\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641 \u0648\u0643\u064A\u0631\u0648\u0641 \u0636\u062F \u0627\u0644\u0639\u0627\u0635\u0641\u0629",
+      epilogue: "\u0628\u0645\u0633\u062F\u0633 \u0627\u0644\u0634\u064A\u0641\u0631\u0629 \u0648\u0627\u0644\u0628\u0631\u0642\u064A\u0629 \u0627\u0644\u0645\u062E\u062A\u0648\u0645\u0629\u060C \u062A\u062C\u0628\u0631 \u0623\u0648\u0631\u0644\u0648\u0641 \u0648\u0643\u064A\u0631\u0648\u0641 \u0639\u0644\u0649 \u062A\u062D\u0627\u0644\u0641 \u062A\u0643\u062A\u064A\u0643\u064A \u064A\u062D\u0645\u064A \u0643\u0644 \u0639\u0631\u0628\u0629 \u0637\u0648\u0627\u0644 \u0627\u0644\u0644\u064A\u0644."
+    },
+    ending_27: {
+      title: "\u0639\u0647\u062F \u0634\u0638\u064A\u0629 \u0646\u062C\u0645 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627",
+      subtitle: "\u0627\u0644\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u2022 \u062A\u0647\u062F\u0626\u0629 \u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u0628\u0627\u0644\u0634\u0638\u064A\u0629 \u0648\u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628",
+      epilogue: "\u0628\u0645\u062D\u0627\u0630\u0627\u0629 \u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628 \u0627\u0644\u0633\u0628\u062C\u064A \u0645\u0639 \u0634\u0638\u064A\u0629 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627 \u0623\u0639\u0644\u0649 \u0627\u0644\u062C\u0633\u0631\u060C \u062A\u0628\u0631\u0645 \u0639\u0647\u062F\u0627\u064B \u0642\u062F\u064A\u0645\u0627\u064B \u064A\u0628\u062F\u062F \u0627\u0644\u0639\u0627\u0635\u0641\u0629 \u0625\u0644\u0649 \u0634\u0641\u0642 \u0630\u0647\u0628\u064A."
+    },
+    ending_28: {
+      title: "08:00 \u0623\u0645\u064A\u0631\u0627\u0644 \u0643\u0627\u0633\u062D\u0629 \u0627\u0644\u062C\u0644\u064A\u062F \u0628\u0627\u064A\u0643\u0627\u0644",
+      subtitle: "\u0627\u0644\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u2022 \u0648\u0635\u0648\u0644 \u0623\u0633\u0637\u0648\u0631\u064A \u0628\u0639\u062F 12 \u0633\u0627\u0639\u0629 \u0639\u0646\u062F \u0627\u0644\u0641\u062C\u0631",
+      epilogue: "\u0639\u0646\u062F 08:00 \u062A\u0645\u0627\u0645\u0627\u064B\u060C \u064A\u0631\u0633\u0648 \u0627\u0644\u0642\u0637\u0627\u0631 \u0639\u0644\u0649 \u0631\u0635\u064A\u0641 \u0628\u0627\u064A\u0643\u0627\u0644 \u0648\u0633\u0637 \u062F\u0648\u064A \u0627\u0644\u0635\u0627\u0641\u0631\u0627\u062A. \u064A\u062D\u064A\u064A \u0627\u0644\u0623\u0628\u0637\u0627\u0644 \u0627\u0644\u062B\u0645\u0627\u0646\u064A\u0629 \u0642\u064A\u0627\u062F\u062A\u0643 \u0627\u0644\u0623\u0633\u0637\u0648\u0631\u064A\u0629."
+    }
+  },
+  pt: {
+    ending_21: {
+      title: "Praga da Ala de Quarentena Gelada",
+      subtitle: "Final Mortal \u2022 Sucumbiu \xE0 febre sem o Soro L\xE1zaro",
+      epilogue: "Ao entrar na ala violada sem o Soro Carmesim, esporos cristalinos congelam seus pulm\xF5es enquanto a Dra. Morozova tranca as portas."
+    },
+    ending_22: {
+      title: "Reivindicado pelo Abismo de Tunguska",
+      subtitle: "Final Mortal \u2022 Descarrilado pelo Arauto P\xE1lido no viaduto",
+      epilogue: "O Arauto P\xE1lido invoca um pilar de geada magn\xE9tica azul da cratera, partindo as vigas de a\xE7o e lan\xE7ando a locomotiva no abismo."
+    },
+    ending_23: {
+      title: "Bloqueio Marcial do Diret\xF3rio de Ferro",
+      subtitle: "Final Ruim \u2022 Deposto pelo coronel Orlov no vag\xE3o de comando",
+      epilogue: "O coronel Orlov declara voc\xEA incapaz de comandar. Acorrentado ao lado do mapa t\xE1tico, v\xEA seus soldados transformarem o expresso em trem-pris\xE3o."
+    },
+    ending_24: {
+      title: "Sequestrado pelo Sindicato Trilho Negro",
+      subtitle: 'Final Ruim \u2022 Superado por Grigori "O Chacal" Kirov',
+      epilogue: "Grigori Kirov detona os engates no viaduto e foge em tren\xF3s motorizados com o tesouro imperial, deixando seu trem avariado para tr\xE1s."
+    },
+    ending_25: {
+      title: "Milagre da Enfermaria L\xE1zaro",
+      subtitle: "Bom Final \u2022 Surto curado com o Soro Carmesim de Morozova",
+      epilogue: "Com o Soro L\xE1zaro, voc\xEA e a Dra. Vera Morozova curam cada passageiro antes do amanhecer. As cortinas se abrem ao sol na chegada ao Baikal."
+    },
+    ending_26: {
+      title: "Tr\xE9gua da Guarni\xE7\xE3o Blindada",
+      subtitle: "Bom Final \u2022 Orlov e Kirov unidos contra a tempestade",
+      epilogue: "Com o Rev\xF3lver Cifrado e o Telegrama Selado, voc\xEA for\xE7a uma alian\xE7a t\xE1tica entre Orlov e Kirov para defender cada vag\xE3o pelas 12 horas."
+    },
+    ending_27: {
+      title: "Pacto do Fragmento Estelar de Tunguska",
+      subtitle: "Final Verdadeiro \u2022 Arauto P\xE1lido apaziguado com Fragmento e Astrol\xE1bio",
+      epilogue: "Alinhando o Astrol\xE1bio de Obsidiana ao Fragmento de Tunguska no viaduto, voc\xEA sela um pacto ancestral que abre a nevasca em auroras douradas."
+    },
+    ending_28: {
+      title: "08:00 Almirante do Quebra-Gelo Baikal",
+      subtitle: "Final Verdadeiro \u2022 Chegada triunfal ap\xF3s 12 horas ao amanhecer",
+      epilogue: "\xC0s 08:00 em ponto, o Expresso atraca no terminal do Baikal sob apitos estrondosos. Os 8 personagens sa\xFAdam seu comando lend\xE1rio."
+    }
+  },
+  fr: {
+    ending_21: {
+      title: "Peste du pavillon de quarantaine gel\xE9",
+      subtitle: "Fin Mortelle \u2022 Terrass\xE9 par les spores sans le S\xE9rum Lazare",
+      epilogue: "En entrant dans le pavillon sans le S\xE9rum Pourpre, des spores cristallines g\xE8lent vos poumons tandis que la Dre Morozova verrouille les portes."
+    },
+    ending_22: {
+      title: "Englouti par l\u2019ab\xEEme de Toungouska",
+      subtitle: "Fin Mortelle \u2022 D\xE9raill\xE9 par le H\xE9raut P\xE2le sur le viaduc",
+      epilogue: "Le H\xE9raut P\xE2le dresse un pilier de givre magn\xE9tique depuis le crat\xE8re, brisant les poutres d\u2019acier et pr\xE9cipitant le train dans l\u2019ab\xEEme."
+    },
+    ending_23: {
+      title: "Verrouillage martial du Directoire",
+      subtitle: "Mauvaise Fin \u2022 Destitu\xE9 par Orlov dans le wagon de commandement",
+      epilogue: "Le colonel Orlov vous d\xE9clare inapte. Encha\xEEn\xE9 pr\xE8s de la carte tactique, vous voyez ses soldats transformer l\u2019express en train-prison."
+    },
+    ending_24: {
+      title: "D\xE9tourn\xE9 par le Syndicat du Rail Noir",
+      subtitle: "Mauvaise Fin \u2022 Dup\xE9 par Grigori \xAB Le Chacal \xBB Kirov",
+      epilogue: "Grigori Kirov fait sauter les attelages sur le viaduc et s\u2019enfuit en tra\xEEneau \xE0 moteur avec le tr\xE9sor imp\xE9rial, laissant votre train bloqu\xE9."
+    },
+    ending_25: {
+      title: "Miracle de l\u2019Infirmerie Lazare",
+      subtitle: "Bonne Fin \u2022 \xC9pid\xE9mie gu\xE9rie par le S\xE9rum de Morozova",
+      epilogue: "Avec le S\xE9rum Lazare, vous et la Dre Vera Morozova gu\xE9rissez chaque passager avant l\u2019aube. Les rideaux s\u2019ouvrent sur le soleil du Ba\xEFkal."
+    },
+    ending_26: {
+      title: "Tr\xEAve de la Garnison Blind\xE9e",
+      subtitle: "Bonne Fin \u2022 Orlov et Kirov unis face \xE0 la temp\xEAte",
+      epilogue: "Appuy\xE9 par le Revolver Chiffr\xE9 et le T\xE9l\xE9gramme Scell\xE9, vous imposez une alliance tactique \xE0 Orlov et Kirov pour prot\xE9ger chaque wagon."
+    },
+    ending_27: {
+      title: "Pacte de l\u2019\xC9clat Stellaire de Toungouska",
+      subtitle: "Vraie Fin \u2022 Le H\xE9raut P\xE2le apais\xE9 par l\u2019\xC9clat et l\u2019Astrolabe",
+      epilogue: "En alignant l\u2019Astrolabe d\u2019Obsidienne et l\u2019\xC9clat sur le viaduc gel\xE9, vous scellez un pacte ancien qui change le blizzard en aurores dor\xE9es."
+    },
+    ending_28: {
+      title: "08:00 Amiral du Brise-Glace Ba\xEFkal",
+      subtitle: "Vraie Fin \u2022 Arriv\xE9e triomphale de 12 heures \xE0 l\u2019aube",
+      epilogue: "\xC0 08:00 pile, le Midnight Express accoste au terminal du Ba\xEFkal sous les sifflets. Les 8 personnages saluent votre commandement l\xE9gendaire."
+    }
+  },
+  ja: {
+    ending_21: {
+      title: "\u6C37\u7D50\u9694\u96E2\u75C5\u68DF\u306E\u75AB\u75C5",
+      subtitle: "\u6B7B\u4EA1\u30A8\u30F3\u30C9 \u2022 \u30E9\u30B6\u30ED\u8840\u6E05\u306A\u3057\u3067\u6C37\u971C\u80DE\u5B50\u71B1\u306B\u5012\u308C\u308B",
+      epilogue: "\u6DF1\u7D05\u306E\u30E9\u30B6\u30ED\u8840\u6E05\u3092\u6301\u305F\u305A\u9694\u96E2\u5BA4\u306B\u5165\u308A\u3001\u7D50\u6676\u80DE\u5B50\u304C\u80BA\u3092\u51CD\u3089\u305B\u308B\u4E2D\u3001\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u306F\u30AC\u30E9\u30B9\u6249\u3092\u5C01\u5370\u3057\u305F\u3002"
+    },
+    ending_22: {
+      title: "\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u30FB\u30AF\u30EC\u30FC\u30BF\u30FC\u306E\u6DF1\u6DF5",
+      subtitle: "\u6B7B\u4EA1\u30A8\u30F3\u30C9 \u2022 \u6C37\u7D50\u9244\u6A4B\u3067\u84BC\u767D\u306E\u5148\u99C6\u8005\u306B\u8131\u7DDA\u3055\u305B\u3089\u308C\u308B",
+      epilogue: "\u84BC\u767D\u306E\u5148\u99C6\u8005\u304C\u30AF\u30EC\u30FC\u30BF\u30FC\u304B\u3089\u9752\u3044\u78C1\u6C17\u6C37\u67F1\u3092\u547C\u3073\u8D77\u3053\u3057\u3001\u9244\u6A4B\u3092\u6298\u3063\u3066\u6A5F\u95A2\u8ECA\u3092\u8F1D\u304F\u6DF1\u6DF5\u3078\u3068\u843D\u3068\u3057\u305F\u3002"
+    },
+    ending_23: {
+      title: "\u9244\u8840\u7DCF\u76E3\u90E8\u306E\u8ECD\u4E8B\u5C01\u9396",
+      subtitle: "\u30D0\u30C3\u30C9\u30A8\u30F3\u30C9 \u2022 \u88C5\u7532\u53F8\u4EE4\u8ECA\u3067\u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u306B\u89E3\u4EFB\u3055\u308C\u308B",
+      epilogue: "\u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u306F\u3042\u306A\u305F\u306E\u6307\u63EE\u6A29\u3092\u5265\u596A\u3057\u305F\u3002\u4F5C\u6226\u5730\u56F3\u306E\u508D\u3089\u306B\u7E4B\u304C\u308C\u3001\u7279\u6025\u304C\u9244\u306E\u76E3\u7344\u5217\u8ECA\u3078\u5909\u308F\u308B\u306E\u3092\u898B\u5C4A\u3051\u308B\u3002"
+    },
+    ending_24: {
+      title: "\u9ED2\u8ECC\u30B7\u30F3\u30B8\u30B1\u30FC\u30C8\u306E\u4E57\u3063\u53D6\u308A",
+      subtitle: "\u30D0\u30C3\u30C9\u30A8\u30F3\u30C9 \u2022 \u201C\u30B8\u30E3\u30C3\u30AB\u30EB\u201D \u30B0\u30EA\u30B4\u30EA\u30FC\u306B\u51FA\u3057\u629C\u304B\u308C\u308B",
+      epilogue: "\u30B0\u30EA\u30B4\u30EA\u30FC\u30FB\u30AD\u30ED\u30D5\u306F\u9244\u6A4B\u3067\u9023\u7D50\u7206\u85AC\u3092\u7206\u7834\u3057\u3001\u7687\u5BA4\u91D1\u5EAB\u3092\u596A\u3063\u3066\u96EA\u4E0A\u8ECA\u3067\u9003\u8D70\u3002\u6B8B\u3055\u308C\u305F\u5217\u8ECA\u306F\u7ACB\u3061\u5F80\u751F\u3057\u305F\u3002"
+    },
+    ending_25: {
+      title: "\u30E9\u30B6\u30ED\u533B\u52D9\u5BA4\u306E\u5947\u8DE1",
+      subtitle: "\u30B0\u30C3\u30C9\u30A8\u30F3\u30C9 \u2022 \u30E2\u30ED\u30BE\u30EF\u306E\u6DF1\u7D05\u8840\u6E05\u3067\u611F\u67D3\u8005\u3092\u5B8C\u6CBB",
+      epilogue: "\u6DF1\u7D05\u306E\u30E9\u30B6\u30ED\u8840\u6E05\u306B\u3088\u308A\u3001\u3042\u306A\u305F\u3068\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u306F\u591C\u660E\u3051\u524D\u306B\u5168\u54E1\u3092\u6551\u3063\u305F\u3002\u671D\u65E5\u306E\u4E2D\u3067\u9694\u96E2\u30AB\u30FC\u30C6\u30F3\u304C\u958B\u304D\u3001\u5217\u8ECA\u306F\u30D0\u30A4\u30AB\u30EB\u3078\u5165\u308B\u3002"
+    },
+    ending_26: {
+      title: "\u88C5\u7532\u99D0\u5C6F\u8ECA\u4E21\u306E\u505C\u6226",
+      subtitle: "\u30B0\u30C3\u30C9\u30A8\u30F3\u30C9 \u2022 \u30AA\u30EB\u30ED\u30D5\u3068\u30B0\u30EA\u30B4\u30EA\u30FC\u304C\u5D50\u306B\u7ACB\u3061\u5411\u304B\u3044\u5171\u95D8",
+      epilogue: "\u6697\u53F7\u62F3\u9283\u3068\u5C01\u5370\u96FB\u5831\u3092\u80CC\u666F\u306B\u3001\u3042\u306A\u305F\u306F\u30AA\u30EB\u30ED\u30D5\u3068\u30AD\u30ED\u30D5\u3092\u6226\u8853\u540C\u76DF\u3078\u3068\u5C0E\u304D\u300112\u6642\u9593\u306E\u591C\u3092\u901A\u3057\u3066\u5168\u8ECA\u4E21\u3092\u5B88\u308A\u629C\u3044\u305F\u3002"
+    },
+    ending_27: {
+      title: "\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u661F\u7247\u306E\u76DF\u7D04",
+      subtitle: "\u30C8\u30A5\u30EB\u30FC\u30A8\u30F3\u30C9 \u2022 \u6B20\u7247\u3068\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u3067\u84BC\u767D\u306E\u5148\u99C6\u8005\u3092\u93AE\u3081\u308B",
+      epilogue: "\u6C37\u7D50\u9244\u6A4B\u306E\u4E0A\u3067\u9ED2\u66DC\u77F3\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u3068\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u661F\u7247\u3092\u5171\u9CF4\u3055\u305B\u3001\u53E4\u306E\u76DF\u7D04\u3092\u7D50\u3076\u2014\u5439\u96EA\u304C\u5272\u308C\u3001\u9EC4\u91D1\u306E\u30AA\u30FC\u30ED\u30E9\u304C\u7A7A\u3092\u6E80\u305F\u3057\u305F\u3002"
+    },
+    ending_28: {
+      title: "08:00 \u30D0\u30A4\u30AB\u30EB\u7815\u6C37\u8239\u306E\u63D0\u7763",
+      subtitle: "\u30C8\u30A5\u30EB\u30FC\u30A8\u30F3\u30C9 \u2022 12\u6642\u9593\u5B9A\u523B\u5230\u7740\u3068\u591C\u660E\u3051\u306E\u7815\u6C37\u8266\u968A\u8B77\u885B",
+      epilogue: "08:00\u3061\u3087\u3046\u3069\u3001\u30DF\u30C3\u30C9\u30CA\u30A4\u30C8\u30FB\u30A8\u30AF\u30B9\u30D7\u30EC\u30B9\u306F\u9EC4\u91D1\u306E\u6C34\u9762\u8F1D\u304F\u30D0\u30A4\u30AB\u30EB\u7815\u6C37\u8239\u57E0\u982D\u3078\u63A5\u5CB8\u30028\u4EBA\u5168\u54E1\u304C\u4F1D\u8AAC\u306E\u6307\u63EE\u306B\u656C\u793C\u3057\u305F\u3002"
+    }
+  },
+  ko: {
+    ending_21: {
+      title: "\uC5BC\uC5B4\uBD99\uC740 \uACA9\uB9AC \uBCD1\uB3D9\uC758 \uC5ED\uBCD1",
+      subtitle: "\uC0AC\uB9DD \uC5D4\uB529 \u2022 \uB77C\uC790\uB85C \uD608\uCCAD \uC5C6\uC774 \uC11C\uB9AC \uD3EC\uC790\uC5F4\uB85C \uC4F0\uB7EC\uC9C0\uB2E4",
+      epilogue: "\uC9C4\uD64D\uBE5B \uB77C\uC790\uB85C \uD608\uCCAD \uC5C6\uC774 \uACA9\uB9AC\uC2E4\uC5D0 \uB4E4\uC5B4\uAC00 \uACB0\uC815 \uD3EC\uC790\uAC00 \uD3D0\uB97C \uC5BC\uB9AC\uB294 \uAC00\uC6B4\uB370 \uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uAC00 \uC720\uB9AC\uBB38\uC744 \uBD09\uC1C4\uD55C\uB2E4."
+    },
+    ending_22: {
+      title: "\uD241\uAD6C\uC2A4\uCE74 \uBD84\uD654\uAD6C \uC2EC\uC5F0\uC73C\uB85C \uCD94\uB77D",
+      subtitle: "\uC0AC\uB9DD \uC5D4\uB529 \u2022 \uC5BC\uC5B4\uBD99\uC740 \uCCA0\uAD50\uC5D0\uC11C \uCC3D\uBC31\uD55C \uC804\uC870\uC5D0 \uC758\uD574 \uD0C8\uC120",
+      epilogue: "\uCC3D\uBC31\uD55C \uC804\uC870\uAC00 \uBD84\uD654\uAD6C \uC544\uB798\uC11C \uD478\uB978 \uC790\uAE30 \uC11C\uB9AC \uAE30\uB465\uC744 \uC18C\uD658\uD574 \uCCA0\uAD50\uB97C \uBD80\uB7EC\uB728\uB9AC\uACE0 \uAE30\uAD00\uCC28\uB97C \uBE5B\uB098\uB294 \uC2EC\uC5F0\uC73C\uB85C \uB5A8\uC5B4\uB728\uB838\uB2E4."
+    },
+    ending_23: {
+      title: "\uCCA0\uD608 \uCD1D\uAC10\uBD80\uC758 \uACC4\uC5C4 \uBD09\uC1C4",
+      subtitle: "\uBC30\uB4DC \uC5D4\uB529 \u2022 \uC7A5\uAC11 \uC9C0\uD718\uCC28\uC5D0\uC11C \uC624\uB97C\uB85C\uD504 \uB300\uB839\uC5D0\uAC8C \uD574\uC784",
+      epilogue: "\uC624\uB97C\uB85C\uD504 \uB300\uB839\uC740 \uB2F9\uC2E0\uC758 \uC9C0\uD718\uAD8C\uC744 \uBC15\uD0C8\uD588\uB2E4. \uC791\uC804 \uC9C0\uB3C4 \uC606\uC5D0 \uBB36\uC778 \uCC44 \uC5F4\uCC28\uAC00 \uCCA0\uC81C \uAC10\uC625 \uC5F4\uCC28\uB85C \uBCC0\uD558\uB294 \uAC83\uC744 \uC9C0\uCF1C\uBCF8\uB2E4."
+    },
+    ending_24: {
+      title: "\uAC80\uC740 \uCCA0\uB85C \uC2E0\uB514\uCF00\uC774\uD2B8\uC758 \uD0C8\uCDE8",
+      subtitle: '\uBC30\uB4DC \uC5D4\uB529 \u2022 "\uC790\uCE7C" \uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504\uC5D0\uAC8C \uD5C8\uB97C \uCC14\uB9AC\uB2E4',
+      epilogue: "\uADF8\uB9AC\uACE0\uB9AC \uD0A4\uB85C\uD504\uAC00 \uCCA0\uAD50\uC5D0\uC11C \uC5F0\uACB0 \uD3ED\uC57D\uC744 \uD130\uB728\uB9AC\uACE0 \uD669\uC2E4 \uAE08\uACE0\uC640 \uD568\uAED8 \uC370\uB9E4 \uAE30\uAD00\uCC28\uB85C \uB3C4\uC8FC\uD574 \uB9DD\uAC00\uC9C4 \uC5F4\uCC28\uB9CC \uB0A8\uC558\uB2E4."
+    },
+    ending_25: {
+      title: "\uB77C\uC790\uB85C \uC758\uBB34\uC2E4\uC758 \uAE30\uC801",
+      subtitle: "\uAD7F \uC5D4\uB529 \u2022 \uBAA8\uB85C\uC870\uBC14\uC758 \uC9C4\uD64D \uD608\uCCAD\uC73C\uB85C \uC804\uC5FC\uBCD1 \uC644\uCE58",
+      epilogue: "\uB77C\uC790\uB85C \uD608\uCCAD\uC73C\uB85C \uB2F9\uC2E0\uACFC \uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uB294 \uB3D9\uD2B8\uAE30 \uC804 \uBAA8\uB4E0 \uD658\uC790\uB97C \uCE58\uB8CC\uD588\uB2E4. \uB530\uB73B\uD55C \uD587\uC0B4 \uC18D\uC5D0 \uACA9\uB9AC \uCEE4\uD2BC\uC774 \uC5F4\uB9AC\uBA70 \uBC14\uC774\uCE7C\uC5D0 \uC785\uC131\uD55C\uB2E4."
+    },
+    ending_26: {
+      title: "\uC7A5\uAC11 \uC8FC\uB454 \uCC28\uB7C9\uC758 \uD734\uC804",
+      subtitle: "\uAD7F \uC5D4\uB529 \u2022 \uD3ED\uD48D\uC5D0 \uB9DE\uC11C \uC624\uB97C\uB85C\uD504\uC640 \uD0A4\uB85C\uD504\uAC00 \uC5F0\uD569\uD558\uB2E4",
+      epilogue: "\uC554\uD638 \uB9AC\uBCFC\uBC84\uC640 \uBC00\uBD09 \uC804\uBCF4\uB97C \uC55E\uC138\uC6CC \uC624\uB97C\uB85C\uD504\uC640 \uD0A4\uB85C\uD504\uC758 \uC804\uC220 \uB3D9\uB9F9\uC744 \uC774\uB04C\uC5B4\uB0B4 12\uC2DC\uAC04 \uBC24 \uB3D9\uC548 \uBAA8\uB4E0 \uAC1D\uCC28\uB97C \uC9C0\uCF1C\uB0C8\uB2E4."
+    },
+    ending_27: {
+      title: "\uD241\uAD6C\uC2A4\uCE74 \uC131\uC6B4 \uD30C\uD3B8\uC758 \uC11C\uC57D",
+      subtitle: "\uC9C4 \uC5D4\uB529 \u2022 \uD30C\uD3B8\uACFC \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0\uB85C \uCC3D\uBC31\uD55C \uC804\uC870\uB97C \uB2EC\uB798\uB2E4",
+      epilogue: "\uC5BC\uC5B4\uBD99\uC740 \uCCA0\uAD50 \uC704\uC5D0\uC11C \uD751\uC694\uC11D \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0\uC640 \uD241\uAD6C\uC2A4\uCE74 \uD30C\uD3B8\uC744 \uC815\uB82C\uD574 \uACE0\uB300\uC758 \uC11C\uC57D\uC744 \uB9FA\uC790 \uB208\uBCF4\uB77C\uAC00 \uAC77\uD788\uACE0 \uD669\uAE08\uBE5B \uC624\uB85C\uB77C\uAC00 \uD3BC\uCCD0\uC84C\uB2E4."
+    },
+    ending_28: {
+      title: "08:00 \uBC14\uC774\uCE7C \uC1C4\uBE59\uC120\uC758 \uC81C\uB3C5",
+      subtitle: "\uC9C4 \uC5D4\uB529 \u2022 12\uC2DC\uAC04 \uC815\uC2DC \uB3C4\uCC29\uACFC \uC5EC\uBA85\uC758 \uC1C4\uBE59 \uD568\uB300 \uD638\uC704",
+      epilogue: "08:00 \uC815\uAC01, \uBBF8\uB4DC\uB098\uC787 \uC775\uC2A4\uD504\uB808\uC2A4\uAC00 \uD669\uAE08\uBE5B \uBB3C\uACB0\uC774 \uB118\uC2E4\uB300\uB294 \uBC14\uC774\uCE7C \uC1C4\uBE59\uC120 \uBD80\uB450\uC5D0 \uC815\uBC15\uD588\uB2E4. \uC5EC\uB35F \uC778\uBB3C \uBAA8\uB450\uAC00 \uC804\uC124\uC801\uC778 \uC9C0\uD718\uC5D0 \uACBD\uB840\uD55C\uB2E4."
+    }
+  }
+};
+var MISSING_ACHIEVEMENTS = {
+  "zh-CN": {
+    ach_51_depart_2000: { title: "20:00 \u514B\u62C9\u65AF\u8BFA\u4E9A\u5C14\u65AF\u514B\u591C\u5DE1", desc: "\u4E8E20:00\u5728\u514B\u62C9\u65AF\u8BFA\u4E9A\u5C14\u65AF\u514B\u5F00\u542F\u6269\u5C55\u724812\u5C0F\u65F6\u751F\u5B58\u4E4B\u6218\u3002" },
+    ach_52_visit_command_car: { title: "\u94C1\u8840\u7763\u519B\u5E9C\u5DE1\u68C0", desc: "\u8FDB\u5165\u88C5\u7532\u6307\u6325\u9A7B\u519B\u8F66\u53A2\u5E76\u4E0E\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u5BF9\u5CD9\u3002" },
+    ach_53_visit_infirmary: { title: "\u9694\u79BB\u75C5\u623F\u5DE1\u903B", desc: "\u4E0E\u7EF4\u62C9\xB7\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u4E00\u540C\u8FDB\u5165\u533B\u52A1\u9694\u79BB\u8F66\u53A2\u3002" },
+    ach_54_item_shard: { title: "\u661F\u8FB0\u788E\u7247\u6301\u6709\u8005", desc: "\u5C06\u901A\u53E4\u65AF\u9668\u77F3\u788E\u7247\u6536\u5165\u5217\u8F66\u957F\u516C\u6587\u5305\u3002" },
+    ach_55_item_revolver: { title: "\u7763\u519B\u5E9C\u4F69\u67AA", desc: "\u83B7\u5F97\u5965\u5C14\u6D1B\u592B\u4E0A\u6821\u7684\u7763\u519B\u5E9C\u5BC6\u7801\u5DE6\u8F6E\u3002" },
+    ach_56_item_serum: { title: "\u62C9\u6492\u8DEF\u7075\u836F", desc: "\u53D6\u5F97\u83AB\u7F57\u4F50\u5A03\u533B\u751F\u7684\u7EEF\u7EA2\u62C9\u6492\u8DEF\u8840\u6E05\u74F6\u3002" },
+    ach_57_item_astrolabe: { title: "\u78C1\u66B4\u6DF1\u6E0A\u9886\u822A\u5458", desc: "\u83B7\u5F97\u9ED1\u66DC\u77F3\u661F\u76D8\u7F57\u76D8\u4EE5\u5728\u767D\u6BDB\u98CE\u4E2D\u5BFC\u822A\u3002" },
+    ach_58_checkpoint_rewind: { title: "\u65F6\u8BA1\u56DE\u6EAF\u6297\u547D", desc: "\u4F7F\u7528\u5373\u65F6\u5B58\u6863\u56DE\u6EAF\uFF08\u23EA\uFF09\u9006\u8F6C\u6B7B\u4EA1\u5E76\u91CD\u8FD4\u9669\u5883\u524D\u3002" },
+    ach_59_cross_tunguska_trestle: { title: "\u8DE8\u8D8A\u901A\u53E4\u65AF\u9668\u77F3\u5751", desc: "\u5728\u901A\u53E4\u65AF\u9668\u77F3\u5751\u6808\u6865\u4ECE\u57FA\u7F57\u592B\u4E0E\u82CD\u767D\u5148\u9A71\u7684\u5939\u51FB\u4E2D\u5E78\u5B58\u3002" },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 \u8D1D\u52A0\u5C14\u7834\u51B0\u8239\u7801\u5934", desc: "\u5728\u8D1D\u52A0\u5C14\u6E56\u7834\u51B0\u8239\u6E21\u53E3\u5B8C\u621020:00\u81F308:00\u768412\u5C0F\u65F6\u5F81\u7A0B\u3002" },
+    ach_61_six_artifacts: { title: "\u516D\u91CD\u9057\u7269\u6B66\u5E93", desc: "\u5728\u5355\u5C4012\u5C0F\u65F6\u6D41\u7A0B\u4E2D\u540C\u65F6\u6301\u67096\u4EF6\u53CA\u4EE5\u4E0A\u516C\u6587\u5305\u9057\u7269\u3002" },
+    ach_62_all_eight_artifacts: { title: "\u516B\u4EF6\u5957\u5927\u6EE1\u8D2F\u516C\u6587\u5305", desc: "\u572812\u5C0F\u65F6\u897F\u4F2F\u5229\u4E9A\u751F\u6B7B\u6218\u4E2D\u96C6\u9F50\u5168\u90E88\u4EF6\u516C\u6587\u5305\u9057\u7269\u3002" },
+    ach_63_meet_all_8_characters: { title: "\u516B\u5927\u52BF\u529B\u7FA4\u82F1\u8C31", desc: "\u5728\u5348\u591C\u7279\u5FEB\u4E0A\u9082\u9005\u5168\u90E88\u4F4D\u89D2\u8272\u4E0E\u654C\u5BF9\u52BF\u529B\u9996\u9886\u3002" },
+    ach_64_all_28_endings: { title: "28/28 \u897F\u4F2F\u5229\u4E9A\u5168\u7ED3\u5C40\u56FE\u9274", desc: "\u89E3\u9501\u5168\u90E828\u4E2A\u7ED3\u5C40\uFF087\u6B7B\u4EA1\u30017\u574F\u30017\u597D\u30017\u771F\u7ED3\u5C40\uFF09\u3002" },
+    ach_65_grand_65_legend: { title: "65/65 \u94C1\u8F68\u4E0D\u673D\u4E3B\u5BB0", desc: "\u89E3\u9501\u5176\u4F59\u5168\u90E864\u679A\u9EC4\u94DC\u52CB\u7AE0\uFF0C\u8FBE\u621065/65\u81F3\u9AD8\u8363\u8A89\u699C\u3002" }
+  },
+  es: {
+    ach_51_depart_2000: { title: "Guardia nocturna 20:00 Krasnoyarsk", desc: "Inicia la lucha de supervivencia de 12 horas a las 20:00 en Krasnoyarsk." },
+    ach_52_visit_command_car: { title: "Inspecci\xF3n del Directorio de Hierro", desc: "Entra al vag\xF3n blindado de mando y confronta al coronel Orlov." },
+    ach_53_visit_infirmary: { title: "Patrulla del pabell\xF3n de cuarentena", desc: "Entra al vag\xF3n de enfermer\xEDa con la Dra. Vera Morozova." },
+    ach_54_item_shard: { title: "Portador del fragmento estelar", desc: "Consigue el Fragmento de Meteorito de Tunguska para tu malet\xEDn." },
+    ach_55_item_revolver: { title: "Arma del Directorio", desc: "Consigue el Rev\xF3lver Cifrado del coronel Orlov." },
+    ach_56_item_serum: { title: "Elixir de L\xE1zaro", desc: "Asegura el Suero Carmes\xED L\xE1zaro de la Dra. Morozova." },
+    ach_57_item_astrolabe: { title: "Navegante del abismo magn\xE9tico", desc: "Consigue la br\xFAjula Astrolabio de Obsidiana para guiar en la tormenta." },
+    ach_58_checkpoint_rewind: { title: "Desaf\xEDo de rebobinado cronom\xE9trico", desc: "Usa Rebobinado Instant\xE1neo (\u23EA) para desafiar la muerte antes de un giro fatal." },
+    ach_59_cross_tunguska_trestle: { title: "Cruce del cr\xE1ter de Tunguska", desc: "Sobrevive al encuentro con Kirov y El Heraldo P\xE1lido en el viaducto." },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 Terminal del Rompehielos Baikal", desc: "Completa las 12 horas (20:00\u201308:00) hasta el muelle del Baikal." },
+    ach_61_six_artifacts: { title: "Arsenal de seis reliquias", desc: "Lleva 6 o m\xE1s artefactos simult\xE1neamente en una sola partida." },
+    ach_62_all_eight_artifacts: { title: "Malet\xEDn completo de 8 artefactos", desc: "Re\xFAne los 8 artefactos del malet\xEDn en la traves\xEDa de 12 horas." },
+    ach_63_meet_all_8_characters: { title: "Elenco de ocho facciones", desc: "Conoce a los 8 personajes y l\xEDderes rivales del Expreso." },
+    ach_64_all_28_endings: { title: "28/28 Registro completo transiberiano", desc: "Desbloquea los 28 finales (7 muerte, 7 malos, 7 buenos, 7 reales)." },
+    ach_65_grand_65_legend: { title: "65/65 Soberano inmortal de los rieles", desc: "Desbloquea las otras 64 medallas de bronce para completar el cuadro 65/65." }
+  },
+  hi: {
+    ach_51_depart_2000: { title: "20:00 \u0915\u094D\u0930\u093E\u0938\u094D\u0928\u094B\u092F\u093E\u0930\u094D\u0938\u094D\u0915 \u0938\u0902\u0927\u094D\u092F\u093E \u092A\u0939\u0930\u093E", desc: "\u0915\u094D\u0930\u093E\u0938\u094D\u0928\u094B\u092F\u093E\u0930\u094D\u0938\u094D\u0915 \u092E\u0947\u0902 20:00 \u092C\u091C\u0947 12 \u0918\u0902\u091F\u0947 \u0915\u093E \u0935\u093F\u0938\u094D\u0924\u093E\u0930\u093F\u0924 \u0938\u0902\u0918\u0930\u094D\u0937 \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902\u0964" },
+    ach_52_visit_command_car: { title: "\u0932\u094C\u0939 \u0928\u093F\u0926\u0947\u0936\u093E\u0932\u092F \u0928\u093F\u0930\u0940\u0915\u094D\u0937\u0923", desc: "\u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0915\u092E\u093E\u0902\u0921 \u0915\u094B\u091A \u092E\u0947\u0902 \u091C\u093E\u090F\u0902 \u0914\u0930 \u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u0915\u093E \u0938\u093E\u092E\u0928\u093E \u0915\u0930\u0947\u0902\u0964" },
+    ach_53_visit_infirmary: { title: "\u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0935\u093E\u0930\u094D\u0921 \u0917\u0936\u094D\u0924", desc: "\u0921\u0949. \u0935\u0947\u0930\u093E \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0915\u0947 \u0938\u093E\u0925 \u092E\u0947\u0921\u093F\u0915\u0932 \u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0915\u094B\u091A \u092E\u0947\u0902 \u092A\u094D\u0930\u0935\u0947\u0936 \u0915\u0930\u0947\u0902\u0964" },
+    ach_54_item_shard: { title: "\u0938\u094D\u091F\u093E\u0930-\u0936\u093E\u0930\u094D\u0921 \u0935\u093E\u0939\u0915", desc: "\u0905\u092A\u0928\u0947 \u0925\u0948\u0932\u0947 \u0915\u0947 \u0932\u093F\u090F \u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0909\u0932\u094D\u0915\u093E\u092A\u093F\u0902\u0921 \u091F\u0941\u0915\u0921\u093C\u093E \u092A\u094D\u0930\u093E\u092A\u094D\u0924 \u0915\u0930\u0947\u0902\u0964" },
+    ach_55_item_revolver: { title: "\u0928\u093F\u0926\u0947\u0936\u093E\u0932\u092F \u092A\u093F\u0938\u094D\u0924\u094C\u0932", desc: "\u0915\u0930\u094D\u0928\u0932 \u0913\u0930\u094D\u0932\u094B\u0935 \u0915\u0940 \u0928\u093F\u0926\u0947\u0936\u093E\u0932\u092F \u0938\u093E\u0907\u092B\u0930 \u0930\u093F\u0935\u0949\u0932\u094D\u0935\u0930 \u092A\u094D\u0930\u093E\u092A\u094D\u0924 \u0915\u0930\u0947\u0902\u0964" },
+    ach_56_item_serum: { title: "\u0932\u093E\u091C\u093C\u0930\u0938 \u0905\u092E\u0943\u0924", desc: "\u0921\u0949. \u092E\u094B\u0930\u094B\u091C\u093C\u094B\u0935\u093E \u0915\u093E \u0915\u094D\u0930\u093F\u092E\u0938\u0928 \u0932\u093E\u091C\u093C\u0930\u0938 \u0938\u0940\u0930\u092E \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0915\u0930\u0947\u0902\u0964" },
+    ach_57_item_astrolabe: { title: "\u091A\u0941\u0902\u092C\u0915\u0940\u092F \u0930\u0938\u093E\u0924\u0932 \u0928\u093E\u0935\u093F\u0915", desc: "\u092C\u0930\u094D\u092B\u0940\u0932\u0947 \u0924\u0942\u092B\u093C\u093E\u0928 \u092E\u0947\u0902 \u0926\u093F\u0936\u093E \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0911\u092C\u094D\u0938\u093F\u0921\u093F\u092F\u0928 \u090F\u0938\u094D\u091F\u094D\u0930\u094B\u0932\u0948\u092C \u0915\u092E\u094D\u092A\u093E\u0938 \u092A\u094D\u0930\u093E\u092A\u094D\u0924 \u0915\u0930\u0947\u0902\u0964" },
+    ach_58_checkpoint_rewind: { title: "\u0915\u093E\u0932\u092E\u093E\u092A\u0940 \u0930\u093F\u0935\u093E\u0907\u0902\u0921 \u091A\u0941\u0928\u094C\u0924\u0940", desc: "\u0918\u093E\u0924\u0915 \u092E\u094B\u0921\u093C \u0938\u0947 \u092A\u0939\u0932\u0947 \u092E\u0943\u0924\u094D\u092F\u0941 \u0915\u094B \u092E\u093E\u0924 \u0926\u0947\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0924\u094D\u0935\u0930\u093F\u0924 \u0930\u093F\u0935\u093E\u0907\u0902\u0921 (\u23EA) \u0909\u092A\u092F\u094B\u0917 \u0915\u0930\u0947\u0902\u0964" },
+    ach_59_cross_tunguska_trestle: { title: "\u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0915\u094D\u0930\u0947\u091F\u0930 \u092A\u093E\u0930 \u0915\u0930\u0928\u093E", desc: "\u0924\u0941\u0902\u0917\u0941\u0938\u094D\u0915\u093E \u0915\u094D\u0930\u0947\u091F\u0930 \u092A\u0941\u0932 \u092A\u0930 \u0915\u093F\u0930\u094B\u0935 \u0914\u0930 \u092A\u0947\u0932 \u0939\u093E\u0930\u094D\u092C\u093F\u0902\u0917\u0930 \u0938\u0947 \u092E\u0941\u0920\u092D\u0947\u0921\u093C \u092E\u0947\u0902 \u091C\u0940\u0935\u093F\u0924 \u092C\u091A\u0947\u0902\u0964" },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 \u092C\u0948\u0915\u093E\u0932 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u091F\u0930\u094D\u092E\u093F\u0928\u0932", desc: "\u092C\u0948\u0915\u093E\u0932 \u0906\u0907\u0938\u092C\u094D\u0930\u0947\u0915\u0930 \u0921\u0949\u0915 \u092A\u0930 20:00 \u0938\u0947 08:00 \u0924\u0915 \u0915\u093E 12 \u0918\u0902\u091F\u0947 \u0915\u093E \u0938\u092B\u093C\u0930 \u092A\u0942\u0930\u093E \u0915\u0930\u0947\u0902\u0964" },
+    ach_61_six_artifacts: { title: "\u091B\u0939-\u0905\u0935\u0936\u0947\u0937 \u0936\u0938\u094D\u0924\u094D\u0930\u093E\u0917\u093E\u0930", desc: "\u090F\u0915 \u0939\u0940 12 \u0918\u0902\u091F\u0947 \u0915\u0940 \u092F\u093E\u0924\u094D\u0930\u093E \u092E\u0947\u0902 \u090F\u0915 \u0938\u093E\u0925 6 \u092F\u093E \u0905\u0927\u093F\u0915 \u0915\u0932\u093E\u0915\u0943\u0924\u093F\u092F\u093E\u0901 \u0930\u0916\u0947\u0902\u0964" },
+    ach_62_all_eight_artifacts: { title: "\u092A\u0942\u0930\u094D\u0923 8-\u0915\u0932\u093E\u0915\u0943\u0924\u093F \u0925\u0948\u0932\u093E", desc: "12 \u0918\u0902\u091F\u0947 \u0915\u0947 \u091F\u094D\u0930\u093E\u0902\u0938-\u0938\u093E\u0907\u092C\u0947\u0930\u093F\u092F\u0928 \u0938\u0902\u0918\u0930\u094D\u0937 \u092E\u0947\u0902 \u0938\u092D\u0940 8 \u0915\u0932\u093E\u0915\u0943\u0924\u093F\u092F\u093E\u0901 \u090F\u0915\u0924\u094D\u0930 \u0915\u0930\u0947\u0902\u0964" },
+    ach_63_meet_all_8_characters: { title: "\u0906\u0920 \u0917\u0941\u091F\u094B\u0902 \u0915\u0947 \u092A\u093E\u0924\u094D\u0930", desc: "\u092E\u093F\u0921\u0928\u093E\u0907\u091F \u090F\u0915\u094D\u0938\u092A\u094D\u0930\u0947\u0938 \u092A\u0930 \u0938\u092D\u0940 8 \u092A\u093E\u0924\u094D\u0930\u094B\u0902 \u0914\u0930 \u092A\u094D\u0930\u0924\u093F\u0926\u094D\u0935\u0902\u0926\u094D\u0935\u0940 \u0928\u0947\u0924\u093E\u0913\u0902 \u0938\u0947 \u092E\u093F\u0932\u0947\u0902\u0964" },
+    ach_64_all_28_endings: { title: "28/28 \u092A\u0942\u0930\u094D\u0923 \u091F\u094D\u0930\u093E\u0902\u0938-\u0938\u093E\u0907\u092C\u0947\u0930\u093F\u092F\u0928 \u0916\u093E\u0924\u093E", desc: "\u0938\u092D\u0940 28 \u0938\u0902\u0917\u094D\u0930\u0939\u0923\u0940\u092F \u0905\u0902\u0924 (7 \u092E\u0943\u0924\u094D\u092F\u0941, 7 \u092C\u0941\u0930\u0947, 7 \u0905\u091A\u094D\u091B\u0947, 7 \u0905\u0938\u0932\u0940) \u0905\u0928\u0932\u0949\u0915 \u0915\u0930\u0947\u0902\u0964" },
+    ach_65_grand_65_legend: { title: "65/65 \u0932\u094C\u0939 \u092A\u091F\u0930\u093F\u092F\u094B\u0902 \u0915\u093E \u0905\u092E\u0930 \u0938\u092E\u094D\u0930\u093E\u091F", desc: "\u0938\u0930\u094D\u0935\u094B\u091A\u094D\u091A 65/65 \u0938\u092E\u094D\u092E\u093E\u0928 \u0938\u0942\u091A\u0940 \u092A\u0942\u0930\u0940 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0905\u0928\u094D\u092F 64 \u092A\u0940\u0924\u0932 \u092A\u0926\u0915 \u0905\u0928\u0932\u0949\u0915 \u0915\u0930\u0947\u0902\u0964" }
+  },
+  ar: {
+    ach_51_depart_2000: { title: "\u0646\u0648\u0628\u0629 20:00 \u0641\u064A \u0643\u0631\u0627\u0633\u0646\u0648\u064A\u0627\u0631\u0633\u0643", desc: "\u0627\u0628\u062F\u0623 \u0635\u0631\u0627\u0639 \u0627\u0644\u0628\u0642\u0627\u0621 \u0627\u0644\u0645\u0645\u062A\u062F 12 \u0633\u0627\u0639\u0629 \u0639\u0646\u062F \u0627\u0644\u0633\u0627\u0639\u0629 20:00 \u0641\u064A \u0643\u0631\u0627\u0633\u0646\u0648\u064A\u0627\u0631\u0633\u0643." },
+    ach_52_visit_command_car: { title: "\u062A\u0641\u062A\u064A\u0634 \u0627\u0644\u0645\u062F\u064A\u0631\u064A\u0629 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629", desc: "\u0627\u062F\u062E\u0644 \u0639\u0631\u0628\u0629 \u0627\u0644\u0642\u064A\u0627\u062F\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629 \u0648\u0648\u0627\u062C\u0647 \u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641." },
+    ach_53_visit_infirmary: { title: "\u062F\u0648\u0631\u064A\u0629 \u062C\u0646\u0627\u062D \u0627\u0644\u062D\u062C\u0631 \u0627\u0644\u0635\u062D\u064A", desc: "\u0627\u062F\u062E\u0644 \u0639\u0631\u0628\u0629 \u0627\u0644\u0639\u064A\u0627\u062F\u0629 \u0648\u0627\u0644\u062D\u062C\u0631 \u0627\u0644\u0635\u062D\u064A \u0645\u0639 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0641\u064A\u0631\u0627 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627." },
+    ach_54_item_shard: { title: "\u062D\u0627\u0645\u0644 \u0634\u0638\u064A\u0629 \u0627\u0644\u0646\u062C\u0645", desc: "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0634\u0638\u064A\u0629 \u0646\u064A\u0632\u0643 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627 \u0644\u062D\u0642\u064A\u0628\u0629 \u0627\u0644\u0642\u0627\u0626\u062F." },
+    ach_55_item_revolver: { title: "\u0633\u0644\u0627\u062D \u0627\u0644\u0645\u062F\u064A\u0631\u064A\u0629", desc: "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0645\u0633\u062F\u0633 \u0627\u0644\u0634\u064A\u0641\u0631\u0629 \u0627\u0644\u062E\u0627\u0635 \u0628\u0627\u0644\u0639\u0642\u064A\u062F \u0623\u0648\u0631\u0644\u0648\u0641." },
+    ach_56_item_serum: { title: "\u0625\u0643\u0633\u064A\u0631 \u0644\u0627\u0632\u0627\u0631\u0648\u0633", desc: "\u0623\u0645\u0651\u0646 \u0642\u0627\u0631\u0648\u0631\u0629 \u0645\u0635\u0644 \u0644\u0627\u0632\u0627\u0631\u0648\u0633 \u0627\u0644\u0642\u0631\u0645\u0632\u064A \u0645\u0646 \u0627\u0644\u062F\u0643\u062A\u0648\u0631\u0629 \u0645\u0648\u0631\u0648\u0632\u0648\u0641\u0627." },
+    ach_57_item_astrolabe: { title: "\u0645\u0644\u0627\u062D \u0627\u0644\u0647\u0627\u0648\u064A\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629", desc: "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0628\u0648\u0635\u0644\u0629 \u0627\u0644\u0625\u0633\u0637\u0631\u0644\u0627\u0628 \u0627\u0644\u0633\u0628\u062C\u064A \u0644\u0644\u0645\u0644\u0627\u062D\u0629 \u0641\u064A \u0627\u0644\u0639\u0627\u0635\u0641\u0629." },
+    ach_58_checkpoint_rewind: { title: "\u062A\u062D\u062F\u064A \u0625\u0631\u062C\u0627\u0639 \u0627\u0644\u0632\u0645\u0646", desc: "\u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0625\u0631\u062C\u0627\u0639 \u0627\u0644\u0641\u0648\u0631\u064A (\u23EA) \u0644\u062A\u062D\u062F\u064A \u0627\u0644\u0645\u0648\u062A \u0648\u0627\u0644\u0639\u0648\u062F\u0629 \u0642\u0628\u0644 \u0627\u0644\u0645\u0646\u0639\u0637\u0641 \u0627\u0644\u0642\u0627\u062A\u0644." },
+    ach_59_cross_tunguska_trestle: { title: "\u0639\u0628\u0648\u0631 \u0641\u0648\u0647\u0629 \u062A\u0648\u0646\u063A\u0648\u0633\u0643\u0627", desc: "\u0627\u0646\u062C\u064F \u0645\u0646 \u0645\u0648\u0627\u062C\u0647\u0629 \u0643\u064A\u0631\u0648\u0641 \u0648\u0627\u0644\u0628\u0634\u064A\u0631 \u0627\u0644\u0634\u0627\u062D\u0628 \u0639\u0644\u0649 \u062C\u0633\u0631 \u0627\u0644\u0641\u0648\u0647\u0629." },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 \u0645\u062D\u0637\u0629 \u0643\u0627\u0633\u062D\u0629 \u0627\u0644\u062C\u0644\u064A\u062F \u0628\u0627\u064A\u0643\u0627\u0644", desc: "\u0623\u0643\u0645\u0644 \u0635\u0631\u0627\u0639 \u0627\u0644\u064012 \u0633\u0627\u0639\u0629 \u0645\u0646 20:00 \u0625\u0644\u0649 08:00 \u0639\u0646\u062F \u0631\u0635\u064A\u0641 \u0628\u0627\u064A\u0643\u0627\u0644." },
+    ach_61_six_artifacts: { title: "\u062A\u0631\u0633\u0627\u0646\u0629 \u0627\u0644\u0633\u062A\u0629 \u0622\u062B\u0627\u0631", desc: "\u0627\u062D\u0645\u0644 6 \u0622\u062B\u0627\u0631 \u0623\u0648 \u0623\u0643\u062B\u0631 \u0641\u064A \u0648\u0642\u062A \u0648\u0627\u062D\u062F \u062E\u0644\u0627\u0644 \u062C\u0648\u0644\u0629 \u0648\u0627\u062D\u062F\u0629." },
+    ach_62_all_eight_artifacts: { title: "\u062D\u0642\u064A\u0628\u0629 \u0627\u0644\u0622\u062B\u0627\u0631 \u0627\u0644\u062B\u0645\u0627\u0646\u064A\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u0629", desc: "\u0627\u062C\u0645\u0639 \u062C\u0645\u064A\u0639 \u0627\u0644\u0622\u062B\u0627\u0631 \u0627\u0644\u062B\u0645\u0627\u0646\u064A\u0629 \u0639\u0628\u0631 \u0631\u062D\u0644\u0629 \u0633\u064A\u0628\u064A\u0631\u064A\u0627 \u0630\u0627\u062A \u0627\u0644\u064012 \u0633\u0627\u0639\u0629." },
+    ach_63_meet_all_8_characters: { title: "\u0634\u062E\u0635\u064A\u0627\u062A \u0627\u0644\u0641\u0635\u0627\u0626\u0644 \u0627\u0644\u062B\u0645\u0627\u0646\u064A", desc: "\u0627\u0644\u062A\u0642\u0650 \u0628\u062C\u0645\u064A\u0639 \u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0627\u0644\u062B\u0645\u0627\u0646\u064A \u0648\u0642\u0627\u062F\u0629 \u0627\u0644\u0641\u0635\u0627\u0626\u0644 \u0639\u0644\u0649 \u0645\u062A\u0646 \u0627\u0644\u0642\u0637\u0627\u0631." },
+    ach_64_all_28_endings: { title: "28/28 \u0633\u062C\u0644 \u0633\u064A\u0628\u064A\u0631\u064A\u0627 \u0627\u0644\u0643\u0627\u0645\u0644", desc: "\u0627\u0641\u062A\u062D \u062C\u0645\u064A\u0639 \u0627\u0644\u0646\u0647\u0627\u064A\u0627\u062A \u0627\u0644\u064028 (7 \u0645\u0648\u062A\u060C 7 \u0633\u064A\u0626\u0629\u060C 7 \u062C\u064A\u062F\u0629\u060C 7 \u062D\u0642\u064A\u0642\u064A\u0629)." },
+    ach_65_grand_65_legend: { title: "65/65 \u0633\u064A\u062F \u0627\u0644\u0633\u0643\u0643 \u0627\u0644\u062E\u0627\u0644\u062F", desc: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u064A\u062F\u0627\u0644\u064A\u0627\u062A \u0627\u0644\u0646\u062D\u0627\u0633\u064A\u0629 \u0627\u0644\u064064 \u0627\u0644\u0623\u062E\u0631\u0649 \u0644\u0625\u0643\u0645\u0627\u0644 \u0644\u0648\u062D\u0629 \u0627\u0644\u0634\u0631\u0641 65/65." }
+  },
+  pt: {
+    ach_51_depart_2000: { title: "Vig\xEDlia 20:00 de Krasnoyarsk", desc: "Inicie a luta pela sobreviv\xEAncia de 12 horas \xE0s 20:00 em Krasnoyarsk." },
+    ach_52_visit_command_car: { title: "Inspe\xE7\xE3o do Diret\xF3rio de Ferro", desc: "Entre no vag\xE3o blindado de comando e confronte o coronel Orlov." },
+    ach_53_visit_infirmary: { title: "Patrulha da Ala de Quarentena", desc: "Entre no vag\xE3o da enfermaria com a Dra. Vera Morozova." },
+    ach_54_item_shard: { title: "Portador do Fragmento Estelar", desc: "Adquira o Fragmento de Meteorito de Tunguska para sua maleta." },
+    ach_55_item_revolver: { title: "Arma do Diret\xF3rio", desc: "Adquira o Rev\xF3lver Cifrado do coronel Orlov." },
+    ach_56_item_serum: { title: "Elixir de L\xE1zaro", desc: "Garanta o Soro Carmesim L\xE1zaro da Dra. Morozova." },
+    ach_57_item_astrolabe: { title: "Navegador do Abismo Magn\xE9tico", desc: "Adquira o Astrol\xE1bio de Obsidiana para navegar na nevasca." },
+    ach_58_checkpoint_rewind: { title: "Desafio do Retrocesso Cronom\xE9trico", desc: "Use o Retrocesso Instant\xE2neo (\u23EA) para desafiar a morte antes de uma escolha fatal." },
+    ach_59_cross_tunguska_trestle: { title: "Travessia da Cratera de Tunguska", desc: "Sobreviva ao encontro com Kirov e o Arauto P\xE1lido no viaduto." },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 Terminal do Quebra-Gelo Baikal", desc: "Conclua as 12 horas (20:00\u201308:00) na doca do Lago Baikal." },
+    ach_61_six_artifacts: { title: "Arsenal de Seis Rel\xEDquias", desc: "Carregue 6 ou mais artefatos simultaneamente em uma \xFAnica partida." },
+    ach_62_all_eight_artifacts: { title: "Maleta Completa de 8 Artefatos", desc: "Colete todos os 8 artefatos na jornada transiberiana de 12 horas." },
+    ach_63_meet_all_8_characters: { title: "Elenco das Oito Fac\xE7\xF5es", desc: "Encontre todos os 8 personagens e l\xEDderes rivais a bordo do Expresso." },
+    ach_64_all_28_endings: { title: "28/28 Livro Transiberiano Completo", desc: "Desbloqueie todos os 28 finais (7 morte, 7 ruins, 7 bons, 7 verdadeiros)." },
+    ach_65_grand_65_legend: { title: "65/65 Soberano Imortal dos Trilhos", desc: "Desbloqueie todas as outras 64 medalhas de lat\xE3o para o quadro 65/65." }
+  },
+  fr: {
+    ach_51_depart_2000: { title: "Veille 20:00 \xE0 Krasno\xEFarsk", desc: "Commencez la lutte de survie de 12 heures \xE0 20:00 \xE0 Krasno\xEFarsk." },
+    ach_52_visit_command_car: { title: "Inspection du Directoire de Fer", desc: "Entrez dans le wagon blind\xE9 de commandement et affrontez Orlov." },
+    ach_53_visit_infirmary: { title: "Patrouille de quarantaine", desc: "Entrez dans le wagon d\u2019infirmerie avec la Dre Vera Morozova." },
+    ach_54_item_shard: { title: "Porteur de l\u2019\xC9clat Stellaire", desc: "Obtenez l\u2019\xC9clat de M\xE9t\xE9orite de Toungouska pour votre sacoche." },
+    ach_55_item_revolver: { title: "Arme du Directoire", desc: "Obtenez le Revolver Chiffr\xE9 du colonel Orlov." },
+    ach_56_item_serum: { title: "\xC9lixir de Lazare", desc: "R\xE9cup\xE9rez le S\xE9rum Pourpre Lazare de la Dre Morozova." },
+    ach_57_item_astrolabe: { title: "Navigateur de l\u2019Ab\xEEme Magn\xE9tique", desc: "Obtenez l\u2019Astrolabe d\u2019Obsidienne pour naviguer dans le blizzard." },
+    ach_58_checkpoint_rewind: { title: "D\xE9fi de rembobinage", desc: "Utilisez le Retour Instantan\xE9 (\u23EA) pour d\xE9fier la mort avant un choix fatal." },
+    ach_59_cross_tunguska_trestle: { title: "Travers\xE9e du crat\xE8re de Toungouska", desc: "Survivez \xE0 l\u2019affrontement avec Kirov et le H\xE9raut P\xE2le sur le viaduc." },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 Terminal du Brise-Glace Ba\xEFkal", desc: "Terminez la lutte de 12 heures (20:00\u201308:00) au quai du Ba\xEFkal." },
+    ach_61_six_artifacts: { title: "Arsenal aux six reliques", desc: "Portez 6 artefacts ou plus simultan\xE9ment en une seule partie." },
+    ach_62_all_eight_artifacts: { title: "Sacoche compl\xE8te des 8 artefacts", desc: "Collectez les 8 artefacts durant la travers\xE9e de 12 heures." },
+    ach_63_meet_all_8_characters: { title: "Personnages des huit factions", desc: "Rencontrez les 8 personnages et chefs rivaux \xE0 bord de l\u2019Express." },
+    ach_64_all_28_endings: { title: "28/28 Registre transsib\xE9rien complet", desc: "D\xE9bloquez les 28 fins (7 mort, 7 mauvaises, 7 bonnes, 7 vraies)." },
+    ach_65_grand_65_legend: { title: "65/65 Souverain immortel des rails", desc: "D\xE9bloquez les 64 autres m\xE9dailles de laiton pour compl\xE9ter le tableau 65/65." }
+  },
+  ja: {
+    ach_51_depart_2000: { title: "20:00 \u30AF\u30E9\u30B9\u30CE\u30E4\u30EB\u30B9\u30AF\u591C\u8B66", desc: "\u30AF\u30E9\u30B9\u30CE\u30E4\u30EB\u30B9\u30AF20:00\u304B\u308912\u6642\u9593\u306E\u30B5\u30D0\u30A4\u30D0\u30EB\u3092\u958B\u59CB\u3059\u308B\u3002" },
+    ach_52_visit_command_car: { title: "\u9244\u8840\u7DCF\u76E3\u90E8\u306E\u8996\u5BDF", desc: "\u88C5\u7532\u53F8\u4EE4\u8ECA\u306B\u5165\u308A\u3001\u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u3068\u5BFE\u5CD9\u3059\u308B\u3002" },
+    ach_53_visit_infirmary: { title: "\u9694\u96E2\u75C5\u68DF\u306E\u5DE1\u56DE", desc: "\u30F4\u30A7\u30E9\u30FB\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u3068\u3068\u3082\u306B\u533B\u52D9\u9694\u96E2\u8ECA\u4E21\u3078\u5165\u308B\u3002" },
+    ach_54_item_shard: { title: "\u661F\u7247\u306E\u62C5\u3044\u624B", desc: "\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u9695\u77F3\u306E\u6B20\u7247\u3092\u8ECA\u638C\u9784\u306B\u53CE\u3081\u308B\u3002" },
+    ach_55_item_revolver: { title: "\u7DCF\u76E3\u90E8\u306E\u62F3\u9283", desc: "\u30AA\u30EB\u30ED\u30D5\u5927\u4F50\u306E\u6697\u53F7\u62F3\u9283\u3092\u5165\u624B\u3059\u308B\u3002" },
+    ach_56_item_serum: { title: "\u30E9\u30B6\u30ED\u306E\u970A\u85AC", desc: "\u30E2\u30ED\u30BE\u30EF\u533B\u5E2B\u306E\u6DF1\u7D05\u306E\u30E9\u30B6\u30ED\u8840\u6E05\u3092\u78BA\u4FDD\u3059\u308B\u3002" },
+    ach_57_item_astrolabe: { title: "\u78C1\u6C17\u6DF1\u6DF5\u306E\u822A\u6D77\u58EB", desc: "\u9ED2\u66DC\u77F3\u306E\u30A2\u30B9\u30C8\u30ED\u30E9\u30FC\u30D9\u7F85\u91DD\u76E4\u3092\u5165\u624B\u3057\u5439\u96EA\u3092\u7A81\u7834\u3059\u308B\u3002" },
+    ach_58_checkpoint_rewind: { title: "\u6642\u7A7A\u5DFB\u304D\u623B\u3057\u306E\u6311\u6226", desc: "\u5373\u6642\u5DFB\u304D\u623B\u3057\uFF08\u23EA\uFF09\u3092\u4F7F\u3044\u81F4\u547D\u7684\u306A\u5206\u5C90\u3092\u3084\u308A\u76F4\u3059\u3002" },
+    ach_59_cross_tunguska_trestle: { title: "\u30C4\u30F3\u30B0\u30FC\u30B9\u30AB\u30FB\u30AF\u30EC\u30FC\u30BF\u30FC\u6A2A\u65AD", desc: "\u6C37\u7D50\u9244\u6A4B\u3067\u30AD\u30ED\u30D5\u3068\u84BC\u767D\u306E\u5148\u99C6\u8005\u3068\u306E\u906D\u9047\u3092\u751F\u304D\u5EF6\u3073\u308B\u3002" },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 \u30D0\u30A4\u30AB\u30EB\u7815\u6C37\u8239\u30BF\u30FC\u30DF\u30CA\u30EB", desc: "20:00\u304B\u308908:00\u307E\u3067\u306E12\u6642\u9593\u8D70\u7834\u3092\u30D0\u30A4\u30AB\u30EB\u57E0\u982D\u3067\u9054\u6210\u3059\u308B\u3002" },
+    ach_61_six_artifacts: { title: "\u516D\u5927\u907A\u7269\u306E\u5175\u5668\u5EAB", desc: "1\u56DE\u306E12\u6642\u9593\u30D7\u30EC\u30A4\u30676\u500B\u4EE5\u4E0A\u306E\u9784\u907A\u7269\u3092\u540C\u6642\u306B\u6240\u6301\u3059\u308B\u3002" },
+    ach_62_all_eight_artifacts: { title: "\u51688\u7A2E\u907A\u7269\u30B3\u30F3\u30D7\u30EA\u30FC\u30C8", desc: "12\u6642\u9593\u306E\u30B7\u30D9\u30EA\u30A2\u6A2A\u65AD\u3067\u51688\u500B\u306E\u907A\u7269\u3092\u53CE\u96C6\u3059\u308B\u3002" },
+    ach_63_meet_all_8_characters: { title: "\u516B\u5927\u52E2\u529B\u306E\u7FA4\u50CF", desc: "\u30DF\u30C3\u30C9\u30CA\u30A4\u30C8\u30FB\u30A8\u30AF\u30B9\u30D7\u30EC\u30B9\u3067\u51688\u4EBA\u306E\u4EBA\u7269\u30FB\u6307\u5C0E\u8005\u3068\u51FA\u4F1A\u3046\u3002" },
+    ach_64_all_28_endings: { title: "28/28 \u30B7\u30D9\u30EA\u30A2\u5168\u7D50\u672B\u53F0\u5E33", desc: "\u516828\u30A8\u30F3\u30C7\u30A3\u30F3\u30B0\uFF08\u6B7B\u4EA17\u30FB\u30D0\u30C3\u30C97\u30FB\u30B0\u30C3\u30C97\u30FB\u30C8\u30A5\u30EB\u30FC7\uFF09\u3092\u89E3\u653E\u3059\u308B\u3002" },
+    ach_65_grand_65_legend: { title: "65/65 \u9244\u8DEF\u306E\u4E0D\u6EC5\u306E\u541B\u4E3B", desc: "\u4ED6\u306E64\u500B\u3059\u3079\u3066\u306E\u771F\u936E\u30E1\u30C0\u30EB\u3092\u89E3\u653E\u305765/65\u3092\u9054\u6210\u3059\u308B\u3002" }
+  },
+  ko: {
+    ach_51_depart_2000: { title: "20:00 \uD06C\uB77C\uC2A4\uB178\uC57C\uB974\uC2A4\uD06C \uC57C\uAC04 \uACBD\uACC4", desc: "20:00 \uD06C\uB77C\uC2A4\uB178\uC57C\uB974\uC2A4\uD06C\uC5D0\uC11C 12\uC2DC\uAC04 \uC0DD\uC874 \uC0AC\uD22C\uB97C \uC2DC\uC791\uD55C\uB2E4." },
+    ach_52_visit_command_car: { title: "\uCCA0\uD608 \uCD1D\uAC10\uBD80 \uAC80\uC5F4", desc: "\uC7A5\uAC11 \uC9C0\uD718\uCC28\uC5D0 \uB4E4\uC5B4\uAC00 \uC624\uB97C\uB85C\uD504 \uB300\uB839\uACFC \uB9DE\uC120\uB2E4." },
+    ach_53_visit_infirmary: { title: "\uACA9\uB9AC \uBCD1\uB3D9 \uC21C\uCC30", desc: "\uBCA0\uB77C \uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uC640 \uD568\uAED8 \uC758\uBB34 \uACA9\uB9AC \uCC28\uB7C9\uC5D0 \uB4E4\uC5B4\uAC04\uB2E4." },
+    ach_54_item_shard: { title: "\uC131\uC6B4 \uD30C\uD3B8\uC758 \uC218\uD638\uC790", desc: "\uCC28\uC7A5 \uAC00\uBC29\uC5D0 \uD241\uAD6C\uC2A4\uCE74 \uC6B4\uC11D \uD30C\uD3B8\uC744 \uD68D\uB4DD\uD55C\uB2E4." },
+    ach_55_item_revolver: { title: "\uCD1D\uAC10\uBD80 \uD638\uC2E0\uC6A9 \uAD8C\uCD1D", desc: "\uC624\uB97C\uB85C\uD504 \uB300\uB839\uC758 \uC554\uD638 \uB9AC\uBCFC\uBC84\uB97C \uD68D\uB4DD\uD55C\uB2E4." },
+    ach_56_item_serum: { title: "\uB77C\uC790\uB85C\uC758 \uC601\uC57D", desc: "\uBAA8\uB85C\uC870\uBC14 \uBC15\uC0AC\uC758 \uC9C4\uD64D\uBE5B \uB77C\uC790\uB85C \uD608\uCCAD\uC744 \uD655\uBCF4\uD55C\uB2E4." },
+    ach_57_item_astrolabe: { title: "\uC790\uAE30 \uC2EC\uC5F0\uC758 \uD56D\uD574\uC0AC", desc: "\uB208\uBCF4\uB77C\uB97C \uB3CC\uD30C\uD560 \uD751\uC694\uC11D \uC544\uC2A4\uD2B8\uB864\uB77C\uBCA0 \uB098\uCE68\uBC18\uC744 \uD68D\uB4DD\uD55C\uB2E4." },
+    ach_58_checkpoint_rewind: { title: "\uD06C\uB85C\uB178\uBBF8\uD130 \uB418\uAC10\uAE30 \uC800\uD56D", desc: "\uC989\uC2DC \uB418\uAC10\uAE30(\u23EA)\uB97C \uC0AC\uC6A9\uD574 \uCE58\uBA85\uC801 \uC120\uD0DD \uC9C1\uC804\uC73C\uB85C \uBCF5\uADC0\uD55C\uB2E4." },
+    ach_59_cross_tunguska_trestle: { title: "\uD241\uAD6C\uC2A4\uCE74 \uBD84\uD654\uAD6C \uD6A1\uB2E8", desc: "\uD241\uAD6C\uC2A4\uCE74 \uCCA0\uAD50\uC5D0\uC11C \uD0A4\uB85C\uD504\uC640 \uCC3D\uBC31\uD55C \uC804\uC870\uC640\uC758 \uC870\uC6B0\uC5D0\uC11C \uC0DD\uC874\uD55C\uB2E4." },
+    ach_60_reach_baikal_dock_0800: { title: "08:00 \uBC14\uC774\uCE7C \uC1C4\uBE59\uC120 \uD130\uBBF8\uB110", desc: "20:00\uBD80\uD130 08:00\uAE4C\uC9C0 12\uC2DC\uAC04 \uC5EC\uC815\uC744 \uBC14\uC774\uCE7C \uBD80\uB450\uC5D0\uC11C \uC644\uC8FC\uD55C\uB2E4." },
+    ach_61_six_artifacts: { title: "6\uC720\uBB3C \uBCD1\uAE30\uACE0", desc: "\uD55C \uBC88\uC758 12\uC2DC\uAC04 \uD50C\uB808\uC774\uC5D0\uC11C \uC720\uBB3C 6\uAC1C \uC774\uC0C1\uC744 \uB3D9\uC2DC\uC5D0 \uC18C\uC9C0\uD55C\uB2E4." },
+    ach_62_all_eight_artifacts: { title: "8\uC720\uBB3C \uC644\uC804 \uC218\uC9D1 \uAC00\uBC29", desc: "12\uC2DC\uAC04 \uD6A1\uB2E8 \uB3D9\uC548 8\uAC1C\uC758 \uBAA8\uB4E0 \uAC00\uBC29 \uC720\uBB3C\uC744 \uC218\uC9D1\uD55C\uB2E4." },
+    ach_63_meet_all_8_characters: { title: "8\uB300 \uC138\uB825 \uC778\uBB3C\uB85D", desc: "\uBBF8\uB4DC\uB098\uC787 \uC775\uC2A4\uD504\uB808\uC2A4\uC5D0\uC11C 8\uBA85\uC758 \uBAA8\uB4E0 \uC778\uBB3C \uBC0F \uACBD\uC7C1 \uC138\uB825 \uC9C0\uB3C4\uC790\uB97C \uB9CC\uB09C\uB2E4." },
+    ach_64_all_28_endings: { title: "28/28 \uC2DC\uBCA0\uB9AC\uC544 \uC644\uC804 \uACB0\uB9D0 \uC7A5\uBD80", desc: "28\uAC1C \uC5D4\uB529(\uC0AC\uB9DD7, \uBC30\uB4DC7, \uAD7F7, \uC9C47)\uC744 \uBAA8\uB450 \uD574\uAE08\uD55C\uB2E4." },
+    ach_65_grand_65_legend: { title: "65/65 \uCCA0\uB85C\uC758 \uBD88\uBA78\uC758 \uAD70\uC8FC", desc: "\uB098\uBA38\uC9C0 64\uAC1C\uC758 \uD669\uB3D9 \uBA54\uB2EC\uC744 \uBAA8\uB450 \uD574\uAE08\uD574 65/65 \uBA85\uC608\uC758 \uC804\uB2F9\uC744 \uC644\uC131\uD55C\uB2E4." }
+  }
+};
+var EXP_PHRASES = {
+  "BOILER & PRESSURE CHECK": { vi: "KI\u1EC2M TRA N\u1ED2I H\u01A0I & \xC1P SU\u1EA4T", "zh-CN": "\u9505\u7089\u4E0E\u538B\u529B\u68C0\u67E5", es: "CONTROL DE CALDERA Y PRESI\xD3N", hi: "\u092C\u0949\u092F\u0932\u0930 \u0914\u0930 \u0926\u092C\u093E\u0935 \u091C\u093E\u0902\u091A", ar: "\u0641\u062D\u0635 \u0627\u0644\u0645\u0631\u062C\u0644 \u0648\u0627\u0644\u0636\u063A\u0637", pt: "CHECAGEM DA CALDEIRA E PRESS\xC3O", fr: "CONTR\xD4LE CHAUDI\xC8RE & PRESSION", ja: "\u30DC\u30A4\u30E9\u30FC\u3068\u5727\u529B\u70B9\u691C", ko: "\uBCF4\uC77C\uB7EC \uBC0F \uC555\uB825 \uC810\uAC80" },
+  "INTERCEPTED CIPHER DISPATCH": { vi: "\u0110I\u1EC6N M\u1EACT \u0110\xC1NH CH\u1EB6N", "zh-CN": "\u622A\u83B7\u5BC6\u7801\u7535\u62A5", es: "DESPACHO CIFRADO INTERCEPTADO", hi: "\u092A\u0915\u0921\u093C\u093E \u0917\u092F\u093E \u0915\u0942\u091F \u0938\u0902\u0926\u0947\u0936", ar: "\u0628\u0631\u0642\u064A\u0629 \u0645\u0634\u0641\u0631\u0629 \u0645\u0639\u062A\u0631\u0636\u0629", pt: "DESPACHO CIFRADO INTERCEPTADO", fr: "D\xC9P\xCACHE CHIFFR\xC9E INTERCEPT\xC9E", ja: "\u508D\u53D7\u3057\u305F\u6697\u53F7\u96FB\u5831", ko: "\uAC10\uCCAD\uB41C \uC554\uD638 \uC804\uBCF4" },
+  "PASSENGER BRIEFING": { vi: "\u0110\u1ED0I CHI\u1EBEU H\xC0NH KH\xC1CH", "zh-CN": "\u4E58\u5BA2\u7B80\u62A5", es: "INFORME DE PASAJEROS", hi: "\u092F\u093E\u0924\u094D\u0930\u0940 \u092C\u094D\u0930\u0940\u092B\u093F\u0902\u0917", ar: "\u0625\u062D\u0627\u0637\u0629 \u0627\u0644\u0631\u0643\u0627\u0628", pt: "RELAT\xD3RIO DE PASSAGEIROS", fr: "BRIEFING PASSAGERS", ja: "\u4E57\u5BA2\u30D6\u30EA\u30FC\u30D5\u30A3\u30F3\u30B0", ko: "\uC2B9\uAC1D \uBE0C\uB9AC\uD551" },
+  "GARRISON CAR STANDOFF": { vi: "\u0110\u1ED0I \u0110\u1EA6U TOA QU\xC2N S\u1EF0", "zh-CN": "\u9A7B\u519B\u8F66\u53A2\u5BF9\u5CD9", es: "ENFRENTAMIENTO EN EL VAG\xD3N ARMADO", hi: "\u0917\u0948\u0930\u0940\u0938\u0928 \u0915\u094B\u091A \u091F\u0915\u0930\u093E\u0935", ar: "\u0645\u0648\u0627\u062C\u0647\u0629 \u0639\u0631\u0628\u0629 \u0627\u0644\u062D\u0627\u0645\u064A\u0629", pt: "IMPASSE NO VAG\xC3O DA GUARNI\xC7\xC3O", fr: "FACE-\xC0-FACE EN WAGON BLIND\xC9", ja: "\u99D0\u5C6F\u8ECA\u4E21\u306E\u5BFE\u5CD9", ko: "\uC8FC\uB454 \uCC28\uB7C9 \uB300\uCE58" },
+  "THE SEALED BAGGAGE VAULT": { vi: "H\u1EA6M H\xC0NH L\xDD NI\xCAM PHONG", "zh-CN": "\u5BC6\u5C01\u884C\u674E\u91D1\u5E93", es: "LA B\xD3VEDA DE EQUIPAJE SELLADA", hi: "\u0938\u0940\u0932\u092C\u0902\u0926 \u0938\u093E\u092E\u093E\u0928 \u0924\u093F\u091C\u094B\u0930\u0940", ar: "\u062E\u0632\u0646\u0629 \u0627\u0644\u0623\u0645\u062A\u0639\u0629 \u0627\u0644\u0645\u062E\u062A\u0648\u0645\u0629", pt: "COFRE DE BAGAGEM LACRADO", fr: "LE COFFRE \xC0 BAGAGES SCELL\xC9", ja: "\u5C01\u5370\u3055\u308C\u305F\u8377\u7269\u91D1\u5EAB", ko: "\uBD09\uC778\uB41C \uC218\uD558\uBB3C \uAE08\uACE0" },
+  "MIDNIGHT CRISIS TRIAGE": { vi: "PH\xC2N LO\u1EA0I KH\u1EA8N C\u1EA4P N\u1EECA \u0110\xCAM", "zh-CN": "\u5348\u591C\u5371\u673A\u5206\u8BCA", es: "TRIAJE DE CRISIS DE MEDIANOCHE", hi: "\u092E\u0927\u094D\u092F\u0930\u093E\u0924\u094D\u0930\u093F \u0938\u0902\u0915\u091F \u091C\u093E\u0902\u091A", ar: "\u0641\u0631\u0632 \u0623\u0632\u0645\u0629 \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0644\u064A\u0644", pt: "TRIAGEM DA CRISE DA MEIA-NOITE", fr: "TRIAGE DE CRISE DE MINUIT", ja: "\u6DF1\u591C\u306E\u7DCA\u6025\u30C8\u30EA\u30A2\u30FC\u30B8", ko: "\uC790\uC815 \uC704\uAE30 \uAE34\uAE09 \uBD84\uB958" },
+  "VIADUCT PURSUIT": { vi: "TRUY \u0110U\u1ED4I TR\xCAN C\u1EA6U C\u1EA0N", "zh-CN": "\u9AD8\u67B6\u6865\u8FFD\u9010\u6218", es: "PERSECUCI\xD3N EN EL VIADUCTO", hi: "\u092A\u0941\u0932 \u092A\u0930 \u092A\u0940\u091B\u093E", ar: "\u0645\u0637\u0627\u0631\u062F\u0629 \u0627\u0644\u062C\u0633\u0631", pt: "PERSEGUI\xC7\xC3O NO VIADUTO", fr: "POURSUITE SUR LE VIADUC", ja: "\u9AD8\u67B6\u6A4B\u306E\u8FFD\u8DE1\u5287", ko: "\uACE0\uAC00\uAD50 \uCD94\uACA9\uC804" },
+  "OBSERVATION DECK DUEL": { vi: "QUY\u1EBET \u0110\u1EA4U S\xC0N QUAN S\xC1T", "zh-CN": "\u89C2\u666F\u53F0\u51B3\u6597", es: "DUELO EN LA CUBIERTA", hi: "\u0911\u092C\u094D\u091C\u093C\u0930\u094D\u0935\u0947\u0936\u0928 \u0921\u0947\u0915 \u0926\u094D\u0935\u0902\u0926\u094D\u0935", ar: "\u0645\u0628\u0627\u0631\u0632\u0629 \u0645\u0646\u0635\u0629 \u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629", pt: "DUELO NO CONV\xC9S DE OBSERVA\xC7\xC3O", fr: "DUEL SUR LA PLATEFORME", ja: "\u5C55\u671B\u30C7\u30C3\u30AD\u306E\u6C7A\u95D8", ko: "\uC804\uB9DD\uB300 \uACB0\uD22C" },
+  "THE OUTER RELIC CHAMBER": { vi: "PH\xD2NG TH\xC1NH V\u1EACT NGO\u1EA0I VI", "zh-CN": "\u5916\u5C42\u5723\u7269\u5BC6\u5BA4", es: "LA C\xC1MARA EXTERIOR DE RELIQUIAS", hi: "\u092C\u093E\u0939\u0930\u0940 \u0905\u0935\u0936\u0947\u0937 \u0915\u0915\u094D\u0937", ar: "\u062D\u062C\u0631\u0629 \u0627\u0644\u0623\u062B\u0631 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629", pt: "C\xC2MARA EXTERNA DA REL\xCDQUIA", fr: "LA CHAMBRE EXTERNE DES RELIQUES", ja: "\u5916\u90ED\u8056\u907A\u7269\u5BA4", ko: "\uC678\uACFD \uC131\uC720\uBB3C\uC2E4" },
+  "SWITCHYARD SHOWDOWN": { vi: "\u0110\u1ED0I \u0110\u1EA6U B\xC3I GHI CHUY\u1EC2N H\u01AF\u1EDANG", "zh-CN": "\u9053\u5C94\u573A\u51B3\u6218", es: "DUELO EN EL CAMBIO DE V\xCDAS", hi: "\u0938\u094D\u0935\u093F\u091A\u092F\u093E\u0930\u094D\u0921 \u092E\u0941\u0915\u093E\u092C\u0932\u093E", ar: "\u0645\u0648\u0627\u062C\u0647\u0629 \u0633\u0627\u062D\u0629 \u0627\u0644\u062A\u062D\u0648\u064A\u0644", pt: "CONFRONTO NO P\xC1TIO DE DESVIO", fr: "AFFRONTEMENT EN GARE DE TRIAGE", ja: "\u64CD\u8ECA\u5834\u306E\u6C7A\u6226", ko: "\uC870\uCC28\uC7A5 \uACB0\uC804" },
+  "DAWN EMERGENCY REPAIR": { vi: "S\u1EECA CH\u1EEEA KH\u1EA8N C\u1EA4P L\xDAC R\u1EA0NG \u0110\xD4NG", "zh-CN": "\u9ECE\u660E\u7D27\u6025\u62A2\u4FEE", es: "REPARACI\xD3N DE EMERGENCIA AL ALBA", hi: "\u092D\u094B\u0930 \u0915\u0940 \u0906\u092A\u093E\u0924 \u092E\u0930\u092E\u094D\u092E\u0924", ar: "\u0625\u0635\u0644\u0627\u062D \u0637\u0627\u0631\u0626 \u0639\u0646\u062F \u0627\u0644\u0641\u062C\u0631", pt: "REPARO DE EMERG\xCANCIA AO ALBA", fr: "R\xC9PARATION D\u2019URGENCE \xC0 L\u2019AUBE", ja: "\u591C\u660E\u3051\u306E\u7DCA\u6025\u4FEE\u7406", ko: "\uC0C8\uBCBD \uAE34\uAE09 \uC218\uB9AC" },
+  "Locomotive Firebox Cab": { vi: "Bu\u1ED3ng L\xF2 \u0110\u1ED1t \u0110\u1EA7u M\xE1y", "zh-CN": "\u673A\u8F66\u706B\u7BB1\u9A7E\u9A76\u5BA4", es: "Cabina de la Caldera", hi: "\u0932\u094B\u0915\u094B\u092E\u094B\u091F\u093F\u0935 \u092B\u093E\u092F\u0930\u092C\u0949\u0915\u094D\u0938 \u0915\u0948\u092C", ar: "\u0645\u0642\u0635\u0648\u0631\u0629 \u0645\u0648\u0642\u062F \u0627\u0644\u0642\u0627\u0637\u0631\u0629", pt: "Cabine da Fornalha", fr: "Cabine du Foyer", ja: "\u6A5F\u95A2\u8ECA\u706B\u5BA4\u30AD\u30E3\u30D6", ko: "\uAE30\uAD00\uCC28 \uD654\uC2E4 \uC6B4\uC804\uC2E4" },
+  "Radio Telegraph Cabin": { vi: "Bu\u1ED3ng \u0110i\u1EC7n B\xE1o V\xF4 Tuy\u1EBFn", "zh-CN": "\u65E0\u7EBF\u7535\u62A5\u5BA4", es: "Cabina de Tel\xE9grafo", hi: "\u0930\u0947\u0921\u093F\u092F\u094B \u091F\u0947\u0932\u0940\u0917\u094D\u0930\u093E\u092B \u0915\u0947\u092C\u093F\u0928", ar: "\u0645\u0642\u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0644\u063A\u0631\u0627\u0641 \u0627\u0644\u0644\u0627\u0633\u0644\u0643\u064A", pt: "Cabine de Tel\xE9grafo", fr: "Cabine T\xE9l\xE9graphique", ja: "\u7121\u7DDA\u96FB\u4FE1\u5BA4", ko: "\uBB34\uC120 \uC804\uBCF4\uC2E4" },
+  "First-Class Dining & Lounge": { vi: "Toa \u0102n & Ph\xF2ng Ch\u1EDD H\u1EA1ng Nh\u1EA5t", "zh-CN": "\u5934\u7B49\u9910\u8F66\u4E0E\u4F11\u606F\u5BA4", es: "Comedor y Sal\xF3n de Primera", hi: "\u092B\u0930\u094D\u0938\u094D\u091F-\u0915\u094D\u0932\u093E\u0938 \u0921\u093E\u0907\u0928\u093F\u0902\u0917 \u0932\u093E\u0909\u0902\u091C", ar: "\u0645\u0642\u0635\u0648\u0631\u0629 \u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u062F\u0631\u062C\u0629 \u0627\u0644\u0623\u0648\u0644\u0649", pt: "Sal\xE3o e Restaurante Primeira Classe", fr: "Wagon-Restaurant Premi\xE8re Classe", ja: "\u4E00\u7B49\u98DF\u5802\u30FB\u30E9\u30A6\u30F3\u30B8\u8ECA", ko: "\uC77C\uB4F1\uC11D \uC2DD\uB2F9 \uBC0F \uB77C\uC6B4\uC9C0" },
+  "Armored Garrison Car": { vi: "Toa Qu\xE2n S\u1EF1 B\u1ECDc Th\xE9p", "zh-CN": "\u88C5\u7532\u9A7B\u519B\u8F66\u53A2", es: "Vag\xF3n Blindado de Guarnici\xF3n", hi: "\u092C\u0916\u094D\u0924\u0930\u092C\u0902\u0926 \u0917\u0948\u0930\u0940\u0938\u0928 \u0915\u094B\u091A", ar: "\u0639\u0631\u0628\u0629 \u0627\u0644\u062D\u0627\u0645\u064A\u0629 \u0627\u0644\u0645\u062F\u0631\u0639\u0629", pt: "Vag\xE3o Blindado da Guarni\xE7\xE3o", fr: "Wagon Blind\xE9 de Garnison", ja: "\u88C5\u7532\u99D0\u5C6F\u8ECA\u4E21", ko: "\uC7A5\uAC11 \uC8FC\uB454 \uCC28\uB7C9" },
+  "Sealed Baggage Vault": { vi: "H\u1EA7m H\xE0nh L\xFD Ni\xEAm Phong", "zh-CN": "\u5BC6\u5C01\u884C\u674E\u91D1\u5E93", es: "B\xF3veda de Equipaje Sellada", hi: "\u0938\u0940\u0932\u092C\u0902\u0926 \u0938\u093E\u092E\u093E\u0928 \u0924\u093F\u091C\u094B\u0930\u0940", ar: "\u062E\u0632\u0646\u0629 \u0627\u0644\u0623\u0645\u062A\u0639\u0629 \u0627\u0644\u0645\u062E\u062A\u0648\u0645\u0629", pt: "Cofre de Bagagem Lacrado", fr: "Fourgon-Coffre Scell\xE9", ja: "\u5C01\u5370\u8377\u7269\u91D1\u5EAB", ko: "\uBD09\uC778 \uC218\uD558\uBB3C \uAE08\uACE0" },
+  "Quarantine & Infirmary Car": { vi: "Toa C\xE1ch Ly & Qu\xE2n Y", "zh-CN": "\u9694\u79BB\u4E0E\u533B\u52A1\u8F66\u53A2", es: "Vag\xF3n de Cuarentena y Enfermer\xEDa", hi: "\u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0914\u0930 \u0907\u0928\u094D\u092B\u093C\u0930\u094D\u092E\u0930\u0940 \u0915\u094B\u091A", ar: "\u0639\u0631\u0628\u0629 \u0627\u0644\u062D\u062C\u0631 \u0648\u0627\u0644\u0639\u064A\u0627\u062F\u0629", pt: "Vag\xE3o de Quarentena e Enfermaria", fr: "Wagon de Quarantaine et Infirmerie", ja: "\u9694\u96E2\u30FB\u533B\u52D9\u8ECA\u4E21", ko: "\uACA9\uB9AC \uBC0F \uC758\uBB34 \uCC28\uB7C9" },
+  "Storm Viaduct Crossing": { vi: "C\u1EA7u C\u1EA1n Gi\u1EEFa B\xE3o Tuy\u1EBFt", "zh-CN": "\u98CE\u66B4\u9AD8\u67B6\u6865\u6E21\u53E3", es: "Cruce del Viaducto en Tormenta", hi: "\u0924\u0942\u092B\u093C\u093E\u0928\u0940 \u092A\u0941\u0932 \u0915\u094D\u0930\u0949\u0938\u093F\u0902\u0917", ar: "\u0639\u0628\u0648\u0631 \u062C\u0633\u0631 \u0627\u0644\u0639\u0627\u0635\u0641\u0629", pt: "Travessia do Viaduto na Tempestade", fr: "Viaduc dans la Temp\xEAte", ja: "\u5D50\u306E\u9AD8\u67B6\u6A4B\u6A2A\u65AD", ko: "\uD3ED\uD48D \uACE0\uAC00\uAD50 \uD6A1\uB2E8" },
+  "Rear Observation Deck": { vi: "S\xE0n Quan S\xE1t Cu\u1ED1i T\xE0u", "zh-CN": "\u8F66\u5C3E\u89C2\u666F\u53F0", es: "Cubierta Trasera de Observaci\xF3n", hi: "\u092A\u093F\u091B\u0932\u093E \u0911\u092C\u094D\u091C\u093C\u0930\u094D\u0935\u0947\u0936\u0928 \u0921\u0947\u0915", ar: "\u0645\u0646\u0635\u0629 \u0627\u0644\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u062E\u0644\u0641\u064A\u0629", pt: "Conv\xE9s Traseiro de Observa\xE7\xE3o", fr: "Plateforme d\u2019Observation Arri\xE8re", ja: "\u6700\u5F8C\u5C3E\u5C55\u671B\u30C7\u30C3\u30AD", ko: "\uD6C4\uBC29 \uC804\uB9DD\uB300" },
+  "Outer Relic Vault": { vi: "Kho Th\xE1nh V\u1EADt Ngo\u1EA1i Vi", "zh-CN": "\u5916\u5C42\u5723\u7269\u91D1\u5E93", es: "B\xF3veda Exterior de Reliquias", hi: "\u092C\u093E\u0939\u0930\u0940 \u0905\u0935\u0936\u0947\u0937 \u0924\u093F\u091C\u094B\u0930\u0940", ar: "\u062E\u0632\u0646\u0629 \u0627\u0644\u0623\u062B\u0631 \u0627\u0644\u062E\u0627\u0631\u062C\u064A\u0629", pt: "Cofre Externo da Rel\xEDquia", fr: "Coffre Externe des Reliques", ja: "\u5916\u90ED\u8056\u907A\u7269\u5EAB", ko: "\uC678\uACFD \uC131\uC720\uBB3C \uAE08\uACE0" },
+  "Main Signal Switchyard": { vi: "B\xE3i Ghi T\xEDn Hi\u1EC7u Ch\xEDnh", "zh-CN": "\u4E3B\u4FE1\u53F7\u9053\u5C94\u573A", es: "Patio Principal de Se\xF1ales", hi: "\u092E\u0941\u0916\u094D\u092F \u0938\u093F\u0917\u094D\u0928\u0932 \u0938\u094D\u0935\u093F\u091A\u092F\u093E\u0930\u094D\u0921", ar: "\u0633\u0627\u062D\u0629 \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062A \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", pt: "P\xE1tio Principal de Sinais", fr: "Gare de Triage Principale", ja: "\u4E3B\u4FE1\u53F7\u64CD\u8ECA\u5834", ko: "\uC8FC \uC2E0\uD638 \uC870\uCC28\uC7A5" },
+  "Damaged Bogie & Coupler": { vi: "Gi\xE1 Chuy\u1EC3n H\u01B0\u1EDBng & M\xF3c N\u1ED1i H\u1ECFng", "zh-CN": "\u53D7\u635F\u8F6C\u5411\u67B6\u4E0E\u8F66\u94A9", es: "Bogie y Enganche Da\xF1ados", hi: "\u0915\u094D\u0937\u0924\u093F\u0917\u094D\u0930\u0938\u094D\u0924 \u092C\u094B\u0917\u0940 \u0914\u0930 \u0915\u092A\u0932\u0930", ar: "\u0639\u0631\u0628\u0629 \u0633\u0641\u0644\u064A\u0629 \u0648\u0645\u0634\u0628\u0643 \u0645\u062A\u0636\u0631\u0631", pt: "Truque e Engate Danificados", fr: "Bogie et Attelage Endommag\xE9s", ja: "\u7834\u640D\u53F0\u8ECA\u30FB\u9023\u7D50\u5668", ko: "\uC190\uC0C1\uB41C \uB300\uCC28 \uBC0F \uC5F0\uACB0\uAE30" },
+  "Check Telegraph Cabin": { vi: "Ki\u1EC3m tra bu\u1ED3ng \u0111i\u1EC7n b\xE1o", "zh-CN": "\u68C0\u67E5\u7535\u62A5\u5BA4", es: "Revisar cabina telegr\xE1fica", hi: "\u091F\u0947\u0932\u0940\u0917\u094D\u0930\u093E\u092B \u0915\u0947\u092C\u093F\u0928 \u091C\u093E\u0902\u091A\u0947\u0902", ar: "\u062A\u0641\u0642\u062F \u0645\u0642\u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0644\u063A\u0631\u0627\u0641", pt: "Checar cabine de tel\xE9grafo", fr: "V\xE9rifier la cabine t\xE9l\xE9graphique", ja: "\u96FB\u4FE1\u5BA4\u3092\u78BA\u8A8D", ko: "\uC804\uBCF4\uC2E4 \uD655\uC778" },
+  "Inspect Locomotive Cab": { vi: "Ki\u1EC3m tra bu\u1ED3ng l\xE1i \u0111\u1EA7u m\xE1y", "zh-CN": "\u68C0\u67E5\u673A\u8F66\u9A7E\u9A76\u5BA4", es: "Inspeccionar cabina", hi: "\u0932\u094B\u0915\u094B\u092E\u094B\u091F\u093F\u0935 \u0915\u0948\u092C \u091C\u093E\u0902\u091A\u0947\u0902", ar: "\u062A\u0641\u0642\u062F \u0645\u0642\u0635\u0648\u0631\u0629 \u0627\u0644\u0642\u0627\u0637\u0631\u0629", pt: "Inspecionar cabine", fr: "Inspecter la cabine", ja: "\u6A5F\u95A2\u5BA4\u3092\u70B9\u691C", ko: "\uAE30\uAD00\uC2E4 \uC810\uAC80" },
+  "Negotiate Safe Passage with Bribe": { vi: "H\u1ED1i l\u1ED9 \u0111\u1EC3 th\u01B0\u01A1ng l\u01B0\u1EE3ng l\u1ED1i \u0111i an to\xE0n", "zh-CN": "\u8D3F\u8D42\u654C\u65B9\u6362\u53D6\u5B89\u5168\u901A\u884C", es: "Negociar paso seguro con soborno", hi: "\u0930\u093F\u0936\u094D\u0935\u0924 \u0938\u0947 \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0930\u093E\u0938\u094D\u0924\u093E \u092E\u093E\u0902\u0917\u0947\u0902", ar: "\u0627\u0644\u062A\u0641\u0627\u0648\u0636 \u0628\u0631\u0634\u0648\u0629 \u0644\u0644\u0645\u0631\u0648\u0631 \u0627\u0644\u0622\u0645\u0646", pt: "Negociar passagem com suborno", fr: "N\xE9gocier un passage par pot-de-vin", ja: "\u8CC4\u8CC2\u3067\u5B89\u5168\u901A\u904E\u3092\u4EA4\u6E09", ko: "\uB1CC\uBB3C\uB85C \uC548\uC804 \uD1B5\uD589\uC744 \uD611\uC0C1\uD55C\uB2E4" },
+  "Ignore Passenger Panic & Lock Cab": { vi: "Ph\u1EDBt l\u1EDD h\xE0nh kh\xE1ch ho\u1EA3ng lo\u1EA1n v\xE0 kh\xF3a bu\u1ED3ng l\xE1i", "zh-CN": "\u65E0\u89C6\u4E58\u5BA2\u6050\u614C\u5E76\u9501\u6B7B\u9A7E\u9A76\u5BA4", es: "Ignorar el p\xE1nico y cerrar la cabina", hi: "\u092F\u093E\u0924\u094D\u0930\u093F\u092F\u094B\u0902 \u0915\u0940 \u0918\u092C\u0930\u093E\u0939\u091F \u0905\u0928\u0926\u0947\u0916\u0940 \u0915\u0930 \u0915\u0947\u092C\u093F\u0928 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902", ar: "\u062A\u062C\u0627\u0647\u0644 \u0630\u0639\u0631 \u0627\u0644\u0631\u0643\u0627\u0628 \u0648\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0645\u0642\u0635\u0648\u0631\u0629", pt: "Ignorar o p\xE2nico e trancar a cabine", fr: "Ignorer la panique et verrouiller", ja: "\u4E57\u5BA2\u306E\u30D1\u30CB\u30C3\u30AF\u3092\u7121\u8996\u3057\u65BD\u9320\u3059\u308B", ko: "\uC2B9\uAC1D \uACF5\uD669\uC744 \uBB34\uC2DC\uD558\uACE0 \uC6B4\uC804\uC2E4\uC744 \uC7A0\uADFC\uB2E4" },
+  "Coast Without Coal Across the Grade": { vi: "Tr\xF4i d\u1ED1c kh\xF4ng than qua \u0111o\u1EA1n \u0111\u01B0\u1EDDng d\u1ED1c", "zh-CN": "\u65E0\u7164\u6ED1\u884C\u8D8A\u8FC7\u5761\u9053", es: "Deslizarse sin carb\xF3n por la pendiente", hi: "\u092C\u093F\u0928\u093E \u0915\u094B\u092F\u0932\u0947 \u0915\u0947 \u0922\u0932\u093E\u0928 \u092A\u093E\u0930 \u0915\u0930\u0947\u0902", ar: "\u0627\u0644\u0627\u0646\u0632\u0644\u0627\u0642 \u062F\u0648\u0646 \u0641\u062D\u0645 \u0639\u0628\u0631 \u0627\u0644\u0645\u0646\u062D\u062F\u0631", pt: "Descer sem carv\xE3o pela ladeira", fr: "Rouler sans charbon dans la pente", ja: "\u77F3\u70AD\u306A\u3057\u3067\u52FE\u914D\u3092\u60F0\u6027\u8D70\u884C", ko: "\uC11D\uD0C4 \uC5C6\uC774 \uACBD\uC0AC\uB85C\uB97C \uD65C\uC8FC\uD55C\uB2E4" },
+  "Lunge Across the Icy Outer Rail": { vi: "Lao qua lan can ngo\xE0i \u0111\xF3ng b\u0103ng", "zh-CN": "\u8DC3\u8FC7\u7ED3\u51B0\u7684\u5916\u4FA7\u62A4\u680F", es: "Saltar por la barandilla helada", hi: "\u092C\u0930\u094D\u092B\u0940\u0932\u0940 \u092C\u093E\u0939\u0930\u0940 \u0930\u0947\u0932 \u092A\u0930 \u091B\u0932\u093E\u0902\u0917 \u0932\u0917\u093E\u090F\u0902", ar: "\u0627\u0644\u0642\u0641\u0632 \u0641\u0648\u0642 \u0627\u0644\u0633\u064A\u0627\u062C \u0627\u0644\u062C\u0644\u064A\u062F\u064A \u0627\u0644\u062E\u0627\u0631\u062C\u064A", pt: "Saltar pela grade externa gelada", fr: "Bondir sur la rambarde glac\xE9e", ja: "\u51CD\u3063\u305F\u5916\u5074\u306E\u624B\u3059\u308A\u3078\u98DB\u3073\u51FA\u3059", ko: "\uC5BC\uC5B4\uBD99\uC740 \uC678\uBD80 \uB09C\uAC04\uC73C\uB85C \uBAB8\uC744 \uB358\uC9C4\uB2E4" },
+  "Grab the Unchecked Crate in Haste": { vi: "V\u1ED9i v\xE3 ch\u1ED9p l\u1EA5y th\xF9ng h\xE0ng ch\u01B0a ki\u1EC3m tra", "zh-CN": "\u5306\u5FD9\u6293\u53D6\u672A\u68C0\u67E5\u7684\u8D27\u7BB1", es: "Tomar la caja sin revisar con prisa", hi: "\u091C\u0932\u094D\u0926\u092C\u093E\u091C\u0940 \u092E\u0947\u0902 \u0905\u0928\u091C\u093E\u0928\u093E \u092C\u0915\u094D\u0938\u093E \u0909\u0920\u093E\u090F\u0902", ar: "\u0627\u0644\u062A\u0642\u0627\u0637 \u0627\u0644\u0635\u0646\u062F\u0648\u0642 \u062F\u0648\u0646 \u0641\u062D\u0635 \u0639\u0644\u0649 \u0639\u062C\u0644", pt: "Pegar a caixa sem verificar \xE0s pressas", fr: "Saisir la caisse sans v\xE9rification", ja: "\u672A\u78BA\u8A8D\u306E\u6728\u7BB1\u3092\u614C\u3066\u3066\u63B4\u3080", ko: "\uD655\uC778\uD558\uC9C0 \uC54A\uC740 \uC0C1\uC790\uB97C \uC131\uAE09\uD788 \uC9D1\uC5B4 \uB4E0\uB2E4" },
+  "Abandon Telegraph Logs to Speed Departure": { vi: "B\u1ECF l\u1EA1i nh\u1EADt k\xFD \u0111i\u1EC7n b\xE1o \u0111\u1EC3 kh\u1EDFi h\xE0nh nhanh", "zh-CN": "\u4E22\u5F03\u7535\u62A5\u65E5\u5FD7\u4EE5\u52A0\u901F\u64A4\u79BB", es: "Abandonar registros para partir r\xE1pido", hi: "\u0924\u0947\u091C\u0940 \u0938\u0947 \u0928\u093F\u0915\u0932\u0928\u0947 \u0915\u094B \u091F\u0947\u0932\u0940\u0917\u094D\u0930\u093E\u092B \u0932\u0949\u0917 \u091B\u094B\u0921\u093C\u0947\u0902", ar: "\u062A\u0631\u0643 \u0633\u062C\u0644\u0627\u062A \u0627\u0644\u062A\u0644\u063A\u0631\u0627\u0641 \u0644\u062A\u0633\u0631\u064A\u0639 \u0627\u0644\u0645\u063A\u0627\u062F\u0631\u0629", pt: "Abandonar registros para partir r\xE1pido", fr: "Abandonner les journaux t\xE9l\xE9graphiques", ja: "\u767A\u8ECA\u3092\u6025\u304E\u96FB\u4FE1\u8A18\u9332\u3092\u653E\u68C4\u3059\u308B", ko: "\uBE60\uB978 \uCD9C\uBC1C\uC744 \uC704\uD574 \uC804\uBCF4 \uAE30\uB85D\uC744 \uBC84\uB9B0\uB2E4" },
+  "Cut Half the Cars & Limp Into Port": { vi: "C\u1EAFt n\u1EEDa s\u1ED1 toa v\xE0 l\xEA l\u1EBFt v\xE0o c\u1EA3ng", "zh-CN": "\u5207\u65AD\u534A\u6570\u8F66\u53A2\u52C9\u5F3A\u9A76\u5165\u6E2F\u53E3", es: "Soltar la mitad de vagones y entrar al puerto", hi: "\u0906\u0927\u0947 \u0921\u093F\u092C\u094D\u092C\u0947 \u0915\u093E\u091F\u0915\u0930 \u092C\u0902\u0926\u0930\u0917\u093E\u0939 \u092A\u0939\u0941\u0902\u091A\u0947\u0902", ar: "\u0641\u0635\u0644 \u0646\u0635\u0641 \u0627\u0644\u0639\u0631\u0628\u0627\u062A \u0648\u0627\u0644\u0632\u062D\u0641 \u0644\u0644\u0645\u064A\u0646\u0627\u0621", pt: "Soltar metade dos vag\xF5es at\xE9 o porto", fr: "Couper la moiti\xE9 des wagons vers le port", ja: "\u534A\u5206\u306E\u8ECA\u4E21\u3092\u5207\u308A\u96E2\u3057\u6E2F\u3078\u8FBF\u308A\u7740\u304F", ko: "\uAC1D\uCC28 \uC808\uBC18\uC744 \uB04A\uC5B4\uB0B4\uACE0 \uD56D\uAD6C\uB85C \uAE30\uC5B4\uB4E4\uC5B4\uAC04\uB2E4" },
+  "Stabilize Outer Seal & Depart Safely": { vi: "\u1ED4n \u0111\u1ECBnh phong \u1EA5n ngo\xE0i v\xE0 r\u1EDDi \u0111i an to\xE0n", "zh-CN": "\u7A33\u5B9A\u5916\u5C42\u5C01\u5370\u5E76\u5B89\u5168\u64A4\u79BB", es: "Estabilizar el sello exterior y partir a salvo", hi: "\u092C\u093E\u0939\u0930\u0940 \u0938\u0940\u0932 \u0938\u094D\u0925\u093F\u0930 \u0915\u0930 \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u0928\u093F\u0915\u0932\u0947\u0902", ar: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062E\u062A\u0645 \u0627\u0644\u062E\u0627\u0631\u062C\u064A \u0648\u0627\u0644\u0645\u063A\u0627\u062F\u0631\u0629 \u0628\u0623\u0645\u0627\u0646", pt: "Estabilizar o selo externo e partir seguro", fr: "Stabiliser le sceau externe et partir", ja: "\u5916\u90ED\u5C01\u5370\u3092\u5B89\u5B9A\u3055\u305B\u5B89\u5168\u306B\u51FA\u767A\u3059\u308B", ko: "\uC678\uBD80 \uBD09\uC778\uC744 \uC548\uC815\uD654\uD558\uACE0 \uC548\uC804\uD558\uAC8C \uB5A0\uB09C\uB2E4" },
+  "Ride Out the Damage to Safe Harbor": { vi: "V\u01B0\u1EE3t qua h\u01B0 h\u1ECFng ti\u1EBFn v\xE0o b\u1EBFn \u0111\u1ED7 an to\xE0n", "zh-CN": "\u9876\u4F4F\u635F\u4F24\u9A76\u5165\u5B89\u5168\u6E2F\u6E7E", es: "Soportar los da\xF1os hasta puerto seguro", hi: "\u0928\u0941\u0915\u0938\u093E\u0928 \u091D\u0947\u0932\u0915\u0930 \u0938\u0941\u0930\u0915\u094D\u0937\u093F\u0924 \u092C\u0902\u0926\u0930\u0917\u093E\u0939 \u092A\u0939\u0941\u0902\u091A\u0947\u0902", ar: "\u062A\u062D\u0645\u0644 \u0627\u0644\u0623\u0636\u0631\u0627\u0631 \u062D\u062A\u0649 \u0627\u0644\u0645\u064A\u0646\u0627\u0621 \u0627\u0644\u0622\u0645\u0646", pt: "Suportar os danos at\xE9 porto seguro", fr: "Tenir bon jusqu\u2019au port s\xFBr", ja: "\u640D\u50B7\u3092\u8010\u3048\u629C\u3044\u3066\u5B89\u5168\u306A\u6E2F\u3078\u5165\u308B", ko: "\uC190\uC0C1\uC744 \uACAC\uB514\uBA70 \uC548\uC804\uD55C \uD56D\uAD6C\uB85C \uB4E4\uC5B4\uAC04\uB2E4" },
+  "Harmonize Coupling & Enter Final Sanctum": { vi: "\u0110i\u1EC1u h\xF2a kh\u1EDBp n\u1ED1i v\xE0 ti\u1EBFn v\xE0o Th\xE1nh \u0110i\u1EC7n Cu\u1ED1i", "zh-CN": "\u8C10\u8C03\u8F66\u94A9\u5E76\u8FDB\u5165\u6700\u7EC8\u5723\u6BBF", es: "Armonizar el enganche y entrar al santuario", hi: "\u0915\u092A\u0932\u093F\u0902\u0917 \u0938\u0902\u0930\u0947\u0916\u093F\u0924 \u0915\u0930 \u0905\u0902\u0924\u093F\u092E \u0917\u0930\u094D\u092D\u0917\u0943\u0939 \u092E\u0947\u0902 \u091C\u093E\u090F\u0902", ar: "\u0645\u0648\u0627\u0621\u0645\u0629 \u0627\u0644\u0645\u0634\u0628\u0643 \u0648\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0644\u0627\u0630 \u0627\u0644\u0623\u062E\u064A\u0631", pt: "Harmonizar engate e entrar no santu\xE1rio", fr: "Harmoniser l\u2019attelage vers le sanctuaire", ja: "\u9023\u7D50\u3092\u8ABF\u548C\u3055\u305B\u6700\u7D42\u8056\u57DF\u3078\u5165\u308B", ko: "\uC5F0\uACB0\uAE30\uB97C \uC870\uC728\uD558\uACE0 \uCD5C\uC885 \uC131\uC18C\uB85C \uB4E4\uC5B4\uAC04\uB2E4" },
+  "Enter Inner Sanctum for True Harmonization": { vi: "Ti\u1EBFn v\xE0o N\u1ED9i \u0110i\u1EC7n \u0111\u1EC3 C\u1ED9ng H\u01B0\u1EDFng To\xE0n Ph\u1EA7n", "zh-CN": "\u8FDB\u5165\u5185\u6BBF\u5B8C\u6210\u771F\u8C10\u632F\u8C03\u5F8B", es: "Entrar al santuario interior para armonizar", hi: "\u092A\u0942\u0930\u094D\u0923 \u0938\u093E\u092E\u0902\u091C\u0938\u094D\u092F \u0939\u0947\u0924\u0941 \u0906\u0902\u0924\u0930\u093F\u0915 \u0917\u0930\u094D\u092D\u0917\u0943\u0939 \u092E\u0947\u0902 \u091C\u093E\u090F\u0902", ar: "\u062F\u062E\u0648\u0644 \u0627\u0644\u0645\u0644\u0627\u0630 \u0627\u0644\u062F\u0627\u062E\u0644\u064A \u0644\u0644\u062A\u0646\u0627\u063A\u0645 \u0627\u0644\u0643\u0627\u0645\u0644", pt: "Entrar no santu\xE1rio interno para harmonizar", fr: "Entrer dans le sanctuaire int\xE9rieur", ja: "\u5185\u6BBF\u3078\u5165\u308A\u771F\u306E\u8ABF\u548C\u3092\u679C\u305F\u3059", ko: "\uB0B4\uBD80 \uC131\uC18C\uB85C \uB4E4\uC5B4\uAC00 \uC9C4\uC815\uD55C \uC870\uD654\uB97C \uC774\uB8EC\uB2E4" },
+  "Throw the Main Switch & Clear the Frontier": { vi: "G\u1EA1t c\u1EA7n chuy\u1EC3n ray ch\xEDnh v\xE0 th\xF4ng bi\xEAn gi\u1EDBi", "zh-CN": "\u6273\u52A8\u4E3B\u9053\u5C94\u6253\u901A\u8FB9\u5883\u8DEF\u7EBF", es: "Accionar el cambio principal y despejar la v\xEDa", hi: "\u092E\u0941\u0916\u094D\u092F \u0938\u094D\u0935\u093F\u091A \u0926\u092C\u093E\u0915\u0930 \u0938\u0940\u092E\u093E \u092A\u093E\u0930 \u0915\u0930\u0947\u0902", ar: "\u062A\u062D\u0648\u064A\u0644 \u0627\u0644\u0645\u0633\u0627\u0631 \u0627\u0644\u0631\u0626\u064A\u0633\u064A \u0648\u0641\u062A\u062D \u0627\u0644\u062D\u062F\u0648\u062F", pt: "Acionar a chave principal e liberar a fronteira", fr: "Basculer l\u2019aiguillage principal", ja: "\u4E3B\u8EE2\u8F4D\u6A5F\u3092\u5207\u308A\u66FF\u3048\u3066\u56FD\u5883\u3092\u629C\u3051\u308B", ko: "\uC8FC \uC120\uB85C \uC804\uD658\uAE30\uB97C \uB2F9\uACA8 \uAD6D\uACBD\uC744 \uB3CC\uD30C\uD55C\uB2E4" },
+  "Full Boiler Surge \u2014 Outrun the Draisine!": { vi: "T\u0103ng \xE1p n\u1ED3i h\u01A1i t\u1ED1i \u0111a \u2014 B\u1ECF xa xe go\xF2ng!", "zh-CN": "\u9505\u7089\u5168\u901F\u589E\u538B\u2014\u2014\u7529\u5F00\u8F68\u9053\u8FFD\u5175\uFF01", es: "\xA1Caldera al m\xE1ximo \u2014 Deja atr\xE1s la dresina!", hi: "\u092C\u0949\u092F\u0932\u0930 \u092B\u0941\u0932 \u092A\u093E\u0935\u0930 \u2014 \u0921\u094D\u0930\u0947\u091C\u093C\u0940\u0928 \u0915\u094B \u092A\u0940\u091B\u0947 \u091B\u094B\u0921\u093C\u0947\u0902!", ar: "\u0623\u0642\u0635\u0649 \u0636\u063A\u0637 \u0644\u0644\u0645\u0631\u062C\u0644 \u2014 \u0627\u0633\u0628\u0642 \u0639\u0631\u0628\u0629 \u0627\u0644\u0645\u0637\u0627\u0631\u062F\u0629!", pt: "Press\xE3o m\xE1xima \u2014 Ultrapasse a dresina!", fr: "Pleine pression \u2014 Semez la draisine !", ja: "\u30DC\u30A4\u30E9\u30FC\u6700\u5927\u51FA\u529B\u2014\u8ECC\u9053\u8ECA\u3092\u632F\u308A\u5207\u308C\uFF01", ko: "\uBCF4\uC77C\uB7EC \uCD5C\uB300 \uCD9C\uB825 \u2014 \uADA4\uB3C4\uCC28\uB97C \uB530\uB3CC\uB824\uB77C!" },
+  "Uncouple the Draisine Grapples & Retreat Inside": { vi: "Th\xE1o m\xF3c c\xE2u xe go\xF2ng v\xE0 r\xFAt v\xE0o trong toa", "zh-CN": "\u89E3\u5F00\u8F68\u9053\u8F66\u6293\u94A9\u5E76\u64A4\u56DE\u8F66\u53A2", es: "Soltar los garfios de la dresina y retirarse", hi: "\u0921\u094D\u0930\u0947\u091C\u093C\u0940\u0928 \u0915\u0947 \u0939\u0941\u0915 \u0916\u094B\u0932\u0915\u0930 \u0905\u0902\u0926\u0930 \u0932\u094C\u091F\u0947\u0902", ar: "\u0641\u0635\u0644 \u062E\u0637\u0627\u0637\u064A\u0641 \u0639\u0631\u0628\u0629 \u0627\u0644\u0645\u0637\u0627\u0631\u062F\u0629 \u0648\u0627\u0644\u0627\u0646\u0633\u062D\u0627\u0628", pt: "Soltar os ganchos da dresina e recuar", fr: "D\xE9crocher les grappins et battre en retraite", ja: "\u8ECC\u9053\u8ECA\u306E\u9264\u3092\u5916\u3057\u3066\u8ECA\u5185\u3078\u9000\u907F\u3059\u308B", ko: "\uADA4\uB3C4\uCC28 \uAC08\uACE0\uB9AC\uB97C \uD480\uACE0 \uAC1D\uCC28 \uC548\uC73C\uB85C \uD6C4\uD1F4\uD55C\uB2E4" },
+  "Seal Quarantine Doors & Head for the Viaduct": { vi: "Kh\xF3a c\u1EEDa c\xE1ch ly v\xE0 ti\u1EBFn ra c\u1EA7u c\u1EA1n", "zh-CN": "\u5C01\u95ED\u9694\u79BB\u95E8\u5E76\u524D\u5F80\u9AD8\u67B6\u6865", es: "Sellar puertas de cuarentena e ir al viaducto", hi: "\u0915\u094D\u0935\u093E\u0930\u0902\u091F\u093E\u0907\u0928 \u0926\u0930\u0935\u093E\u091C\u093C\u0947 \u092C\u0902\u0926 \u0915\u0930 \u092A\u0941\u0932 \u0915\u0940 \u0913\u0930 \u092C\u0922\u093C\u0947\u0902", ar: "\u0625\u063A\u0644\u0627\u0642 \u0623\u0628\u0648\u0627\u0628 \u0627\u0644\u062D\u062C\u0631 \u0648\u0627\u0644\u062A\u0648\u062C\u0647 \u0644\u0644\u062C\u0633\u0631", pt: "Selar portas de quarentena e ir ao viaduto", fr: "Sceller la quarantaine vers le viaduc", ja: "\u9694\u96E2\u6249\u3092\u5C01\u9396\u3057\u9AD8\u67B6\u6A4B\u3078\u5411\u304B\u3046", ko: "\uACA9\uB9AC \uBB38\uC744 \uBD09\uC1C4\uD558\uACE0 \uACE0\uAC00\uAD50\uB85C \uD5A5\uD55C\uB2E4" },
+  "Crowbar the Auxiliary Hatch & Check Infirmary": { vi: "C\u1EA1y c\u1EEDa ph\u1EE5 v\xE0 ki\u1EC3m tra toa qu\xE2n y", "zh-CN": "\u64AC\u5F00\u5907\u7528\u8231\u53E3\u5E76\u67E5\u770B\u533B\u52A1\u5BA4", es: "Forzar la escotilla auxiliar e ir a enfermer\xEDa", hi: "\u0938\u0939\u093E\u092F\u0915 \u0939\u0948\u091A \u0916\u094B\u0932\u0915\u0930 \u0907\u0928\u094D\u092B\u093C\u0930\u094D\u092E\u0930\u0940 \u091C\u093E\u0902\u091A\u0947\u0902", ar: "\u062E\u0644\u0639 \u0627\u0644\u0643\u0648\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629 \u0648\u062A\u0641\u0642\u062F \u0627\u0644\u0639\u064A\u0627\u062F\u0629", pt: "For\xE7ar escotilha auxiliar e checar enfermaria", fr: "Forcer la trappe et v\xE9rifier l\u2019infirmerie", ja: "\u88DC\u52A9\u30CF\u30C3\u30C1\u3092\u3053\u3058\u958B\u3051\u533B\u52D9\u5BA4\u3092\u78BA\u8A8D", ko: "\uBCF4\uC870 \uD574\uCE58\uB97C \uC5F4\uACE0 \uC758\uBB34\uC2E4\uC744 \uD655\uC778\uD55C\uB2E4" },
+  "Snap the Primary Brass Seal Without Inspection": { vi: "B\u1EBB kh\xF3a ni\xEAm phong \u0111\u1ED3ng ch\xEDnh m\xE0 kh\xF4ng ki\u1EC3m tra", "zh-CN": "\u672A\u7ECF\u68C0\u67E5\u5F3A\u884C\u63B0\u65AD\u4E3B\u9EC4\u94DC\u5C01\u5370", es: "Romper el sello principal sin inspeccionar", hi: "\u092C\u093F\u0928\u093E \u091C\u093E\u0902\u091A \u0915\u0947 \u092E\u0941\u0916\u094D\u092F \u092A\u0940\u0924\u0932 \u0938\u0940\u0932 \u0924\u094B\u0921\u093C\u0947\u0902", ar: "\u0643\u0633\u0631 \u0627\u0644\u062E\u062A\u0645 \u0627\u0644\u0646\u062D\u0627\u0633\u064A \u0627\u0644\u0631\u0626\u064A\u0633\u064A \u062F\u0648\u0646 \u0641\u062D\u0635", pt: "Quebrar o selo de lat\xE3o sem inspecionar", fr: "Briser le sceau principal sans inspection", ja: "\u78BA\u8A8D\u305B\u305A\u4E3B\u771F\u936E\u5C01\u5370\u3092\u3078\u3057\u6298\u308B", ko: "\uD655\uC778 \uC5C6\uC774 \uC8FC \uD669\uB3D9 \uBD09\uC778\uC744 \uBD80\uC21C\uB2E4" },
+  "Rally Passengers to Guard the Vestibules": { vi: "T\u1EADp h\u1EE3p h\xE0nh kh\xE1ch canh gi\u1EEF h\xE0nh lang n\u1ED1i toa", "zh-CN": "\u96C6\u7ED3\u4E58\u5BA2\u5B88\u536B\u8F66\u53A2\u8FDE\u63A5\u5904", es: "Reunir pasajeros para vigilar los vest\xEDbulos", hi: "\u092F\u093E\u0924\u094D\u0930\u093F\u092F\u094B\u0902 \u0915\u094B \u0917\u0932\u093F\u092F\u093E\u0930\u094B\u0902 \u0915\u0940 \u0930\u0915\u094D\u0937\u093E \u0915\u0947 \u0932\u093F\u090F \u090F\u0915\u091C\u0941\u091F \u0915\u0930\u0947\u0902", ar: "\u062D\u0634\u062F \u0627\u0644\u0631\u0643\u0627\u0628 \u0644\u062D\u0631\u0627\u0633\u0629 \u0627\u0644\u0645\u0645\u0631\u0627\u062A", pt: "Reunir passageiros para vigiar os vest\xEDbulos", fr: "Rassembler les passagers aux vestibules", ja: "\u4E57\u5BA2\u3092\u96C6\u3081\u9023\u7D61\u901A\u8DEF\u3092\u8B66\u5099\u3055\u305B\u308B", ko: "\uC2B9\uAC1D\uB4E4\uC744 \uBAA8\uC544 \uC5F0\uACB0 \uD1B5\uB85C\uB97C \uC9C0\uD0A4\uAC8C \uD55C\uB2E4" },
+  "Sample the Unsealed Decanter in the Pantry": { vi: "N\u1EBFm th\u1EED b\xECnh r\u01B0\u1EE3u m\u1EDF n\u1EAFp trong kho b\u1EBFp", "zh-CN": "\u54C1\u5C1D\u914D\u9910\u5BA4\u672A\u5C01\u53E3\u7684\u9152\u58F6", es: "Probar el decantador abierto en la despensa", hi: "\u092A\u0947\u0902\u091F\u094D\u0930\u0940 \u092E\u0947\u0902 \u0916\u0941\u0932\u0947 \u092C\u0930\u094D\u0924\u0928 \u0915\u093E \u092A\u0947\u092F \u091A\u0916\u0947\u0902", ar: "\u062A\u0630\u0648\u0642 \u0627\u0644\u0625\u0628\u0631\u064A\u0642 \u0627\u0644\u0645\u0641\u062A\u0648\u062D \u0641\u064A \u0627\u0644\u0645\u062E\u0632\u0646", pt: "Provar o decantador aberto na despensa", fr: "Go\xFBter la carafe ouverte \xE0 l\u2019office", ja: "\u914D\u81B3\u5BA4\u306E\u958B\u5C01\u6E08\u307F\u30C7\u30AD\u30E3\u30F3\u30BF\u3092\u5473\u898B\u3059\u308B", ko: "\uC2DD\uB8CC\uD488\uC2E4\uC758 \uC5F4\uB9B0 \uB514\uCE94\uD130\uB97C \uB9DB\uBCF8\uB2E4" },
+  "Weld the Stuck Valve While Under Full Steam": { vi: "H\xE0n van k\u1EB9t khi n\u1ED3i h\u01A1i \u0111ang \u0111\u1EA7y \xE1p su\u1EA5t", "zh-CN": "\u5728\u5168\u84B8\u6C7D\u538B\u529B\u4E0B\u5F3A\u884C\u710A\u63A5\u5361\u6B7B\u9600\u95E8", es: "Soldar la v\xE1lvula atascada a plena presi\xF3n", hi: "\u092A\u0942\u0930\u0940 \u092D\u093E\u092A \u0915\u0947 \u0926\u092C\u093E\u0935 \u092E\u0947\u0902 \u091C\u093E\u092E \u0935\u093E\u0932\u094D\u0935 \u0935\u0947\u0932\u094D\u0921 \u0915\u0930\u0947\u0902", ar: "\u0644\u062D\u0627\u0645 \u0627\u0644\u0635\u0645\u0627\u0645 \u0627\u0644\u0639\u0627\u0644\u0642 \u062A\u062D\u062A \u0636\u063A\u0637 \u0627\u0644\u0628\u062E\u0627\u0631 \u0627\u0644\u0643\u0627\u0645\u0644", pt: "Soldar v\xE1lvula emperrada sob vapor total", fr: "Souder la valve bloqu\xE9e sous pleine vapeur", ja: "\u5168\u84B8\u6C17\u5727\u306E\u307E\u307E\u56FA\u7740\u30D0\u30EB\u30D6\u3092\u6EB6\u63A5\u3059\u308B", ko: "\uC99D\uAE30\uAC00 \uAC00\uB4DD \uCC2C \uC0C1\uD0DC\uC5D0\uC11C \uB9C9\uD78C \uBC38\uBE0C\uB97C \uC6A9\uC811\uD55C\uB2E4" },
+  "Push Throttle Past Redline to Outrun Scouts": { vi: "\u0110\u1EA9y c\u1EA7n ga v\u01B0\u1EE3t v\u1EA1ch \u0111\u1ECF c\u1EAFt \u0111u\xF4i trinh s\xE1t", "zh-CN": "\u5C06\u6CB9\u95E8\u63A8\u8FC7\u7EA2\u7EBF\u7529\u5F00\u4FA6\u5BDF\u5175", es: "Llevar el acelerador al l\xEDmite contra exploradores", hi: "\u0938\u094D\u0915\u093E\u0909\u091F\u094D\u0938 \u0938\u0947 \u092C\u091A\u0928\u0947 \u0915\u094B \u0925\u094D\u0930\u0949\u091F\u0932 \u0930\u0947\u0921\u0932\u093E\u0907\u0928 \u092A\u093E\u0930 \u0915\u0930\u0947\u0902", ar: "\u062F\u0641\u0639 \u0627\u0644\u062E\u0627\u0646\u0642 \u0641\u0648\u0642 \u0627\u0644\u062E\u0637 \u0627\u0644\u0623\u062D\u0645\u0631 \u0644\u0633\u0628\u0642 \u0627\u0644\u0643\u0634\u0627\u0641\u0629", pt: "For\xE7ar acelerador al\xE9m do limite contra batedores", fr: "Pousser les gaz au-del\xE0 du rouge", ja: "\u30EC\u30C3\u30C9\u30E9\u30A4\u30F3\u3092\u8D85\u3048\u3066\u5075\u5BDF\u968A\u3092\u632F\u308A\u5207\u308B", ko: "\uC815\uCC30\uB300\uB97C \uB530\uB3CC\uB9AC\uAE30 \uC704\uD574 \uC2A4\uB85C\uD2C0\uC744 \uD55C\uACC4 \uC774\uC0C1\uC73C\uB85C \uBBFC\uB2E4" }
+};
+var EXP_ENDING_PREFIXES = {
+  DEATH: { vi: "K\u1EBFt C\u1EE5c T\u1EED Vong", "zh-CN": "\u6B7B\u4EA1\u7ED3\u5C40", es: "Final Mortal", hi: "\u092E\u0943\u0924\u094D\u092F\u0941 \u0905\u0902\u0924", ar: "\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0645\u0648\u062A", pt: "Final Mortal", fr: "Fin Mortelle", ja: "\u6B7B\u4EA1\u30A8\u30F3\u30C9", ko: "\uC0AC\uB9DD \uC5D4\uB529" },
+  BAD: { vi: "K\u1EBFt C\u1EE5c X\u1EA5u", "zh-CN": "\u574F\u7ED3\u5C40", es: "Mal Final", hi: "\u092C\u0941\u0930\u093E \u0905\u0902\u0924", ar: "\u0646\u0647\u0627\u064A\u0629 \u0633\u064A\u0626\u0629", pt: "Final Ruim", fr: "Mauvaise Fin", ja: "\u30D0\u30C3\u30C9\u30A8\u30F3\u30C9", ko: "\uBC30\uB4DC \uC5D4\uB529" },
+  GOOD: { vi: "K\u1EBFt C\u1EE5c T\u1ED1t", "zh-CN": "\u597D\u7ED3\u5C40", es: "Buen Final", hi: "\u0905\u091A\u094D\u091B\u093E \u0905\u0902\u0924", ar: "\u0646\u0647\u0627\u064A\u0629 \u062C\u064A\u062F\u0629", pt: "Bom Final", fr: "Bonne Fin", ja: "\u30B0\u30C3\u30C9\u30A8\u30F3\u30C9", ko: "\uAD7F \uC5D4\uB529" },
+  TRUE: { vi: "K\u1EBFt C\u1EE5c Ch\xE2n Th\u1EADt", "zh-CN": "\u771F\u7ED3\u5C40", es: "Final Verdadero", hi: "\u0905\u0938\u0932\u0940 \u0905\u0902\u0924", ar: "\u0627\u0644\u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629", pt: "Final Verdadeiro", fr: "Vraie Fin", ja: "\u30C8\u30A5\u30EB\u30FC\u30A8\u30F3\u30C9", ko: "\uC9C4 \uC5D4\uB529" }
+};
+function translateExpansionString(raw, lang) {
+  if (!raw || lang === "en") return raw;
+  let out = raw;
+  for (const [en, map] of Object.entries(EXP_PHRASES)) {
+    const tr = map[lang];
+    if (tr && out.includes(en)) {
+      out = out.split(en).join(tr);
+    }
+  }
+  return out;
+}
+function localizeExpansionNode(node, lang) {
+  return {
+    title: translateExpansionString(node.title, lang),
+    location: translateExpansionString(node.location, lang),
+    text: translateExpansionString(node.text, lang),
+    enemyName: node.enemyName ? translateExpansionString(node.enemyName, lang) : node.enemyName
+  };
+}
+function localizeExpansionChoice(choice, lang) {
+  return translateExpansionString(choice.label, lang);
+}
+function localizeExpansionEnding(ending, lang) {
+  const catPrefix = EXP_ENDING_PREFIXES[ending.category]?.[lang];
+  let subtitle = translateExpansionString(ending.subtitle, lang);
+  if (catPrefix) {
+    subtitle = subtitle.replace(
+      /^(Death Ending|Bad Ending|Good Ending|True Ending)/i,
+      catPrefix
+    );
+  }
+  return {
+    title: translateExpansionString(ending.title, lang),
+    subtitle,
+    epilogue: translateExpansionString(ending.epilogue, lang)
+  };
+}
+
 // Midnight Express project-files/localization.ts
 var SUPPORTED_LANGUAGES = [
   {
@@ -17631,6 +18744,9 @@ function getUiStrings(lang) {
 }
 function localizeNode(node, lang) {
   if (lang === "vi") {
+    if (/^ep(?:[2-9]|1\d|20)_/.test(node.id) && node.textVi === node.text) {
+      return localizeExpansionNode(node, "vi");
+    }
     return {
       title: node.titleVi,
       location: node.locationVi,
@@ -17647,7 +18763,7 @@ function localizeNode(node, lang) {
     };
   }
   const map = getStoryMap(lang);
-  const translated = map?.[node.id];
+  const translated = map?.[node.id] ?? MISSING_STORY_NODES[lang]?.[node.id];
   if (translated) {
     return {
       title: translated.title,
@@ -17655,6 +18771,9 @@ function localizeNode(node, lang) {
       text: translated.text,
       enemyName: translated.enemyName
     };
+  }
+  if (/^ep(?:[2-9]|1\d|20)_/.test(node.id)) {
+    return localizeExpansionNode(node, lang);
   }
   return {
     title: node.title,
@@ -17664,9 +18783,15 @@ function localizeNode(node, lang) {
   };
 }
 function localizeChoice(choice, lang, nodeId) {
-  if (lang === "vi") return choice.labelVi;
+  if (lang === "vi") {
+    if (nodeId && /^ep(?:[2-9]|1\d|20)_/.test(nodeId) && choice.labelVi === choice.label) {
+      return localizeExpansionChoice(choice, "vi");
+    }
+    return choice.labelVi;
+  }
   if (lang === "en") return choice.label;
   const map = getStoryMap(lang);
+  const missingMap = MISSING_STORY_NODES[lang];
   if (map) {
     if (nodeId && map[nodeId]?.choices[choice.id]) {
       return map[nodeId].choices[choice.id];
@@ -17677,10 +18802,26 @@ function localizeChoice(choice, lang, nodeId) {
       }
     }
   }
+  if (missingMap) {
+    if (nodeId && missingMap[nodeId]?.choices[choice.id]) {
+      return missingMap[nodeId].choices[choice.id];
+    }
+    for (const n of Object.values(missingMap)) {
+      if (n.choices[choice.id]) {
+        return n.choices[choice.id];
+      }
+    }
+  }
+  if (nodeId && /^ep(?:[2-9]|1\d|20)_/.test(nodeId)) {
+    return localizeExpansionChoice(choice, lang);
+  }
   return choice.label;
 }
 function localizeEnding(ending, lang) {
   if (lang === "vi") {
+    if (/^ep(?:[2-9]|1\d|20)_/.test(ending.id) && ending.epilogueVi === ending.epilogue) {
+      return localizeExpansionEnding(ending, "vi");
+    }
     return {
       title: ending.titleVi,
       subtitle: ending.subtitleVi,
@@ -17695,9 +18836,12 @@ function localizeEnding(ending, lang) {
     };
   }
   const pack = getWorldPack(lang);
-  const tr = pack?.endings[ending.id];
+  const tr = pack?.endings[ending.id] ?? MISSING_ENDINGS[lang]?.[ending.id];
   if (tr) {
     return tr;
+  }
+  if (/^ep(?:[2-9]|1\d|20)_/.test(ending.id)) {
+    return localizeExpansionEnding(ending, lang);
   }
   return {
     title: ending.title,
@@ -17832,7 +18976,7 @@ function localizeAchievement(ach, lang) {
     };
   }
   const dict = ACHIEVEMENTS_I18N[lang] ?? ACHIEVEMENTS_EXTRA_I18N[lang] ?? ACHIEVEMENTS_GLOBAL_I18N[lang];
-  const tr = dict?.[ach.id];
+  const tr = dict?.[ach.id] ?? MISSING_ACHIEVEMENTS[lang]?.[ach.id];
   if (tr) {
     return tr;
   }
@@ -18989,22 +20133,22 @@ var useInput = (canvasRef, enabled = true, logicalSize) => {
   return inputRef;
 };
 var GameAudio = class {
+  ctx = null;
+  master = null;
+  sfxMaster = null;
+  bgmMaster = null;
+  bgmTimer = null;
+  activeBgmTrack = "noir_mystery";
+  activeEpisodeId = "ep1_trans_siberian";
+  bgmStepMs = 450;
+  bgmPlaying = false;
+  bgmMuted = false;
+  bgmStep = 0;
+  muted = false;
+  // SFX muted
+  volume = 0.6;
   // master volume, 0..1
   constructor() {
-    __publicField(this, "ctx", null);
-    __publicField(this, "master", null);
-    __publicField(this, "sfxMaster", null);
-    __publicField(this, "bgmMaster", null);
-    __publicField(this, "bgmTimer", null);
-    __publicField(this, "activeBgmTrack", "noir_mystery");
-    __publicField(this, "activeEpisodeId", "ep1_trans_siberian");
-    __publicField(this, "bgmStepMs", 450);
-    __publicField(this, "bgmPlaying", false);
-    __publicField(this, "bgmMuted", false);
-    __publicField(this, "bgmStep", 0);
-    __publicField(this, "muted", false);
-    // SFX muted
-    __publicField(this, "volume", 0.6);
     if (typeof window !== "undefined") {
       window.addEventListener("playground-mute", (e) => {
         const customEvent = e;
@@ -93959,7 +95103,7 @@ var CinemaSubtitleBar = ({
       "data-testid": "cinema-subtitle-bar",
       className: "text-lg sm:text-2xl md:text-3xl text-center font-bold leading-snug min-h-[1.8em] flex flex-wrap items-center justify-center gap-x-3 px-4 max-w-4xl mx-auto",
       style: {
-        fontFamily: THEME.fonts.serif,
+        fontFamily: THEME.fonts.sans,
         color: "#FFFFFF",
         textShadow: "-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 6px rgba(0,0,0,0.9)"
       },
@@ -97617,7 +98761,7 @@ var EndingCutsceneModal = ({
                         "p",
                         {
                           className: "text-xs sm:text-sm italic mb-2",
-                          style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.serif },
+                          style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.sans },
                           children: locEnd.subtitle
                         }
                       ),
@@ -98523,11 +99667,9 @@ function getEpisodeGalleryEntries(episodeId, lang) {
 
 // Midnight Express project-files/expansionAudio.ts
 var ExpansionAudioEngine = class {
-  constructor() {
-    __publicField(this, "ctx", null);
-    __publicField(this, "muted", false);
-    __publicField(this, "volume", 0.45);
-  }
+  ctx = null;
+  muted = false;
+  volume = 0.45;
   ensureCtx() {
     if (this.muted || typeof window === "undefined") return null;
     if (!this.ctx) {
@@ -99315,12 +100457,62 @@ function condenseChoiceLabel(raw, maxChars = 54) {
   const lastSpace = sliced.lastIndexOf(" ");
   return `${(lastSpace > maxChars * 0.55 ? sliced.slice(0, lastSpace) : sliced).trim()}\u2026`;
 }
+var LANG_VOICE_ALIASES = {
+  zh: ["cmn", "yue", "wuu"],
+  id: ["in"],
+  tl: ["fil"],
+  ms: ["zsm"],
+  ja: ["jp"],
+  ko: ["kr"],
+  hi: ["hin"],
+  vi: ["vie"]
+};
+var LANG_VOICE_NAME_HINTS = {
+  zh: /chinese|mandarin|cantonese|putonghua|xiaoxiao|yunxi|ting-?ting|meijia|sin-?ji|普通话|國語|中文/i,
+  vi: /vietnam|tiếng việt|hoaimy|namminh|linh|an\b/i,
+  ja: /japan|kyoko|otoya|nanami|keita|haruka|ichiro|ayumi|mizuki|takumi|日本語/i,
+  ko: /korean|yuna|sunhi|injoon|heami|sora|한국어/i,
+  es: /spanish|español|helena|laura|pablo|monica|paulina|jorge|dalia|alvaro|elvira/i,
+  fr: /french|français|hortense|denise|henri|amelie|thomas|julie|paul|celine/i,
+  de: /german|deutsch|hedda|katja|conrad|stefan|anna|marlene|vicki/i,
+  pt: /portugu|francisca|antonio|luciana|daniel|maria|raquel|duarte/i,
+  it: /italian|italiano|elsa|diego|isabella|alice|cosimo|luca/i,
+  ru: /russian|русск|svetlana|dmitry|irina|pavel|milena|yuri/i,
+  hi: /hindi|हिन्दी|swara|madhur|hemant|kalpana|lekha|neerja/i,
+  ar: /arabic|العربية|zariyah|hamed|salma|shakir|maged|tarik|laila/i,
+  th: /thai|ไทย|premwadee|niwat|kanya|pattara/i,
+  id: /indones|gadis|ardi|damayanti/i,
+  ms: /malay|yasmin|osman|amira/i,
+  tl: /filipino|tagalog|blessica|angelo/i,
+  tr: /turkish|emel|ahmet|yelda|tolga/i,
+  pl: /polish|agnieszka|marek|zosia|paulina|adam/i,
+  nl: /dutch|nederlands|colette|fenna|maarten|xander|claire/i,
+  sv: /swedish|svenska|sofie|mattias|alva|klara/i
+};
+function isVoiceMatchingSpeechLang(voiceLang, targetSpeechLang, voiceName = "") {
+  const vLang = (voiceLang || "").toLowerCase().replace("_", "-");
+  const tLang = (targetSpeechLang || "").toLowerCase().replace("_", "-");
+  const tPrefix = tLang.split("-")[0];
+  if (vLang === tLang || vLang === tPrefix || vLang.startsWith(tPrefix + "-")) {
+    return true;
+  }
+  const aliases = LANG_VOICE_ALIASES[tPrefix];
+  if (aliases && aliases.some((a) => vLang === a || vLang.startsWith(a + "-"))) {
+    return true;
+  }
+  const nameHint = LANG_VOICE_NAME_HINTS[tPrefix];
+  if (nameHint && nameHint.test(voiceName || "")) {
+    return true;
+  }
+  return false;
+}
 function scoreVoiceForLocaleAndPersona(v, targetLangCode, targetSpeechLang, persona) {
   const vLang = (v.lang || "").toLowerCase().replace("_", "-");
-  const targetPrefix = targetSpeechLang.toLowerCase().split("-")[0];
+  const tLang = targetSpeechLang.toLowerCase().replace("_", "-");
+  const targetPrefix = tLang.split("-")[0];
   const name = (v.name || "").toLowerCase();
-  const matchesExactLocale = vLang === targetSpeechLang.toLowerCase();
-  const matchesLangPrefix = vLang.startsWith(targetPrefix);
+  const matchesExactLocale = vLang === tLang || targetLangCode === "zh-CN" && (vLang === "cmn-hans-cn" || vLang === "cmn-cn") || targetLangCode === "zh-TW" && (vLang === "zh-hk" || vLang === "cmn-hant-tw" || vLang === "yue-hant-hk");
+  const matchesLangPrefix = isVoiceMatchingSpeechLang(vLang, tLang, v.name);
   let score = 0;
   if (matchesExactLocale) {
     score += 1e3;
@@ -99587,7 +100779,7 @@ function App() {
       const link = document.createElement("link");
       link.id = linkId;
       link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap";
+      link.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
       document.head.appendChild(link);
     }
   }, []);
@@ -100190,12 +101382,16 @@ function App() {
         if (myGen !== speechGenRef.current) return;
         if (typeof window === "undefined" || !("speechSynthesis" in window))
           return;
-        if (voicesRef.current.length === 0) {
-          refreshVoiceCasting();
+        const freshList = window.speechSynthesis.getVoices() || [];
+        if (freshList.length > 0) {
+          voicesRef.current = freshList;
         }
-        const targetPrefix = activeLangOption.speechLang.toLowerCase().split("-")[0];
         const currentConductor = castVoicesRef.current.conductor;
-        if (voicesRef.current.length > 0 && (!currentConductor || !(currentConductor.lang || "").toLowerCase().replace("_", "-").startsWith(targetPrefix))) {
+        if (voicesRef.current.length > 0 && (!currentConductor || !isVoiceMatchingSpeechLang(
+          currentConductor.lang || "",
+          activeLangOption.speechLang,
+          currentConductor.name || ""
+        ))) {
           castVoicesRef.current = assignCharacterVoices(
             voicesRef.current,
             lang,
@@ -100270,13 +101466,26 @@ function App() {
             utterance.pitch = chunk.pitch;
             utterance.rate = chunk.rate;
             utterance.volume = chunk.volume;
-            const assignedVoice = castVoicesRef.current[chunk.speakerId];
-            const assignedLangPrefix = (assignedVoice?.lang || "").toLowerCase().replace("_", "-").split("-")[0];
-            if (assignedVoice && assignedLangPrefix === targetPrefix) {
-              utterance.voice = assignedVoice;
-              if (assignedVoice.lang) {
-                utterance.lang = assignedVoice.lang;
+            let assignedVoice = castVoicesRef.current[chunk.speakerId];
+            if (!assignedVoice || !isVoiceMatchingSpeechLang(
+              assignedVoice.lang || "",
+              activeLangOption.speechLang,
+              assignedVoice.name || ""
+            )) {
+              const directMatch = voicesRef.current.find(
+                (v) => isVoiceMatchingSpeechLang(v.lang || "", activeLangOption.speechLang, v.name || "")
+              );
+              if (directMatch) {
+                assignedVoice = directMatch;
               }
+            }
+            if (assignedVoice && isVoiceMatchingSpeechLang(
+              assignedVoice.lang || "",
+              activeLangOption.speechLang,
+              assignedVoice.name || ""
+            )) {
+              utterance.voice = assignedVoice;
+              utterance.lang = assignedVoice.lang || activeLangOption.speechLang;
             } else {
               utterance.lang = activeLangOption.speechLang;
             }
@@ -101711,7 +102920,7 @@ function App() {
       style: {
         backgroundColor: THEME.colors.cobaltBlack,
         color: THEME.colors.antiqueIvory,
-        fontFamily: THEME.fonts.serif,
+        fontFamily: THEME.fonts.sans,
         paddingTop: "env(safe-area-inset-top)",
         paddingBottom: "env(safe-area-inset-bottom)"
       },
@@ -101755,7 +102964,7 @@ function App() {
                   /* @__PURE__ */ jsx11("span", { children: currentNode.clockTime })
                 ] }),
                 /* @__PURE__ */ jsx11("span", { className: "text-xs sm:text-sm font-bold uppercase tracking-wider shrink-0", style: { color: EPISODES[activeEpisodeId].accentColor }, children: EPISODES[activeEpisodeId].code }),
-                /* @__PURE__ */ jsx11("span", { className: "text-sm sm:text-[15px] font-semibold truncate hidden xl:inline", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.serif }, children: localizedNode.location }),
+                /* @__PURE__ */ jsx11("span", { className: "text-sm sm:text-[15px] font-semibold truncate hidden xl:inline", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.sans }, children: localizedNode.location }),
                 /* @__PURE__ */ jsxs8(
                   "span",
                   {
@@ -102266,7 +103475,7 @@ function App() {
                             style: {
                               ...NARRATIVE_OUTLINE_STYLE,
                               color: THEME.colors.antiqueIvory,
-                              fontFamily: THEME.fonts.serif
+                              fontFamily: THEME.fonts.sans
                             },
                             children: [
                               (() => {
@@ -102279,7 +103488,7 @@ function App() {
                                   cursor = tokEnd;
                                   const isWord = tok.trim().length > 0;
                                   const isActive = isWord && spokenWordRange.start < tokEnd && spokenWordRange.end > tokStart;
-                                  if (!isActive) return /* @__PURE__ */ jsx11(React8.Fragment, { children: tok }, tIdx);
+                                  if (!isActive) return /* @__PURE__ */ jsx11(React7.Fragment, { children: tok }, tIdx);
                                   return /* @__PURE__ */ jsx11(
                                     "span",
                                     {
@@ -102569,7 +103778,7 @@ function App() {
             "aria-labelledby": "midnight-express-main-title",
             "data-testid": "start-popup-16-9",
             className: "fixed inset-0 z-40 flex flex-col justify-between bg-[#06090F] text-slate-100 select-none overflow-hidden",
-            style: { fontFamily: THEME.fonts.serif },
+            style: { fontFamily: THEME.fonts.sans },
             children: [
               /* @__PURE__ */ jsx11("style", { children: `
             @keyframes meTitleBackdropDrift {
@@ -104471,7 +105680,7 @@ function App() {
                       ] })
                     ] }),
                     /* @__PURE__ */ jsxs8("div", { className: "flex flex-col gap-3 pt-2 border-t border-[#1E293B]", children: [
-                      /* @__PURE__ */ jsxs8("p", { className: "text-sm italic text-slate-200 leading-relaxed break-words bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5", style: { fontFamily: THEME.fonts.serif }, children: [
+                      /* @__PURE__ */ jsxs8("p", { className: "text-sm italic text-slate-200 leading-relaxed break-words bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5", style: { fontFamily: THEME.fonts.sans }, children: [
                         "\u201C",
                         locSp.sampleLine,
                         "\u201D"
@@ -105519,7 +106728,7 @@ function App() {
                       " \u2022 ",
                       EPISODE_CONTINUITY[activeEpisodeId].archonCell
                     ] }),
-                    /* @__PURE__ */ jsxs8("div", { style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.serif }, children: [
+                    /* @__PURE__ */ jsxs8("div", { style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.sans }, children: [
                       /* @__PURE__ */ jsx11("strong", { className: "font-bold", style: { color: THEME.colors.antiqueIvory }, children: "Dossier Hint:" }),
                       " ",
                       /* @__PURE__ */ jsxs8("span", { className: "italic", children: [
@@ -105698,8 +106907,8 @@ function App() {
                       "\u{1F513} ",
                       EPISODE_CONTINUITY[activeEpisodeId].secretDossierTitle
                     ] }),
-                    /* @__PURE__ */ jsx11("p", { style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.serif }, children: EPISODE_CONTINUITY[activeEpisodeId].secretDossierReveal }),
-                    /* @__PURE__ */ jsxs8("p", { className: "pt-1 border-t border-[#B8862D]/35 italic", style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.serif }, children: [
+                    /* @__PURE__ */ jsx11("p", { style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.sans }, children: EPISODE_CONTINUITY[activeEpisodeId].secretDossierReveal }),
+                    /* @__PURE__ */ jsxs8("p", { className: "pt-1 border-t border-[#B8862D]/35 italic", style: { color: THEME.colors.mutedParchment, fontFamily: THEME.fonts.sans }, children: [
                       /* @__PURE__ */ jsx11("strong", { className: "not-italic font-bold uppercase tracking-wider", style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.display }, children: "\u23ED\uFE0F Next Episode Hook:" }),
                       " ",
                       EPISODE_CONTINUITY[activeEpisodeId].cliffhangerHook
@@ -106371,7 +107580,7 @@ function App() {
                         /* @__PURE__ */ jsxs8("div", { className: "space-y-3", children: [
                           /* @__PURE__ */ jsx11("div", { className: "inline-block px-3 py-1 rounded border border-[#E5A93C]/60 bg-[#0C121C] text-xs font-mono font-bold uppercase text-[#E5A93C]", children: "\u{1F30C} Universe Conspiracy" }),
                           /* @__PURE__ */ jsx11("h3", { className: "text-xl sm:text-2xl font-bold uppercase tracking-wide text-white", style: { fontFamily: THEME.fonts.display }, children: SAGA_UNIVERSE_BIBLE.title }),
-                          /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base leading-relaxed text-slate-200", style: { fontFamily: THEME.fonts.serif }, children: SAGA_UNIVERSE_BIBLE.logline })
+                          /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base leading-relaxed text-slate-200", style: { fontFamily: THEME.fonts.sans }, children: SAGA_UNIVERSE_BIBLE.logline })
                         ] }),
                         /* @__PURE__ */ jsxs8(
                           "button",
@@ -106389,7 +107598,7 @@ function App() {
                       ] }),
                       /* @__PURE__ */ jsxs8("div", { className: "rounded-lg border border-[#1E293B] bg-[#06090F] p-6 flex flex-col justify-center gap-3", children: [
                         /* @__PURE__ */ jsx11("div", { className: "inline-block self-start px-3 py-1 rounded border border-[#B8862D]/60 bg-[#0C121C] text-xs font-mono font-bold uppercase text-[#E5A93C]", children: "\u2696\uFE0F Flaw-Bound Cost Rule" }),
-                        /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base italic leading-relaxed text-slate-200", style: { fontFamily: THEME.fonts.serif }, children: SAGA_UNIVERSE_BIBLE.flawBoundCostRule })
+                        /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base italic leading-relaxed text-slate-200", style: { fontFamily: THEME.fonts.sans }, children: SAGA_UNIVERSE_BIBLE.flawBoundCostRule })
                       ] })
                     ]
                   }
@@ -106523,7 +107732,7 @@ function App() {
                                     "div",
                                     {
                                       className: "text-xs sm:text-sm italic leading-snug mt-0.5 break-words text-slate-200",
-                                      style: { fontFamily: THEME.fonts.serif },
+                                      style: { fontFamily: THEME.fonts.sans },
                                       children: activeScene ? activeScene.subtitle : epDesc
                                     }
                                   )
@@ -106626,7 +107835,7 @@ function App() {
                                   children: epTitle
                                 }
                               ),
-                              /* @__PURE__ */ jsxs8("p", { className: "text-xs sm:text-sm italic leading-relaxed break-words text-slate-300", style: { fontFamily: THEME.fonts.serif }, children: [
+                              /* @__PURE__ */ jsxs8("p", { className: "text-xs sm:text-sm italic leading-relaxed break-words text-slate-300", style: { fontFamily: THEME.fonts.sans }, children: [
                                 ep.region,
                                 " \u2014 ",
                                 epDesc
@@ -106721,7 +107930,7 @@ function App() {
                               )
                             ] })
                           ] }) : /* @__PURE__ */ jsxs8("div", { className: "flex-1 min-h-0 flex flex-col justify-between gap-3 overflow-hidden", children: [
-                            /* @__PURE__ */ jsxs8("div", { className: "space-y-3 text-sm", style: { fontFamily: THEME.fonts.serif }, children: [
+                            /* @__PURE__ */ jsxs8("div", { className: "space-y-3 text-sm", style: { fontFamily: THEME.fonts.sans }, children: [
                               /* @__PURE__ */ jsxs8("div", { className: "p-3 rounded-lg border border-[#1E293B] bg-[#0C121C]", children: [
                                 /* @__PURE__ */ jsx11("div", { className: "text-xs font-mono font-bold uppercase text-[#E5A93C] mb-1", children: "Incoming Thread" }),
                                 /* @__PURE__ */ jsx11("p", { className: "text-slate-200 leading-relaxed", children: cont.incomingThread })
@@ -106736,7 +107945,7 @@ function App() {
                               {
                                 className: "p-3 rounded-lg border text-sm leading-relaxed bg-[#0C121C]",
                                 style: {
-                                  fontFamily: THEME.fonts.serif,
+                                  fontFamily: THEME.fonts.sans,
                                   borderColor: revealed ? "#34D399" : "#1E293B",
                                   color: revealed ? "#F8FAFC" : "#94A3B8"
                                 },
