@@ -1007,7 +1007,8 @@ var THEME = {
     slateShadow: "#131B2E"
   },
   fonts: {
-    display: "'Cinzel', 'Playfair Display', Georgia, serif",
+    display: "var(--mx-font-display, 'Cinzel', 'Playfair Display', Georgia, serif)",
+    displayVi: "'Be Vietnam Pro', 'Plus Jakarta Sans', 'Noto Sans', sans-serif",
     sans: "'Inter', 'Plus Jakarta Sans', 'Noto Sans', system-ui, -apple-system, sans-serif",
     serif: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
     mono: "'Courier Prime', monospace"
@@ -19419,6 +19420,444 @@ var BackgroundMusic_default = BackgroundMusic;
 import { X } from "lucide-react";
 import { useId as useId2 } from "react";
 
+// Midnight Express project-files/i18nUiGlobalPack.ts
+var UI_GLOBAL_PHRASES = {
+  "GUIDE": { vi: "H\u01AF\u1EDANG D\u1EAAN", "zh-CN": "\u6307\u5357", es: "GU\xCDA", hi: "\u0917\u093E\u0907\u0921", ar: "\u0627\u0644\u062F\u0644\u064A\u0644", pt: "GUIA", fr: "GUIDE", ja: "\u30AC\u30A4\u30C9", ko: "\uAC00\uC774\uB4DC" },
+  "CLOSE": { vi: "\u0110\xD3NG", "zh-CN": "\u5173\u95ED", es: "CERRAR", hi: "\u092C\u0902\u0926 \u0915\u0930\u0947\u0902", ar: "\u0625\u063A\u0644\u0627\u0642", pt: "FECHAR", fr: "FERMER", ja: "\u9589\u3058\u308B", ko: "\uB2EB\uAE30" },
+  "OPEN \u2192": { vi: "M\u1EDE \u2192", "zh-CN": "\u6253\u5F00 \u2192", es: "ABRIR \u2192", hi: "\u0916\u094B\u0932\u0947\u0902 \u2192", ar: "\u0641\u062A\u062D \u2192", pt: "ABRIR \u2192", fr: "OUVRIR \u2192", ja: "\u958B\u304F \u2192", ko: "\uC5F4\uAE30 \u2192" },
+  "ON": { vi: "B\u1EACT", "zh-CN": "\u5F00\u542F", es: "ON", hi: "\u091A\u093E\u0932\u0942", ar: "\u062A\u0634\u063A\u064A\u0644", pt: "ON", fr: "ON", ja: "\u30AA\u30F3", ko: "\uCF1C\uC9D0" },
+  "OFF": { vi: "T\u1EAET", "zh-CN": "\u5173\u95ED", es: "OFF", hi: "\u092C\u0902\u0926", ar: "\u0625\u064A\u0642\u0627\u0641", pt: "OFF", fr: "OFF", ja: "\u30AA\u30D5", ko: "\uAEBC\uC9D0" },
+  "20 EPISODES": { vi: "20 T\u1EACP", "zh-CN": "20 \u96C6", es: "20 EPISODIOS", hi: "20 \u090F\u092A\u093F\u0938\u094B\u0921", ar: "20 \u062D\u0644\u0642\u0629", pt: "20 EPIS\xD3DIOS", fr: "20 \xC9PISODES", ja: "\u516820\u8A71", ko: "20\uAC1C \uC5D0\uD53C\uC18C\uB4DC" },
+  "SAGA STORY": { vi: "C\u1ED0T TRUY\u1EC6N SAGA", "zh-CN": "\u4F20\u5947\u5267\u60C5", es: "HISTORIA SAGA", hi: "\u0938\u093E\u0917\u093E \u0915\u0939\u093E\u0928\u0940", ar: "\u0642\u0635\u0629 \u0627\u0644\u0645\u0644\u062D\u0645\u0629", pt: "HIST\xD3RIA SAGA", fr: "HISTOIRE SAGA", ja: "\u30B5\u30FC\u30AC\u7269\u8A9E", ko: "\uC0AC\uAC00 \uC2A4\uD1A0\uB9AC" },
+  "NODE GRAPH": { vi: "S\u01A0 \u0110\u1ED2 NH\xC1NH", "zh-CN": "\u8282\u70B9\u56FE\u8C31", es: "GRAFO DE NODOS", hi: "\u0928\u094B\u0921 \u0917\u094D\u0930\u093E\u092B", ar: "\u0645\u062E\u0637\u0637 \u0627\u0644\u0645\u0633\u0627\u0631\u0627\u062A", pt: "GRAFO DE N\xD3S", fr: "GRAPHE DE N\u0152UDS", ja: "\u5206\u5C90\u30DE\u30C3\u30D7", ko: "\uBD84\uAE30 \uADF8\uB798\uD504" },
+  "GALLERY": { vi: "TH\u01AF VI\u1EC6N", "zh-CN": "\u753B\u5ECA", es: "GALER\xCDA", hi: "\u0917\u0948\u0932\u0930\u0940", ar: "\u0627\u0644\u0645\u0639\u0631\u0636", pt: "GALERIA", fr: "GALERIE", ja: "\u30AE\u30E3\u30E9\u30EA\u30FC", ko: "\uAC24\uB7EC\uB9AC" },
+  "INTERACTIVE": { vi: "T\u01AF\u01A0NG T\xC1C", "zh-CN": "\u4EA4\u4E92\u6559\u7A0B", es: "INTERACTIVO", hi: "\u0907\u0902\u091F\u0930\u0948\u0915\u094D\u091F\u093F\u0935", ar: "\u062A\u0641\u0627\u0639\u0644\u064A", pt: "INTERATIVO", fr: "INTERACTIF", ja: "\u4F53\u9A13\u30AC\u30A4\u30C9", ko: "\uC778\uD130\uB799\uD2F0\uBE0C" },
+  "QA & DEMO": { vi: "QA & DEMO", "zh-CN": "\u6D4B\u8BD5\u4E0E\u6F14\u793A", es: "QA Y DEMO", hi: "QA \u0914\u0930 \u0921\u0947\u092E\u094B", ar: "\u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0648\u0627\u0644\u0639\u0631\u0636", pt: "QA E DEMO", fr: "QA & D\xC9MO", ja: "QA\uFF06\u30C7\u30E2", ko: "QA \uBC0F \uB370\uBAA8" },
+  "LIVE TTS \xB7 22 LANGS": { vi: "GI\u1ECCNG \u0110\u1ECCC \xB7 22 NG\xD4N NG\u1EEE", "zh-CN": "\u5B9E\u65F6\u8BED\u97F3 \xB7 22\u79CD\u8BED\u8A00", es: "VOZ EN VIVO \xB7 22 IDIOMAS", hi: "\u0932\u093E\u0907\u0935 TTS \xB7 22 \u092D\u093E\u0937\u093E\u090F\u0902", ar: "\u0646\u0637\u0642 \u0645\u0628\u0627\u0634\u0631 \xB7 22 \u0644\u063A\u0629", pt: "VOZ AO VIVO \xB7 22 IDIOMAS", fr: "TTS EN DIRECT \xB7 22 LANGUES", ja: "\u97F3\u58F0\u5408\u6210 \xB7 22\u8A00\u8A9E", ko: "\uC2E4\uC2DC\uAC04 TTS \xB7 22\uAC1C \uC5B8\uC5B4" },
+  // Command Menu & Archive
+  "Command Menu & Archive": { vi: "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF", "zh-CN": "\u6307\u6325\u83DC\u5355\u4E0E\u6863\u6848\u5E93", es: "Men\xFA de Mando y Archivo", hi: "\u0915\u092E\u093E\u0902\u0921 \u092E\u0947\u0928\u0942 \u0914\u0930 \u0938\u0902\u0917\u094D\u0930\u0939", ar: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0642\u064A\u0627\u062F\u0629 \u0648\u0627\u0644\u0623\u0631\u0634\u064A\u0641", pt: "Menu de Comando e Arquivo", fr: "Menu de Commande et Archives", ja: "\u30B3\u30DE\u30F3\u30C9\u30E1\u30CB\u30E5\u30FC\uFF06\u30A2\u30FC\u30AB\u30A4\u30D6", ko: "\uC9C0\uD718 \uBA54\uB274 \uBC0F \uBCF4\uAD00\uC18C" },
+  "Command Menu & Settings": { vi: "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & C\xE0i \u0110\u1EB7t", "zh-CN": "\u6307\u6325\u83DC\u5355\u4E0E\u8BBE\u7F6E", es: "Men\xFA de Mando y Ajustes", hi: "\u0915\u092E\u093E\u0902\u0921 \u092E\u0947\u0928\u0942 \u0914\u0930 \u0938\u0947\u091F\u093F\u0902\u0917\u094D\u0938", ar: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0642\u064A\u0627\u062F\u0629 \u0648\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A", pt: "Menu de Comando e Configura\xE7\xF5es", fr: "Menu de Commande et Param\xE8tres", ja: "\u30B3\u30DE\u30F3\u30C9\u30E1\u30CB\u30E5\u30FC\uFF06\u8A2D\u5B9A", ko: "\uC9C0\uD718 \uBA54\uB274 \uBC0F \uC124\uC815" },
+  "Expedition & Navigation": { vi: "H\xE0nh Tr\xECnh & Kh\xE1m Ph\xE1", "zh-CN": "\u8FDC\u5F81\u4E0E\u5BFC\u822A", es: "Expedici\xF3n y Navegaci\xF3n", hi: "\u0905\u092D\u093F\u092F\u093E\u0928 \u0914\u0930 \u0928\u0947\u0935\u093F\u0917\u0947\u0936\u0928", ar: "\u0627\u0644\u0631\u062D\u0644\u0629 \u0648\u0627\u0644\u0645\u0644\u0627\u062D\u0629", pt: "Expedi\xE7\xE3o e Navega\xE7\xE3o", fr: "Exp\xE9dition et Navigation", ja: "\u9060\u5F81\uFF06\u30CA\u30D3\u30B2\u30FC\u30B7\u30E7\u30F3", ko: "\uC6D0\uC815 \uBC0F \uD0D0\uC0C9" },
+  "Archives, Records & QA": { vi: "Kho L\u01B0u Tr\u1EEF & C\xF4ng C\u1EE5 QA", "zh-CN": "\u6863\u6848\u8BB0\u5F55\u4E0E\u6D4B\u8BD5\u5DE5\u5177", es: "Archivos, Registros y QA", hi: "\u0938\u0902\u0917\u094D\u0930\u0939, \u0930\u093F\u0915\u0949\u0930\u094D\u0921 \u0914\u0930 QA", ar: "\u0627\u0644\u0623\u0631\u0634\u064A\u0641 \u0648\u0627\u0644\u0633\u062C\u0644\u0627\u062A \u0648\u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631", pt: "Arquivos, Registros e QA", fr: "Archives, Dossiers et QA", ja: "\u30A2\u30FC\u30AB\u30A4\u30D6\uFF06QA\u30C4\u30FC\u30EB", ko: "\uBCF4\uAD00\uC18C, \uAE30\uB85D \uBC0F QA" },
+  "Audio, Language (10) & Save Data": { vi: "\xC2m Thanh, Ng\xF4n Ng\u1EEF (10) & L\u01B0u Tr\u1EEF", "zh-CN": "\u97F3\u9891\u3001\u8BED\u8A00 (10) \u4E0E\u5B58\u6863", es: "Audio, Idioma (10) y Guardado", hi: "\u0911\u0921\u093F\u092F\u094B, \u092D\u093E\u0937\u093E (10) \u0914\u0930 \u0938\u0947\u0935 \u0921\u0947\u091F\u093E", ar: "\u0627\u0644\u0635\u0648\u062A \u0648\u0627\u0644\u0644\u063A\u0629 (10) \u0648\u0627\u0644\u062D\u0641\u0638", pt: "\xC1udio, Idioma (10) e Salvamento", fr: "Audio, Langue (10) et Sauvegarde", ja: "\u97F3\u58F0\u30FB\u8A00\u8A9E(10)\u30FB\u30BB\u30FC\u30D6\u30C7\u30FC\u30BF", ko: "\uC624\uB514\uC624, \uC5B8\uC5B4 (10) \uBC0F \uC800\uC7A5 \uB370\uC774\uD130" },
+  "Resume Expedition": { vi: "Ti\u1EBFp T\u1EE5c H\xE0nh Tr\xECnh", "zh-CN": "\u7EE7\u7EED\u8FDC\u5F81", es: "Reanudar Expedici\xF3n", hi: "\u0905\u092D\u093F\u092F\u093E\u0928 \u091C\u093E\u0930\u0940 \u0930\u0916\u0947\u0902", ar: "\u0627\u0633\u062A\u0626\u0646\u0627\u0641 \u0627\u0644\u0631\u062D\u0644\u0629", pt: "Retomar Expedi\xE7\xE3o", fr: "Reprendre l\u2019Exp\xE9dition", ja: "\u9060\u5F81\u3092\u518D\u958B\u3059\u308B", ko: "\uC6D0\uC815 \uC7AC\uAC1C" },
+  "New Run": { vi: "Ch\u01A1i M\u1EDBi", "zh-CN": "\u65B0\u5F00\u4E00\u5C40", es: "Nueva Partida", hi: "\u0928\u0908 \u092F\u093E\u0924\u094D\u0930\u093E", ar: "\u0631\u062D\u0644\u0629 \u062C\u062F\u064A\u062F\u0629", pt: "Nova Jornada", fr: "Nouvelle Partie", ja: "\u6700\u521D\u304B\u3089", ko: "\uC0C8 \uC5EC\uC815" },
+  "Prologue & How to Clear": { vi: "H\u01B0\u1EDBng D\u1EABn & C\xE1ch V\u01B0\u1EE3t \u1EA2i", "zh-CN": "\u5E8F\u7AE0\u4E0E\u901A\u5173\u6307\u5357", es: "Pr\xF3logo y C\xF3mo Superar", hi: "\u092A\u094D\u0930\u0938\u094D\u0924\u093E\u0935\u0928\u093E \u0914\u0930 \u091C\u0940\u0924 \u0915\u0947 \u0928\u093F\u092F\u092E", ar: "\u0627\u0644\u0645\u0642\u062F\u0645\u0629 \u0648\u0643\u064A\u0641\u064A\u0629 \u0627\u0644\u0641\u0648\u0632", pt: "Pr\xF3logo e Como Vencer", fr: "Prologue et R\xE8gles", ja: "\u5E8F\u7AE0\uFF06\u30AF\u30EA\u30A2\u30AC\u30A4\u30C9", ko: "\uD504\uB864\uB85C\uADF8 \uBC0F \uACF5\uB7B5\uBC95" },
+  "Archives & Endings": { vi: "Kho L\u01B0u Tr\u1EEF & K\u1EBFt C\u1EE5c", "zh-CN": "\u6863\u6848\u4E0E\u7ED3\u5C40\u56FE\u9274", es: "Archivos y Finales", hi: "\u0938\u0902\u0917\u094D\u0930\u0939 \u0914\u0930 \u0905\u0902\u0924", ar: "\u0627\u0644\u0623\u0631\u0634\u064A\u0641 \u0648\u0627\u0644\u0646\u0647\u0627\u064A\u0627\u062A", pt: "Arquivos e Finais", fr: "Archives et Fins", ja: "\u30A2\u30FC\u30AB\u30A4\u30D6\uFF06\u7D50\u672B", ko: "\uBCF4\uAD00\uC18C \uBC0F \uC5D4\uB529" },
+  "Workshop": { vi: "X\u01B0\u1EDFng \u0110\u1EA7u M\xE1y", "zh-CN": "\u673A\u8F66\u5DE5\u574A", es: "Taller", hi: "\u0935\u0930\u094D\u0915\u0936\u0949\u092A", ar: "\u0648\u0631\u0634\u0629 \u0627\u0644\u0642\u0627\u0637\u0631\u0629", pt: "Oficina", fr: "Atelier", ja: "\u6A5F\u95A2\u8ECA\u5DE5\u623F", ko: "\uAE30\uAD00\uCC28 \uACF5\uBC29" },
+  "Chronicle": { vi: "Bi\xEAn Ni\xEAn S\u1EED", "zh-CN": "\u7F16\u5E74\u53F2", es: "Cr\xF3nica", hi: "\u0907\u0924\u093F\u0939\u093E\u0938", ar: "\u0627\u0644\u0633\u062C\u0644 \u0627\u0644\u062A\u0627\u0631\u064A\u062E\u064A", pt: "Cr\xF4nica", fr: "Chronique", ja: "\u5E74\u4EE3\u8A18", ko: "\uC5F0\uB300\uAE30" },
+  "Route Map": { vi: "Nh\xE1nh Tuy\u1EBFn", "zh-CN": "\u8DEF\u7EBF\u5206\u652F\u56FE", es: "Mapa de Rutas", hi: "\u0930\u0942\u091F \u092E\u0948\u092A", ar: "\u062E\u0631\u064A\u0637\u0629 \u0627\u0644\u0645\u0633\u0627\u0631", pt: "Mapa de Rotas", fr: "Carte des Embranchements", ja: "\u30EB\u30FC\u30C8\u5206\u5C90\u56F3", ko: "\uACBD\uB85C \uBD84\uAE30\uB3C4" },
+  "Cast & Scenes": { vi: "Nh\xE2n V\u1EADt & C\u1EA3nh", "zh-CN": "\u89D2\u8272\u4E0E\u573A\u666F", es: "Elenco y Escenas", hi: "\u092A\u093E\u0924\u094D\u0930 \u0914\u0930 \u0926\u0943\u0936\u094D\u092F", ar: "\u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0648\u0627\u0644\u0645\u0634\u0627\u0647\u062F", pt: "Elenco e Cenas", fr: "Personnages et Sc\xE8nes", ja: "\u767B\u5834\u4EBA\u7269\uFF06\u80CC\u666F", ko: "\uB4F1\uC7A5\uC778\uBB3C \uBC0F \uBC30\uACBD" },
+  "4-Step Animated Guide": { vi: "H\u01B0\u1EDBng D\u1EABn 4 B\u01B0\u1EDBc", "zh-CN": "4\u6B65\u52A8\u753B\u6307\u5357", es: "Gu\xEDa Animada de 4 Pasos", hi: "4-\u091A\u0930\u0923\u0940\u092F \u090F\u0928\u093F\u092E\u0947\u091F\u0947\u0921 \u0917\u093E\u0907\u0921", ar: "\u062F\u0644\u064A\u0644 \u0645\u062A\u062D\u0631\u0643 \u0645\u0646 4 \u062E\u0637\u0648\u0627\u062A", pt: "Guia Animado de 4 Passos", fr: "Guide Anim\xE9 en 4 \xC9tapes", ja: "4\u30B9\u30C6\u30C3\u30D7\u30AC\u30A4\u30C9", ko: "4\uB2E8\uACC4 \uC560\uB2C8\uBA54\uC774\uC158 \uAC00\uC774\uB4DC" },
+  "DEV-00 Sandbox [P]": { vi: "Ph\xF2ng Th\u1EED Nghi\u1EC7m DEV-00 [P]", "zh-CN": "DEV-00 \u6C99\u76D2 [P]", es: "Sandbox DEV-00 [P]", hi: "DEV-00 \u0938\u0948\u0902\u0921\u092C\u0949\u0915\u094D\u0938 [P]", ar: "\u0648\u0636\u0639 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 DEV-00 [P]", pt: "Sandbox DEV-00 [P]", fr: "Bac \xE0 sable DEV-00 [P]", ja: "DEV-00 \u30B5\u30F3\u30C9\u30DC\u30C3\u30AF\u30B9 [P]", ko: "DEV-00 \uC0CC\uB4DC\uBC15\uC2A4 [P]" },
+  "Voice: Cue": { vi: "Gi\u1ECDng: B\u1EADt", "zh-CN": "\u8BED\u97F3\uFF1A\u63D0\u793A", es: "Voz: Activa", hi: "\u0906\u0935\u093E\u091C\u093C: \u091A\u093E\u0932\u0942", ar: "\u0627\u0644\u0635\u0648\u062A: \u0645\u0641\u0639\u0651\u0644", pt: "Voz: Ativa", fr: "Voix : Active", ja: "\u97F3\u58F0\uFF1A\u30AA\u30F3", ko: "\uC74C\uC131: \uCF1C\uC9D0" },
+  "Voice: Off": { vi: "Gi\u1ECDng: T\u1EAFt", "zh-CN": "\u8BED\u97F3\uFF1A\u5173\u95ED", es: "Voz: Desactivada", hi: "\u0906\u0935\u093E\u091C\u093C: \u092C\u0902\u0926", ar: "\u0627\u0644\u0635\u0648\u062A: \u0645\u062A\u0648\u0642\u0641", pt: "Voz: Desativada", fr: "Voix : D\xE9sactiv\xE9e", ja: "\u97F3\u58F0\uFF1A\u30AA\u30D5", ko: "\uC74C\uC131: \uAEBC\uC9D0" },
+  "Live Browser TTS": { vi: "Gi\u1ECDng \u0110\u1ECDc Tr\xECnh Duy\u1EC7t", "zh-CN": "\u6D4F\u89C8\u5668\u5B9E\u65F6\u8BED\u97F3\u5408\u6210", es: "TTS del Navegador", hi: "\u0932\u093E\u0907\u0935 \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 TTS", ar: "\u0646\u0637\u0642 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0627\u0644\u0645\u0628\u0627\u0634\u0631", pt: "TTS do Navegador", fr: "Synth\xE8se Vocale Live", ja: "\u30D6\u30E9\u30A6\u30B6TTS", ko: "\uBE0C\uB77C\uC6B0\uC800 \uC2E4\uC2DC\uAC04 TTS" },
+  "Music: On": { vi: "Nh\u1EA1c: B\u1EADt", "zh-CN": "\u97F3\u4E50\uFF1A\u5F00\u542F", es: "M\xFAsica: Activada", hi: "\u0938\u0902\u0917\u0940\u0924: \u091A\u093E\u0932\u0942", ar: "\u0627\u0644\u0645\u0648\u0633\u064A\u0642\u0649: \u062A\u0634\u063A\u064A\u0644", pt: "M\xFAsica: Ligada", fr: "Musique : Activ\xE9e", ja: "BGM\uFF1A\u30AA\u30F3", ko: "\uC74C\uC545: \uCF1C\uC9D0" },
+  "Music: Off": { vi: "Nh\u1EA1c: T\u1EAFt", "zh-CN": "\u97F3\u4E50\uFF1A\u5173\u95ED", es: "M\xFAsica: Desactivada", hi: "\u0938\u0902\u0917\u0940\u0924: \u092C\u0902\u0926", ar: "\u0627\u0644\u0645\u0648\u0633\u064A\u0642\u0649: \u0645\u062A\u0648\u0642\u0641\u0629", pt: "M\xFAsica: Desligada", fr: "Musique : D\xE9sactiv\xE9e", ja: "BGM\uFF1A\u30AA\u30D5", ko: "\uC74C\uC545: \uAEBC\uC9D0" },
+  "Adaptive Score": { vi: "Nh\u1EA1c N\u1EC1n Th\xEDch \u1EE8ng", "zh-CN": "\u81EA\u9002\u5E94\u914D\u4E50", es: "Banda Sonora Adaptativa", hi: "\u0905\u0928\u0941\u0915\u0942\u0932\u0940 \u0938\u0902\u0917\u0940\u0924", ar: "\u0645\u0648\u0633\u064A\u0642\u0649 \u062A\u0635\u0648\u064A\u0631\u064A\u0629 \u0645\u062A\u0643\u064A\u0641\u0629", pt: "Trilha Adaptativa", fr: "Musique Adaptative", ja: "\u9069\u5FDC\u578B\u30B5\u30A6\u30F3\u30C9", ko: "\uC801\uC751\uD615 \uC0AC\uC6B4\uB4DC\uD2B8\uB799" },
+  "Language:": { vi: "Ng\xF4n ng\u1EEF:", "zh-CN": "\u8BED\u8A00\uFF1A", es: "Idioma:", hi: "\u092D\u093E\u0937\u093E:", ar: "\u0627\u0644\u0644\u063A\u0629:", pt: "Idioma:", fr: "Langue :", ja: "\u8A00\u8A9E\uFF1A", ko: "\uC5B8\uC5B4:" },
+  "Local Save: Auto-Synced": { vi: "L\u01B0u T\u1EF1 \u0110\u1ED9ng: S\u1EB5n S\xE0ng", "zh-CN": "\u672C\u5730\u5B58\u6863\uFF1A\u5DF2\u540C\u6B65", es: "Guardado Local: Sincronizado", hi: "\u0932\u094B\u0915\u0932 \u0938\u0947\u0935: \u0911\u091F\u094B-\u0938\u093F\u0902\u0915", ar: "\u0627\u0644\u062D\u0641\u0638 \u0627\u0644\u0645\u062D\u0644\u064A: \u0645\u062A\u0632\u0627\u0645\u0646", pt: "Salvamento Local: Sincronizado", fr: "Sauvegarde : Synchronis\xE9e", ja: "\u30ED\u30FC\u30AB\u30EB\u4FDD\u5B58\uFF1A\u540C\u671F\u6E08\u307F", ko: "\uB85C\uCEEC \uC800\uC7A5: \uC790\uB3D9 \uB3D9\uAE30\uD654" },
+  "Reset Progress": { vi: "\u0110\u1EB7t L\u1EA1i Ti\u1EBFn \u0110\u1ED9", "zh-CN": "\u91CD\u7F6E\u8FDB\u5EA6", es: "Reiniciar Progreso", hi: "\u092A\u094D\u0930\u0917\u0924\u093F \u0930\u0940\u0938\u0947\u091F \u0915\u0930\u0947\u0902", ar: "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u062A\u0642\u062F\u0645", pt: "Redefinir Progresso", fr: "R\xE9initialiser", ja: "\u9032\u884C\u72B6\u6CC1\u3092\u30EA\u30BB\u30C3\u30C8", ko: "\uC9C4\uD589 \uC0C1\uD669 \uCD08\uAE30\uD654" },
+  "Confirm Reset?": { vi: "X\xE1c Nh\u1EADn X\xF3a?", "zh-CN": "\u786E\u8BA4\u91CD\u7F6E\uFF1F", es: "\xBFConfirmar Reinicio?", hi: "\u0930\u0940\u0938\u0947\u091F \u0915\u0940 \u092A\u0941\u0937\u094D\u091F\u093F \u0915\u0930\u0947\u0902?", ar: "\u062A\u0623\u0643\u064A\u062F \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u0639\u064A\u064A\u0646\u061F", pt: "Confirmar Rein\xEDcio?", fr: "Confirmer ?", ja: "\u30EA\u30BB\u30C3\u30C8\u78BA\u5B9A\uFF1F", ko: "\uCD08\uAE30\uD654 \uD655\uC778?" },
+  // World Map & Briefing
+  "01 World Map": { vi: "01 B\u1EA3n \u0110\u1ED3", "zh-CN": "01 \u4E16\u754C\u5730\u56FE", es: "01 Mapa Mundial", hi: "01 \u0935\u093F\u0936\u094D\u0935 \u092E\u093E\u0928\u091A\u093F\u0924\u094D\u0930", ar: "01 \u062E\u0631\u064A\u0637\u0629 \u0627\u0644\u0639\u0627\u0644\u0645", pt: "01 Mapa Mundial", fr: "01 Carte du Monde", ja: "01 \u4E16\u754C\u5730\u56F3", ko: "01 \uC138\uACC4 \uC9C0\uB3C4" },
+  "02 Episode Briefing": { vi: "02 Chi Ti\u1EBFt T\u1EADp", "zh-CN": "02 \u7AE0\u8282\u7B80\u62A5", es: "02 Informe del Episodio", hi: "02 \u090F\u092A\u093F\u0938\u094B\u0921 \u092C\u094D\u0930\u0940\u092B\u093F\u0902\u0917", ar: "02 \u0645\u0648\u062C\u0632 \u0627\u0644\u062D\u0644\u0642\u0629", pt: "02 Resumo do Epis\xF3dio", fr: "02 Briefing \xC9pisode", ja: "02 \u30A8\u30D4\u30BD\u30FC\u30C9\u6982\u8981", ko: "02 \uC5D0\uD53C\uC18C\uB4DC \uBE0C\uB9AC\uD551" },
+  "Back to Map": { vi: "B\u1EA3n \u0110\u1ED3", "zh-CN": "\u8FD4\u56DE\u5730\u56FE", es: "Volver al Mapa", hi: "\u092E\u093E\u0928\u091A\u093F\u0924\u094D\u0930 \u092A\u0930 \u0932\u094C\u091F\u0947\u0902", ar: "\u0627\u0644\u0639\u0648\u062F\u0629 \u0644\u0644\u062E\u0631\u064A\u0637\u0629", pt: "Voltar ao Mapa", fr: "Retour \xE0 la Carte", ja: "\u5730\u56F3\u3078\u623B\u308B", ko: "\uC9C0\uB3C4\uB85C \uB3CC\uC544\uAC00\uAE30" },
+  "Next Scene Beat \u25B8": { vi: "Nh\u1ECBp Ti\u1EBFp Theo \u25B8", "zh-CN": "\u4E0B\u4E00\u5E55 \u25B8", es: "Siguiente Escena \u25B8", hi: "\u0905\u0917\u0932\u093E \u0926\u0943\u0936\u094D\u092F \u25B8", ar: "\u0627\u0644\u0645\u0634\u0647\u062F \u0627\u0644\u062A\u0627\u0644\u064A \u25B8", pt: "Pr\xF3xima Cena \u25B8", fr: "Sc\xE8ne Suivante \u25B8", ja: "\u6B21\u306E\u30B7\u30FC\u30F3 \u25B8", ko: "\uB2E4\uC74C \uC7A5\uBA74 \u25B8" },
+  "Make Next Decision \u2192": { vi: "\u0110\u01B0a Ra Quy\u1EBFt \u0110\u1ECBnh \u2192", "zh-CN": "\u505A\u51FA\u51B3\u5B9A \u2192", es: "Tomar Decisi\xF3n \u2192", hi: "\u0905\u0917\u0932\u093E \u0928\u093F\u0930\u094D\u0923\u092F \u0932\u0947\u0902 \u2192", ar: "\u0627\u062A\u062E\u0630 \u0627\u0644\u0642\u0631\u0627\u0631 \u2192", pt: "Tomar Decis\xE3o \u2192", fr: "D\xE9cision Suivante \u2192", ja: "\u6B21\u306E\u6C7A\u65AD\u3078 \u2192", ko: "\uB2E4\uC74C \uC120\uD0DD\uD558\uAE30 \u2192" },
+  // Card Descriptions
+  "Select any unlocked Episode across the 20-stop global railway.": {
+    vi: "Ch\u1ECDn t\u1EADp v\xE0 theo d\xF5i ti\u1EBFn tr\xECnh h\xE0nh tr\xECnh 20 ch\u1EB7ng to\xE0n c\u1EA7u.",
+    "zh-CN": "\u5728\u5168\u740320\u7AD9\u94C1\u8DEF\u7EBF\u4E2D\u9009\u62E9\u4EFB\u4F55\u5DF2\u89E3\u9501\u7684\u7AE0\u8282\u3002",
+    es: "Selecciona cualquier episodio desbloqueado en la ruta ferroviaria global de 20 paradas.",
+    hi: "20-\u0938\u094D\u091F\u0949\u092A \u0935\u0948\u0936\u094D\u0935\u093F\u0915 \u0930\u0947\u0932\u0935\u0947 \u092E\u0947\u0902 \u0915\u094B\u0908 \u092D\u0940 \u0905\u0928\u0932\u0949\u0915 \u0915\u093F\u092F\u093E \u0917\u092F\u093E \u090F\u092A\u093F\u0938\u094B\u0921 \u091A\u0941\u0928\u0947\u0902\u0964",
+    ar: "\u0627\u062E\u062A\u0631 \u0623\u064A \u062D\u0644\u0642\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u0639\u0628\u0631 \u062E\u0637 \u0627\u0644\u0633\u0643\u0643 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629 \u0627\u0644\u0639\u0627\u0644\u0645\u064A \u0630\u064A \u0627\u0644\u064020 \u0645\u062D\u0637\u0629.",
+    pt: "Selecione qualquer epis\xF3dio desbloqueado na ferrovia global de 20 paradas.",
+    fr: "S\xE9lectionnez tout \xE9pisode d\xE9bloqu\xE9 sur le r\xE9seau ferroviaire mondial en 20 \xE9tapes.",
+    ja: "\u516820\u99C5\u306E\u4E16\u754C\u9244\u9053\u30EB\u30FC\u30C8\u304B\u3089\u89E3\u653E\u6E08\u307F\u306E\u30A8\u30D4\u30BD\u30FC\u30C9\u3092\u9078\u629E\u3057\u307E\u3059\u3002",
+    ko: "20\uAC1C \uC815\uAC70\uC7A5 \uAE00\uB85C\uBC8C \uCCA0\uB3C4 \uB178\uC120\uC5D0\uC11C \uD574\uAE08\uB41C \uC5D0\uD53C\uC18C\uB4DC\uB97C \uC120\uD0DD\uD558\uC138\uC694."
+  },
+  "Equip locomotive upgrades to boost Coal, Trust, and Composure.": {
+    vi: "Trang b\u1ECB n\xE2ng c\u1EA5p \u0111\u1EA7u m\xE1y \u0111\u1EC3 t\u0103ng s\u1EE9c b\u1EC1n Than, Ni\u1EC1m Tin & B\xECnh T\u0129nh.",
+    "zh-CN": "\u88C5\u5907\u673A\u8F66\u5347\u7EA7\u914D\u4EF6\uFF0C\u63D0\u5347\u7164\u70AD\u3001\u4FE1\u4EFB\u4E0E\u9547\u5B9A\u5EA6\u4E0A\u9650\u3002",
+    es: "Equipa mejoras de locomotora para reforzar Carb\xF3n, Confianza y Temple.",
+    hi: "\u0915\u094B\u092F\u0932\u093E, \u0935\u093F\u0936\u094D\u0935\u093E\u0938 \u0914\u0930 \u0938\u0902\u092F\u092E \u092C\u0922\u093C\u093E\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0932\u094B\u0915\u094B\u092E\u094B\u091F\u093F\u0935 \u0905\u092A\u0917\u094D\u0930\u0947\u0921 \u0932\u0917\u093E\u090F\u0902\u0964",
+    ar: "\u062C\u0647\u0651\u0632 \u062A\u0631\u0642\u064A\u0627\u062A \u0627\u0644\u0642\u0627\u0637\u0631\u0629 \u0644\u062A\u0639\u0632\u064A\u0632 \u0627\u0644\u0641\u062D\u0645 \u0648\u0627\u0644\u062B\u0642\u0629 \u0648\u0631\u0628\u0627\u0637\u0629 \u0627\u0644\u062C\u0623\u0634.",
+    pt: "Equipe melhorias na locomotiva para aumentar Carv\xE3o, Confian\xE7a e Compostura.",
+    fr: "\xC9quipez des am\xE9liorations pour renforcer Charbon, Confiance et Sang-froid.",
+    ja: "\u6A5F\u95A2\u8ECA\u30D1\u30FC\u30C4\u3092\u88C5\u5099\u3057\u3001\u77F3\u70AD\u30FB\u4FE1\u983C\u30FB\u5E73\u9759\u3092\u5F37\u5316\u3057\u307E\u3059\u3002",
+    ko: "\uAE30\uAD00\uCC28 \uC5C5\uADF8\uB808\uC774\uB4DC\uB97C \uC7A5\uCC29\uD574 \uC11D\uD0C4, \uC2E0\uB8B0, \uCE68\uCC29\uD568\uC744 \uAC15\uD654\uD558\uC138\uC694."
+  },
+  "Browse the illustrated story chronicle and key moments per Episode.": {
+    vi: "Xem t\xF3m t\u1EAFt c\u1ED1t truy\u1EC7n v\xE0 c\xE1c c\u1EA3nh n\u1ED5i b\u1EADt c\u1EE7a t\u1EEBng t\u1EADp.",
+    "zh-CN": "\u6D4F\u89C8\u6BCF\u96C6\u7684\u63D2\u753B\u5267\u60C5\u7F16\u5E74\u53F2\u4E0E\u5173\u952E\u65F6\u523B\u3002",
+    es: "Explora la cr\xF3nica ilustrada y los momentos clave de cada episodio.",
+    hi: "\u092A\u094D\u0930\u0924\u094D\u092F\u0947\u0915 \u090F\u092A\u093F\u0938\u094B\u0921 \u0915\u093E \u0938\u091A\u093F\u0924\u094D\u0930 \u0915\u0925\u093E \u0907\u0924\u093F\u0939\u093E\u0938 \u0914\u0930 \u092E\u0941\u0916\u094D\u092F \u0915\u094D\u0937\u0923 \u0926\u0947\u0916\u0947\u0902\u0964",
+    ar: "\u062A\u0635\u0641\u062D \u0627\u0644\u0633\u062C\u0644 \u0627\u0644\u0645\u0635\u0648\u0631 \u0644\u0644\u0642\u0635\u0629 \u0648\u0623\u0628\u0631\u0632 \u0627\u0644\u0644\u062D\u0638\u0627\u062A \u0644\u0643\u0644 \u062D\u0644\u0642\u0629.",
+    pt: "Explore a cr\xF4nica ilustrada e os momentos-chave de cada epis\xF3dio.",
+    fr: "Parcourez la chronique illustr\xE9e et les moments cl\xE9s de chaque \xE9pisode.",
+    ja: "\u5404\u8A71\u306E\u30A4\u30E9\u30B9\u30C8\u4ED8\u304D\u5E74\u4EE3\u8A18\u3068\u540D\u5834\u9762\u3092\u95B2\u89A7\u3057\u307E\u3059\u3002",
+    ko: "\uC5D0\uD53C\uC18C\uB4DC\uBCC4 \uC77C\uB7EC\uC2A4\uD2B8 \uC5F0\uB300\uAE30\uC640 \uC8FC\uC694 \uC7A5\uBA74\uC744 \uC0B4\uD3B4\uBCF4\uC138\uC694."
+  },
+  "Inspect branching decision nodes and critical story bottlenecks.": {
+    vi: "Theo d\xF5i s\u01A1 \u0111\u1ED3 c\xE1c nh\xE1nh l\u1EF1a ch\u1ECDn v\xE0 \u0111i\u1EC3m r\u1EBD sinh t\u1EED.",
+    "zh-CN": "\u67E5\u770B\u5206\u652F\u9009\u62E9\u8282\u70B9\u4E0E\u51B3\u5B9A\u547D\u8FD0\u7684\u5173\u952E\u5267\u60C5\u67A2\u7EBD\u3002",
+    es: "Inspecciona nodos de decisi\xF3n ramificados y puntos cr\xEDticos de la historia.",
+    hi: "\u0936\u093E\u0916\u093E\u092C\u0926\u094D\u0927 \u0928\u093F\u0930\u094D\u0923\u092F \u0928\u094B\u0921\u094D\u0938 \u0914\u0930 \u092E\u0939\u0924\u094D\u0935\u092A\u0942\u0930\u094D\u0923 \u0915\u0939\u093E\u0928\u0940 \u092E\u094B\u0921\u093C\u094B\u0902 \u0915\u0940 \u091C\u093E\u0902\u091A \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u0627\u0641\u062D\u0635 \u0639\u0642\u062F \u0627\u0644\u0642\u0631\u0627\u0631\u0627\u062A \u0627\u0644\u0645\u062A\u0641\u0631\u0639\u0629 \u0648\u0646\u0642\u0627\u0637 \u0627\u0644\u062A\u062D\u0648\u0644 \u0627\u0644\u0645\u0635\u064A\u0631\u064A\u0629 \u0641\u064A \u0627\u0644\u0642\u0635\u0629.",
+    pt: "Inspecione n\xF3s de decis\xE3o ramificados e pontos cr\xEDticos da hist\xF3ria.",
+    fr: "Inspectez les n\u0153uds d\xE9cisionnels et les passages critiques du r\xE9cit.",
+    ja: "\u5206\u5C90\u3059\u308B\u9078\u629E\u80A2\u30CE\u30FC\u30C9\u3068\u7269\u8A9E\u306E\u91CD\u8981\u62E0\u70B9\u3092\u8ABF\u3079\u307E\u3059\u3002",
+    ko: "\uBD84\uAE30 \uC120\uD0DD \uB178\uB4DC\uC640 \uACB0\uC815\uC801 \uC2A4\uD1A0\uB9AC \uAC08\uB9BC\uAE38\uC744 \uD655\uC778\uD558\uC138\uC694."
+  },
+  "Preview high-res character portraits, enemies, and 1924 backdrops.": {
+    vi: "Ph\xF3ng to ch\xE2n dung c\xE1c phe ph\xE1i v\xE0 b\u1ED1i c\u1EA3nh \u0111\u01B0\u1EDDng s\u1EAFt 1924.",
+    "zh-CN": "\u9884\u89C8\u9AD8\u5206\u8FA8\u7387\u89D2\u8272\u7ACB\u7ED8\u3001\u654C\u5BF9\u52BF\u529B\u4E0E1924\u5E74\u590D\u53E4\u94C1\u9053\u573A\u666F\u3002",
+    es: "Previsualiza retratos en alta resoluci\xF3n, enemigos y escenarios de 1924.",
+    hi: "\u0909\u091A\u094D\u091A-\u0930\u093F\u091C\u093C\u0949\u0932\u094D\u092F\u0942\u0936\u0928 \u092A\u093E\u0924\u094D\u0930 \u091A\u093F\u0924\u094D\u0930, \u0936\u0924\u094D\u0930\u0941 \u0914\u0930 1924 \u0915\u0940 \u092A\u0943\u0937\u094D\u0920\u092D\u0942\u092E\u093F \u0926\u0947\u0916\u0947\u0902\u0964",
+    ar: "\u0639\u0627\u064A\u0646 \u0635\u0648\u0631 \u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0648\u0627\u0644\u0623\u0639\u062F\u0627\u0621 \u0648\u062E\u0644\u0641\u064A\u0627\u062A \u0627\u0644\u0633\u0643\u0643 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629 \u0644\u0639\u0627\u0645 1924.",
+    pt: "Visualize retratos em alta resolu\xE7\xE3o, inimigos e cen\xE1rios de 1924.",
+    fr: "Pr\xE9visualisez portraits haute r\xE9solution, ennemis et d\xE9cors de 1924.",
+    ja: "\u9AD8\u7CBE\u7D30\u306A\u4EBA\u7269\u8096\u50CF\u30FB\u6575\u52E2\u529B\u30FB1924\u5E74\u306E\u80CC\u666F\u3092\u30D7\u30EC\u30D3\u30E5\u30FC\u3057\u307E\u3059\u3002",
+    ko: "\uACE0\uD574\uC0C1\uB3C4 \uC778\uBB3C \uCD08\uC0C1\uD654, \uC801, 1924\uB144 \uCCA0\uB3C4 \uBC30\uACBD\uC744 \uBBF8\uB9AC \uBCF4\uC138\uC694."
+  },
+  "Replay the 4-step animated tutorial covering lore, meters, and pacing.": {
+    vi: "Xem l\u1EA1i b\u1ED1i c\u1EA3nh 3 phe, ch\u1EC9 s\u1ED1 sinh t\u1ED3n v\xE0 th\u1EED ch\u1ECDn tr\u1EF1c ti\u1EBFp.",
+    "zh-CN": "\u91CD\u6E29\u6DB5\u76D6\u4E16\u754C\u89C2\u3001\u751F\u5B58\u4EEA\u8868\u4E0E\u8282\u594F\u63A7\u5236\u76844\u6B65\u52A8\u753B\u6559\u7A0B\u3002",
+    es: "Repite el tutorial animado de 4 pasos sobre historia, medidores y ritmo.",
+    hi: "\u0915\u0925\u093E, \u092E\u0940\u091F\u0930 \u0914\u0930 \u0917\u0924\u093F \u0915\u094B \u0938\u092E\u091D\u093E\u0928\u0947 \u0935\u093E\u0932\u093E 4-\u091A\u0930\u0923\u0940\u092F \u090F\u0928\u093F\u092E\u0947\u091F\u0947\u0921 \u091F\u094D\u092F\u0942\u091F\u094B\u0930\u093F\u092F\u0932 \u092B\u093F\u0930 \u0926\u0947\u0916\u0947\u0902\u0964",
+    ar: "\u0623\u0639\u062F \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0634\u0631\u062D \u0627\u0644\u0645\u062A\u062D\u0631\u0643 \u0630\u064A \u0627\u0644\u06404 \u062E\u0637\u0648\u0627\u062A \u062D\u0648\u0644 \u0627\u0644\u0642\u0635\u0629 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A.",
+    pt: "Reveja o tutorial animado de 4 passos sobre hist\xF3ria, medidores e ritmo.",
+    fr: "Rejouez le tutoriel anim\xE9 en 4 \xE9tapes sur l\u2019univers, les jauges et le rythme.",
+    ja: "\u4E16\u754C\u89B3\u30FB\u30B2\u30FC\u30B8\u30FB\u9032\u884C\u3092\u5B66\u3079\u308B4\u30B9\u30C6\u30C3\u30D7\u306E\u30C1\u30E5\u30FC\u30C8\u30EA\u30A2\u30EB\u3092\u518D\u751F\u3057\u307E\u3059\u3002",
+    ko: "\uC138\uACC4\uAD00, \uC0DD\uC874 \uC218\uCE58, \uC9C4\uD589 \uBC29\uC2DD\uC744 \uB2E4\uB8E8\uB294 4\uB2E8\uACC4 \uD29C\uD1A0\uB9AC\uC5BC\uC744 \uB2E4\uC2DC \uBD05\uB2C8\uB2E4."
+  },
+  "Inspect all 560 endings and 160 satchel artifacts across 20 Episodes.": {
+    vi: "Tra c\u1EE9u 560 k\u1EBFt c\u1EE5c v\xE0 160 b\u1EA3o v\u1EADt thu th\u1EADp xuy\xEAn su\u1ED1t 20 t\u1EADp.",
+    "zh-CN": "\u67E5\u9605\u6A2A\u8DE820\u96C6\u7684\u5168\u90E8560\u4E2A\u7ED3\u5C40\u4E0E160\u4EF6\u516C\u6587\u5305\u9057\u7269\u3002",
+    es: "Inspecciona los 560 finales y 160 artefactos del malet\xEDn en 20 episodios.",
+    hi: "20 \u090F\u092A\u093F\u0938\u094B\u0921 \u092E\u0947\u0902 \u0938\u092D\u0940 560 \u0905\u0902\u0924 \u0914\u0930 160 \u092C\u0948\u0917 \u0915\u0932\u093E\u0915\u0943\u0924\u093F\u092F\u093E\u0901 \u0926\u0947\u0916\u0947\u0902\u0964",
+    ar: "\u0627\u0641\u062D\u0635 \u062C\u0645\u064A\u0639 \u0627\u0644\u0646\u0647\u0627\u064A\u0627\u062A \u0627\u0644\u0640560 \u0648\u0627\u0644\u0622\u062B\u0627\u0631 \u0627\u0644\u0640160 \u0639\u0628\u0631 20 \u062D\u0644\u0642\u0629.",
+    pt: "Inspecione todos os 560 finais e 160 artefatos em 20 epis\xF3dios.",
+    fr: "Inspectez les 560 fins et 160 artefacts r\xE9partis sur 20 \xE9pisodes.",
+    ja: "\u516820\u8A71\u306E560\u7A2E\u985E\u306E\u7D50\u672B\u3068160\u500B\u306E\u907A\u7269\u3092\u4E00\u89A7\u3067\u78BA\u8A8D\u3057\u307E\u3059\u3002",
+    ko: "20\uAC1C \uC5D0\uD53C\uC18C\uB4DC\uC758 560\uAC1C \uC5D4\uB529\uACFC 160\uAC1C \uAC00\uBC29 \uC720\uBB3C\uC744 \uBAA8\uB450 \uD655\uC778\uD558\uC138\uC694."
+  },
+  "Track Story, Easy-Med, and Hard commendations with unlock guides.": {
+    vi: "Theo d\xF5i huy ch\u01B0\u01A1ng Story, Easy-Med v\xE0 Hard k\xE8m h\u01B0\u1EDBng d\u1EABn m\u1EDF kh\xF3a.",
+    "zh-CN": "\u8FFD\u8E2A\u5267\u60C5\u3001\u666E\u901A\u4E0E\u56F0\u96BE\u52CB\u7AE0\u53CA\u89E3\u9501\u6761\u4EF6\u6307\u5357\u3002",
+    es: "Consulta medallas de Historia, Medio y Dif\xEDcil con gu\xEDas de desbloqueo.",
+    hi: "\u0905\u0928\u0932\u0949\u0915 \u0917\u093E\u0907\u0921 \u0915\u0947 \u0938\u093E\u0925 \u0938\u094D\u091F\u094B\u0930\u0940, \u0908\u091C\u093C\u0940-\u092E\u0947\u0921 \u0914\u0930 \u0939\u093E\u0930\u094D\u0921 \u092A\u0926\u0915 \u091F\u094D\u0930\u0948\u0915 \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u062A\u062A\u0628\u0639 \u0645\u064A\u062F\u0627\u0644\u064A\u0627\u062A \u0627\u0644\u0642\u0635\u0629 \u0648\u0627\u0644\u0645\u062A\u0648\u0633\u0637\u0629 \u0648\u0627\u0644\u0635\u0639\u0628\u0629 \u0645\u0639 \u0623\u062F\u0644\u0629 \u0627\u0644\u0641\u062A\u062D.",
+    pt: "Acompanhe medalhas de Hist\xF3ria, M\xE9dio e Dif\xEDcil com guias de desbloqueio.",
+    fr: "Suivez les m\xE9dailles Histoire, Moyen et Difficile avec leurs guides.",
+    ja: "\u30B9\u30C8\u30FC\u30EA\u30FC\u30FB\u4E2D\u7D1A\u30FB\u9AD8\u96E3\u5EA6\u30E1\u30C0\u30EB\u3068\u89E3\u653E\u6761\u4EF6\u3092\u78BA\u8A8D\u3057\u307E\u3059\u3002",
+    ko: "\uC2A4\uD1A0\uB9AC, \uBCF4\uD1B5, \uC5B4\uB824\uC6C0 \uBA54\uB2EC\uACFC \uD574\uAE08 \uAC00\uC774\uB4DC\uB97C \uCD94\uC801\uD558\uC138\uC694."
+  },
+  "Customize narrator persona, prosody cadence, and audition all 8 voices.": {
+    vi: "T\xF9y ch\u1EC9nh phong c\xE1ch ng\u01B0\u1EDDi d\u1EABn chuy\u1EC7n v\xE0 th\u1EED gi\u1ECDng 8 nh\xE2n v\u1EADt.",
+    "zh-CN": "\u81EA\u5B9A\u4E49\u65C1\u767D\u98CE\u683C\u4E0E\u8BED\u901F\u8282\u594F\uFF0C\u5E76\u8BD5\u542C\u5168\u90E88\u4F4D\u89D2\u8272\u914D\u97F3\u3002",
+    es: "Personaliza el narrador, cadencia de voz y prueba las 8 voces del elenco.",
+    hi: "\u0915\u0925\u093E\u0935\u093E\u091A\u0915 \u0936\u0948\u0932\u0940, \u0917\u0924\u093F \u092C\u0926\u0932\u0947\u0902 \u0914\u0930 \u0938\u092D\u0940 8 \u092A\u093E\u0924\u094D\u0930\u094B\u0902 \u0915\u0940 \u0906\u0935\u093E\u091C\u093C \u0938\u0941\u0928\u0947\u0902\u0964",
+    ar: "\u062E\u0635\u0635 \u0634\u062E\u0635\u064A\u0629 \u0627\u0644\u0631\u0627\u0648\u064A \u0648\u0625\u064A\u0642\u0627\u0639 \u0627\u0644\u0646\u0637\u0642 \u0648\u062C\u0631\u0651\u0628 \u0623\u0635\u0648\u0627\u062A \u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0627\u0644\u062B\u0645\u0627\u0646\u064A.",
+    pt: "Personalize o narrador, cad\xEAncia e teste todas as 8 vozes do elenco.",
+    fr: "Personnalisez le narrateur, la prosodie et \xE9coutez les 8 voix.",
+    ja: "\u8A9E\u308A\u624B\u306E\u30DA\u30EB\u30BD\u30CA\u3084\u6291\u63DA\u3092\u8ABF\u6574\u3057\u3001\u51688\u30AD\u30E3\u30E9\u30AF\u30BF\u30FC\u306E\u58F0\u3092\u8A66\u8074\u3057\u307E\u3059\u3002",
+    ko: "\uB0B4\uB808\uC774\uD130 \uD398\uB974\uC18C\uB098\uC640 \uC5B5\uC591\uC744 \uC124\uC815\uD558\uACE0 8\uBA85\uC758 \uBAA9\uC18C\uB9AC\uB97C \uBBF8\uB9AC \uB4E4\uC5B4\uBCF4\uC138\uC694."
+  },
+  "Launch the 2-beat Mid-Scene demo, max stats, or trigger any ending.": {
+    vi: "Ch\u1EA1y c\u1EA3nh demo 2 nh\u1ECBp, ch\u1EC9nh ch\u1EC9 s\u1ED1 v\xE0 k\xEDch ho\u1EA1t b\u1EA5t k\u1EF3 k\u1EBFt c\u1EE5c n\xE0o.",
+    "zh-CN": "\u542F\u52A8\u4E24\u62CD\u8FC7\u573A\u6F14\u793A\u3001\u62C9\u6EE1\u5C5E\u6027\u6216\u76F4\u63A5\u89E6\u53D1\u4EFB\u610F\u7ED3\u5C40\u3002",
+    es: "Inicia la demo de 2 tiempos, maximiza estad\xEDsticas o activa cualquier final.",
+    hi: "2-\u092C\u0940\u091F \u0921\u0947\u092E\u094B \u091A\u0932\u093E\u090F\u0902, \u0906\u0901\u0915\u0921\u093C\u0947 \u0905\u0927\u093F\u0915\u0924\u092E \u0915\u0930\u0947\u0902 \u092F\u093E \u0915\u094B\u0908 \u092D\u0940 \u0905\u0902\u0924 \u091F\u094D\u0930\u093F\u0917\u0930 \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u0634\u063A\u0651\u0644 \u0639\u0631\u0636 \u0627\u0644\u0645\u0634\u0647\u062F\u060C \u0623\u0648 \u0627\u0636\u0628\u0637 \u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A\u060C \u0623\u0648 \u0627\u0641\u062A\u062D \u0623\u064A \u0646\u0647\u0627\u064A\u0629 \u0641\u0648\u0631\u0627\u064B.",
+    pt: "Inicie a demo de 2 tempos, maximize status ou ative qualquer final.",
+    fr: "Lancez la d\xE9mo en 2 temps, boostez les jauges ou d\xE9clenchez toute fin.",
+    ja: "2\u30D3\u30FC\u30C8\u306E\u30C7\u30E2\u518D\u751F\u3084\u30B9\u30C6\u30FC\u30BF\u30B9\u6700\u5927\u5316\u3001\u4EFB\u610F\u306E\u7D50\u672B\u30C6\u30B9\u30C8\u3092\u884C\u3044\u307E\u3059\u3002",
+    ko: "2\uBE44\uD2B8 \uC911\uAC04 \uC7A5\uBA74 \uB370\uBAA8\uB97C \uC2E4\uD589\uD558\uAC70\uB098 \uB2A5\uB825\uCE58\uB97C \uCD5C\uB300\uD654\uD558\uACE0 \uC5D4\uB529\uC744 \uD14C\uC2A4\uD2B8\uD558\uC138\uC694."
+  },
+  // Hover Guide Defaults & Common Guides
+  "Move your cursor over any button, tab, or card to see what will happen when you click it.": {
+    vi: "R\xEA chu\u1ED9t v\xE0o b\u1EA5t k\u1EF3 n\xFAt, th\u1EBB ho\u1EB7c tab n\xE0o \u0111\u1EC3 xem ch\u1EE9c n\u0103ng tr\u01B0\u1EDBc khi nh\u1EA5n.",
+    "zh-CN": "\u5C06\u5149\u6807\u60AC\u505C\u5728\u4EFB\u610F\u6309\u94AE\u3001\u6807\u7B7E\u6216\u5361\u7247\u4E0A\uFF0C\u5373\u53EF\u67E5\u770B\u70B9\u51FB\u540E\u7684\u6548\u679C\u3002",
+    es: "Pasa el cursor sobre cualquier bot\xF3n, pesta\xF1a o tarjeta para ver qu\xE9 har\xE1 al hacer clic.",
+    hi: "\u0915\u094D\u0932\u093F\u0915 \u0915\u0930\u0928\u0947 \u092A\u0930 \u0915\u094D\u092F\u093E \u0939\u094B\u0917\u093E \u092F\u0939 \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u093F\u0938\u0940 \u092D\u0940 \u092C\u091F\u0928, \u091F\u0948\u092C \u092F\u093E \u0915\u093E\u0930\u094D\u0921 \u092A\u0930 \u0915\u0930\u094D\u0938\u0930 \u0932\u0947 \u091C\u093E\u090F\u0902\u0964",
+    ar: "\u062D\u0631\u0651\u0643 \u0627\u0644\u0645\u0624\u0634\u0631 \u0641\u0648\u0642 \u0623\u064A \u0632\u0631 \u0623\u0648 \u062A\u0628\u0648\u064A\u0628 \u0623\u0648 \u0628\u0637\u0627\u0642\u0629 \u0644\u0645\u0639\u0631\u0641\u0629 \u0645\u0627 \u0633\u064A\u062D\u062F\u062B \u0639\u0646\u062F \u0627\u0644\u0646\u0642\u0631.",
+    pt: "Passe o cursor sobre qualquer bot\xE3o, aba ou cart\xE3o para ver o que acontecer\xE1 ao clicar.",
+    fr: "Survolez n\u2019importe quel bouton, onglet ou carte pour voir son action avant de cliquer.",
+    ja: "\u30DC\u30BF\u30F3\u3084\u30BF\u30D6\u3001\u30AB\u30FC\u30C9\u306B\u30AB\u30FC\u30BD\u30EB\u3092\u5408\u308F\u305B\u308B\u3068\u64CD\u4F5C\u5185\u5BB9\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002",
+    ko: "\uBC84\uD2BC, \uD0ED \uB610\uB294 \uCE74\uB4DC \uC704\uC5D0 \uCEE4\uC11C\uB97C \uC62C\uB9AC\uBA74 \uD074\uB9AD \uC2DC \uB3D9\uC791\uC744 \uBBF8\uB9AC \uD655\uC778\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+  },
+  "Move your cursor over any menu button to see what will happen when you click it.": {
+    vi: "R\xEA chu\u1ED9t v\xE0o n\xFAt \u0111\u1EC3 xem ch\u1EE9c n\u0103ng chi ti\u1EBFt tr\u01B0\u1EDBc khi nh\u1EA5n.",
+    "zh-CN": "\u5C06\u5149\u6807\u60AC\u505C\u5728\u4EFB\u610F\u83DC\u5355\u6309\u94AE\u4E0A\u4EE5\u67E5\u770B\u70B9\u51FB\u6548\u679C\u3002",
+    es: "Pasa el cursor sobre cualquier bot\xF3n del men\xFA para ver qu\xE9 har\xE1 al hacer clic.",
+    hi: "\u0915\u094D\u0932\u093F\u0915 \u0915\u0930\u0928\u0947 \u092A\u0930 \u0915\u094D\u092F\u093E \u0939\u094B\u0917\u093E \u092F\u0939 \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u093F\u0938\u0940 \u092D\u0940 \u092E\u0947\u0928\u0942 \u092C\u091F\u0928 \u092A\u0930 \u0915\u0930\u094D\u0938\u0930 \u0932\u0947 \u091C\u093E\u090F\u0902\u0964",
+    ar: "\u062D\u0631\u0651\u0643 \u0627\u0644\u0645\u0624\u0634\u0631 \u0641\u0648\u0642 \u0623\u064A \u0632\u0631 \u0642\u0627\u0626\u0645\u0629 \u0644\u0645\u0639\u0631\u0641\u0629 \u0645\u0627 \u0633\u064A\u062D\u062F\u062B \u0639\u0646\u062F \u0627\u0644\u0646\u0642\u0631.",
+    pt: "Passe o cursor sobre qualquer bot\xE3o do menu para ver o que acontecer\xE1 ao clicar.",
+    fr: "Survolez un bouton du menu pour voir son action avant de cliquer.",
+    ja: "\u30E1\u30CB\u30E5\u30FC\u30DC\u30BF\u30F3\u306B\u30AB\u30FC\u30BD\u30EB\u3092\u5408\u308F\u305B\u308B\u3068\u6A5F\u80FD\u8AAC\u660E\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002",
+    ko: "\uBA54\uB274 \uBC84\uD2BC \uC704\uC5D0 \uCEE4\uC11C\uB97C \uC62C\uB9AC\uBA74 \uD074\uB9AD \uC2DC \uB3D9\uC791\uC744 \uBCFC \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+  },
+  "Hover over any button on the menu to see what it does.": {
+    vi: "R\xEA chu\u1ED9t v\xE0o c\xE1c n\xFAt tr\xEAn m\xE0n h\xECnh ch\xEDnh \u0111\u1EC3 xem c\xF4ng d\u1EE5ng.",
+    "zh-CN": "\u5C06\u5149\u6807\u60AC\u505C\u5728\u4E3B\u83DC\u5355\u4EFB\u610F\u6309\u94AE\u4E0A\u4EE5\u67E5\u770B\u5176\u529F\u80FD\u3002",
+    es: "Pasa el cursor sobre cualquier bot\xF3n del men\xFA principal para ver su funci\xF3n.",
+    hi: "\u092E\u0941\u0916\u094D\u092F \u092E\u0947\u0928\u0942 \u0915\u0947 \u0915\u093F\u0938\u0940 \u092D\u0940 \u092C\u091F\u0928 \u092A\u0930 \u0915\u0930\u094D\u0938\u0930 \u0932\u0947 \u091C\u093E\u0915\u0930 \u0909\u0938\u0915\u093E \u0915\u093E\u0930\u094D\u092F \u0926\u0947\u0916\u0947\u0902\u0964",
+    ar: "\u0645\u0631\u0651\u0631 \u0627\u0644\u0645\u0624\u0634\u0631 \u0641\u0648\u0642 \u0623\u064A \u0632\u0631 \u0641\u064A \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629 \u0644\u0645\u0639\u0631\u0641\u0629 \u0648\u0638\u064A\u0641\u062A\u0647.",
+    pt: "Passe o cursor sobre qualquer bot\xE3o do menu principal para ver o que ele faz.",
+    fr: "Survolez n\u2019importe quel bouton du menu pour d\xE9couvrir sa fonction.",
+    ja: "\u30BF\u30A4\u30C8\u30EB\u30E1\u30CB\u30E5\u30FC\u306E\u30DC\u30BF\u30F3\u306B\u30AB\u30FC\u30BD\u30EB\u3092\u5408\u308F\u305B\u308B\u3068\u8AAC\u660E\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002",
+    ko: "\uBA54\uC778 \uBA54\uB274 \uBC84\uD2BC \uC704\uC5D0 \uCEE4\uC11C\uB97C \uC62C\uB9AC\uBA74 \uC124\uBA85\uC774 \uD45C\uC2DC\uB429\uB2C8\uB2E4."
+  },
+  "Hover any HUD button or choice to see what it does.": {
+    vi: "R\xEA chu\u1ED9t v\xE0o n\xFAt ho\u1EB7c l\u1EF1a ch\u1ECDn \u0111\u1EC3 xem t\xE1c d\u1EE5ng tr\u01B0\u1EDBc khi ch\u1ECDn.",
+    "zh-CN": "\u5C06\u5149\u6807\u60AC\u505C\u5728\u4EFB\u610F\u754C\u9762\u6309\u94AE\u6216\u9009\u9879\u4E0A\u67E5\u770B\u5176\u6548\u679C\u3002",
+    es: "Pasa el cursor sobre cualquier bot\xF3n o elecci\xF3n para ver qu\xE9 hace.",
+    hi: "\u092F\u0939 \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u093F\u0938\u0940 \u092D\u0940 HUD \u092C\u091F\u0928 \u092F\u093E \u0935\u093F\u0915\u0932\u094D\u092A \u092A\u0930 \u0915\u0930\u094D\u0938\u0930 \u0932\u0947 \u091C\u093E\u090F\u0902 \u0915\u093F \u0935\u0939 \u0915\u094D\u092F\u093E \u0915\u0930\u0924\u093E \u0939\u0948\u0964",
+    ar: "\u0645\u0631\u0651\u0631 \u0627\u0644\u0645\u0624\u0634\u0631 \u0641\u0648\u0642 \u0623\u064A \u0632\u0631 \u0623\u0648 \u062E\u064A\u0627\u0631 \u0644\u0645\u0639\u0631\u0641\u0629 \u062A\u0623\u062B\u064A\u0631\u0647.",
+    pt: "Passe o cursor sobre qualquer bot\xE3o ou escolha para ver o que ele faz.",
+    fr: "Survolez un bouton ou un choix pour voir son effet.",
+    ja: "HUD\u30DC\u30BF\u30F3\u3084\u9078\u629E\u80A2\u306B\u30AB\u30FC\u30BD\u30EB\u3092\u5408\u308F\u305B\u308B\u3068\u52B9\u679C\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002",
+    ko: "HUD \uBC84\uD2BC\uC774\uB098 \uC120\uD0DD\uC9C0 \uC704\uC5D0 \uCEE4\uC11C\uB97C \uC62C\uB9AC\uBA74 \uD6A8\uACFC\uB97C \uD655\uC778\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+  },
+  "Close this window and return to the previous screen without losing your progress.": {
+    vi: "\u0110\xF3ng c\u1EEDa s\u1ED5 n\xE0y v\xE0 quay l\u1EA1i m\xE0n h\xECnh tr\u01B0\u1EDBc m\xE0 kh\xF4ng m\u1EA5t ti\u1EBFn tr\xECnh.",
+    "zh-CN": "\u5173\u95ED\u6B64\u7A97\u53E3\u5E76\u8FD4\u56DE\u4E0A\u4E00\u754C\u9762\uFF0C\u4E0D\u4F1A\u4E22\u5931\u4EFB\u4F55\u8FDB\u5EA6\u3002",
+    es: "Cierra esta ventana y vuelve a la pantalla anterior sin perder tu progreso.",
+    hi: "\u0905\u092A\u0928\u0940 \u092A\u094D\u0930\u0917\u0924\u093F \u0916\u094B\u090F \u092C\u093F\u0928\u093E \u0907\u0938 \u0935\u093F\u0902\u0921\u094B \u0915\u094B \u092C\u0902\u0926 \u0915\u0930\u0947\u0902 \u0914\u0930 \u092A\u093F\u091B\u0932\u0940 \u0938\u094D\u0915\u094D\u0930\u0940\u0928 \u092A\u0930 \u0932\u094C\u091F\u0947\u0902\u0964",
+    ar: "\u0623\u063A\u0644\u0642 \u0647\u0630\u0647 \u0627\u0644\u0646\u0627\u0641\u0630\u0629 \u0648\u0639\u062F \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u062F\u0648\u0646 \u0641\u0642\u062F\u0627\u0646 \u062A\u0642\u062F\u0645\u0643.",
+    pt: "Feche esta janela e volte \xE0 tela anterior sem perder seu progresso.",
+    fr: "Fermez cette fen\xEAtre et revenez \xE0 l\u2019\xE9cran pr\xE9c\xE9dent sans perdre votre progression.",
+    ja: "\u9032\u884C\u72B6\u6CC1\u3092\u5931\u308F\u305A\u306B\u3053\u306E\u30A6\u30A3\u30F3\u30C9\u30A6\u3092\u9589\u3058\u3066\u524D\u306E\u753B\u9762\u306B\u623B\u308A\u307E\u3059\u3002",
+    ko: "\uC9C4\uD589 \uC0C1\uD669\uC744 \uC783\uC9C0 \uC54A\uACE0 \uC774 \uCC3D\uC744 \uB2EB\uACE0 \uC774\uC804 \uD654\uBA74\uC73C\uB85C \uB3CC\uC544\uAC11\uB2C8\uB2E4."
+  },
+  "Close this menu and board the train for Episode 01.": {
+    vi: "\u0110\xF3ng b\u1EA3ng n\xE0y v\xE0 kh\u1EDFi h\xE0nh T\u1EADp 01 ngay l\u1EADp t\u1EE9c.",
+    "zh-CN": "\u5173\u95ED\u6B64\u83DC\u5355\u5E76\u7ACB\u5373\u767B\u4E0A\u7B2C01\u96C6\u5217\u8F66\u3002",
+    es: "Cierra este men\xFA y aborda el tren para el Episodio 01.",
+    hi: "\u092F\u0939 \u092E\u0947\u0928\u0942 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902 \u0914\u0930 \u090F\u092A\u093F\u0938\u094B\u0921 01 \u0915\u0947 \u0932\u093F\u090F \u091F\u094D\u0930\u0947\u0928 \u092E\u0947\u0902 \u0938\u0935\u093E\u0930 \u0939\u094B\u0902\u0964",
+    ar: "\u0623\u063A\u0644\u0642 \u0647\u0630\u0647 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0635\u0639\u062F \u0627\u0644\u0642\u0637\u0627\u0631 \u0644\u0628\u062F\u0621 \u0627\u0644\u062D\u0644\u0642\u0629 01.",
+    pt: "Feche este menu e embarque no trem para o Epis\xF3dio 01.",
+    fr: "Fermez ce menu et montez \xE0 bord du train pour l\u2019\xC9pisode 01.",
+    ja: "\u30E1\u30CB\u30E5\u30FC\u3092\u9589\u3058\u3066\u7B2C01\u8A71\u306E\u5217\u8ECA\u306B\u4E57\u8ECA\u3057\u307E\u3059\u3002",
+    ko: "\uC774 \uBA54\uB274\uB97C \uB2EB\uACE0 \uC5D0\uD53C\uC18C\uB4DC 01 \uC5F4\uCC28\uC5D0 \uD0D1\uC2B9\uD569\uB2C8\uB2E4."
+  },
+  "Close this menu and resume your active expedition.": {
+    vi: "\u0110\xF3ng b\u1EA3ng n\xE0y v\xE0 quay l\u1EA1i c\u1EA3nh \u0111ang ch\u01A1i.",
+    "zh-CN": "\u5173\u95ED\u6B64\u83DC\u5355\u5E76\u7EE7\u7EED\u5F53\u524D\u65C5\u7A0B\u3002",
+    es: "Cierra este men\xFA y reanuda tu expedici\xF3n activa.",
+    hi: "\u092F\u0939 \u092E\u0947\u0928\u0942 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902 \u0914\u0930 \u0905\u092A\u0928\u093E \u0938\u0915\u094D\u0930\u093F\u092F \u0905\u092D\u093F\u092F\u093E\u0928 \u092B\u093F\u0930 \u0938\u0947 \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u0623\u063A\u0644\u0642 \u0647\u0630\u0647 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0633\u062A\u0623\u0646\u0641 \u0631\u062D\u0644\u062A\u0643 \u0627\u0644\u062D\u0627\u0644\u064A\u0629.",
+    pt: "Feche este menu e retome sua expedi\xE7\xE3o ativa.",
+    fr: "Fermez ce menu et reprenez votre exp\xE9dition en cours.",
+    ja: "\u30E1\u30CB\u30E5\u30FC\u3092\u9589\u3058\u3066\u9032\u884C\u4E2D\u306E\u9060\u5F81\u3092\u518D\u958B\u3057\u307E\u3059\u3002",
+    ko: "\uC774 \uBA54\uB274\uB97C \uB2EB\uACE0 \uC9C4\uD589 \uC911\uC778 \uC6D0\uC815\uC744 \uC7AC\uAC1C\uD569\uB2C8\uB2E4."
+  },
+  "Cycle to the previous expedition navigation card.": {
+    vi: "Xem m\u1EE5c \u0111i\u1EC1u h\u01B0\u1EDBng tr\u01B0\u1EDBc \u0111\xF3 trong danh s\xE1ch.",
+    "zh-CN": "\u5207\u6362\u5230\u4E0A\u4E00\u5F20\u8FDC\u5F81\u5BFC\u822A\u5361\u7247\u3002",
+    es: "Ir a la tarjeta de navegaci\xF3n anterior.",
+    hi: "\u092A\u093F\u091B\u0932\u0947 \u0905\u092D\u093F\u092F\u093E\u0928 \u0928\u0947\u0935\u093F\u0917\u0947\u0936\u0928 \u0915\u093E\u0930\u094D\u0921 \u092A\u0930 \u091C\u093E\u090F\u0902\u0964",
+    ar: "\u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0644\u0627\u062D\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629.",
+    pt: "Alternar para o cart\xE3o de navega\xE7\xE3o anterior.",
+    fr: "Passer \xE0 la carte de navigation pr\xE9c\xE9dente.",
+    ja: "\u524D\u306E\u30CA\u30D3\u30B2\u30FC\u30B7\u30E7\u30F3\u30AB\u30FC\u30C9\u306B\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+    ko: "\uC774\uC804 \uC6D0\uC815 \uD0D0\uC0C9 \uCE74\uB4DC\uB85C \uC774\uB3D9\uD569\uB2C8\uB2E4."
+  },
+  "Cycle to the next expedition navigation card.": {
+    vi: "Xem m\u1EE5c \u0111i\u1EC1u h\u01B0\u1EDBng ti\u1EBFp theo trong danh s\xE1ch.",
+    "zh-CN": "\u5207\u6362\u5230\u4E0B\u4E00\u5F20\u8FDC\u5F81\u5BFC\u822A\u5361\u7247\u3002",
+    es: "Ir a la siguiente tarjeta de navegaci\xF3n.",
+    hi: "\u0905\u0917\u0932\u0947 \u0905\u092D\u093F\u092F\u093E\u0928 \u0928\u0947\u0935\u093F\u0917\u0947\u0936\u0928 \u0915\u093E\u0930\u094D\u0921 \u092A\u0930 \u091C\u093E\u090F\u0902\u0964",
+    ar: "\u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0644\u0627\u062D\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629.",
+    pt: "Alternar para o pr\xF3ximo cart\xE3o de navega\xE7\xE3o.",
+    fr: "Passer \xE0 la carte de navigation suivante.",
+    ja: "\u6B21\u306E\u30CA\u30D3\u30B2\u30FC\u30B7\u30E7\u30F3\u30AB\u30FC\u30C9\u306B\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+    ko: "\uB2E4\uC74C \uC6D0\uC815 \uD0D0\uC0C9 \uCE74\uB4DC\uB85C \uC774\uB3D9\uD569\uB2C8\uB2E4."
+  },
+  "Cycle to the previous archive or QA tool card.": {
+    vi: "Xem kho l\u01B0u tr\u1EEF ho\u1EB7c c\xF4ng c\u1EE5 QA tr\u01B0\u1EDBc \u0111\xF3.",
+    "zh-CN": "\u5207\u6362\u5230\u4E0A\u4E00\u5F20\u6863\u6848\u6216\u6D4B\u8BD5\u5DE5\u5177\u5361\u7247\u3002",
+    es: "Ir a la tarjeta de archivo o herramienta QA anterior.",
+    hi: "\u092A\u093F\u091B\u0932\u0947 \u0938\u0902\u0917\u094D\u0930\u0939 \u092F\u093E QA \u091F\u0942\u0932 \u0915\u093E\u0930\u094D\u0921 \u092A\u0930 \u091C\u093E\u090F\u0902\u0964",
+    ar: "\u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0623\u0631\u0634\u064A\u0641 \u0623\u0648 \u0623\u062F\u0627\u0629 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0627\u0644\u0633\u0627\u0628\u0642\u0629.",
+    pt: "Alternar para o cart\xE3o de arquivo ou QA anterior.",
+    fr: "Passer \xE0 la carte d\u2019archive ou outil QA pr\xE9c\xE9dente.",
+    ja: "\u524D\u306E\u30A2\u30FC\u30AB\u30A4\u30D6\u30FBQA\u30C4\u30FC\u30EB\u30AB\u30FC\u30C9\u306B\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+    ko: "\uC774\uC804 \uBCF4\uAD00\uC18C \uB610\uB294 QA \uB3C4\uAD6C \uCE74\uB4DC\uB85C \uC774\uB3D9\uD569\uB2C8\uB2E4."
+  },
+  "Cycle to the next archive or QA tool card.": {
+    vi: "Xem kho l\u01B0u tr\u1EEF ho\u1EB7c c\xF4ng c\u1EE5 QA ti\u1EBFp theo.",
+    "zh-CN": "\u5207\u6362\u5230\u4E0B\u4E00\u5F20\u6863\u6848\u6216\u6D4B\u8BD5\u5DE5\u5177\u5361\u7247\u3002",
+    es: "Ir a la siguiente tarjeta de archivo o herramienta QA.",
+    hi: "\u0905\u0917\u0932\u0947 \u0938\u0902\u0917\u094D\u0930\u0939 \u092F\u093E QA \u091F\u0942\u0932 \u0915\u093E\u0930\u094D\u0921 \u092A\u0930 \u091C\u093E\u090F\u0902\u0964",
+    ar: "\u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0623\u0631\u0634\u064A\u0641 \u0623\u0648 \u0623\u062F\u0627\u0629 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0627\u0644\u062A\u0627\u0644\u064A\u0629.",
+    pt: "Alternar para o pr\xF3ximo cart\xE3o de arquivo ou QA.",
+    fr: "Passer \xE0 la carte d\u2019archive ou outil QA suivante.",
+    ja: "\u6B21\u306E\u30A2\u30FC\u30AB\u30A4\u30D6\u30FBQA\u30C4\u30FC\u30EB\u30AB\u30FC\u30C9\u306B\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+    ko: "\uB2E4\uC74C \uBCF4\uAD00\uC18C \uB610\uB294 QA \uB3C4\uAD6C \uCE74\uB4DC\uB85C \uC774\uB3D9\uD569\uB2C8\uB2E4."
+  },
+  "Toggle spoken AI voice cues on or off during dialogue.": {
+    vi: "B\u1EADt ho\u1EB7c t\u1EAFt gi\u1ECDng \u0111\u1ECDc AI cho l\u1EDDi tho\u1EA1i nh\xE2n v\u1EADt.",
+    "zh-CN": "\u5F00\u542F\u6216\u5173\u95ED\u5BF9\u8BDD\u671F\u95F4\u7684AI\u8BED\u97F3\u64AD\u62A5\u3002",
+    es: "Activa o desactiva las se\xF1ales de voz IA durante los di\xE1logos.",
+    hi: "\u0938\u0902\u0935\u093E\u0926 \u0915\u0947 \u0926\u094C\u0930\u093E\u0928 AI \u0935\u0949\u0907\u0938 \u0938\u0902\u0915\u0947\u0924\u094B\u0902 \u0915\u094B \u091A\u093E\u0932\u0942 \u092F\u093E \u092C\u0902\u0926 \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u062A\u0628\u062F\u064A\u0644 \u062A\u0634\u063A\u064A\u0644 \u0623\u0648 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0625\u0634\u0627\u0631\u0627\u062A \u0627\u0644\u0635\u0648\u062A\u064A\u0629 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A.",
+    pt: "Ative ou desative as falas de voz IA durante o di\xE1logo.",
+    fr: "Activez ou d\xE9sactivez la lecture vocale IA durant les dialogues.",
+    ja: "\u4F1A\u8A71\u4E2D\u306EAI\u97F3\u58F0\u8AAD\u307F\u4E0A\u3052\u306E\u30AA\u30F3\uFF0F\u30AA\u30D5\u3092\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+    ko: "\uB300\uD654 \uC911 AI \uC74C\uC131 \uC548\uB0B4\uB97C \uCF1C\uAC70\uB098 \uB055\uB2C8\uB2E4."
+  },
+  "Mute or unmute the adaptive regional background soundtrack.": {
+    vi: "B\u1EADt ho\u1EB7c t\u1EAFt nh\u1EA1c n\u1EC1n th\xEDch \u1EE9ng theo t\u1EEBng v\xF9ng.",
+    "zh-CN": "\u9759\u97F3\u6216\u53D6\u6D88\u9759\u97F3\u81EA\u9002\u5E94\u5730\u533A\u80CC\u666F\u97F3\u4E50\u3002",
+    es: "Silencia o activa la banda sonora regional adaptativa.",
+    hi: "\u0905\u0928\u0941\u0915\u0942\u0932\u0940 \u0915\u094D\u0937\u0947\u0924\u094D\u0930\u0940\u092F \u092A\u0943\u0937\u094D\u0920\u092D\u0942\u092E\u093F \u0938\u0902\u0917\u0940\u0924 \u0915\u094B \u092E\u094D\u092F\u0942\u091F \u092F\u093E \u0905\u0928\u092E\u094D\u092F\u0942\u091F \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u0643\u062A\u0645 \u0623\u0648 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0648\u0633\u064A\u0642\u0649 \u0627\u0644\u062A\u0635\u0648\u064A\u0631\u064A\u0629 \u0627\u0644\u0625\u0642\u0644\u064A\u0645\u064A\u0629 \u0627\u0644\u0645\u062A\u0643\u064A\u0641\u0629.",
+    pt: "Silencie ou ative a trilha sonora regional adaptativa.",
+    fr: "Coupez ou r\xE9activez la bande-son r\xE9gionale adaptative.",
+    ja: "\u5730\u57DF\u3054\u3068\u306E\u9069\u5FDC\u578BBGM\u306E\u30DF\u30E5\u30FC\u30C8\u3092\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+    ko: "\uC9C0\uC5ED\uBCC4 \uC801\uC751\uD615 \uBC30\uACBD \uC74C\uC545\uC744 \uC74C\uC18C\uAC70\uD558\uAC70\uB098 \uCF2D\uB2C8\uB2E4."
+  },
+  "Reset all saved progress and medals back to zero (requires second click).": {
+    vi: "X\xF3a to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 \u0111\xE3 l\u01B0u \u0111\u1EC3 ch\u01A1i l\u1EA1i t\u1EEB con s\u1ED1 0 (c\u1EA7n x\xE1c nh\u1EADn).",
+    "zh-CN": "\u5C06\u6240\u6709\u5DF2\u4FDD\u5B58\u7684\u8FDB\u5EA6\u548C\u52CB\u7AE0\u91CD\u7F6E\u4E3A\u96F6\uFF08\u9700\u518D\u6B21\u70B9\u51FB\u786E\u8BA4\uFF09\u3002",
+    es: "Reinicia todo el progreso y medallas guardadas a cero (requiere segundo clic).",
+    hi: "\u0938\u0939\u0947\u091C\u0940 \u0917\u0908 \u0938\u092D\u0940 \u092A\u094D\u0930\u0917\u0924\u093F \u0914\u0930 \u092A\u0926\u0915\u094B\u0902 \u0915\u094B \u0936\u0942\u0928\u094D\u092F \u092A\u0930 \u0930\u0940\u0938\u0947\u091F \u0915\u0930\u0947\u0902 (\u0926\u0942\u0938\u0930\u093E \u0915\u094D\u0932\u093F\u0915 \u0906\u0935\u0936\u094D\u092F\u0915)\u0964",
+    ar: "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0643\u0644 \u0627\u0644\u062A\u0642\u062F\u0645 \u0648\u0627\u0644\u0645\u064A\u062F\u0627\u0644\u064A\u0627\u062A \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629 \u0625\u0644\u0649 \u0627\u0644\u0635\u0641\u0631 (\u064A\u062A\u0637\u0644\u0628 \u0646\u0642\u0631\u0629 \u062B\u0627\u0646\u064A\u0629).",
+    pt: "Redefina todo o progresso e medalhas salvas para zero (requer segundo clique).",
+    fr: "R\xE9initialisez toute la progression et les m\xE9dailles (second clic requis).",
+    ja: "\u4FDD\u5B58\u3055\u308C\u305F\u9032\u884C\u72B6\u6CC1\u3068\u30E1\u30C0\u30EB\u3092\u3059\u3079\u3066\u521D\u671F\u5316\u3057\u307E\u3059\uFF08\u518D\u30AF\u30EA\u30C3\u30AF\u3067\u78BA\u8A8D\uFF09\u3002",
+    ko: "\uC800\uC7A5\uB41C \uBAA8\uB4E0 \uC9C4\uD589 \uC0C1\uD669\uACFC \uBA54\uB2EC\uC744 0\uC73C\uB85C \uCD08\uAE30\uD654\uD569\uB2C8\uB2E4 (\uB450 \uBC88 \uD074\uB9AD \uD544\uC694)."
+  },
+  "Click once more to permanently erase all saved episodes, clues, and medals.": {
+    vi: "Nh\u1EA5n l\u1EA7n n\u1EEFa \u0111\u1EC3 x\xF3a to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 v\xE0 huy ch\u01B0\u01A1ng.",
+    "zh-CN": "\u518D\u6B21\u70B9\u51FB\u4EE5\u6C38\u4E45\u6E05\u9664\u6240\u6709\u5DF2\u4FDD\u5B58\u7684\u7AE0\u8282\u3001\u7EBF\u7D22\u548C\u52CB\u7AE0\u3002",
+    es: "Haz clic una vez m\xE1s para borrar permanentemente episodios, pistas y medallas.",
+    hi: "\u0938\u092D\u0940 \u0938\u0939\u0947\u091C\u0947 \u0917\u090F \u090F\u092A\u093F\u0938\u094B\u0921, \u0938\u0941\u0930\u093E\u0917 \u0914\u0930 \u092A\u0926\u0915 \u0938\u094D\u0925\u093E\u092F\u0940 \u0930\u0942\u092A \u0938\u0947 \u092E\u093F\u091F\u093E\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u090F\u0915 \u092C\u093E\u0930 \u0914\u0930 \u0915\u094D\u0932\u093F\u0915 \u0915\u0930\u0947\u0902\u0964",
+    ar: "\u0627\u0646\u0642\u0631 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649 \u0644\u0645\u0633\u062D \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0644\u0642\u0627\u062A \u0648\u0627\u0644\u0623\u062F\u0644\u0629 \u0648\u0627\u0644\u0645\u064A\u062F\u0627\u0644\u064A\u0627\u062A \u0646\u0647\u0627\u0626\u064A\u0627\u064B.",
+    pt: "Clique mais uma vez para apagar permanentemente epis\xF3dios, pistas e medalhas.",
+    fr: "Cliquez encore une fois pour effacer d\xE9finitivement \xE9pisodes, indices et m\xE9dailles.",
+    ja: "\u3082\u3046\u4E00\u5EA6\u30AF\u30EA\u30C3\u30AF\u3059\u308B\u3068\u3001\u3059\u3079\u3066\u306E\u30BB\u30FC\u30D6\u30C7\u30FC\u30BF\u3068\u30E1\u30C0\u30EB\u304C\u5B8C\u5168\u306B\u6D88\u53BB\u3055\u308C\u307E\u3059\u3002",
+    ko: "\uD55C \uBC88 \uB354 \uD074\uB9AD\uD558\uBA74 \uC800\uC7A5\uB41C \uBAA8\uB4E0 \uC5D0\uD53C\uC18C\uB4DC, \uB2E8\uC11C, \uBA54\uB2EC\uC774 \uC601\uAD6C \uC0AD\uC81C\uB429\uB2C8\uB2E4."
+  },
+  "View the 20-stop global railway map and pick an episode route.": {
+    vi: "Xem b\u1EA3n \u0111\u1ED3 tuy\u1EBFn \u0111\u01B0\u1EDDng 20 t\u1EADp to\xE0n c\u1EA7u v\xE0 ch\u1ECDn \u0111i\u1EC3m d\u1EEBng.",
+    "zh-CN": "\u67E5\u770B\u5168\u740320\u7AD9\u94C1\u8DEF\u5730\u56FE\u5E76\u9009\u62E9\u7AE0\u8282\u8DEF\u7EBF\u3002",
+    es: "Explora el mapa ferroviario global de 20 paradas y elige una ruta.",
+    hi: "20-\u0938\u094D\u091F\u0949\u092A \u0935\u0948\u0936\u094D\u0935\u093F\u0915 \u0930\u0947\u0932\u0935\u0947 \u092E\u093E\u0928\u091A\u093F\u0924\u094D\u0930 \u0926\u0947\u0916\u0947\u0902 \u0914\u0930 \u090F\u0915 \u090F\u092A\u093F\u0938\u094B\u0921 \u092E\u093E\u0930\u094D\u0917 \u091A\u0941\u0928\u0947\u0902\u0964",
+    ar: "\u0627\u0639\u0631\u0636 \u062E\u0631\u064A\u0637\u0629 \u0627\u0644\u0633\u0643\u0643 \u0627\u0644\u062D\u062F\u064A\u062F\u064A\u0629 \u0627\u0644\u0639\u0627\u0644\u0645\u064A\u0629 \u0648\u0627\u062E\u062A\u0631 \u0645\u0633\u0627\u0631 \u0627\u0644\u062D\u0644\u0642\u0629.",
+    pt: "Veja o mapa ferrovi\xE1rio global de 20 paradas e escolha um epis\xF3dio.",
+    fr: "Affichez la carte ferroviaire mondiale et choisissez un \xE9pisode.",
+    ja: "\u516820\u99C5\u306E\u4E16\u754C\u9244\u9053\u8DEF\u7DDA\u56F3\u304B\u3089\u30A8\u30D4\u30BD\u30FC\u30C9\u3092\u9078\u629E\u3057\u307E\u3059\u3002",
+    ko: "20\uAC1C \uC815\uAC70\uC7A5 \uAE00\uB85C\uBC8C \uCCA0\uB3C4 \uC9C0\uB3C4\uB97C \uBCF4\uACE0 \uC5D0\uD53C\uC18C\uB4DC \uACBD\uB85C\uB97C \uC120\uD0DD\uD558\uC138\uC694."
+  },
+  "Open the full briefing for this episode with cast portraits, relic intel, and story ties.": {
+    vi: "Xem chi ti\u1EBFt \u0111\u1ED3ng minh, k\u1EBB \u0111\u1ECBch, c\u1ED5 v\u1EADt v\xE0 m\u1EA1ch truy\u1EC7n c\u1EE7a t\u1EADp \u0111ang ch\u1ECDn.",
+    "zh-CN": "\u6253\u5F00\u672C\u96C6\u5B8C\u6574\u7B80\u62A5\uFF0C\u67E5\u770B\u89D2\u8272\u7ACB\u7ED8\u3001\u9057\u7269\u60C5\u62A5\u4E0E\u5267\u60C5\u5173\u8054\u3002",
+    es: "Abre el informe completo del episodio con retratos, reliquias y nexos.",
+    hi: "\u092A\u093E\u0924\u094D\u0930 \u091A\u093F\u0924\u094D\u0930, \u0905\u0935\u0936\u0947\u0937 \u091C\u093E\u0928\u0915\u093E\u0930\u0940 \u0914\u0930 \u0915\u0939\u093E\u0928\u0940 \u0915\u0947 \u0938\u093E\u0925 \u0907\u0938 \u090F\u092A\u093F\u0938\u094B\u0921 \u0915\u0940 \u092A\u0942\u0930\u0940 \u092C\u094D\u0930\u0940\u092B\u093F\u0902\u0917 \u0916\u094B\u0932\u0947\u0902\u0964",
+    ar: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0648\u062C\u0632 \u0627\u0644\u0643\u0627\u0645\u0644 \u0644\u0647\u0630\u0647 \u0627\u0644\u062D\u0644\u0642\u0629 \u0645\u0639 \u0635\u0648\u0631 \u0627\u0644\u0634\u062E\u0635\u064A\u0627\u062A \u0648\u0627\u0644\u0622\u062B\u0627\u0631 \u0648\u062E\u064A\u0648\u0637 \u0627\u0644\u0642\u0635\u0629.",
+    pt: "Abra o resumo completo deste epis\xF3dio com retratos, rel\xEDquias e conex\xF5es.",
+    fr: "Ouvrez le briefing complet avec portraits, reliques et liens narratifs.",
+    ja: "\u4EBA\u7269\u8096\u50CF\u30FB\u907A\u7269\u60C5\u5831\u30FB\u7269\u8A9E\u306E\u7E4B\u304C\u308A\u3092\u542B\u3080\u8A73\u7D30\u30D6\u30EA\u30FC\u30D5\u30A3\u30F3\u30B0\u3092\u958B\u304D\u307E\u3059\u3002",
+    ko: "\uC778\uBB3C \uCD08\uC0C1\uD654, \uC720\uBB3C \uC815\uBCF4, \uC2A4\uD1A0\uB9AC \uC5F0\uACB0\uC774 \uB2F4\uAE34 \uC5D0\uD53C\uC18C\uB4DC \uBE0C\uB9AC\uD551\uC744 \uC5FD\uB2C8\uB2E4."
+  },
+  "Return to the World Map to browse and select a different episode stop.": {
+    vi: "Quay l\u1EA1i b\u1EA3n \u0111\u1ED3 th\u1EBF gi\u1EDBi \u0111\u1EC3 ch\u1ECDn t\u1EADp kh\xE1c.",
+    "zh-CN": "\u8FD4\u56DE\u4E16\u754C\u5730\u56FE\u4EE5\u6D4F\u89C8\u5E76\u9009\u62E9\u5176\u4ED6\u7AE0\u8282\u7AD9\u70B9\u3002",
+    es: "Vuelve al Mapa Mundial para explorar y elegir otro episodio.",
+    hi: "\u0915\u094B\u0908 \u0905\u0928\u094D\u092F \u090F\u092A\u093F\u0938\u094B\u0921 \u091A\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0935\u093F\u0936\u094D\u0935 \u092E\u093E\u0928\u091A\u093F\u0924\u094D\u0930 \u092A\u0930 \u0932\u094C\u091F\u0947\u0902\u0964",
+    ar: "\u0639\u062F \u0625\u0644\u0649 \u062E\u0631\u064A\u0637\u0629 \u0627\u0644\u0639\u0627\u0644\u0645 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u062D\u0637\u0629 \u062D\u0644\u0642\u0629 \u0623\u062E\u0631\u0649.",
+    pt: "Volte ao Mapa Mundial para navegar e escolher outro epis\xF3dio.",
+    fr: "Revenez \xE0 la Carte du Monde pour s\xE9lectionner un autre \xE9pisode.",
+    ja: "\u4E16\u754C\u5730\u56F3\u306B\u623B\u308A\u5225\u306E\u30A8\u30D4\u30BD\u30FC\u30C9\u3092\u9078\u629E\u3057\u307E\u3059\u3002",
+    ko: "\uC138\uACC4 \uC9C0\uB3C4\uB85C \uB3CC\uC544\uAC00 \uB2E4\uB978 \uC5D0\uD53C\uC18C\uB4DC \uC815\uAC70\uC7A5\uC744 \uC120\uD0DD\uD569\uB2C8\uB2E4."
+  },
+  "Open Command Menu & Settings for Episode Select, Voice & Persona, Route Map, Language, and Audio.": {
+    vi: "M\u1EDF B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n \u0111\u1EC3 ch\u1ECDn T\u1EADp, Gi\u1ECDng \u0111\u1ECDc AI, B\u1EA3n \u0111\u1ED3 Tuy\u1EBFn \u0111\u01B0\u1EDDng, Ng\xF4n ng\u1EEF v\xE0 \xC2m thanh.",
+    "zh-CN": "\u6253\u5F00\u6307\u6325\u83DC\u5355\u4E0E\u8BBE\u7F6E\uFF0C\u9009\u62E9\u7AE0\u8282\u3001\u914D\u97F3\u98CE\u683C\u3001\u8DEF\u7EBF\u56FE\u3001\u8BED\u8A00\u4E0E\u97F3\u9891\u3002",
+    es: "Abre el Men\xFA de Mando para elegir Episodio, Voz, Mapa, Idioma y Audio.",
+    hi: "\u090F\u092A\u093F\u0938\u094B\u0921, \u0906\u0935\u093E\u091C\u093C, \u0930\u0942\u091F \u092E\u0948\u092A, \u092D\u093E\u0937\u093E \u0914\u0930 \u0911\u0921\u093F\u092F\u094B \u0915\u0947 \u0932\u093F\u090F \u0915\u092E\u093E\u0902\u0921 \u092E\u0947\u0928\u0942 \u0916\u094B\u0932\u0947\u0902\u0964",
+    ar: "\u0627\u0641\u062A\u062D \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0642\u064A\u0627\u062F\u0629 \u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u062D\u0644\u0642\u0629 \u0648\u0627\u0644\u0635\u0648\u062A \u0648\u0627\u0644\u062E\u0631\u064A\u0637\u0629 \u0648\u0627\u0644\u0644\u063A\u0629.",
+    pt: "Abra o Menu de Comando para selecionar Epis\xF3dio, Voz, Mapa, Idioma e \xC1udio.",
+    fr: "Ouvrez le Menu de Commande pour \xC9pisode, Voix, Carte, Langue et Audio.",
+    ja: "\u30B3\u30DE\u30F3\u30C9\u30E1\u30CB\u30E5\u30FC\u3092\u958B\u304D\u3001\u8A71\u6570\u30FB\u97F3\u58F0\u30FB\u8DEF\u7DDA\u56F3\u30FB\u8A00\u8A9E\u30FB\u97F3\u91CF\u3092\u8A2D\u5B9A\u3057\u307E\u3059\u3002",
+    ko: "\uC9C0\uD718 \uBA54\uB274\uB97C \uC5F4\uC5B4 \uC5D0\uD53C\uC18C\uB4DC, \uC74C\uC131, \uACBD\uB85C \uC9C0\uB3C4, \uC5B8\uC5B4 \uBC0F \uC624\uB514\uC624\uB97C \uC124\uC815\uD569\uB2C8\uB2E4."
+  },
+  "Board the Midnight Express to start your 20-episode survival-noir journey.": {
+    vi: "L\xEAn t\xE0u \u0111\u1EC3 b\u1EAFt \u0111\u1EA7u h\xE0nh tr\xECnh sinh t\u1ED3n noir qua 20 t\u1EADp to\xE0n c\u1EA7u.",
+    "zh-CN": "\u767B\u4E0A\u5348\u591C\u7279\u5FEB\uFF0C\u5F00\u542F\u6A2A\u8DE820\u96C6\u7684\u751F\u5B58\u9ED1\u8272\u5192\u9669\u4E4B\u65C5\u3002",
+    es: "Aborda el Expreso de Medianoche para iniciar tu traves\xEDa noir de 20 episodios.",
+    hi: "\u0905\u092A\u0928\u0940 20-\u090F\u092A\u093F\u0938\u094B\u0921 \u0915\u0940 \u0938\u0930\u094D\u0935\u093E\u0907\u0935\u0932-\u0928\u0949\u092F\u0930 \u092F\u093E\u0924\u094D\u0930\u093E \u0936\u0941\u0930\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u091F\u094D\u0930\u0947\u0928 \u092E\u0947\u0902 \u091A\u0922\u093C\u0947\u0902\u0964",
+    ar: "\u0627\u0635\u0639\u062F \u0642\u0637\u0627\u0631 \u0645\u0646\u062A\u0635\u0641 \u0627\u0644\u0644\u064A\u0644 \u0644\u0628\u062F\u0621 \u0631\u062D\u0644\u0629 \u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0628\u0631 20 \u062D\u0644\u0642\u0629.",
+    pt: "Embarque no Expresso da Meia-Noite para iniciar sua jornada de 20 epis\xF3dios.",
+    fr: "Montez \xE0 bord du Midnight Express pour lancer votre saga en 20 \xE9pisodes.",
+    ja: "\u30DF\u30C3\u30C9\u30CA\u30A4\u30C8\u30FB\u30A8\u30AF\u30B9\u30D7\u30EC\u30B9\u306B\u4E57\u8ECA\u3057\u3001\u516820\u8A71\u306E\u30B5\u30D0\u30A4\u30D0\u30EB\u306E\u65C5\u3092\u59CB\u3081\u307E\u3059\u3002",
+    ko: "\uBBF8\uB4DC\uB098\uC787 \uC775\uC2A4\uD504\uB808\uC2A4\uC5D0 \uD0D1\uC2B9\uD574 20\uAC1C \uC5D0\uD53C\uC18C\uB4DC \uC0DD\uC874 \uB290\uC640\uB974 \uC5EC\uC815\uC744 \uC2DC\uC791\uD558\uC138\uC694."
+  },
+  "Open the 4-step interactive Prologue teaching win conditions, Coal/Trust/Composure meters, and controls.": {
+    vi: "M\u1EDF h\u01B0\u1EDBng d\u1EABn 4 b\u01B0\u1EDBc v\u1EC1 \u0111i\u1EC1u ki\u1EC7n th\u1EAFng, 3 ch\u1EC9 s\u1ED1 Than/Ni\u1EC1m Tin/B\xECnh T\u0129nh v\xE0 c\xE1ch ch\u01A1i.",
+    "zh-CN": "\u6253\u5F004\u6B65\u4EA4\u4E92\u5F0F\u5E8F\u7AE0\u6559\u7A0B\uFF0C\u4E86\u89E3\u80DC\u5229\u6761\u4EF6\u3001\u7164\u70AD/\u4FE1\u4EFB/\u9547\u5B9A\u5EA6\u4EEA\u8868\u4E0E\u64CD\u4F5C\u65B9\u5F0F\u3002",
+    es: "Abre el Pr\xF3logo interactivo de 4 pasos con objetivos, medidores y controles.",
+    hi: "\u091C\u0940\u0924 \u0915\u0940 \u0936\u0930\u094D\u0924\u0947\u0902, \u0915\u094B\u092F\u0932\u093E/\u0935\u093F\u0936\u094D\u0935\u093E\u0938/\u0938\u0902\u092F\u092E \u092E\u0940\u091F\u0930 \u0914\u0930 \u0928\u093F\u092F\u0902\u0924\u094D\u0930\u0923 \u0938\u093F\u0916\u093E\u0928\u0947 \u0935\u093E\u0932\u093E 4-\u091A\u0930\u0923\u0940\u092F \u092A\u094D\u0930\u094B\u0932\u0949\u0917 \u0916\u094B\u0932\u0947\u0902\u0964",
+    ar: "\u0627\u0641\u062A\u062D \u0627\u0644\u0645\u0642\u062F\u0645\u0629 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u064A\u0629 \u0630\u0627\u062A \u0627\u0644\u06404 \u062E\u0637\u0648\u0627\u062A \u0644\u0634\u0631\u062D \u0627\u0644\u0641\u0648\u0632 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0627\u0644\u062A\u062D\u0643\u0645.",
+    pt: "Abra o Pr\xF3logo interativo de 4 passos sobre metas, medidores e controles.",
+    fr: "Ouvrez le Prologue interactif en 4 \xE9tapes sur les objectifs, jauges et contr\xF4les.",
+    ja: "\u52DD\u5229\u6761\u4EF6\u3084\u30B2\u30FC\u30B8\u30FB\u64CD\u4F5C\u65B9\u6CD5\u3092\u5B66\u3079\u308B4\u30B9\u30C6\u30C3\u30D7\u306E\u5E8F\u7AE0\u3092\u958B\u304D\u307E\u3059\u3002",
+    ko: "\uC2B9\uB9AC \uC870\uAC74, \uC11D\uD0C4/\uC2E0\uB8B0/\uCE68\uCC29\uD568 \uC218\uCE58, \uC870\uC791\uBC95\uC744 \uBC30\uC6B0\uB294 4\uB2E8\uACC4 \uD504\uB864\uB85C\uADF8\uB97C \uC5FD\uB2C8\uB2E4."
+  },
+  "Open the Conductor Ledger to browse all 560 endings, recovered artifacts, and earned medals.": {
+    vi: "M\u1EDF S\u1ED5 Tay Tr\u01B0\u1EDFng T\xE0u \u0111\u1EC3 xem to\xE0n b\u1ED9 560 k\u1EBFt c\u1EE5c, c\u1ED5 v\u1EADt v\xE0 huy ch\u01B0\u01A1ng \u0111\xE3 m\u1EDF.",
+    "zh-CN": "\u6253\u5F00\u5217\u8F66\u957F\u624B\u672D\uFF0C\u6D4F\u89C8\u5168\u90E8560\u4E2A\u7ED3\u5C40\u3001\u6536\u96C6\u7684\u9057\u7269\u4E0E\u52CB\u7AE0\u3002",
+    es: "Abre el Libro del Conductor para ver los 560 finales, artefactos y medallas.",
+    hi: "\u0938\u092D\u0940 560 \u0905\u0902\u0924, \u0905\u0935\u0936\u0947\u0937 \u0914\u0930 \u092A\u0926\u0915 \u0926\u0947\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u0902\u0921\u0915\u094D\u091F\u0930 \u0932\u0947\u091C\u0930 \u0916\u094B\u0932\u0947\u0902\u0964",
+    ar: "\u0627\u0641\u062A\u062D \u0633\u062C\u0644 \u0627\u0644\u0642\u0627\u0626\u062F \u0644\u062A\u0635\u0641\u062D \u0627\u0644\u0640560 \u0646\u0647\u0627\u064A\u0629 \u0648\u0627\u0644\u0622\u062B\u0627\u0631 \u0648\u0627\u0644\u0645\u064A\u062F\u0627\u0644\u064A\u0627\u062A.",
+    pt: "Abra o Di\xE1rio do Condutor para ver os 560 finais, artefatos e medalhas.",
+    fr: "Ouvrez le Journal du Chef de Train pour voir 560 fins, artefacts et m\xE9dailles.",
+    ja: "\u8ECA\u638C\u306E\u624B\u5E33\u3092\u958B\u304D\u3001\u5168560\u306E\u7D50\u672B\u30FB\u907A\u7269\u30FB\u7372\u5F97\u30E1\u30C0\u30EB\u3092\u78BA\u8A8D\u3057\u307E\u3059\u3002",
+    ko: "\uCC28\uC7A5 \uC218\uCCA9\uC744 \uC5F4\uC5B4 560\uAC1C \uC5D4\uB529, \uC720\uBB3C, \uD68D\uB4DD \uBA54\uB2EC\uC744 \uD655\uC778\uD569\uB2C8\uB2E4."
+  }
+};
+function tUi(enText, lang, viOverride) {
+  if (!enText || lang === "en") return enText;
+  if (lang === "vi" && viOverride) return viOverride;
+  const exact = UI_GLOBAL_PHRASES[enText]?.[lang];
+  if (exact) return exact;
+  let m;
+  if (m = enText.match(/^(\d+)\/20 EP CLEARED$/)) {
+    const map = { vi: `${m[1]}/20 T\u1EACP HO\xC0N TH\xC0NH`, "zh-CN": `\u5DF2\u901A\u5173 ${m[1]}/20 \u96C6`, es: `${m[1]}/20 EP COMPLETADOS`, hi: `${m[1]}/20 \u090F\u092A\u093F\u0938\u094B\u0921 \u092A\u0942\u0930\u094D\u0923`, ar: `\u062A\u0645 \u0625\u0643\u0645\u0627\u0644 ${m[1]}/20`, pt: `${m[1]}/20 EP CONCLU\xCDDOS`, fr: `${m[1]}/20 \xC9P. TERMIN\xC9S`, ja: `${m[1]}/20\u8A71 \u30AF\u30EA\u30A2`, ko: `${m[1]}/20\uD654 \uD074\uB9AC\uC5B4` };
+    return map[lang] ?? enText;
+  }
+  if (m = enText.match(/^(\d+)\/20 Cleared$/)) {
+    const map = { vi: `${m[1]}/20 Ho\xE0n th\xE0nh`, "zh-CN": `\u5DF2\u901A\u5173 ${m[1]}/20`, es: `${m[1]}/20 Completados`, hi: `${m[1]}/20 \u092A\u0942\u0930\u094D\u0923`, ar: `\u0645\u0643\u062A\u0645\u0644 ${m[1]}/20`, pt: `${m[1]}/20 Conclu\xEDdos`, fr: `${m[1]}/20 Termin\xE9s`, ja: `${m[1]}/20 \u30AF\u30EA\u30A2`, ko: `${m[1]}/20 \uD074\uB9AC\uC5B4` };
+    return map[lang] ?? enText;
+  }
+  if (m = enText.match(/^(\d+)\/560 ENDINGS$/)) {
+    const map = { vi: `${m[1]}/560 K\u1EBET C\u1EE4C`, "zh-CN": `${m[1]}/560 \u7ED3\u5C40`, es: `${m[1]}/560 FINALES`, hi: `${m[1]}/560 \u0905\u0902\u0924`, ar: `${m[1]}/560 \u0646\u0647\u0627\u064A\u0629`, pt: `${m[1]}/560 FINAIS`, fr: `${m[1]}/560 FINS`, ja: `${m[1]}/560 \u7D50\u672B`, ko: `${m[1]}/560 \uC5D4\uB529` };
+    return map[lang] ?? enText;
+  }
+  if (m = enText.match(/^(\d+)\/(\d+) MEDALS$/)) {
+    const map = { vi: `${m[1]}/${m[2]} HUY CH\u01AF\u01A0NG`, "zh-CN": `${m[1]}/${m[2]} \u52CB\u7AE0`, es: `${m[1]}/${m[2]} MEDALLAS`, hi: `${m[1]}/${m[2]} \u092A\u0926\u0915`, ar: `${m[1]}/${m[2]} \u0645\u064A\u062F\u0627\u0644\u064A\u0629`, pt: `${m[1]}/${m[2]} MEDALHAS`, fr: `${m[1]}/${m[2]} M\xC9DAILLES`, ja: `${m[1]}/${m[2]} \u30E1\u30C0\u30EB`, ko: `${m[1]}/${m[2]} \uBA54\uB2EC` };
+    return map[lang] ?? enText;
+  }
+  if (m = enText.match(/^(\d+)\/4 EQUIPPED$/)) {
+    const map = { vi: `\u0110\xC3 L\u1EAEP ${m[1]}/4`, "zh-CN": `\u5DF2\u88C5\u5907 ${m[1]}/4`, es: `${m[1]}/4 EQUIPADOS`, hi: `${m[1]}/4 \u0938\u0941\u0938\u091C\u094D\u091C\u093F\u0924`, ar: `\u0645\u062C\u0647\u0632 ${m[1]}/4`, pt: `${m[1]}/4 EQUIPADOS`, fr: `${m[1]}/4 \xC9QUIP\xC9S`, ja: `${m[1]}/4 \u88C5\u5099\u4E2D`, ko: `${m[1]}/4 \uC7A5\uCC29\uB428` };
+    return map[lang] ?? enText;
+  }
+  if (m = enText.match(/^Inspect (EP\.\s*\d+) →$/)) {
+    const map = { vi: `Xem ${m[1]} \u2192`, "zh-CN": `\u67E5\u770B ${m[1]} \u2192`, es: `Ver ${m[1]} \u2192`, hi: `${m[1]} \u0926\u0947\u0916\u0947\u0902 \u2192`, ar: `\u0641\u062D\u0635 ${m[1]} \u2192`, pt: `Ver ${m[1]} \u2192`, fr: `Voir ${m[1]} \u2192`, ja: `${m[1]} \u3092\u78BA\u8A8D \u2192`, ko: `${m[1]} \uD655\uC778 \u2192` };
+    return map[lang] ?? enText;
+  }
+  if (m = enText.match(/^Local Save: (EP\.\d+) Active$/)) {
+    const map = { vi: `\u0110\xE3 L\u01B0u: ${m[1]}`, "zh-CN": `\u672C\u5730\u5B58\u6863\uFF1A${m[1]} \u8FDB\u884C\u4E2D`, es: `Guardado: ${m[1]} Activo`, hi: `\u0938\u0947\u0935: ${m[1]} \u0938\u0915\u094D\u0930\u093F\u092F`, ar: `\u0645\u062D\u0641\u0648\u0638: ${m[1]} \u0646\u0634\u0637`, pt: `Salvo: ${m[1]} Ativo`, fr: `Sauvegarde : ${m[1]} Actif`, ja: `\u4FDD\u5B58\u6E08\u307F\uFF1A${m[1]}`, ko: `\uC800\uC7A5\uB428: ${m[1]} \uC9C4\uD589 \uC911` };
+    return map[lang] ?? enText;
+  }
+  return enText;
+}
+
 // Midnight Express project-files/utils/helper.tsx
 import {
   useEffect as useEffect2,
@@ -20966,7 +21405,9 @@ function useHoverGuide() {
 var HoverGuideBar = ({ defaultText, className = "" }) => {
   const ctx = useHoverGuide();
   const guide = ctx?.activeGuide ?? null;
-  const displayText = guide?.text || defaultText;
+  const activeLang = typeof document !== "undefined" && document.documentElement.lang || "en";
+  const displayText = tUi(guide?.text || defaultText, activeLang);
+  const guideLabel = tUi("GUIDE", activeLang);
   return /* @__PURE__ */ jsxs2(
     "div",
     {
@@ -20981,7 +21422,7 @@ var HoverGuideBar = ({ defaultText, className = "" }) => {
             style: { fontFamily: THEME.fonts.mono },
             children: [
               /* @__PURE__ */ jsx3(HelpCircle, { size: 14, className: "shrink-0" }),
-              /* @__PURE__ */ jsx3("span", { children: "GUIDE" })
+              /* @__PURE__ */ jsx3("span", { children: guideLabel })
             ]
           }
         ),
@@ -21027,6 +21468,12 @@ var TacticalModalShell = ({
   children
 }) => {
   const titleId = useId2();
+  const activeLang = typeof document !== "undefined" && document.documentElement.lang || "en";
+  const locTitle = tUi(title, activeLang);
+  const locSubtitle = subtitle ? tUi(subtitle, activeLang) : void 0;
+  const locCloseLabel = tUi(closeLabel, activeLang);
+  const locDefaultGuide = tUi(defaultGuide, activeLang);
+  const locCloseGuide = tUi("Close this window and return to the previous screen without losing your progress.", activeLang);
   return /* @__PURE__ */ jsx4(
     "div",
     {
@@ -21037,7 +21484,7 @@ var TacticalModalShell = ({
       "data-overlay-container": "",
       onClick: onBackdropClick ?? onClose,
       className: "fixed inset-0 flex items-center justify-center bg-[#04070D]/95 backdrop-blur-md p-3 sm:p-4 select-none",
-      style: { zIndex, fontFamily: THEME.fonts.serif },
+      style: { zIndex, fontFamily: THEME.fonts.sans },
       children: /* @__PURE__ */ jsx4(HoverGuideProvider, { className: "w-[min(1200px,94vw)] h-[min(760px,86vh)] max-w-[1200px] max-h-[760px] flex flex-col overflow-hidden rounded-lg bg-[#0A0F18] border border-[#B8862D]/60 shadow-2xl text-[#F8F3E6]", children: /* @__PURE__ */ jsxs3(
         "div",
         {
@@ -21046,29 +21493,29 @@ var TacticalModalShell = ({
           className: "w-full h-full flex flex-col overflow-hidden",
           children: [
             /* @__PURE__ */ jsxs3("header", { className: "min-h-16 shrink-0 border-b border-[#B8862D]/40 bg-[#06090F]/90 px-4 md:px-5 py-2.5 flex items-center justify-between gap-3", children: [
-              /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2.5 min-w-0 shrink-0 max-w-[48%]", children: [
+              /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2.5 min-w-0", children: [
                 icon && /* @__PURE__ */ jsx4("span", { className: "shrink-0 flex items-center justify-center text-[#E5A93C]", children: icon }),
-                /* @__PURE__ */ jsxs3("div", { className: "min-w-0 leading-tight", children: [
+                /* @__PURE__ */ jsxs3("div", { className: "min-w-0 leading-snug", children: [
                   /* @__PURE__ */ jsx4(
                     "h2",
                     {
                       id: titleId,
-                      className: "text-base sm:text-lg font-bold tracking-wider uppercase text-[#F8F3E6] truncate",
+                      className: "text-sm sm:text-base font-bold tracking-wider uppercase text-[#F8F3E6] break-words",
                       style: { fontFamily: THEME.fonts.display },
-                      children: title
+                      children: locTitle
                     }
                   ),
-                  subtitle && /* @__PURE__ */ jsx4(
+                  locSubtitle && /* @__PURE__ */ jsx4(
                     "div",
                     {
-                      className: "text-xs font-semibold tracking-wider text-slate-400 truncate mt-0.5",
+                      className: "text-xs font-semibold tracking-wider text-slate-400 break-words mt-0.5",
                       style: { fontFamily: THEME.fonts.mono },
-                      children: subtitle
+                      children: locSubtitle
                     }
                   )
                 ] })
               ] }),
-              headerTabs && /* @__PURE__ */ jsx4("div", { className: "flex-1 min-w-0 flex items-center justify-center overflow-hidden", children: headerTabs }),
+              headerTabs && /* @__PURE__ */ jsx4("div", { className: "shrink-0 flex items-center justify-center", children: headerTabs }),
               /* @__PURE__ */ jsxs3("div", { className: "flex items-center gap-2 shrink-0 ml-auto", children: [
                 headerRight,
                 onClose && /* @__PURE__ */ jsxs3(
@@ -21079,14 +21526,14 @@ var TacticalModalShell = ({
                       gameAudio.playCrispClick();
                       onClose();
                     },
-                    "aria-label": `${closeLabel} [ESC]`,
-                    "data-guide": "Close this window and return to the previous screen without losing your progress.",
+                    "aria-label": `${locCloseLabel} [ESC]`,
+                    "data-guide": locCloseGuide,
                     "data-guide-key": "[ESC]",
                     style: { fontFamily: THEME.fonts.mono },
                     className: "min-h-[38px] px-3 rounded bg-[#0C121C] hover:border-[#E5A93C] border border-[#1E293B] text-xs font-bold tracking-wider text-slate-200 hover:text-white flex items-center justify-center gap-1.5 transition-colors",
                     children: [
                       /* @__PURE__ */ jsx4("span", { className: "hidden sm:inline text-slate-400", children: "ESC /" }),
-                      /* @__PURE__ */ jsx4("span", { className: "hidden md:inline", children: closeLabel }),
+                      /* @__PURE__ */ jsx4("span", { className: "hidden md:inline", children: locCloseLabel }),
                       /* @__PURE__ */ jsx4(X, { size: 15, className: "shrink-0" })
                     ]
                   }
@@ -21105,7 +21552,7 @@ var TacticalModalShell = ({
               ),
               footerRight && /* @__PURE__ */ jsx4("div", { className: "flex items-center gap-2.5 shrink-0", children: footerRight })
             ] }),
-            /* @__PURE__ */ jsx4(HoverGuideBar, { defaultText: defaultGuide })
+            /* @__PURE__ */ jsx4(HoverGuideBar, { defaultText: locDefaultGuide })
           ]
         }
       ) })
@@ -98495,7 +98942,7 @@ var EndingCutsceneModal = ({
                 /* @__PURE__ */ jsxs5(
                   "span",
                   {
-                    className: "text-xs font-bold uppercase tracking-wider truncate",
+                    className: "text-xs font-bold uppercase tracking-wider break-words leading-snug",
                     style: { color: THEME.colors.amberGold, fontFamily: THEME.fonts.mono },
                     children: [
                       ep?.code ?? "EP. 01",
@@ -99164,7 +99611,7 @@ var StoryCutsceneModal = ({
                 /* @__PURE__ */ jsxs7(
                   "span",
                   {
-                    className: "text-xs font-bold uppercase tracking-wider truncate",
+                    className: "text-xs font-bold uppercase tracking-wider break-words leading-snug",
                     style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.mono },
                     children: [
                       activeBeat.label,
@@ -100779,10 +101226,19 @@ function App() {
       const link = document.createElement("link");
       link.id = linkId;
       link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
+      link.href = "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
       document.head.appendChild(link);
     }
   }, []);
+  useEffect9(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+      document.documentElement.style.setProperty(
+        "--mx-font-display",
+        lang === "vi" ? THEME.fonts.displayVi : "'Cinzel', 'Playfair Display', Georgia, serif"
+      );
+    }
+  }, [lang]);
   const { initialLevel, initialScore, persistenceEnabled, autoStartPending } = usePlaygroundResume({
     isReady,
     assetsReady,
@@ -102964,7 +103420,7 @@ function App() {
                   /* @__PURE__ */ jsx11("span", { children: currentNode.clockTime })
                 ] }),
                 /* @__PURE__ */ jsx11("span", { className: "text-xs sm:text-sm font-bold uppercase tracking-wider shrink-0", style: { color: EPISODES[activeEpisodeId].accentColor }, children: EPISODES[activeEpisodeId].code }),
-                /* @__PURE__ */ jsx11("span", { className: "text-sm sm:text-[15px] font-semibold truncate hidden xl:inline", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.sans }, children: localizedNode.location }),
+                /* @__PURE__ */ jsx11("span", { className: "text-sm sm:text-[15px] font-semibold break-words leading-snug hidden xl:inline", style: { color: THEME.colors.antiqueIvory, fontFamily: THEME.fonts.sans }, children: localizedNode.location }),
                 /* @__PURE__ */ jsxs8(
                   "span",
                   {
@@ -103192,7 +103648,7 @@ function App() {
                       /* @__PURE__ */ jsxs8(
                         "div",
                         {
-                          className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate",
+                          className: "text-base sm:text-lg font-bold uppercase tracking-wide break-words leading-snug",
                           style: {
                             color: THEME.colors.amberGold,
                             fontFamily: THEME.fonts.display
@@ -103204,7 +103660,7 @@ function App() {
                           ]
                         }
                       ),
-                      /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm leading-relaxed text-slate-200 line-clamp-2", children: locAch.desc }),
+                      /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm leading-relaxed text-slate-200 break-words", children: locAch.desc }),
                       /* @__PURE__ */ jsx11("div", { className: "pt-1 flex items-center gap-2", children: /* @__PURE__ */ jsxs8(
                         "span",
                         {
@@ -103286,11 +103742,11 @@ function App() {
                         },
                         children: [
                           /* @__PURE__ */ jsx11(Sparkles, { size: 12 }),
-                          /* @__PURE__ */ jsx11("span", { className: "truncate", children: recentItemToast === activeId ? `${ui.clueFound}: ${locItem.name}` : `${locItem.name} (${isOwned ? ui.inSatchel : ui.notFound})` })
+                          /* @__PURE__ */ jsx11("span", { className: "break-words leading-snug", children: recentItemToast === activeId ? `${ui.clueFound}: ${locItem.name}` : `${locItem.name} (${isOwned ? ui.inSatchel : ui.notFound})` })
                         ]
                       }
                     ),
-                    /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm leading-snug opacity-95 mt-0.5 line-clamp-2", children: locItem.description })
+                    /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm leading-snug opacity-95 mt-0.5 break-words", children: locItem.description })
                   ] }),
                   /* @__PURE__ */ jsx11(
                     "button",
@@ -103527,7 +103983,7 @@ function App() {
                         ]
                       }
                     ),
-                    /* @__PURE__ */ jsx11("span", { className: "text-xs sm:text-sm font-semibold text-slate-200 truncate", children: choiceConsequenceBeat.label })
+                    /* @__PURE__ */ jsx11("span", { className: "text-xs sm:text-sm font-semibold text-slate-200 break-words leading-snug", children: choiceConsequenceBeat.label })
                   ] }),
                   /* @__PURE__ */ jsxs8("div", { className: "flex flex-wrap items-center gap-2", children: [
                     choiceConsequenceBeat.coalDelta !== 0 && /* @__PURE__ */ jsxs8("span", { className: `px-3 py-1 rounded text-xs sm:text-sm font-bold ${choiceConsequenceBeat.coalDelta > 0 ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: [
@@ -103888,7 +104344,7 @@ function App() {
                             children: [
                               /* @__PURE__ */ jsxs8("span", { className: "flex items-center gap-2.5 min-w-0", children: [
                                 /* @__PURE__ */ jsx11(Play3, { size: 17, className: "text-emerald-400 shrink-0" }),
-                                /* @__PURE__ */ jsx11("span", { className: "truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? `Ti\u1EBFp T\u1EE5c (T\u1EADp ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")})` : `Continue (EP. ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")})` })
+                                /* @__PURE__ */ jsx11("span", { className: "break-words leading-snug", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? `Ti\u1EBFp T\u1EE5c (T\u1EADp ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")})` : `Continue (EP. ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")})` })
                               ] }),
                               /* @__PURE__ */ jsx11(ChevronRight, { size: 18, className: "text-emerald-400 shrink-0" })
                             ]
@@ -103904,7 +104360,7 @@ function App() {
                             className: "w-full min-h-[52px] [@media(max-height:520px)]:min-h-[42px] rounded border-l-4 border border-[#E5A93C]/75 backdrop-blur-md bg-[#18120A]/75 hover:bg-[#271C0E]/90 hover:border-[#E5A93C] px-3.5 py-2 text-white text-[13px] sm:text-[14px] font-bold tracking-[0.08em] uppercase flex items-center justify-between gap-2 transition-all focus:outline-none focus:ring-2 focus:ring-[#E5A93C]",
                             style: { borderLeftColor: THEME.colors.amberGold },
                             children: [
-                              /* @__PURE__ */ jsx11("span", { className: "truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Chuy\u1EBFn M\u1EDBi" : "New Run" }),
+                              /* @__PURE__ */ jsx11("span", { className: "break-words leading-snug", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Chuy\u1EBFn M\u1EDBi" : "New Run" }),
                               /* @__PURE__ */ jsx11(ChevronRight, { size: 17, style: { color: THEME.colors.amberGold }, className: "shrink-0" })
                             ]
                           }
@@ -103963,7 +104419,7 @@ function App() {
                           children: [
                             /* @__PURE__ */ jsxs8("span", { className: "flex items-center gap-3 min-w-0", children: [
                               /* @__PURE__ */ jsx11(BookOpen, { size: 18, className: "text-slate-300 shrink-0" }),
-                              /* @__PURE__ */ jsx11("span", { style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & K\u1EBFt C\u1EE5c" : "Archives & Endings" })
+                              /* @__PURE__ */ jsx11("span", { style: { fontFamily: THEME.fonts.display }, children: tUi("Archives & Endings", lang) })
                             ] }),
                             /* @__PURE__ */ jsxs8("span", { className: "text-sm font-mono font-bold text-slate-200 shrink-0", children: [
                               unlockedEndings.length,
@@ -103985,7 +104441,7 @@ function App() {
                           children: [
                             /* @__PURE__ */ jsxs8("span", { className: "flex items-center gap-3 min-w-0", children: [
                               /* @__PURE__ */ jsx11(Sliders, { size: 18, className: "text-slate-300 shrink-0" }),
-                              /* @__PURE__ */ jsx11("span", { style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & C\xE0i \u0110\u1EB7t" : "Command Menu & Settings" })
+                              /* @__PURE__ */ jsx11("span", { style: { fontFamily: THEME.fonts.display }, children: tUi("Command Menu & Settings", lang) })
                             ] }),
                             /* @__PURE__ */ jsx11(ChevronRight, { size: 18, className: "text-slate-400 shrink-0" })
                           ]
@@ -104284,8 +104740,8 @@ function App() {
           const navSlides = [
             {
               label: ui.worldMapBtn,
-              badge: "20 EPISODES",
-              desc: lang === "vi" ? "Ch\u1ECDn t\u1EADp v\xE0 theo d\xF5i ti\u1EBFn tr\xECnh h\xE0nh tr\xECnh 20 ch\u1EB7ng to\xE0n c\u1EA7u." : "Select any unlocked Episode across the 20-stop global railway.",
+              badge: tUi("20 EPISODES", lang),
+              desc: tUi("Select any unlocked Episode across the 20-stop global railway.", lang),
               bg: ASSETS_MANIFEST.baikal_icebreaker_ferry_dock,
               icon: /* @__PURE__ */ jsx11(Globe, { size: 18, className: "text-[#E5A93C]" }),
               onClick: () => {
@@ -104294,9 +104750,9 @@ function App() {
               }
             },
             {
-              label: "Workshop",
-              badge: `${equippedUpgrades.length}/4 EQUIPPED`,
-              desc: lang === "vi" ? "Trang b\u1ECB n\xE2ng c\u1EA5p \u0111\u1EA7u m\xE1y \u0111\u1EC3 t\u0103ng s\u1EE9c b\u1EC1n Than, Ni\u1EC1m Tin & B\xECnh T\u0129nh." : "Equip locomotive upgrades to boost Coal, Trust, and Composure.",
+              label: tUi("Workshop", lang),
+              badge: tUi(`${equippedUpgrades.length}/4 EQUIPPED`, lang),
+              desc: tUi("Equip locomotive upgrades to boost Coal, Trust, and Composure.", lang),
               bg: ASSETS_MANIFEST.locomotive_engine_firebox_cab,
               icon: /* @__PURE__ */ jsx11(Sliders, { size: 18, className: "text-[#E5A93C]" }),
               onClick: () => {
@@ -104305,9 +104761,9 @@ function App() {
               }
             },
             {
-              label: lang === "vi" ? "Bi\xEAn Ni\xEAn S\u1EED" : "Chronicle",
-              badge: "SAGA STORY",
-              desc: lang === "vi" ? "Xem t\xF3m t\u1EAFt c\u1ED1t truy\u1EC7n v\xE0 c\xE1c c\u1EA3nh n\u1ED5i b\u1EADt c\u1EE7a t\u1EEBng t\u1EADp." : "Browse the illustrated story chronicle and key moments per Episode.",
+              label: tUi("Chronicle", lang),
+              badge: tUi("SAGA STORY", lang),
+              desc: tUi("Browse the illustrated story chronicle and key moments per Episode.", lang),
               bg: ASSETS_MANIFEST.first_class_sleeper_compartment,
               icon: /* @__PURE__ */ jsx11(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
               onClick: () => {
@@ -104318,9 +104774,9 @@ function App() {
               }
             },
             {
-              label: lang === "vi" ? "Nh\xE1nh Tuy\u1EBFn" : "Route Map",
-              badge: "NODE GRAPH",
-              desc: lang === "vi" ? "Theo d\xF5i s\u01A1 \u0111\u1ED3 c\xE1c nh\xE1nh l\u1EF1a ch\u1ECDn v\xE0 \u0111i\u1EC3m r\u1EBD sinh t\u1EED." : "Inspect branching decision nodes and critical story bottlenecks.",
+              label: tUi("Route Map", lang),
+              badge: tUi("NODE GRAPH", lang),
+              desc: tUi("Inspect branching decision nodes and critical story bottlenecks.", lang),
               bg: ASSETS_MANIFEST.tunguska_crater_frozen_trestle,
               icon: /* @__PURE__ */ jsx11(Compass, { size: 18, className: "text-sky-300" }),
               onClick: () => {
@@ -104329,9 +104785,9 @@ function App() {
               }
             },
             {
-              label: lang === "vi" ? "Nh\xE2n V\u1EADt & C\u1EA3nh" : "Cast & Scenes",
-              badge: "GALLERY",
-              desc: lang === "vi" ? "Ph\xF3ng to ch\xE2n dung c\xE1c phe ph\xE1i v\xE0 b\u1ED1i c\u1EA3nh \u0111\u01B0\u1EDDng s\u1EAFt 1924." : "Preview high-res character portraits, enemies, and 1924 backdrops.",
+              label: tUi("Cast & Scenes", lang),
+              badge: tUi("GALLERY", lang),
+              desc: tUi("Preview high-res character portraits, enemies, and 1924 backdrops.", lang),
               bg: ASSETS_MANIFEST.portraits,
               icon: /* @__PURE__ */ jsx11(Eye, { size: 18, className: "text-amber-300" }),
               onClick: () => {
@@ -104340,9 +104796,9 @@ function App() {
               }
             },
             {
-              label: lang === "vi" ? "H\u01B0\u1EDBng D\u1EABn 4 B\u01B0\u1EDBc" : "4-Step Animated Guide",
-              badge: "INTERACTIVE",
-              desc: lang === "vi" ? "Xem l\u1EA1i b\u1ED1i c\u1EA3nh 3 phe, ch\u1EC9 s\u1ED1 sinh t\u1ED3n v\xE0 th\u1EED ch\u1ECDn tr\u1EF1c ti\u1EBFp." : "Replay the 4-step animated tutorial covering lore, meters, and pacing.",
+              label: tUi("4-Step Animated Guide", lang),
+              badge: tUi("INTERACTIVE", lang),
+              desc: tUi("Replay the 4-step animated tutorial covering lore, meters, and pacing.", lang),
               bg: "./assets/images/prologue_card3_practice.png",
               icon: /* @__PURE__ */ jsx11(Sparkles, { size: 18, className: "text-emerald-300" }),
               onClick: () => {
@@ -104356,8 +104812,8 @@ function App() {
           const archiveSlides = [
             {
               label: ui.ledger,
-              badge: `${unlockedEndings.length}/560 ENDINGS`,
-              desc: lang === "vi" ? `Tra c\u1EE9u 560 k\u1EBFt c\u1EE5c v\xE0 ${ALL_SATCHEL_ITEM_ORDER.length} b\u1EA3o v\u1EADt thu th\u1EADp xuy\xEAn su\u1ED1t 20 t\u1EADp.` : `Inspect all 560 endings and ${ALL_SATCHEL_ITEM_ORDER.length} satchel artifacts across 20 Episodes.`,
+              badge: tUi(`${unlockedEndings.length}/560 ENDINGS`, lang),
+              desc: tUi("Inspect all 560 endings and 160 satchel artifacts across 20 Episodes.", lang),
               bg: ASSETS_MANIFEST.sealed_baggage_vault_carriage,
               icon: /* @__PURE__ */ jsx11(BookOpen, { size: 18, className: "text-[#E5A93C]" }),
               accent: "#E5A93C",
@@ -104368,8 +104824,8 @@ function App() {
             },
             {
               label: achUi.medalsBtn,
-              badge: `${unlockedAchievements.length + unlockedSagaMedals.length}/${ACHIEVEMENT_LIST.length + EXPANSION_MEDAL_LIST.length} MEDALS`,
-              desc: lang === "vi" ? "Theo d\xF5i huy ch\u01B0\u01A1ng Story, Easy-Med v\xE0 Hard k\xE8m h\u01B0\u1EDBng d\u1EABn m\u1EDF kh\xF3a." : "Track Story, Easy-Med, and Hard commendations with unlock guides.",
+              badge: tUi(`${unlockedAchievements.length + unlockedSagaMedals.length}/${ACHIEVEMENT_LIST.length + EXPANSION_MEDAL_LIST.length} MEDALS`, lang),
+              desc: tUi("Track Story, Easy-Med, and Hard commendations with unlock guides.", lang),
               bg: ASSETS_MANIFEST.armored_command_garrison_car,
               icon: /* @__PURE__ */ jsx11(Trophy, { size: 18, className: "text-amber-300" }),
               accent: "#E5A93C",
@@ -104380,8 +104836,8 @@ function App() {
             },
             {
               label: ui.voiceRules,
-              badge: "LIVE TTS \xB7 22 LANGS",
-              desc: lang === "vi" ? "T\xF9y ch\u1EC9nh phong c\xE1ch ng\u01B0\u1EDDi d\u1EABn chuy\u1EC7n v\xE0 th\u1EED gi\u1ECDng 8 nh\xE2n v\u1EADt." : "Customize narrator persona, prosody cadence, and audition all 8 voices.",
+              badge: tUi("LIVE TTS \xB7 22 LANGS", lang),
+              desc: tUi("Customize narrator persona, prosody cadence, and audition all 8 voices.", lang),
               bg: ASSETS_MANIFEST.medical_infirmary_quarantine_car,
               icon: /* @__PURE__ */ jsx11(Volume2, { size: 18, className: "text-sky-300" }),
               accent: "#38BDF8",
@@ -104391,9 +104847,9 @@ function App() {
               }
             },
             {
-              label: "DEV-00 Sandbox [P]",
-              badge: "QA & DEMO",
-              desc: lang === "vi" ? "Ch\u1EA1y c\u1EA3nh demo 2 nh\u1ECBp, ch\u1EC9nh ch\u1EC9 s\u1ED1 v\xE0 k\xEDch ho\u1EA1t b\u1EA5t k\u1EF3 k\u1EBFt c\u1EE5c n\xE0o." : "Launch the 2-beat Mid-Scene demo, max stats, or trigger any ending.",
+              label: tUi("DEV-00 Sandbox [P]", lang),
+              badge: tUi("QA & DEMO", lang),
+              desc: tUi("Launch the 2-beat Mid-Scene demo, max stats, or trigger any ending.", lang),
               bg: ASSETS_MANIFEST.rear_observation_deck_blizzard,
               icon: /* @__PURE__ */ jsx11(Sliders, { size: 18, className: "text-cyan-300" }),
               accent: "#22D3EE",
@@ -104408,15 +104864,15 @@ function App() {
           return /* @__PURE__ */ jsxs8(
             TacticalModalShell,
             {
-              ariaLabel: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
-              title: lang === "vi" ? "B\u1EA3ng \u0110i\u1EC1u Khi\u1EC3n & Kho L\u01B0u Tr\u1EEF" : "Command Menu & Archive",
+              ariaLabel: tUi("Command Menu & Archive", lang),
+              title: tUi("Command Menu & Archive", lang),
               icon: /* @__PURE__ */ jsx11(Sliders, { size: 20 }),
               zIndex: 55,
               onClose: () => {
                 setResetConfirmPending(false);
                 setIsStartArchiveOpen(false);
               },
-              closeLabel: "CLOSE",
+              closeLabel: tUi("CLOSE", lang),
               headerRight: /* @__PURE__ */ jsxs8("div", { className: "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-[#0C121C] border border-[#1E293B] text-xs font-bold font-mono", children: [
                 /* @__PURE__ */ jsxs8("span", { style: { color: THEME.colors.amberGold }, children: [
                   completedEpisodes.length,
@@ -104425,7 +104881,8 @@ function App() {
                 /* @__PURE__ */ jsx11("span", { className: "text-slate-600", children: "\u2022" }),
                 /* @__PURE__ */ jsxs8("span", { className: "text-emerald-300", children: [
                   unlockedEndings.length,
-                  "/560 Endings"
+                  "/560 ",
+                  ui.endingsCountLabel
                 ] })
               ] }),
               footerLeft: /* @__PURE__ */ jsxs8("div", { className: "flex flex-wrap items-center gap-3 text-sm", children: [
@@ -104451,7 +104908,7 @@ function App() {
                 "button",
                 {
                   type: "button",
-                  "data-guide": gameState.status === "START" ? lang === "vi" ? "\u0110\xF3ng b\u1EA3ng n\xE0y v\xE0 kh\u1EDFi h\xE0nh T\u1EADp 01 ngay l\u1EADp t\u1EE9c." : "Close this menu and board the train for Episode 01." : lang === "vi" ? "\u0110\xF3ng b\u1EA3ng n\xE0y v\xE0 quay l\u1EA1i c\u1EA3nh \u0111ang ch\u01A1i." : "Close this menu and resume your active expedition.",
+                  "data-guide": gameState.status === "START" ? "Close this menu and board the train for Episode 01." : "Close this menu and resume your active expedition.",
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setIsStartArchiveOpen(false);
@@ -104461,7 +104918,7 @@ function App() {
                   className: "min-h-[40px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] font-bold text-sm tracking-wider uppercase flex items-center gap-2 transition-all",
                   children: [
                     /* @__PURE__ */ jsx11(Play3, { size: 15 }),
-                    /* @__PURE__ */ jsx11("span", { children: gameState.status === "START" ? ui.boardTrain : lang === "vi" ? "Ti\u1EBFp T\u1EE5c H\xE0nh Tr\xECnh" : "Resume Expedition" })
+                    /* @__PURE__ */ jsx11("span", { children: gameState.status === "START" ? ui.boardTrain : tUi("Resume Expedition", lang) })
                   ]
                 }
               ),
@@ -104491,14 +104948,11 @@ function App() {
                             " \xB7 ",
                             currentNode.clockTime || "20:00"
                           ] }),
-                          /* @__PURE__ */ jsxs8("span", { className: "px-2.5 py-1 rounded bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300", children: [
-                            completedEpisodes.length,
-                            "/20 EP CLEARED"
-                          ] })
+                          /* @__PURE__ */ jsx11("span", { className: "px-2.5 py-1 rounded bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300", children: tUi(`${completedEpisodes.length}/20 EP CLEARED`, lang) })
                         ] }),
                         /* @__PURE__ */ jsxs8("div", { children: [
-                          /* @__PURE__ */ jsx11("div", { className: "text-base sm:text-lg font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? EPISODES[activeEpisodeId].titleVi : EPISODES[activeEpisodeId].title }),
-                          /* @__PURE__ */ jsx11("div", { className: "text-xs text-slate-300 truncate", children: EPISODES[activeEpisodeId].region })
+                          /* @__PURE__ */ jsx11("div", { className: "text-base sm:text-lg font-bold text-white leading-snug break-words", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? EPISODES[activeEpisodeId].titleVi : lang === "fr" ? EPISODES[activeEpisodeId].titleFr : EPISODES[activeEpisodeId].title }),
+                          /* @__PURE__ */ jsx11("div", { className: "text-xs text-slate-300 leading-snug break-words", children: EPISODES[activeEpisodeId].region })
                         ] })
                       ] })
                     ] }),
@@ -104549,7 +105003,7 @@ function App() {
                   ] }),
                   /* @__PURE__ */ jsxs8("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col gap-2.5 overflow-hidden", children: [
                     /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2 border-b border-[#1E293B] pb-2 shrink-0", children: [
-                      /* @__PURE__ */ jsx11("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "H\xE0nh Tr\xECnh & Kh\xE1m Ph\xE1" : "Expedition & Navigation" }),
+                      /* @__PURE__ */ jsx11("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: tUi("Expedition & Navigation", lang) }),
                       /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-1.5", children: [
                         /* @__PURE__ */ jsx11(
                           "button",
@@ -104602,24 +105056,24 @@ function App() {
                             /* @__PURE__ */ jsx11("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/85 border border-[#B8862D]/50 text-xs font-mono font-bold text-[#E5A93C]", children: activeNav.badge })
                           ] }),
                           /* @__PURE__ */ jsxs8("div", { className: "relative z-10 flex items-end justify-between gap-3", children: [
-                            /* @__PURE__ */ jsxs8("div", { className: "min-w-0", children: [
-                              /* @__PURE__ */ jsx11("h3", { className: "text-lg sm:text-xl font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: activeNav.label }),
-                              /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm text-slate-200 line-clamp-2 mt-0.5", children: activeNav.desc })
+                            /* @__PURE__ */ jsxs8("div", { className: "min-w-0 flex-1", children: [
+                              /* @__PURE__ */ jsx11("h3", { className: "text-base sm:text-lg font-bold text-white leading-snug break-words", style: { fontFamily: THEME.fonts.display }, children: activeNav.label }),
+                              /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm text-slate-200 leading-snug break-words mt-0.5", children: activeNav.desc })
                             ] }),
-                            /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-3 py-1.5 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase tracking-wider", children: "OPEN \u2192" })
+                            /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-3 py-1.5 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase tracking-wider", children: tUi("OPEN \u2192", lang) })
                           ] })
                         ]
                       }
                     )
                   ] }),
                   /* @__PURE__ */ jsxs8("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col justify-between gap-2", children: [
-                    /* @__PURE__ */ jsx11("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "\xC2m Thanh, Ng\xF4n Ng\u1EEF (10) & L\u01B0u Tr\u1EEF" : "Audio, Language (10) & Save Data" }),
+                    /* @__PURE__ */ jsx11("div", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C] border-b border-[#1E293B] pb-1.5", style: { fontFamily: THEME.fonts.display }, children: tUi("Audio, Language (10) & Save Data", lang) }),
                     /* @__PURE__ */ jsxs8("div", { className: "grid grid-cols-2 gap-2.5 flex-1", children: [
                       /* @__PURE__ */ jsxs8(
                         "button",
                         {
                           type: "button",
-                          "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt gi\u1ECDng \u0111\u1ECDc AI cho l\u1EDDi tho\u1EA1i nh\xE2n v\u1EADt." : "Toggle spoken AI voice cues on or off during dialogue.",
+                          "data-guide": "Toggle spoken AI voice cues on or off during dialogue.",
                           "data-guide-key": "[V]",
                           onClick: () => {
                             const next = !isVoiceEnabled;
@@ -104633,11 +105087,11 @@ function App() {
                             /* @__PURE__ */ jsx11("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
                             /* @__PURE__ */ jsxs8("div", { className: "relative z-10 flex items-center justify-between", children: [
                               isVoiceEnabled ? /* @__PURE__ */ jsx11(Volume2, { size: 17, className: "text-[#E5A93C]" }) : /* @__PURE__ */ jsx11(VolumeX, { size: 17, className: "text-rose-400" }),
-                              /* @__PURE__ */ jsx11("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${isVoiceEnabled ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: isVoiceEnabled ? "ON" : "OFF" })
+                              /* @__PURE__ */ jsx11("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${isVoiceEnabled ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: tUi(isVoiceEnabled ? "ON" : "OFF", lang) })
                             ] }),
                             /* @__PURE__ */ jsxs8("div", { className: "relative z-10", children: [
-                              /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white", children: isVoiceEnabled ? lang === "vi" ? "Gi\u1ECDng: B\u1EADt" : "Voice: Cue" : lang === "vi" ? "Gi\u1ECDng: T\u1EAFt" : "Voice: Off" }),
-                              /* @__PURE__ */ jsx11("div", { className: "text-[11px] text-slate-300 font-mono", children: "Live Browser TTS" })
+                              /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white", children: tUi(isVoiceEnabled ? "Voice: Cue" : "Voice: Off", lang) }),
+                              /* @__PURE__ */ jsx11("div", { className: "text-[11px] text-slate-300 font-mono", children: tUi("Live Browser TTS", lang) })
                             ] })
                           ]
                         }
@@ -104646,7 +105100,7 @@ function App() {
                         "button",
                         {
                           type: "button",
-                          "data-guide": lang === "vi" ? "B\u1EADt ho\u1EB7c t\u1EAFt nh\u1EA1c n\u1EC1n th\xEDch \u1EE9ng theo t\u1EEBng v\xF9ng." : "Mute or unmute the adaptive regional background soundtrack.",
+                          "data-guide": "Mute or unmute the adaptive regional background soundtrack.",
                           "data-guide-key": "[M]",
                           onClick: () => {
                             setIsMusicMuted((m) => !m);
@@ -104658,11 +105112,11 @@ function App() {
                             /* @__PURE__ */ jsx11("div", { className: "absolute inset-0 bg-gradient-to-t from-[#06090F] via-[#06090F]/75 to-[#06090F]/45" }),
                             /* @__PURE__ */ jsxs8("div", { className: "relative z-10 flex items-center justify-between", children: [
                               isMusicMuted ? /* @__PURE__ */ jsx11(VolumeX, { size: 17, className: "text-rose-400" }) : /* @__PURE__ */ jsx11(Music, { size: 17, className: "text-emerald-400" }),
-                              /* @__PURE__ */ jsx11("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${!isMusicMuted ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: !isMusicMuted ? "ON" : "OFF" })
+                              /* @__PURE__ */ jsx11("span", { className: `px-2 py-0.5 rounded text-[11px] font-mono font-bold ${!isMusicMuted ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/50" : "bg-rose-950/90 text-rose-300 border border-rose-500/50"}`, children: tUi(!isMusicMuted ? "ON" : "OFF", lang) })
                             ] }),
                             /* @__PURE__ */ jsxs8("div", { className: "relative z-10", children: [
-                              /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white", children: isMusicMuted ? lang === "vi" ? "Nh\u1EA1c: T\u1EAFt" : "Music: Off" : lang === "vi" ? "Nh\u1EA1c: B\u1EADt" : "Music: On" }),
-                              /* @__PURE__ */ jsx11("div", { className: "text-[11px] text-slate-300 font-mono", children: "Adaptive Score" })
+                              /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white", children: tUi(isMusicMuted ? "Music: Off" : "Music: On", lang) }),
+                              /* @__PURE__ */ jsx11("div", { className: "text-[11px] text-slate-300 font-mono", children: tUi("Adaptive Score", lang) })
                             ] })
                           ]
                         }
@@ -104671,7 +105125,7 @@ function App() {
                     /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2 pt-1.5 border-t border-[#1E293B] shrink-0", children: [
                       /* @__PURE__ */ jsxs8("span", { className: "text-xs font-semibold text-slate-300 flex items-center gap-1.5", children: [
                         /* @__PURE__ */ jsx11(Globe, { size: 14, className: "text-[#E5A93C]" }),
-                        lang === "vi" ? "Ng\xF4n ng\u1EEF:" : "Language:"
+                        tUi("Language:", lang)
                       ] }),
                       /* @__PURE__ */ jsx11(
                         "select",
@@ -104687,25 +105141,25 @@ function App() {
                     /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2 pt-1.5 border-t border-[#1E293B] shrink-0", children: [
                       /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-1.5 min-w-0", children: [
                         /* @__PURE__ */ jsx11("span", { className: `w-2 h-2 rounded-full shrink-0 ${savedActiveRun ? "bg-emerald-400" : "bg-[#E5A93C]"}` }),
-                        /* @__PURE__ */ jsx11("span", { className: "text-[11px] font-mono text-slate-300 truncate", children: savedActiveRun ? lang === "vi" ? `\u0110\xE3 L\u01B0u: T\u1EADp ${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")}` : `Local Save: EP.${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")} Active` : lang === "vi" ? "L\u01B0u T\u1EF1 \u0110\u1ED9ng: S\u1EB5n S\xE0ng" : "Local Save: Auto-Synced" })
+                        /* @__PURE__ */ jsx11("span", { className: "text-[11px] font-mono text-slate-300 leading-snug break-words", children: savedActiveRun ? tUi(`Local Save: EP.${String(EPISODES[savedActiveRun.activeEpisodeId]?.order ?? 1).padStart(2, "0")} Active`, lang) : tUi("Local Save: Auto-Synced", lang) })
                       ] }),
                       /* @__PURE__ */ jsx11(
                         "button",
                         {
                           type: "button",
                           "data-testid": "reset-progress-btn",
-                          "data-guide": resetConfirmPending ? lang === "vi" ? "Nh\u1EA5n l\u1EA7n n\u1EEFa \u0111\u1EC3 x\xF3a to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 v\xE0 huy ch\u01B0\u01A1ng." : "Click once more to permanently erase all saved episodes, clues, and medals." : lang === "vi" ? "X\xF3a to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 \u0111\xE3 l\u01B0u \u0111\u1EC3 ch\u01A1i l\u1EA1i t\u1EEB con s\u1ED1 0 (c\u1EA7n x\xE1c nh\u1EADn)." : "Reset all saved progress and medals back to zero (requires second click).",
+                          "data-guide": resetConfirmPending ? "Click once more to permanently erase all saved episodes, clues, and medals." : "Reset all saved progress and medals back to zero (requires second click).",
                           onClick: handleResetAllProgress,
                           onBlur: () => setResetConfirmPending(false),
                           className: `min-h-[32px] px-3 rounded text-xs font-bold uppercase tracking-wider border transition-all shrink-0 ${resetConfirmPending ? "bg-rose-600 hover:bg-rose-500 border-rose-300 text-white shadow-[0_0_12px_rgba(244,63,94,0.4)]" : "bg-[#190B10] hover:bg-[#2A1019] border-rose-500/50 text-rose-300"}`,
-                          children: resetConfirmPending ? lang === "vi" ? "X\xE1c Nh\u1EADn X\xF3a?" : "Confirm Reset?" : lang === "vi" ? "\u0110\u1EB7t L\u1EA1i Ti\u1EBFn \u0110\u1ED9" : "Reset Progress"
+                          children: tUi(resetConfirmPending ? "Confirm Reset?" : "Reset Progress", lang)
                         }
                       )
                     ] })
                   ] }),
                   /* @__PURE__ */ jsxs8("div", { className: "bg-[#06090F] border border-[#1E293B] rounded-lg p-3.5 flex flex-col gap-2.5 overflow-hidden", children: [
                     /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2 border-b border-[#1E293B] pb-2 shrink-0", children: [
-                      /* @__PURE__ */ jsx11("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: lang === "vi" ? "Kho L\u01B0u Tr\u1EEF & C\xF4ng C\u1EE5 QA" : "Archives, Records & QA" }),
+                      /* @__PURE__ */ jsx11("span", { className: "text-xs font-bold tracking-[0.14em] uppercase text-[#E5A93C]", style: { fontFamily: THEME.fonts.display }, children: tUi("Archives, Records & QA", lang) }),
                       /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-1.5", children: [
                         /* @__PURE__ */ jsx11(
                           "button",
@@ -104758,11 +105212,11 @@ function App() {
                             /* @__PURE__ */ jsx11("span", { className: "px-2.5 py-1 rounded bg-[#06090F]/85 border border-[#B8862D]/50 text-xs font-mono font-bold", style: { color: activeArchive.accent }, children: activeArchive.badge })
                           ] }),
                           /* @__PURE__ */ jsxs8("div", { className: "relative z-10 flex items-end justify-between gap-3", children: [
-                            /* @__PURE__ */ jsxs8("div", { className: "min-w-0", children: [
-                              /* @__PURE__ */ jsx11("h3", { className: "text-lg sm:text-xl font-bold text-white truncate", style: { fontFamily: THEME.fonts.display }, children: activeArchive.label }),
-                              /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm text-slate-200 line-clamp-2 mt-0.5", children: activeArchive.desc })
+                            /* @__PURE__ */ jsxs8("div", { className: "min-w-0 flex-1", children: [
+                              /* @__PURE__ */ jsx11("h3", { className: "text-base sm:text-lg font-bold text-white leading-snug break-words", style: { fontFamily: THEME.fonts.display }, children: activeArchive.label }),
+                              /* @__PURE__ */ jsx11("p", { className: "text-xs sm:text-sm text-slate-200 leading-snug break-words mt-0.5", children: activeArchive.desc })
                             ] }),
-                            /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-3 py-1.5 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase tracking-wider", children: "OPEN \u2192" })
+                            /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-3 py-1.5 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase tracking-wider", children: tUi("OPEN \u2192", lang) })
                           ] })
                         ]
                       }
@@ -105039,14 +105493,14 @@ function App() {
                           /* @__PURE__ */ jsx11("div", { className: `w-14 h-14 sm:w-16 sm:h-16 rounded-lg border flex items-center justify-center text-2xl sm:text-3xl shrink-0 ${catBoxStyle}`, children: catIcon }),
                           /* @__PURE__ */ jsxs8("div", { className: "flex-1 min-w-0 h-full flex flex-col justify-between", children: [
                             /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2", children: [
-                              /* @__PURE__ */ jsxs8("span", { className: `text-xs sm:text-sm font-mono font-bold truncate ${catTextColor}`, children: [
+                              /* @__PURE__ */ jsxs8("span", { className: `text-xs sm:text-sm font-mono font-bold break-words leading-snug ${catTextColor}`, children: [
                                 EPISODES[endItem.episodeId]?.code ?? "EP. 01",
                                 " \xB7 ",
                                 endItem.category
                               ] }),
                               /* @__PURE__ */ jsx11("span", { className: "px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/50 text-xs font-mono font-bold text-cyan-300 shrink-0", children: "\u25B6 Play" })
                             ] }),
-                            /* @__PURE__ */ jsx11("div", { className: "text-sm sm:text-base font-bold text-white leading-snug line-clamp-2", style: { fontFamily: THEME.fonts.display }, children: endItem.title })
+                            /* @__PURE__ */ jsx11("div", { className: "text-sm sm:text-base font-bold text-white leading-snug break-words", style: { fontFamily: THEME.fonts.display }, children: endItem.title })
                           ] })
                         ]
                       },
@@ -105919,7 +106373,7 @@ function App() {
                         " ",
                         completedEpisodes.includes(ledgerCarouselEp) ? "\u2713" : ""
                       ] }),
-                      /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white truncate", children: lang === "vi" ? activeEpMeta.titleVi : activeEpMeta.title })
+                      /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white break-words leading-snug", children: lang === "vi" ? activeEpMeta.titleVi : activeEpMeta.title })
                     ] }),
                     /* @__PURE__ */ jsx11(
                       "button",
@@ -105983,7 +106437,7 @@ function App() {
                             /* @__PURE__ */ jsxs8(
                               "h3",
                               {
-                                className: "text-base sm:text-lg font-bold uppercase tracking-wide leading-snug truncate mb-1",
+                                className: "text-base sm:text-lg font-bold uppercase tracking-wide leading-snug break-words leading-snug mb-1",
                                 style: {
                                   color: unlocked ? THEME.colors.amberGold : "#F1F5F9",
                                   fontFamily: THEME.fonts.display
@@ -105995,7 +106449,7 @@ function App() {
                                 ]
                               }
                             ),
-                            /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-[15px] text-slate-200 leading-relaxed line-clamp-3", children: unlocked ? locEnd.epilogue : locEnd.subtitle.replace(/^(?:Death|Bad|Good|True)\s+Ending\s*[•·-]\s*/i, "").replace(/^[^•·]+?\s*[•·]\s*/, (m) => m.toLowerCase().includes("ending") || m.toLowerCase().includes("k\u1EBFt c\u1EE5c") || m.toLowerCase().includes("fin") ? "" : m) })
+                            /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-[15px] text-slate-200 leading-relaxed break-words", children: unlocked ? locEnd.epilogue : locEnd.subtitle.replace(/^(?:Death|Bad|Good|True)\s+Ending\s*[•·-]\s*/i, "").replace(/^[^•·]+?\s*[•·]\s*/, (m) => m.toLowerCase().includes("ending") || m.toLowerCase().includes("k\u1EBFt c\u1EE5c") || m.toLowerCase().includes("fin") ? "" : m) })
                           ] }),
                           /* @__PURE__ */ jsxs8("div", { className: "pt-2 border-t border-[#1E293B] flex items-center justify-between gap-2", children: [
                             /* @__PURE__ */ jsx11(
@@ -106121,7 +106575,7 @@ function App() {
                               /* @__PURE__ */ jsx11(
                                 "h3",
                                 {
-                                  className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1",
+                                  className: "text-base sm:text-lg font-bold uppercase tracking-wide break-words leading-snug mb-1",
                                   style: {
                                     color: found ? THEME.colors.amberGold : "#F1F5F9",
                                     fontFamily: THEME.fonts.display
@@ -106129,7 +106583,7 @@ function App() {
                                   children: locItem.shortName
                                 }
                               ),
-                              /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: locItem.description })
+                              /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed break-words", children: locItem.description })
                             ] }),
                             /* @__PURE__ */ jsxs8("div", { className: "pt-2 border-t border-[#1E293B] flex items-center justify-between gap-2", children: [
                               /* @__PURE__ */ jsx11("span", { className: `text-xs sm:text-sm px-3 py-0.5 rounded border font-bold uppercase tracking-wider ${found ? "border-emerald-500/60 bg-emerald-950/70 text-emerald-300" : "border-slate-700 bg-[#0C121C] text-slate-300"}`, children: found ? ui.inSatchel : ui.notFound }),
@@ -106248,7 +106702,7 @@ function App() {
                           " ",
                           completedEpisodes.includes(medalsCarouselEp) ? "\u2713" : ""
                         ] }),
-                        /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white truncate", children: lang === "vi" ? activeEpMeta.titleVi : activeEpMeta.title })
+                        /* @__PURE__ */ jsx11("div", { className: "text-sm font-bold text-white break-words leading-snug", children: lang === "vi" ? activeEpMeta.titleVi : activeEpMeta.title })
                       ] }),
                       /* @__PURE__ */ jsx11(
                         "button",
@@ -106318,7 +106772,7 @@ function App() {
                               /* @__PURE__ */ jsxs8(
                                 "h3",
                                 {
-                                  className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5",
+                                  className: "text-base sm:text-lg font-bold uppercase tracking-wide break-words leading-snug mb-1.5",
                                   style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display },
                                   children: [
                                     ach.code,
@@ -106327,7 +106781,7 @@ function App() {
                                   ]
                                 }
                               ),
-                              /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: locAch.desc })
+                              /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed break-words", children: locAch.desc })
                             ] })
                           ] }),
                           /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
@@ -106399,12 +106853,12 @@ function App() {
                               }
                             ),
                             /* @__PURE__ */ jsxs8("div", { className: "flex-1 min-w-0", children: [
-                              /* @__PURE__ */ jsxs8("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide truncate mb-1.5", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
+                              /* @__PURE__ */ jsxs8("h3", { className: "text-base sm:text-lg font-bold uppercase tracking-wide break-words leading-snug mb-1.5", style: { color: unlocked ? THEME.colors.amberGold : "#E2E8F0", fontFamily: THEME.fonts.display }, children: [
                                 m.code,
                                 " \u2022 ",
                                 m.title
                               ] }),
-                              /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed line-clamp-3", children: m.desc })
+                              /* @__PURE__ */ jsx11("p", { className: "text-sm sm:text-base text-slate-200 leading-relaxed break-words", children: m.desc })
                             ] })
                           ] }),
                           /* @__PURE__ */ jsxs8("div", { className: "flex items-center justify-between gap-2 pt-2.5 border-t border-[#1E293B]/80 mt-2 shrink-0", children: [
@@ -107005,7 +107459,7 @@ function App() {
               },
               closeLabel: ui.close,
               headerTabs: /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-1 bg-[#0C121C] border border-[#B8862D]/60 rounded p-1", children: [
-                /* @__PURE__ */ jsxs8(
+                /* @__PURE__ */ jsx11(
                   "button",
                   {
                     type: "button",
@@ -107015,26 +107469,20 @@ function App() {
                       setWorldMapPhase("MAP");
                     },
                     className: `px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${worldMapPhase === "MAP" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-200 hover:text-white"}`,
-                    children: [
-                      "01 ",
-                      lang === "vi" ? "B\u1EA3n \u0110\u1ED3" : "World Map"
-                    ]
+                    children: tUi("01 World Map", lang)
                   }
                 ),
-                /* @__PURE__ */ jsxs8(
+                /* @__PURE__ */ jsx11(
                   "button",
                   {
                     type: "button",
-                    "data-guide": lang === "vi" ? "Xem chi ti\u1EBFt \u0111\u1ED3ng minh, k\u1EBB \u0111\u1ECBch, c\u1ED5 v\u1EADt v\xE0 m\u1EA1ch truy\u1EC7n c\u1EE7a t\u1EADp \u0111ang ch\u1ECDn." : "Open the full briefing for this episode with cast portraits, relic intel, and story ties.",
+                    "data-guide": "Open the full briefing for this episode with cast portraits, relic intel, and story ties.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setWorldMapPhase("BRIEFING");
                     },
                     className: `px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-colors ${worldMapPhase === "BRIEFING" ? "bg-[#E5A93C] text-[#06090F]" : "text-slate-200 hover:text-white"}`,
-                    children: [
-                      "02 ",
-                      lang === "vi" ? "Chi Ti\u1EBFt T\u1EADp" : "Episode Briefing"
-                    ]
+                    children: tUi("02 Episode Briefing", lang)
                   }
                 )
               ] }),
@@ -107043,8 +107491,7 @@ function App() {
                 " \xB7 ",
                 selTitle,
                 " \xB7 ",
-                completedEpisodes.length,
-                "/20 Cleared"
+                tUi(`${completedEpisodes.length}/20 Cleared`, lang)
               ] }) : /* @__PURE__ */ jsxs8("span", { className: "font-bold text-[#E5A93C]", children: [
                 sel.region,
                 " \xB7 ",
@@ -107054,21 +107501,21 @@ function App() {
                 "button",
                 {
                   type: "button",
-                  "data-guide": lang === "vi" ? `M\u1EDF h\u1ED3 s\u01A1 chi ti\u1EBFt c\u1EE7a ${sel.code} \u0111\u1EC3 xem nh\xE2n v\u1EADt, m\u1ED1i \u0111e d\u1ECDa v\xE0 c\u1ED5 v\u1EADt tr\u01B0\u1EDBc khi l\xEAn t\xE0u.` : `Inspect ${sel.code} to preview its cast portraits, faction threats, and story thread before boarding.`,
+                  "data-guide": `Inspect ${sel.code} to preview its cast portraits, faction threats, and story thread before boarding.`,
                   onClick: () => {
                     gameAudio.playCrispClick();
                     setWorldMapPhase("BRIEFING");
                   },
                   style: { fontFamily: THEME.fonts.display },
                   className: "min-h-[42px] px-5 py-1.5 rounded bg-[#E5A93C] hover:brightness-110 text-[#06090F] font-bold text-sm tracking-wider uppercase flex items-center gap-2 transition-all",
-                  children: /* @__PURE__ */ jsx11("span", { children: lang === "vi" ? `Xem ${sel.code} \u2192` : `Inspect ${sel.code} \u2192` })
+                  children: /* @__PURE__ */ jsx11("span", { children: tUi(`Inspect ${sel.code} \u2192`, lang) })
                 }
               ) : /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-2.5", children: [
                 /* @__PURE__ */ jsxs8(
                   "button",
                   {
                     type: "button",
-                    "data-guide": lang === "vi" ? "Quay l\u1EA1i b\u1EA3n \u0111\u1ED3 th\u1EBF gi\u1EDBi \u0111\u1EC3 ch\u1ECDn t\u1EADp kh\xE1c." : "Return to the World Map to browse and select a different episode stop.",
+                    "data-guide": "Return to the World Map to browse and select a different episode stop.",
                     onClick: () => {
                       gameAudio.playCrispClick();
                       setWorldMapPhase("MAP");
@@ -107076,7 +107523,7 @@ function App() {
                     className: "min-h-[42px] px-4 py-1.5 rounded border border-[#B8862D]/60 bg-[#0C121C] hover:border-[#E5A93C] text-xs sm:text-sm font-bold uppercase text-[#E5A93C]",
                     children: [
                       "\u2190 ",
-                      lang === "vi" ? "B\u1EA3n \u0110\u1ED3" : "Back to Map"
+                      tUi("Back to Map", lang)
                     ]
                   }
                 ),
@@ -107344,7 +107791,7 @@ function App() {
                             " ",
                             ui.allyLabel
                           ] }),
-                          /* @__PURE__ */ jsx11("div", { className: "text-sm sm:text-base font-semibold text-white truncate", children: EPISODE_CAST[activeEpisodeId].allyName })
+                          /* @__PURE__ */ jsx11("div", { className: "text-sm sm:text-base font-semibold text-white break-words leading-snug", children: EPISODE_CAST[activeEpisodeId].allyName })
                         ] })
                       ] }),
                       /* @__PURE__ */ jsxs8("div", { className: "flex items-center gap-3.5", children: [
@@ -107371,7 +107818,7 @@ function App() {
                             " ",
                             ui.foeLabel
                           ] }),
-                          /* @__PURE__ */ jsxs8("div", { className: "text-sm sm:text-base font-semibold text-white truncate", children: [
+                          /* @__PURE__ */ jsxs8("div", { className: "text-sm sm:text-base font-semibold text-white break-words leading-snug", children: [
                             EPISODE_CAST[activeEpisodeId].enemyName,
                             " (",
                             EPISODE_CAST[activeEpisodeId].factionName,
@@ -108124,7 +108571,7 @@ function App() {
                               ep?.weatherTag && /* @__PURE__ */ jsx11("span", { className: "text-[11px] text-cyan-200/90 font-sans normal-case", children: ep.weatherTag })
                             ] }),
                             /* @__PURE__ */ jsx11("h3", { className: "text-base sm:text-lg font-bold text-white leading-snug break-words drop-shadow", style: { fontFamily: THEME.fonts.display }, children: stop.label }),
-                            ep && /* @__PURE__ */ jsx11("div", { className: "text-xs text-slate-200/90 truncate", children: ep.title })
+                            ep && /* @__PURE__ */ jsx11("div", { className: "text-xs text-slate-200/90 break-words leading-snug", children: ep.title })
                           ] }),
                           isCurrent ? /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-2.5 py-1 rounded bg-[#E5A93C] text-[#06090F] text-xs font-bold uppercase shadow", children: "HERE" }) : inHistory ? /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-2.5 py-1 rounded border border-emerald-500/60 bg-emerald-950/80 text-emerald-300 text-xs font-bold uppercase", children: "VISITED" }) : /* @__PURE__ */ jsx11("span", { className: "shrink-0 px-2.5 py-1 rounded border border-[#1E293B] bg-[#0C121C]/90 text-slate-300 text-xs font-mono uppercase", children: "LOCKED" })
                         ] }),
