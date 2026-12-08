@@ -101230,15 +101230,6 @@ function App() {
       document.head.appendChild(link);
     }
   }, []);
-  useEffect9(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = lang;
-      document.documentElement.style.setProperty(
-        "--mx-font-display",
-        lang === "vi" ? THEME.fonts.displayVi : "'Cinzel', 'Playfair Display', Georgia, serif"
-      );
-    }
-  }, [lang]);
   const { initialLevel, initialScore, persistenceEnabled, autoStartPending } = usePlaygroundResume({
     isReady,
     assetsReady,
@@ -101262,6 +101253,15 @@ function App() {
   const gameStateRef = useRef9(gameState);
   gameStateRef.current = gameState;
   const [lang, setLang] = useState8(() => loadSavedLanguage());
+  useEffect9(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+      document.documentElement.style.setProperty(
+        "--mx-font-display",
+        lang === "vi" ? THEME.fonts.displayVi : "'Cinzel', 'Playfair Display', Georgia, serif"
+      );
+    }
+  }, [lang]);
   const [narratorPersona, setNarratorPersona] = useState8(
     () => loadSavedPersona()
   );
